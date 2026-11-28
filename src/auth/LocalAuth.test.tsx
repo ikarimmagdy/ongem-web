@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { LocalAuth, isLoopbackHost } from './LocalAuth';
+import { LocalAuth, isLocalIdentityHost, isLoopbackHost } from './LocalAuth';
 import { useAuthSession } from './session';
 
 const NADIA = {
@@ -80,5 +80,13 @@ describe('OG-100 local sign-in', () => {
     } finally {
       Object.defineProperty(window, 'location', { value: location, configurable: true });
     }
+  });
+
+  it('allows a Cloudflare quick tunnel host only in a tunnel build', () => {
+    expect(isLocalIdentityHost('demo-words-here.trycloudflare.com', true)).toBe(true);
+    expect(isLocalIdentityHost('demo-words-here.trycloudflare.com', false)).toBe(false);
+    expect(isLocalIdentityHost('evil.trycloudflare.com.example.com', true)).toBe(false);
+    expect(isLocalIdentityHost('console.ongem.com', true)).toBe(false);
+    expect(isLocalIdentityHost('127.0.0.1', false)).toBe(true);
   });
 });

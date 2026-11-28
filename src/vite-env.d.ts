@@ -33,6 +33,7 @@ interface ImportMetaEnv {
   readonly VITE_DEMO_SITE?: string;
   /** OG-100: `true` signs in through the workspace's local identity issuer (unified local platform only). */
   readonly VITE_LOCAL_IDENTITY?: string;
+  readonly VITE_LOCAL_IDENTITY_TUNNEL?: string;
 }
 
 /** The package version and commit of the build (vite.config.ts). */

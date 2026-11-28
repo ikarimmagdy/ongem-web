@@ -22,6 +22,11 @@ export function isLoopbackHost(host: string): boolean {
   return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
 }
 
+/** A build for bin/demo-tunnel (VITE_LOCAL_IDENTITY_TUNNEL=true) also runs behind a Cloudflare quick tunnel. */
+export function isLocalIdentityHost(host: string, tunnel: boolean): boolean {
+  return isLoopbackHost(host) || (tunnel && /^[a-z0-9-]+\.trycloudflare\.com$/.test(host));
+}
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(LOCAL_IDENTITY_BASE + path, {
     ...init,
@@ -58,7 +63,9 @@ function LocalSignIn({ onChoose }: { onChoose(id: string): Promise<void> }) {
 }
 
 export function LocalAuth({ children }: { children: ReactNode }) {
-  const allowed = typeof window !== 'undefined' && isLoopbackHost(window.location.hostname);
+  const allowed =
+    typeof window !== 'undefined' &&
+    isLocalIdentityHost(window.location.hostname, import.meta.env.VITE_LOCAL_IDENTITY_TUNNEL === 'true');
   const [persona, setPersona] = useState<LocalPersona | null>(null);
   const [loaded, setLoaded] = useState(!allowed);
   const cache = useRef<{ token: string; exp: number } | null>(null);
