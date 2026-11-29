@@ -350,3 +350,4 @@ Workspace rules live in the OnGem workspace `Career/Others/other-1/` (WS): `cons
   versions say who decided (`decidedByName`); unmatched receipts say who uploaded them and offer only that employee's
   expenses (409 `receipt_employee_mismatch`); a spend export may not end after today. Tests in `og087.test.tsx`
   (`OG087_core_*`) and `og087-live.test.ts`.
+- 2026-11-29: OG-101 feature flags per brand (ADR-0060). `src/lib/features.ts` reads `GET /v1/public/brand/features` once with the brand, missing means on; `navShown`, payment tabs, Home, Accounts, Documents, command search and `FeatureRoutes` hide what is off; tests `features.test.ts`, `og101.test.tsx`.
