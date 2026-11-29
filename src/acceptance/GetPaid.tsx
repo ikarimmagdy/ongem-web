@@ -18,6 +18,7 @@ import {
 import { has, t } from '../i18n';
 import { formatBankDate, formatDate, formatMinor } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
+import { featureOn } from '../lib/features';
 import { human, stateStatus } from '../screens/common';
 import { useSession } from '../session';
 import {
@@ -160,7 +161,7 @@ export function GetPaidScreen() {
         ]
       : []),
     // OG-058: pay links need a card form a public page can mount, which Whop does not offer (contract 5).
-    ...(can(Permission.PAYMENT_VIEW) && active && gp.provider !== 'whop'
+    ...(can(Permission.PAYMENT_VIEW) && active && gp.provider !== 'whop' && featureOn('pay_links')
       ? [
           {
             id: 'links',
@@ -311,7 +312,7 @@ function Overview({
       ) : (
         <p className="fw-row__sub">{t('app.get_paid.owner_only')}</p>
       );
-    if (state === 'REJECTED' || state === 'RESTRICTED')
+    if ((state === 'REJECTED' || state === 'RESTRICTED') && featureOn('support'))
       return (
         <Link className="og-btn og-btn--secondary og-btn--md" to="/support/new">
           {t('app.get_paid.contact_support')}

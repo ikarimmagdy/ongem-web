@@ -15,6 +15,7 @@ import {
 } from '../design-system';
 import { formatBankDate, formatDate, formatMinor, formatPeriod } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
+import { featureOn, useFeatures } from '../lib/features';
 import { useSession } from '../session';
 import { T, t } from '../i18n';
 import { REGION_CONFIG } from '../region';
@@ -158,7 +159,12 @@ function AccountDetail({ id }: { id: string }) {
   const [limit, setLimit] = useState(PAGE);
   const account = useAsync(() => api.account(id), [api, id]);
   const txns = useAsync(() => api.transactions(id, limit), [api, id, limit]);
-  const statements = useAsync(() => api.statements(id).catch(() => []), [api, id]);
+  const flags = useFeatures();
+  const statementsOn = featureOn('statements', flags);
+  const statements = useAsync(
+    () => (statementsOn ? api.statements(id).catch(() => []) : Promise.resolve([])),
+    [api, id, statementsOn],
+  );
   const [statement, setStatement] = useState<Statement | null>(null);
   const [direction, setDirection] = useState('all');
   const [statementError, setStatementError] = useState<string | null>(null);
@@ -288,31 +294,33 @@ function AccountDetail({ id }: { id: string }) {
               )}
             </Load>
           </Card>
-          <Card title={t('app.accounts.statements')}>
-            <Load state={statements} label="statements">
-              {(list) =>
-                list.length ? (
-                  <ul className="fw-list">
-                    {list.map((s) => (
-                      <li key={s.period}>
-                        <button
-                          className="fw-row"
-                          data-testid={`statement-${s.period}`}
-                          onClick={() => openStatement(s.period)}
-                        >
-                          {t('app.accounts.statement_period', { period: formatPeriod(s.period) })}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p>{t('app.accounts.no_statements')}</p>
-                )
-              }
-            </Load>
-            {statementError && <Notice status="failure">{statementError}</Notice>}
-          </Card>
-          <ExportActivity accountId={a.id} />
+          {statementsOn && (
+            <Card title={t('app.accounts.statements')}>
+              <Load state={statements} label="statements">
+                {(list) =>
+                  list.length ? (
+                    <ul className="fw-list">
+                      {list.map((s) => (
+                        <li key={s.period}>
+                          <button
+                            className="fw-row"
+                            data-testid={`statement-${s.period}`}
+                            onClick={() => openStatement(s.period)}
+                          >
+                            {t('app.accounts.statement_period', { period: formatPeriod(s.period) })}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p>{t('app.accounts.no_statements')}</p>
+                  )
+                }
+              </Load>
+              {statementError && <Notice status="failure">{statementError}</Notice>}
+            </Card>
+          )}
+          {featureOn('exports', flags) && <ExportActivity accountId={a.id} />}
           <StatementModal statement={statement} onClose={() => setStatement(null)} />
         </div>
       )}

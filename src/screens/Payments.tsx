@@ -31,6 +31,7 @@ import { TopUp } from './TopUp';
 import { SplitHint } from './SplitHint';
 import { RecipientsScreen } from './Recipients';
 import { useFxFeatures } from './fxCommon';
+import { featureOn, movementsOn, useFeatures } from '../lib/features';
 import { InternationalRecipients } from './InternationalRecipients';
 import { MovementDetail, MovementsList, movementKind } from './Movements';
 import { ConvertScreen } from './Convert';
@@ -836,13 +837,14 @@ export function paymentTabOf(pathname: string): PaymentTab {
 
 /** The tabs this person may open: Send needs payment:create, Add money an ACTIVE company, approvals payment:approve. */
 export function visiblePaymentTabs(can: (p: string) => boolean, companyState: string) {
+  // OG-101: Scheduled and Add money are features of the brand; off, their tabs do not exist.
   return PAYMENT_TABS.filter((x) =>
     x.id === 'send'
       ? can(Permission.PAYMENT_CREATE)
       : x.id === 'scheduled'
-        ? can(Permission.PAYMENT_VIEW)
+        ? can(Permission.PAYMENT_VIEW) && featureOn('scheduled_payments')
         : x.id === 'add_money'
-          ? can(Permission.PAYMENT_VIEW) && companyState === 'ACTIVE'
+          ? can(Permission.PAYMENT_VIEW) && companyState === 'ACTIVE' && featureOn('add_money')
           : x.id === 'approvals'
             ? can(Permission.PAYMENT_APPROVE)
             : true,
@@ -1036,6 +1038,7 @@ export function PaymentsScreen() {
   const tab = paymentTabOf(location.pathname);
   const { movementId } = useParams();
   const fx = useFxFeatures();
+  const flags = useFeatures();
   const fxOn = fx.status === 'success' && (fx.data.abroad || fx.data.convert);
   // Cursors of the pages before the current one; the last entry is the current page's cursor (null = first page).
   const [cursors, setCursors] = useState<(string | null)[]>([null]);
@@ -1064,7 +1067,11 @@ export function PaymentsScreen() {
         title={t('app.payments.title')}
         actions={<PaymentsActions current={intl ? 'international' : tab} />}
       />
-      <PaymentsTabs current={intl ? 'international' : tab} waiting={waiting} international={fxOn || intl} />
+      <PaymentsTabs
+        current={intl ? 'international' : tab}
+        waiting={waiting}
+        international={(fxOn || intl) && movementsOn(flags)}
+      />
       {intl ? (
         <div className="fw-tab-panel" data-testid="payments-panel-international">
           {location.pathname.startsWith('/payments/movements/') && movementId ? (

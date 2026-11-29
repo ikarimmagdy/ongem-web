@@ -4,6 +4,7 @@ import { Permission } from './api/client';
 import { Modal } from './design-system';
 import { useAsync } from './lib/useAsync';
 import { NAV } from './nav';
+import { featureOn, useFeatures } from './lib/features';
 import { navShown, useSpendAccess } from './spend/access';
 import { t } from './i18n';
 import { useSession } from './session';
@@ -89,6 +90,8 @@ export function CommandSearch() {
     [api, open],
   );
   const spend = useSpendAccess();
+  const flags = useFeatures();
+  const assistantOn = featureOn('assistant', flags);
   const options = useMemo(() => {
     const q = query.trim().toLowerCase();
     const match = (s: string) => !q || s.toLowerCase().includes(q);
@@ -107,7 +110,9 @@ export function CommandSearch() {
         hint: t('app.nav.payments'),
         to: x.to,
       })),
-      { id: 'screen-assistant', group: 'screens', label: t('app.assistant.title') },
+      ...(assistantOn
+        ? [{ id: 'screen-assistant', group: 'screens' as const, label: t('app.assistant.title') }]
+        : []),
       {
         id: 'screen-notifications',
         group: 'screens',
@@ -178,10 +183,10 @@ export function CommandSearch() {
         ? cardOptions.filter((o) => match(o.label) || (digits.length > 0 && o.hint!.includes(digits)))
         : []),
     ];
-    return q
+    return q && assistantOn
       ? [...found, { id: 'ask', group: 'ask' as const, label: t('app.search.ask', { query: query.trim() }) }]
       : found;
-  }, [query, accounts, recipients, payments, cards, can, companyState, spend]);
+  }, [query, accounts, recipients, payments, cards, can, companyState, spend, assistantOn]);
   useEffect(() => setActive(0), [query]);
   const choose = (o: Option | undefined) => {
     if (!o) return;

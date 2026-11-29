@@ -43,6 +43,7 @@ import { t, useContent } from './i18n';
 import { DemoBar } from './public/DemoBar';
 import { IdleLogout } from './auth/IdleLogout';
 import { useBrandConfig } from './lib/brand';
+import { featureOn, navOn, pathOn, useFeatures } from './lib/features';
 import './app-shell.css';
 
 /** Every route names its page in the browser tab (WCAG 2.4.2, UI review 2026-11-07). */
@@ -239,7 +240,9 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
   const inMore =
     MORE.some((m) => navShown(m.id, spend) && pathname.startsWith(m.to)) &&
     !(spend.employeeOnly && pathname.startsWith('/spend'));
-  const tabs = spend.employeeOnly ? EMPLOYEE_TABS : PHONE_TABS;
+  // OG-101: rendered again when the brand's flags arrive; a tab of a feature that is off is left out.
+  const flags = useFeatures();
+  const tabs = (spend.employeeOnly ? EMPLOYEE_TABS : PHONE_TABS).filter((n) => navOn(n.id, flags));
   usePageTitle();
   // FA-030: a System appearance follows the device on every screen.
   useAppearance();
@@ -591,7 +594,9 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
           ))}
         </ul>
       </nav>
-      {ready && <AssistantWidget fab={!wide && !formRoute} recordingSessionId={recording} />}
+      {ready && featureOn('assistant', flags) && (
+        <AssistantWidget fab={!wide && !formRoute} recordingSessionId={recording} />
+      )}
     </div>
   );
 }
@@ -650,7 +655,7 @@ function CompanyScope() {
                 <Recorder onSession={setRecording} />
               </Suspense>
             )}
-            <Routes>
+            <FeatureRoutes>
               <Route path="/" element={<HomeOrSpend />} />
               <Route path="/accounts" element={<AccountsScreen />} />
               <Route path="/accounts/:id" element={<AccountsScreen />} />
@@ -700,12 +705,23 @@ function CompanyScope() {
               )}
               <Route path="/invite/:token" element={<InviteScreen />} />
               <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+            </FeatureRoutes>
           </Shell>
         </SpendAccessProvider>
       </AssistantProvider>
     </DraftProvider>
   );
+}
+
+/**
+ * OG-101: the pages of a feature that is off for the brand do not exist. A direct link to one gets what any unknown
+ * path gets, the way back to Home, before the page is mounted or asks the API for anything.
+ */
+function FeatureRoutes({ children }: { children: ReactNode }) {
+  const flags = useFeatures();
+  const { pathname } = useLocation();
+  if (!pathOn(pathname, flags)) return <Navigate to="/" replace />;
+  return <Routes>{children}</Routes>;
 }
 
 /** OG-087: an EMPLOYEE has no Home of accounts and payments; their start is their card and expenses. */

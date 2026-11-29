@@ -3,6 +3,7 @@ import { errorText } from '../api/errors';
 import type { Account, RequiredDisclosure, Statement } from '../api/types';
 import { Button, Card, EmptyState, Modal, Notice, PageHeader, Select } from '../design-system';
 import { useAsync } from '../lib/useAsync';
+import { featureOn, useFeatures } from '../lib/features';
 import { formatPeriod } from '../lib/format';
 import { t } from '../i18n';
 import { useSession } from '../session';
@@ -108,6 +109,7 @@ export function DocumentsScreen() {
   const [picked, setPicked] = useState<string | null>(null);
   const [statement, setStatement] = useState<Statement | null>(null);
   const [statementError, setStatementError] = useState<string | null>(null);
+  const flags = useFeatures();
   const openStatement = (accountId: string, period: string) => {
     setStatementError(null);
     api.statement(accountId, period).then(setStatement, (e: unknown) => setStatementError(errorText(e)));
@@ -120,20 +122,23 @@ export function DocumentsScreen() {
           const account = list.find((a) => a.id === picked) ?? list[0];
           return list.length ? (
             <>
-              <Card title={t('app.documents.statements')} data-testid="documents-statements">
-                <ul className="fw-docs">
-                  {list.map((a) => (
-                    <AccountStatements key={a.id} account={a} onOpen={(p) => openStatement(a.id, p)} />
-                  ))}
-                </ul>
-                {statementError && <Notice status="failure">{statementError}</Notice>}
-              </Card>
+              {featureOn('statements', flags) && (
+                <Card title={t('app.documents.statements')} data-testid="documents-statements">
+                  <ul className="fw-docs">
+                    {list.map((a) => (
+                      <AccountStatements key={a.id} account={a} onOpen={(p) => openStatement(a.id, p)} />
+                    ))}
+                  </ul>
+                  {statementError && <Notice status="failure">{statementError}</Notice>}
+                </Card>
+              )}
               <section
                 className="fw-docs__exports"
                 data-testid="documents-exports"
                 aria-label={t('app.documents.exports')}
+                hidden={!featureOn('exports', flags)}
               >
-                {account && (
+                {account && featureOn('exports', flags) && (
                   <ExportActivity
                     key={account.id}
                     accountId={account.id}

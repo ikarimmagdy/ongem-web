@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { Button, PageHeader } from '../design-system';
 import { useAsync } from '../lib/useAsync';
+import { useFeatures } from '../lib/features';
 import { MORE } from '../nav';
 import { t } from '../i18n';
 import { useSession } from '../session';
@@ -10,6 +11,7 @@ import { navShown, useSpendAccess } from '../spend/access';
 export function MoreScreen() {
   const { api, mode, leave } = useSession();
   const spend = useSpendAccess();
+  useFeatures();
   const inbox = useAsync(() => api.notifications({ unread: true, limit: 1 }), [api]);
   const unread = inbox.status === 'success' ? inbox.data.unread : 0;
   return (

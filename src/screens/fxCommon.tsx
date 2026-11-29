@@ -5,6 +5,7 @@ import { Button, Input, KeyValue } from '../design-system';
 import { formatMinor } from '../lib/format';
 import { rateLine, secondsLeft } from '../lib/fx';
 import { useAsync } from '../lib/useAsync';
+import { featureOn, useFeatures } from '../lib/features';
 import { t } from '../i18n';
 import { useSession } from '../session';
 import { PrefixedInput } from './common';
@@ -28,10 +29,14 @@ export function useFxFeatures(reload = 0) {
   const { api, can } = useSession();
   const view = can(Permission.PAYMENT_VIEW);
   const opener = can(Permission.ACCOUNT_OPEN);
+  // OG-101: the brand's flags come first; a feature that is off is not asked for and never offered.
+  const flags = useFeatures();
+  const international = featureOn('international_payments', flags);
+  const currencies = featureOn('currency_accounts', flags);
   return useAsync<FxFeatures>(async () => {
     const [corridors, options, accounts] = await Promise.all([
-      view ? api.corridors().catch(() => []) : Promise.resolve([]),
-      api.currencyAccountOptions().catch(() => OFF),
+      view && international ? api.corridors().catch(() => []) : Promise.resolve([]),
+      currencies ? api.currencyAccountOptions().catch(() => OFF) : Promise.resolve(OFF),
       api.accounts().catch(() => []),
     ]);
     const active = accounts.filter((a) => a.status === 'ACTIVE');
@@ -39,11 +44,11 @@ export function useFxFeatures(reload = 0) {
       corridors,
       options,
       accounts,
-      abroad: corridors.length > 0,
-      convert: new Set(active.map((a) => a.currency)).size > 1,
-      open: opener && options.enabled && options.items.some((o) => !o.open),
+      abroad: international && corridors.length > 0,
+      convert: currencies && new Set(active.map((a) => a.currency)).size > 1,
+      open: currencies && opener && options.enabled && options.items.some((o) => !o.open),
     };
-  }, [api, view, opener, reload]);
+  }, [api, view, opener, reload, international, currencies]);
 }
 
 /** The amount field with the currency's own prefix (US$, EUR, JPY), never a fixed one. */

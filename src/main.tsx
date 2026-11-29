@@ -7,7 +7,8 @@ import { CLERK_PUBLISHABLE_KEY } from './auth/key';
 import { clerkFirst } from './auth/defer';
 import { AuthProvider, NO_AUTH } from './auth/session';
 import { initContent } from './i18n';
-import { loadBrand } from './lib/brand';
+import { brand, loadBrand } from './lib/brand';
+import { loadFeatures } from './lib/features';
 import { isAppPath } from './public/content';
 import { loadRecordingSettings } from './recording/privacy';
 import { startTelemetry, telemetryConfig } from './telemetry';
@@ -67,6 +68,9 @@ startTelemetry(
 
 // OG-082: the brand from ongem-core (`?brand=` passed through in dev and demo); the bundled brand until it answers.
 void loadBrand();
+
+// OG-101: the brand's feature flags, read once with the brand; an older core without them leaves everything on.
+void loadFeatures(brand().id);
 
 // OG-073: whether to record comes from ongem-core; until it answers, and if it cannot, nothing is recorded.
 void loadRecordingSettings();

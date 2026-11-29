@@ -4,6 +4,7 @@ import { Card, EmptyState, KeyValue, Notice, PageHeader, Skeleton, StatusChip } 
 import { t } from '../i18n';
 import { formatBankDate } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
+import { featureOn } from '../lib/features';
 import { useSession } from '../session';
 import { Amt, Load } from '../screens/common';
 import { useSpendAccess } from './access';
@@ -67,7 +68,7 @@ export function SpendScreen() {
       </>
     );
   }
-  const exportsOn = can(Permission.SPEND_EXPORT);
+  const exportsOn = can(Permission.SPEND_EXPORT) && featureOn('spend_exports');
   const financeTabs = [
     ...FINANCE_TABS.filter((x) => x.id !== 'exports' || exportsOn),
     ...(spend.employee ? [{ id: 'my_spend', to: '/spend/me' }] : []),

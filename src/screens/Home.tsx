@@ -5,6 +5,7 @@ import { ApiError } from '../api/errors';
 import { Card, EmptyState, PageHeader, StatusChip } from '../design-system';
 import { formatDate, formatMinor } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
+import { featureOn, useFeatures } from '../lib/features';
 import { needsItems } from '../lib/needs';
 import { paymentLabel } from '../lib/states';
 import { useSession } from '../session';
@@ -68,7 +69,9 @@ export function HomeScreen() {
     noticeTo: noticeRoute,
   });
   const canPay = can(Permission.PAYMENT_CREATE);
-  const canAddMoney = can(Permission.PAYMENT_CREATE) && companyState === 'ACTIVE';
+  const flags = useFeatures();
+  const canAddMoney =
+    can(Permission.PAYMENT_CREATE) && companyState === 'ACTIVE' && featureOn('add_money', flags);
   return (
     <>
       <PageHeader
@@ -165,9 +168,11 @@ export function HomeScreen() {
                 {t('app.home.add_money')}
               </Link>
             )}
-            <Link className="og-btn og-btn--secondary og-btn--md" to="/support/new" data-testid="home-help">
-              {t('app.home.ask_for_help')}
-            </Link>
+            {featureOn('support', flags) && (
+              <Link className="og-btn og-btn--secondary og-btn--md" to="/support/new" data-testid="home-help">
+                {t('app.home.ask_for_help')}
+              </Link>
+            )}
           </div>
         </Card>
         <div className="fw-home__needs">
