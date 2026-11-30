@@ -408,7 +408,33 @@
     "get",
     "put"
   ],
+  "/v1/ops/brands/{id}/features": [
+    "get",
+    "put"
+  ],
+  "/v1/ops/brands/{id}/features/history": [
+    "get"
+  ],
+  "/v1/ops/brands/{id}/features/versions/{version}/approve": [
+    "post"
+  ],
+  "/v1/ops/brands/{id}/features/versions/{version}/reject": [
+    "post"
+  ],
   "/v1/ops/brands/{id}/logo/{slot}": [
+    "post"
+  ],
+  "/v1/ops/brands/{id}/plans": [
+    "get",
+    "put"
+  ],
+  "/v1/ops/brands/{id}/plans/history": [
+    "get"
+  ],
+  "/v1/ops/brands/{id}/plans/versions/{version}/approve": [
+    "post"
+  ],
+  "/v1/ops/brands/{id}/plans/versions/{version}/reject": [
     "post"
   ],
   "/v1/ops/calls": [
@@ -490,6 +516,12 @@
   "/v1/ops/companies/{companyId}/spend": [
     "get",
     "put"
+  ],
+  "/v1/ops/companies/{companyId}/subscription": [
+    "get"
+  ],
+  "/v1/ops/companies/{companyId}/subscription/plan": [
+    "post"
   ],
   "/v1/ops/companies/{companyId}/unfreeze-requests": [
     "post"
@@ -883,6 +915,24 @@
   "/v1/ops/spend/programme": [
     "get"
   ],
+  "/v1/ops/subscriptions": [
+    "get"
+  ],
+  "/v1/ops/subscriptions/billing/run": [
+    "post"
+  ],
+  "/v1/ops/subscriptions/invoices": [
+    "get"
+  ],
+  "/v1/ops/subscriptions/invoices/{id}/void": [
+    "post"
+  ],
+  "/v1/ops/subscriptions/revenue": [
+    "get"
+  ],
+  "/v1/ops/subscriptions/test/shift": [
+    "post"
+  ],
   "/v1/ops/support/tickets": [
     "get",
     "post"
@@ -972,6 +1022,12 @@
     "get"
   ],
   "/v1/public/brand-assets/{id}/{file}": [
+    "get"
+  ],
+  "/v1/public/brand/features": [
+    "get"
+  ],
+  "/v1/public/brand/plans": [
     "get"
   ],
   "/v1/public/content/{channel}": [
@@ -1104,6 +1160,36 @@
   ],
   "/v1/spend/teams/{id}": [
     "patch"
+  ],
+  "/v1/subscription": [
+    "get"
+  ],
+  "/v1/subscription/add-ons": [
+    "post"
+  ],
+  "/v1/subscription/add-ons/{id}": [
+    "delete"
+  ],
+  "/v1/subscription/cancel": [
+    "post"
+  ],
+  "/v1/subscription/change": [
+    "post"
+  ],
+  "/v1/subscription/change/preview": [
+    "post"
+  ],
+  "/v1/subscription/invoices": [
+    "get"
+  ],
+  "/v1/subscription/invoices/{id}": [
+    "get"
+  ],
+  "/v1/subscription/pending-change": [
+    "delete"
+  ],
+  "/v1/subscription/plans": [
+    "get"
   ],
   "/v1/support/tickets": [
     "get",

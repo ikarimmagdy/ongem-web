@@ -3,6 +3,7 @@ import { Permission } from '../api/client';
 import { useAsync } from '../lib/useAsync';
 import { navOn } from '../lib/features';
 import { EMPLOYEE_NAV } from '../nav';
+import { planOffered } from '../plans/state';
 import { useSession } from '../session';
 import { spendOf, type SpendMeView } from './api';
 
@@ -69,6 +70,8 @@ export function navShown(id: string, spend: SpendAccess): boolean {
   if (spend.employeeOnly && !EMPLOYEE_NAV.has(id)) return false;
   // OG-101: an entry of a feature that is off for the brand is never shown.
   if (!navOn(id)) return false;
+  // OG-106: Plan and billing exists only while the brand sells plans.
+  if (id === 'plan') return planOffered();
   if (id === 'spend') return spend.on && (spend.finance || !!spend.employee);
   return true;
 }

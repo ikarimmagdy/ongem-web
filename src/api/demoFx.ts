@@ -211,6 +211,8 @@ export interface DemoFxHost {
   require(permission: string): void;
   now(): string;
   next(prefix: string): string;
+  /** OG-106: the plan's check before an action that counts against an allowance. */
+  enforcePlan?(allowance: string): void;
 }
 
 /** The sample movement that settled, so a receipt and an FX transaction show from the start. */
@@ -382,6 +384,7 @@ export class DemoFx {
     if (option.open) throw new ApiError(409, 'currency_account_exists');
     const nickname = (r.nickname ?? '').trim();
     if (nickname.length > 40) throw new ApiError(422, 'validation_failed');
+    this.host.enforcePlan?.('accounts');
     await this.host.stepUp('account_open', { action: 'account_open', payee: currency });
     const details = RECEIVING[currency]!;
     const id = this.host.next('acc');

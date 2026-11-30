@@ -42,6 +42,8 @@ export interface DemoSpendDeps {
   active(): boolean;
   /** `?state=spend_review`: an approved and a waiting expense, an unmatched receipt and a proposal by another person. */
   review?(): boolean;
+  /** OG-106: the plan's check before an action that counts against an allowance. */
+  enforcePlan?(allowance: string): void;
 }
 
 const CURRENCY = 'USD';
@@ -538,6 +540,7 @@ export class DemoSpend implements SpendBackend {
       throw new ApiError(409, 'card_exists');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(body.dateOfBirth) || !body.address.line1.trim())
       throw new ApiError(422, 'validation_failed');
+    this.d.enforcePlan?.('cards');
     await this.d.stepUp('spend_card', { action: 'spend_card_issue', payee: `${e.firstName} ${e.lastName}` });
     // The date of birth and address go to the bank and are not kept, here as in the core.
     e.card = card(this.next('crd'), String(7000 + this.seq).slice(-4), this.d.now());

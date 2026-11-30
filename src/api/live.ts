@@ -1,6 +1,6 @@
 import type { OnGemApi } from './client';
 import { deviceProof, registration, type DeviceKeys } from './device';
-import { ApiError } from './errors';
+import { ApiError, PLAN_UPGRADE_REQUIRED, planRefused } from './errors';
 import { paths } from './paths';
 import { REGION } from '../region';
 import { REVERIFICATION_CANCELLED, REVERIFICATION_REQUIRED, type ReverificationHint } from './reverify';
@@ -200,6 +200,7 @@ export class LiveOnGemApi implements OnGemApi {
     until?: string;
     apiBaseUrl?: string;
     problems?: { code: string; detail?: string }[];
+    [field: string]: unknown;
   }> {
     try {
       return (await res.clone().json()) as { code?: string; detail?: string };
@@ -280,6 +281,8 @@ export class LiveOnGemApi implements OnGemApi {
       const p = await LiveOnGemApi.problem(res);
       if (res.status === 403 && p.code === 'company_not_member' && this.opts.companyId)
         this.opts.onCompanyNotMember?.();
+      // OG-106: a refused action opens the upgrade prompt, whichever screen made the call.
+      if (res.status === 403 && p.code === PLAN_UPGRADE_REQUIRED) throw planRefused(p, method !== 'GET');
       const where =
         p.code === WRONG_REGION
           ? { homeRegion: p.homeRegion ?? null, apiBaseUrl: p.apiBaseUrl ?? null }
@@ -287,7 +290,7 @@ export class LiveOnGemApi implements OnGemApi {
       const problems = Array.isArray(p.problems)
         ? p.problems.filter((x) => typeof x?.code === 'string')
         : undefined;
-      throw new ApiError(res.status, p.code ?? null, p.detail, where, p.until ?? undefined, problems);
+      throw new ApiError(res.status, p.code ?? null, p.detail, where, p.until ?? undefined, problems, p);
     }
     if (res.status === 204) return undefined as T;
     if (accept) return (await res.blob()) as T;

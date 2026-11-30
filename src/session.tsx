@@ -197,6 +197,8 @@ const SCENARIOS: DemoScenario[] = [
   'currencies_total',
   'invites',
   'spend_review',
+  'plan_limits',
+  'plan_grace',
 ];
 
 /**

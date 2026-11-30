@@ -19409,6 +19409,1680 @@
       "meta": {},
       "en": "From {name}",
       "ar": "من {name}"
+    },
+    {
+      "key": "app.nav.plan",
+      "format": "text",
+      "description": "Navigation: the plan and billing page",
+      "placeholders": [],
+      "meta": {},
+      "en": "Plan and billing",
+      "ar": "الخطة والفوترة"
+    },
+    {
+      "key": "app.nav.title.plan",
+      "format": "text",
+      "description": "Browser tab page name for plan and billing",
+      "placeholders": [],
+      "meta": {},
+      "en": "Plan and billing",
+      "ar": "الخطة والفوترة"
+    },
+    {
+      "key": "app.common.loading.plan",
+      "format": "text",
+      "description": "Loading: the plan",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading your plan",
+      "ar": "جارٍ تحميل خطتك"
+    },
+    {
+      "key": "app.common.loading.plans",
+      "format": "text",
+      "description": "Loading: the plans on offer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading plans",
+      "ar": "جارٍ تحميل الخطط"
+    },
+    {
+      "key": "app.common.loading.plan_change",
+      "format": "text",
+      "description": "Loading: what a plan change does",
+      "placeholders": [],
+      "meta": {},
+      "en": "Working out what changes",
+      "ar": "جارٍ حساب ما سيتغير"
+    },
+    {
+      "key": "app.common.loading.invoice",
+      "format": "text",
+      "description": "Loading: one invoice",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading invoice",
+      "ar": "جارٍ تحميل الفاتورة"
+    },
+    {
+      "key": "app.common.loading.invoices",
+      "format": "text",
+      "description": "Loading: invoices",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading invoices",
+      "ar": "جارٍ تحميل الفواتير"
+    },
+    {
+      "key": "app.plan.title",
+      "format": "text",
+      "description": "Plan page: title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Plan and billing",
+      "ar": "الخطة والفوترة"
+    },
+    {
+      "key": "app.plan.subtitle",
+      "format": "text",
+      "description": "Plan page: subtitle",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan, what you use of it, add-ons and invoices.",
+      "ar": "خطتك وما تستخدمه منها والإضافات والفواتير."
+    },
+    {
+      "key": "app.plan.read_only",
+      "format": "text",
+      "description": "Plan page: note for a person who cannot change the plan",
+      "placeholders": [],
+      "meta": {},
+      "en": "Only an owner of the company can change the plan.",
+      "ar": "يمكن لمالك الشركة فقط تغيير الخطة."
+    },
+    {
+      "key": "app.plan.nav_upgrade",
+      "format": "text",
+      "description": "Menu mark on a page the plan does not include",
+      "placeholders": [],
+      "meta": {},
+      "en": "Upgrade",
+      "ar": "ترقية"
+    },
+    {
+      "key": "app.plan.current.title",
+      "format": "text",
+      "description": "Plan page: current plan card title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan",
+      "ar": "خطتك"
+    },
+    {
+      "key": "app.plan.current.plan",
+      "format": "text",
+      "description": "Current plan: label",
+      "placeholders": [],
+      "meta": {},
+      "en": "Plan",
+      "ar": "الخطة"
+    },
+    {
+      "key": "app.plan.current.held",
+      "format": "text",
+      "description": "Current plan: label for how it is held",
+      "placeholders": [],
+      "meta": {},
+      "en": "How you hold it",
+      "ar": "طريقة الاشتراك"
+    },
+    {
+      "key": "app.plan.current.term",
+      "format": "text",
+      "description": "Current plan: label for the billing term",
+      "placeholders": [],
+      "meta": {},
+      "en": "Billing",
+      "ar": "الفوترة"
+    },
+    {
+      "key": "app.plan.current.renews",
+      "format": "text",
+      "description": "Current plan: label for the renewal date",
+      "placeholders": [],
+      "meta": {},
+      "en": "Renews on",
+      "ar": "تتجدد في"
+    },
+    {
+      "key": "app.plan.current.ends",
+      "format": "text",
+      "description": "Current plan: label for the end date",
+      "placeholders": [],
+      "meta": {},
+      "en": "Ends on",
+      "ar": "تنتهي في"
+    },
+    {
+      "key": "app.plan.current.next_charge",
+      "format": "text",
+      "description": "Current plan: label for the next charge",
+      "placeholders": [],
+      "meta": {},
+      "en": "Next charge",
+      "ar": "الخصم القادم"
+    },
+    {
+      "key": "app.plan.current.on_date",
+      "format": "text",
+      "description": "Current plan: date of the next charge, after the amount",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "on {date}",
+      "ar": "في {date}"
+    },
+    {
+      "key": "app.plan.current.no_charge",
+      "format": "text",
+      "description": "Current plan: nothing will be charged",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is charged for this plan.",
+      "ar": "لا يُخصم شيء مقابل هذه الخطة."
+    },
+    {
+      "key": "app.plan.held.paid",
+      "format": "text",
+      "description": "How the plan is held: paid",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paid",
+      "ar": "مدفوعة"
+    },
+    {
+      "key": "app.plan.held.free",
+      "format": "text",
+      "description": "How the plan is held: a plan that costs nothing",
+      "placeholders": [],
+      "meta": {},
+      "en": "No charge",
+      "ar": "بدون رسوم"
+    },
+    {
+      "key": "app.plan.held.legacy",
+      "format": "text",
+      "description": "How the plan is held: an existing company kept on it at no charge",
+      "placeholders": [],
+      "meta": {},
+      "en": "Kept at no charge",
+      "ar": "محتفظ بها بدون رسوم"
+    },
+    {
+      "key": "app.plan.held.complimentary",
+      "format": "text",
+      "description": "How the plan is held: given at no charge",
+      "placeholders": [],
+      "meta": {},
+      "en": "Complimentary",
+      "ar": "مجانية كهدية"
+    },
+    {
+      "key": "app.plan.term.monthly",
+      "format": "text",
+      "description": "Billing term: one month",
+      "placeholders": [],
+      "meta": {},
+      "en": "Monthly",
+      "ar": "شهري"
+    },
+    {
+      "key": "app.plan.term.yearly",
+      "format": "text",
+      "description": "Billing term: twelve months",
+      "placeholders": [],
+      "meta": {},
+      "en": "Yearly",
+      "ar": "سنوي"
+    },
+    {
+      "key": "app.plan.term.months.one",
+      "format": "text",
+      "description": "Billing term: one month, as a count",
+      "placeholders": ["count"],
+      "meta": {},
+      "en": "{count} month",
+      "ar": "{count} شهر"
+    },
+    {
+      "key": "app.plan.term.months.other",
+      "format": "text",
+      "description": "Billing term: a number of months",
+      "placeholders": ["count"],
+      "meta": {},
+      "en": "{count} months",
+      "ar": "{count} أشهر"
+    },
+    {
+      "key": "app.plan.price.free",
+      "format": "text",
+      "description": "Price of a plan that costs nothing",
+      "placeholders": [],
+      "meta": {},
+      "en": "Free",
+      "ar": "مجانية"
+    },
+    {
+      "key": "app.plan.price.month",
+      "format": "text",
+      "description": "Price for a month",
+      "placeholders": ["amount"],
+      "meta": {},
+      "en": "{amount} a month",
+      "ar": "{amount} شهريًا"
+    },
+    {
+      "key": "app.plan.price.year",
+      "format": "text",
+      "description": "Price for a year",
+      "placeholders": ["amount"],
+      "meta": {},
+      "en": "{amount} a year",
+      "ar": "{amount} سنويًا"
+    },
+    {
+      "key": "app.plan.price.months.one",
+      "format": "text",
+      "description": "Price for one month, as a count",
+      "placeholders": ["amount", "count"],
+      "meta": {},
+      "en": "{amount} for {count} month",
+      "ar": "{amount} لمدة {count} شهر"
+    },
+    {
+      "key": "app.plan.price.months.other",
+      "format": "text",
+      "description": "Price for a number of months",
+      "placeholders": ["amount", "count"],
+      "meta": {},
+      "en": "{amount} for {count} months",
+      "ar": "{amount} لمدة {count} أشهر"
+    },
+    {
+      "key": "app.plan.price.per_month",
+      "format": "text",
+      "description": "The monthly equivalent of a longer term",
+      "placeholders": ["amount"],
+      "meta": {},
+      "en": "Works out at {amount} a month",
+      "ar": "ما يعادل {amount} شهريًا"
+    },
+    {
+      "key": "app.plan.saving.year",
+      "format": "text",
+      "description": "Saving of a yearly term against paying monthly",
+      "placeholders": ["amount", "percent"],
+      "meta": {},
+      "en": "Save {amount} a year, {percent}%",
+      "ar": "وفّر {amount} سنويًا، {percent}%"
+    },
+    {
+      "key": "app.plan.saving.months.one",
+      "format": "text",
+      "description": "Saving of a term against paying monthly, one month",
+      "placeholders": ["amount", "count", "percent"],
+      "meta": {},
+      "en": "Save {amount} over {count} month, {percent}%",
+      "ar": "وفّر {amount} خلال {count} شهر، {percent}%"
+    },
+    {
+      "key": "app.plan.saving.months.other",
+      "format": "text",
+      "description": "Saving of a term against paying monthly",
+      "placeholders": ["amount", "count", "percent"],
+      "meta": {},
+      "en": "Save {amount} over {count} months, {percent}%",
+      "ar": "وفّر {amount} خلال {count} أشهر، {percent}%"
+    },
+    {
+      "key": "app.plan.pending.plan",
+      "format": "text",
+      "description": "A waiting change to another plan",
+      "placeholders": ["date", "plan"],
+      "meta": {},
+      "en": "Moves to {plan} on {date}.",
+      "ar": "تنتقل إلى {plan} في {date}."
+    },
+    {
+      "key": "app.plan.pending.term",
+      "format": "text",
+      "description": "A waiting change of billing term",
+      "placeholders": ["date", "plan", "term"],
+      "meta": {},
+      "en": "Moves to {plan}, {term}, on {date}.",
+      "ar": "تنتقل إلى {plan}، {term}، في {date}."
+    },
+    {
+      "key": "app.plan.pending.keep",
+      "format": "text",
+      "description": "Button: drop the waiting change",
+      "placeholders": [],
+      "meta": {},
+      "en": "Keep my plan",
+      "ar": "الاحتفاظ بخطتي"
+    },
+    {
+      "key": "app.plan.pending.kept",
+      "format": "text",
+      "description": "Toast: the waiting change was dropped",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan stays as it is.",
+      "ar": "تبقى خطتك كما هي."
+    },
+    {
+      "key": "app.plan.grace.title",
+      "format": "text",
+      "description": "Grace notice: the charge could not be taken",
+      "placeholders": ["amount", "plan"],
+      "meta": {},
+      "en": "We could not take {amount} for {plan} from your account.",
+      "ar": "لم نتمكن من خصم {amount} مقابل {plan} من حسابك."
+    },
+    {
+      "key": "app.plan.grace.text",
+      "format": "text",
+      "description": "Grace notice: what happens and what to do",
+      "placeholders": ["date", "plan"],
+      "meta": {},
+      "en": "Add money to your account by {date} to keep {plan}. After that date your company moves to the free plan.",
+      "ar": "أضف أموالًا إلى حسابك قبل {date} للاحتفاظ بخطة {plan}. بعد هذا التاريخ تنتقل شركتك إلى الخطة المجانية."
+    },
+    {
+      "key": "app.plan.grace.money_safe",
+      "format": "text",
+      "description": "Grace notice: the money and accounts are not affected",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your accounts and your money stay yours and stay open whichever plan you are on.",
+      "ar": "حساباتك وأموالك تبقى لك وتبقى مفتوحة أيًا كانت خطتك."
+    },
+    {
+      "key": "app.plan.grace.add_money",
+      "format": "text",
+      "description": "Grace notice: link to add money",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add money",
+      "ar": "إضافة أموال"
+    },
+    {
+      "key": "app.plan.usage.title",
+      "format": "text",
+      "description": "Usage card title",
+      "placeholders": [],
+      "meta": {},
+      "en": "What you use",
+      "ar": "ما تستخدمه"
+    },
+    {
+      "key": "app.plan.usage.none",
+      "format": "text",
+      "description": "Usage card: nothing counted",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan has no limits to show.",
+      "ar": "ليست لخطتك حدود لعرضها."
+    },
+    {
+      "key": "app.plan.usage.of",
+      "format": "text",
+      "description": "Usage: used of the limit",
+      "placeholders": ["limit", "used"],
+      "meta": {},
+      "en": "{used} of {limit}",
+      "ar": "{used} من {limit}"
+    },
+    {
+      "key": "app.plan.usage.no_limit",
+      "format": "text",
+      "description": "Usage: used, with no limit",
+      "placeholders": ["used"],
+      "meta": {},
+      "en": "{used} used. No limit",
+      "ar": "استُخدم {used}. بلا حد"
+    },
+    {
+      "key": "app.plan.usage.breakdown",
+      "format": "text",
+      "description": "Usage: what the plan includes and what add-ons add",
+      "placeholders": ["extra", "included"],
+      "meta": {},
+      "en": "{included} included in your plan, {extra} more from add-ons.",
+      "ar": "{included} ضمن خطتك، و{extra} إضافية من الإضافات."
+    },
+    {
+      "key": "app.plan.usage.resets",
+      "format": "text",
+      "description": "Usage: a monthly allowance",
+      "placeholders": [],
+      "meta": {},
+      "en": "Resets each month.",
+      "ar": "يتجدد كل شهر."
+    },
+    {
+      "key": "app.plan.usage.overage",
+      "format": "text",
+      "description": "Usage: the fee over the limit",
+      "placeholders": ["amount"],
+      "meta": {},
+      "en": "Each one over the limit costs {amount}.",
+      "ar": "كل وحدة فوق الحد تكلف {amount}."
+    },
+    {
+      "key": "app.plan.compare.title",
+      "format": "text",
+      "description": "Compare plans card title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Compare plans",
+      "ar": "قارن الخطط"
+    },
+    {
+      "key": "app.plan.compare.term_label",
+      "format": "text",
+      "description": "Compare plans: label of the billing term choice",
+      "placeholders": [],
+      "meta": {},
+      "en": "Billing term",
+      "ar": "مدة الفوترة"
+    },
+    {
+      "key": "app.plan.compare.current",
+      "format": "text",
+      "description": "Compare plans: mark on the current plan",
+      "placeholders": [],
+      "meta": {},
+      "en": "Current plan",
+      "ar": "الخطة الحالية"
+    },
+    {
+      "key": "app.plan.compare.yours",
+      "format": "text",
+      "description": "Compare plans: this plan and term is the one held",
+      "placeholders": [],
+      "meta": {},
+      "en": "This is your plan.",
+      "ar": "هذه خطتك."
+    },
+    {
+      "key": "app.plan.compare.waiting",
+      "format": "text",
+      "description": "Compare plans: a change to this plan is waiting",
+      "placeholders": [],
+      "meta": {},
+      "en": "You move to this at the end of your term.",
+      "ar": "تنتقل إلى هذه الخطة عند نهاية مدتك."
+    },
+    {
+      "key": "app.plan.compare.choose",
+      "format": "text",
+      "description": "Button: choose a plan",
+      "placeholders": ["plan"],
+      "meta": {},
+      "en": "Choose {plan}",
+      "ar": "اختر {plan}"
+    },
+    {
+      "key": "app.plan.compare.switch_term",
+      "format": "text",
+      "description": "Button: keep the plan and change the billing term",
+      "placeholders": ["term"],
+      "meta": {},
+      "en": "Switch to {term}",
+      "ar": "التحويل إلى {term}"
+    },
+    {
+      "key": "app.plan.compare.allowances",
+      "format": "text",
+      "description": "Compare plans: heading over the limits",
+      "placeholders": [],
+      "meta": {},
+      "en": "Limits",
+      "ar": "الحدود"
+    },
+    {
+      "key": "app.plan.compare.features",
+      "format": "text",
+      "description": "Compare plans: heading over the features",
+      "placeholders": [],
+      "meta": {},
+      "en": "Features",
+      "ar": "المزايا"
+    },
+    {
+      "key": "app.plan.compare.allowance",
+      "format": "text",
+      "description": "Compare plans: one limit",
+      "placeholders": ["limit", "what"],
+      "meta": {},
+      "en": "{what}: {limit}",
+      "ar": "{what}: {limit}"
+    },
+    {
+      "key": "app.plan.compare.allowance_no_limit",
+      "format": "text",
+      "description": "Compare plans: no limit",
+      "placeholders": ["what"],
+      "meta": {},
+      "en": "{what}: no limit",
+      "ar": "{what}: بلا حد"
+    },
+    {
+      "key": "app.plan.compare.each_month",
+      "format": "text",
+      "description": "Compare plans: a monthly limit",
+      "placeholders": [],
+      "meta": {},
+      "en": "Resets each month.",
+      "ar": "يتجدد كل شهر."
+    },
+    {
+      "key": "app.plan.compare.included",
+      "format": "text",
+      "description": "Screen reader word before a feature a plan includes",
+      "placeholders": [],
+      "meta": {},
+      "en": "Included:",
+      "ar": "مشمول:"
+    },
+    {
+      "key": "app.plan.compare.not_included",
+      "format": "text",
+      "description": "Screen reader word before a feature a plan leaves out",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not included:",
+      "ar": "غير مشمول:"
+    },
+    {
+      "key": "app.plan.preview.title",
+      "format": "text",
+      "description": "Change dialog title",
+      "placeholders": ["plan"],
+      "meta": {},
+      "en": "Change to {plan}",
+      "ar": "التغيير إلى {plan}"
+    },
+    {
+      "key": "app.plan.preview.none",
+      "format": "text",
+      "description": "Change dialog: nothing would change",
+      "placeholders": [],
+      "meta": {},
+      "en": "This is already your plan and term.",
+      "ar": "هذه خطتك ومدتك الحاليتان."
+    },
+    {
+      "key": "app.plan.preview.now",
+      "format": "text",
+      "description": "Change dialog: takes effect at once",
+      "placeholders": ["plan", "term"],
+      "meta": {},
+      "en": "You move to {plan}, {term}, as soon as you confirm.",
+      "ar": "تنتقل إلى {plan}، {term}، فور التأكيد."
+    },
+    {
+      "key": "app.plan.preview.at_term_end",
+      "format": "text",
+      "description": "Change dialog: takes effect at the end of the term",
+      "placeholders": ["date", "plan", "term"],
+      "meta": {},
+      "en": "Your plan stays as it is until {date}. On that date you move to {plan}, {term}.",
+      "ar": "تبقى خطتك كما هي حتى {date}. في ذلك التاريخ تنتقل إلى {plan}، {term}."
+    },
+    {
+      "key": "app.plan.preview.charge_now",
+      "format": "text",
+      "description": "Change dialog: the charge taken now",
+      "placeholders": ["amount"],
+      "meta": {},
+      "en": "We take {amount} from your account now.",
+      "ar": "نخصم {amount} من حسابك الآن."
+    },
+    {
+      "key": "app.plan.preview.credit",
+      "format": "text",
+      "description": "Change dialog: money paid back",
+      "placeholders": ["amount"],
+      "meta": {},
+      "en": "{amount} for the unused time is paid back to your account.",
+      "ar": "يُعاد {amount} إلى حسابك مقابل المدة غير المستخدمة."
+    },
+    {
+      "key": "app.plan.preview.no_charge",
+      "format": "text",
+      "description": "Change dialog: nothing charged now",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is charged now.",
+      "ar": "لا يُخصم شيء الآن."
+    },
+    {
+      "key": "app.plan.preview.no_refund",
+      "format": "text",
+      "description": "Change dialog: no refund for the time left",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is charged now, and there is no refund for the time already paid.",
+      "ar": "لا يُخصم شيء الآن، ولا يُسترد المبلغ المدفوع عن المدة المتبقية."
+    },
+    {
+      "key": "app.plan.preview.next",
+      "format": "text",
+      "description": "Change dialog: the next charge",
+      "placeholders": ["amount", "date"],
+      "meta": {},
+      "en": "Next charge: {amount} on {date}, plus any add-ons.",
+      "ar": "الخصم القادم: {amount} في {date}، إضافةً إلى أي إضافات."
+    },
+    {
+      "key": "app.plan.preview.confirm",
+      "format": "text",
+      "description": "Change dialog: confirm button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Confirm change",
+      "ar": "تأكيد التغيير"
+    },
+    {
+      "key": "app.plan.preview.done",
+      "format": "text",
+      "description": "Toast: the plan changed",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan has changed.",
+      "ar": "تم تغيير خطتك."
+    },
+    {
+      "key": "app.plan.preview.done_later",
+      "format": "text",
+      "description": "Toast: the plan change is scheduled",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan changes at the end of your term.",
+      "ar": "تتغير خطتك عند نهاية مدتك."
+    },
+    {
+      "key": "app.plan.line.credit",
+      "format": "text",
+      "description": "Word before a credit line of a charge",
+      "placeholders": [],
+      "meta": {},
+      "en": "Credit:",
+      "ar": "رصيد دائن:"
+    },
+    {
+      "key": "app.plan.refusal.title",
+      "format": "text",
+      "description": "Heading over the reasons a plan does not fit",
+      "placeholders": ["plan"],
+      "meta": {},
+      "en": "{plan} does not fit what you use today.",
+      "ar": "خطة {plan} لا تناسب استخدامك الحالي."
+    },
+    {
+      "key": "app.plan.refusal.cards.one",
+      "format": "text",
+      "description": "Why a plan does not fit (cards), one over",
+      "placeholders": ["count", "limit", "plan", "used"],
+      "meta": {},
+      "en": "You have {used} cards. {plan} includes {limit}. Cancel {count} card first.",
+      "ar": "لديك {used} بطاقة. تشمل {plan} {limit}. ألغِ {count} بطاقة أولًا."
+    },
+    {
+      "key": "app.plan.refusal.cards.other",
+      "format": "text",
+      "description": "Why a plan does not fit (cards)",
+      "placeholders": ["count", "limit", "plan", "used"],
+      "meta": {},
+      "en": "You have {used} cards. {plan} includes {limit}. Cancel {count} cards first.",
+      "ar": "لديك {used} بطاقة. تشمل {plan} {limit}. ألغِ {count} بطاقات أولًا."
+    },
+    {
+      "key": "app.plan.refusal.team_members.one",
+      "format": "text",
+      "description": "Why a plan does not fit (team_members), one over",
+      "placeholders": ["count", "limit", "plan", "used"],
+      "meta": {},
+      "en": "You have {used} team members and open invitations. {plan} includes {limit}. Remove {count} first.",
+      "ar": "لديك {used} من الأعضاء والدعوات المفتوحة. تشمل {plan} {limit}. أزل {count} أولًا."
+    },
+    {
+      "key": "app.plan.refusal.team_members.other",
+      "format": "text",
+      "description": "Why a plan does not fit (team_members)",
+      "placeholders": ["count", "limit", "plan", "used"],
+      "meta": {},
+      "en": "You have {used} team members and open invitations. {plan} includes {limit}. Remove {count} first.",
+      "ar": "لديك {used} من الأعضاء والدعوات المفتوحة. تشمل {plan} {limit}. أزل {count} أولًا."
+    },
+    {
+      "key": "app.plan.refusal.accounts.one",
+      "format": "text",
+      "description": "Why a plan does not fit (accounts), one over",
+      "placeholders": ["count", "limit", "plan", "used"],
+      "meta": {},
+      "en": "You have {used} accounts. {plan} includes {limit}. Close {count} account first.",
+      "ar": "لديك {used} حسابات. تشمل {plan} {limit}. أغلق {count} حساب أولًا."
+    },
+    {
+      "key": "app.plan.refusal.accounts.other",
+      "format": "text",
+      "description": "Why a plan does not fit (accounts)",
+      "placeholders": ["count", "limit", "plan", "used"],
+      "meta": {},
+      "en": "You have {used} accounts. {plan} includes {limit}. Close {count} accounts first.",
+      "ar": "لديك {used} حسابات. تشمل {plan} {limit}. أغلق {count} حسابات أولًا."
+    },
+    {
+      "key": "app.plan.refusal.payments_per_month.one",
+      "format": "text",
+      "description": "Why a plan does not fit (payments_per_month), one over",
+      "placeholders": ["limit", "plan", "used"],
+      "meta": {},
+      "en": "You made {used} payments this month. {plan} includes {limit} a month. You can move to it next month.",
+      "ar": "أجريت {used} دفعة هذا الشهر. تشمل {plan} {limit} في الشهر. يمكنك الانتقال إليها الشهر القادم."
+    },
+    {
+      "key": "app.plan.refusal.payments_per_month.other",
+      "format": "text",
+      "description": "Why a plan does not fit (payments_per_month)",
+      "placeholders": ["limit", "plan", "used"],
+      "meta": {},
+      "en": "You made {used} payments this month. {plan} includes {limit} a month. You can move to it next month.",
+      "ar": "أجريت {used} دفعة هذا الشهر. تشمل {plan} {limit} في الشهر. يمكنك الانتقال إليها الشهر القادم."
+    },
+    {
+      "key": "app.plan.refusal.any.one",
+      "format": "text",
+      "description": "Why a plan does not fit (any), one over",
+      "placeholders": ["count", "limit", "plan", "used", "what"],
+      "meta": {},
+      "en": "{what}: you use {used}. {plan} includes {limit}. Bring it down by {count} first.",
+      "ar": "{what}: تستخدم {used}. تشمل {plan} {limit}. خفّضه بمقدار {count} أولًا."
+    },
+    {
+      "key": "app.plan.refusal.any.other",
+      "format": "text",
+      "description": "Why a plan does not fit (any)",
+      "placeholders": ["count", "limit", "plan", "used", "what"],
+      "meta": {},
+      "en": "{what}: you use {used}. {plan} includes {limit}. Bring it down by {count} first.",
+      "ar": "{what}: تستخدم {used}. تشمل {plan} {limit}. خفّضه بمقدار {count} أولًا."
+    },
+    {
+      "key": "app.plan.cancel.action",
+      "format": "text",
+      "description": "Button: cancel the paid plan",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancel plan",
+      "ar": "إلغاء الخطة"
+    },
+    {
+      "key": "app.plan.cancel.title",
+      "format": "text",
+      "description": "Cancel dialog title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancel your plan",
+      "ar": "إلغاء خطتك"
+    },
+    {
+      "key": "app.plan.cancel.at_term_end",
+      "format": "text",
+      "description": "Cancel dialog: what happens",
+      "placeholders": ["date", "plan"],
+      "meta": {},
+      "en": "Your plan stays until the end of the time you paid for, {date}. On that date your company moves to {plan}.",
+      "ar": "تبقى خطتك حتى نهاية المدة المدفوعة في {date}. في ذلك التاريخ تنتقل شركتك إلى {plan}."
+    },
+    {
+      "key": "app.plan.cancel.keep",
+      "format": "text",
+      "description": "Cancel dialog: button that keeps the plan",
+      "placeholders": [],
+      "meta": {},
+      "en": "Keep my plan",
+      "ar": "الاحتفاظ بخطتي"
+    },
+    {
+      "key": "app.plan.cancel.confirm",
+      "format": "text",
+      "description": "Cancel dialog: confirm button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancel plan",
+      "ar": "إلغاء الخطة"
+    },
+    {
+      "key": "app.plan.cancel.done",
+      "format": "text",
+      "description": "Toast: the cancel is scheduled",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan is cancelled and stays until the end of your term.",
+      "ar": "أُلغيت خطتك وتبقى حتى نهاية مدتك."
+    },
+    {
+      "key": "app.plan.addons.title",
+      "format": "text",
+      "description": "Add-ons card title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add-ons",
+      "ar": "الإضافات"
+    },
+    {
+      "key": "app.plan.addons.yours",
+      "format": "text",
+      "description": "Add-ons: heading over the ones held",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your add-ons",
+      "ar": "إضافاتك"
+    },
+    {
+      "key": "app.plan.addons.available",
+      "format": "text",
+      "description": "Add-ons: heading over the ones on sale",
+      "placeholders": [],
+      "meta": {},
+      "en": "Available add-ons",
+      "ar": "الإضافات المتاحة"
+    },
+    {
+      "key": "app.plan.addons.add",
+      "format": "text",
+      "description": "Add-ons: add button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add",
+      "ar": "إضافة"
+    },
+    {
+      "key": "app.plan.addons.add_named",
+      "format": "text",
+      "description": "Add-ons: add button, named for screen readers",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "Add {name}",
+      "ar": "إضافة {name}"
+    },
+    {
+      "key": "app.plan.addons.remove",
+      "format": "text",
+      "description": "Add-ons: remove button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Remove",
+      "ar": "إزالة"
+    },
+    {
+      "key": "app.plan.addons.remove_named",
+      "format": "text",
+      "description": "Add-ons: remove button, named for screen readers",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "Remove {name}",
+      "ar": "إزالة {name}"
+    },
+    {
+      "key": "app.plan.addons.removing",
+      "format": "text",
+      "description": "Add-ons: one being removed",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "Stays until {date}, then ends.",
+      "ar": "تبقى حتى {date} ثم تنتهي."
+    },
+    {
+      "key": "app.plan.addons.add_title",
+      "format": "text",
+      "description": "Add dialog title",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "Add {name}",
+      "ar": "إضافة {name}"
+    },
+    {
+      "key": "app.plan.addons.add_text",
+      "format": "text",
+      "description": "Add dialog: what is charged",
+      "placeholders": ["date", "name", "price"],
+      "meta": {},
+      "en": "{name} costs {price}. You are charged now for the rest of this term, until {date}, and then with each renewal.",
+      "ar": "تكلفة {name} هي {price}. يُخصم منك الآن مقابل بقية هذه المدة حتى {date}، ثم مع كل تجديد."
+    },
+    {
+      "key": "app.plan.addons.add_text_free",
+      "format": "text",
+      "description": "Add dialog: on a plan that is not charged",
+      "placeholders": ["name", "price"],
+      "meta": {},
+      "en": "{name} costs {price}. It is active as soon as you confirm.",
+      "ar": "تكلفة {name} هي {price}. تصبح فعّالة فور التأكيد."
+    },
+    {
+      "key": "app.plan.addons.add_confirm",
+      "format": "text",
+      "description": "Add dialog: confirm button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add and pay now",
+      "ar": "إضافة والدفع الآن"
+    },
+    {
+      "key": "app.plan.addons.added",
+      "format": "text",
+      "description": "Toast: add-on added",
+      "placeholders": [],
+      "meta": {},
+      "en": "The add-on is active.",
+      "ar": "الإضافة فعّالة الآن."
+    },
+    {
+      "key": "app.plan.addons.remove_title",
+      "format": "text",
+      "description": "Remove dialog title",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "Remove {name}",
+      "ar": "إزالة {name}"
+    },
+    {
+      "key": "app.plan.addons.remove_text",
+      "format": "text",
+      "description": "Remove dialog: what happens",
+      "placeholders": ["date", "name"],
+      "meta": {},
+      "en": "{name} stays until your term ends on {date} and is not charged again. There is no refund for the time left.",
+      "ar": "تبقى {name} حتى نهاية مدتك في {date} ولا تُخصم مرة أخرى. لا يُسترد المبلغ عن المدة المتبقية."
+    },
+    {
+      "key": "app.plan.addons.remove_confirm",
+      "format": "text",
+      "description": "Remove dialog: confirm button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Remove at the end of the term",
+      "ar": "إزالة عند نهاية المدة"
+    },
+    {
+      "key": "app.plan.addons.removed",
+      "format": "text",
+      "description": "Toast: add-on removal scheduled",
+      "placeholders": [],
+      "meta": {},
+      "en": "The add-on ends with your term.",
+      "ar": "تنتهي الإضافة مع نهاية مدتك."
+    },
+    {
+      "key": "app.plan.invoices.title",
+      "format": "text",
+      "description": "Invoices card title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Invoices",
+      "ar": "الفواتير"
+    },
+    {
+      "key": "app.plan.invoices.empty",
+      "format": "text",
+      "description": "Invoices: none yet",
+      "placeholders": [],
+      "meta": {},
+      "en": "No invoices yet.",
+      "ar": "لا توجد فواتير بعد."
+    },
+    {
+      "key": "app.plan.invoices.number",
+      "format": "text",
+      "description": "Invoices column: number",
+      "placeholders": [],
+      "meta": {},
+      "en": "Number",
+      "ar": "الرقم"
+    },
+    {
+      "key": "app.plan.invoices.date",
+      "format": "text",
+      "description": "Invoices column: date",
+      "placeholders": [],
+      "meta": {},
+      "en": "Date",
+      "ar": "التاريخ"
+    },
+    {
+      "key": "app.plan.invoices.what",
+      "format": "text",
+      "description": "Invoices column: what it is for",
+      "placeholders": [],
+      "meta": {},
+      "en": "What for",
+      "ar": "السبب"
+    },
+    {
+      "key": "app.plan.invoices.period",
+      "format": "text",
+      "description": "Invoices column: period",
+      "placeholders": [],
+      "meta": {},
+      "en": "Period",
+      "ar": "الفترة"
+    },
+    {
+      "key": "app.plan.invoices.period_range",
+      "format": "text",
+      "description": "Invoices: the period covered",
+      "placeholders": ["from", "to"],
+      "meta": {},
+      "en": "{from} to {to}",
+      "ar": "من {from} إلى {to}"
+    },
+    {
+      "key": "app.plan.invoices.total",
+      "format": "text",
+      "description": "Invoices column: total",
+      "placeholders": [],
+      "meta": {},
+      "en": "Total",
+      "ar": "الإجمالي"
+    },
+    {
+      "key": "app.plan.invoices.state",
+      "format": "text",
+      "description": "Invoices column: state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Status",
+      "ar": "الحالة"
+    },
+    {
+      "key": "app.plan.invoices.account",
+      "format": "text",
+      "description": "Invoice: the account charged",
+      "placeholders": [],
+      "meta": {},
+      "en": "Account charged",
+      "ar": "الحساب المخصوم منه"
+    },
+    {
+      "key": "app.plan.invoices.open",
+      "format": "text",
+      "description": "Invoices: open one, named for screen readers",
+      "placeholders": ["number"],
+      "meta": {},
+      "en": "Open invoice {number}",
+      "ar": "فتح الفاتورة {number}"
+    },
+    {
+      "key": "app.plan.invoices.one",
+      "format": "text",
+      "description": "Invoice dialog title while loading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Invoice",
+      "ar": "فاتورة"
+    },
+    {
+      "key": "app.plan.invoices.one_title",
+      "format": "text",
+      "description": "Invoice dialog title",
+      "placeholders": ["number"],
+      "meta": {},
+      "en": "Invoice {number}",
+      "ar": "الفاتورة {number}"
+    },
+    {
+      "key": "app.plan.invoice_state.paid",
+      "format": "text",
+      "description": "Invoice state paid",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paid",
+      "ar": "مدفوعة"
+    },
+    {
+      "key": "app.plan.invoice_state.due",
+      "format": "text",
+      "description": "Invoice state due",
+      "placeholders": [],
+      "meta": {},
+      "en": "Due",
+      "ar": "مستحقة"
+    },
+    {
+      "key": "app.plan.invoice_state.collecting",
+      "format": "text",
+      "description": "Invoice state collecting",
+      "placeholders": [],
+      "meta": {},
+      "en": "Being collected",
+      "ar": "قيد التحصيل"
+    },
+    {
+      "key": "app.plan.invoice_state.void",
+      "format": "text",
+      "description": "Invoice state void",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancelled",
+      "ar": "ملغاة"
+    },
+    {
+      "key": "app.plan.invoice_kind.renewal",
+      "format": "text",
+      "description": "Invoice kind renewal",
+      "placeholders": [],
+      "meta": {},
+      "en": "Renewal",
+      "ar": "تجديد"
+    },
+    {
+      "key": "app.plan.invoice_kind.change",
+      "format": "text",
+      "description": "Invoice kind change",
+      "placeholders": [],
+      "meta": {},
+      "en": "Plan change",
+      "ar": "تغيير الخطة"
+    },
+    {
+      "key": "app.plan.invoice_kind.add_on",
+      "format": "text",
+      "description": "Invoice kind add_on",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add-on",
+      "ar": "إضافة"
+    },
+    {
+      "key": "app.plan.invoice_kind.overage",
+      "format": "text",
+      "description": "Invoice kind overage",
+      "placeholders": [],
+      "meta": {},
+      "en": "Use over the limit",
+      "ar": "استخدام فوق الحد"
+    },
+    {
+      "key": "app.plan.invoice_kind.refund",
+      "format": "text",
+      "description": "Invoice kind refund",
+      "placeholders": [],
+      "meta": {},
+      "en": "Refund",
+      "ar": "استرداد"
+    },
+    {
+      "key": "app.plan.due_reason.insufficient_funds",
+      "format": "text",
+      "description": "Why an invoice is due: insufficient_funds",
+      "placeholders": [],
+      "meta": {},
+      "en": "The account did not hold enough money.",
+      "ar": "لم يكن في الحساب رصيد كافٍ."
+    },
+    {
+      "key": "app.plan.due_reason.account_unavailable",
+      "format": "text",
+      "description": "Why an invoice is due: account_unavailable",
+      "placeholders": [],
+      "meta": {},
+      "en": "The account could not be charged.",
+      "ar": "تعذر الخصم من الحساب."
+    },
+    {
+      "key": "app.plan.due_reason.no_collection_account",
+      "format": "text",
+      "description": "Why an invoice is due: no_collection_account",
+      "placeholders": [],
+      "meta": {},
+      "en": "We could not collect it yet. You do not need to do anything.",
+      "ar": "لم نتمكن من تحصيلها بعد. لا يلزمك فعل شيء."
+    },
+    {
+      "key": "app.plan.due_reason.provider_unavailable",
+      "format": "text",
+      "description": "Why an invoice is due: provider_unavailable",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank did not answer. We will try again.",
+      "ar": "لم يستجب البنك. سنحاول مرة أخرى."
+    },
+    {
+      "key": "app.plan.due_reason.other",
+      "format": "text",
+      "description": "Why an invoice is due: other",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank could not take the charge.",
+      "ar": "تعذر على البنك تنفيذ الخصم."
+    },
+    {
+      "key": "app.plan.error.collection_failed",
+      "format": "text",
+      "description": "Plan error collection_failed",
+      "placeholders": [],
+      "meta": {},
+      "en": "The charge could not be taken from your account, so nothing changed.",
+      "ar": "تعذر خصم المبلغ من حسابك، ولم يتغير شيء."
+    },
+    {
+      "key": "app.plan.error.plan_does_not_fit",
+      "format": "text",
+      "description": "Plan error plan_does_not_fit",
+      "placeholders": [],
+      "meta": {},
+      "en": "This does not fit what you use today, so nothing changed.",
+      "ar": "هذا لا يناسب استخدامك الحالي، ولم يتغير شيء."
+    },
+    {
+      "key": "app.plan.error.plan_not_found",
+      "format": "text",
+      "description": "Plan error plan_not_found",
+      "placeholders": [],
+      "meta": {},
+      "en": "This plan is no longer on offer. Reload the page to see the plans.",
+      "ar": "هذه الخطة لم تعد متاحة. أعد تحميل الصفحة لرؤية الخطط."
+    },
+    {
+      "key": "app.plan.error.term_not_offered",
+      "format": "text",
+      "description": "Plan error term_not_offered",
+      "placeholders": [],
+      "meta": {},
+      "en": "This billing term is no longer on offer. Reload the page to see the terms.",
+      "ar": "مدة الفوترة هذه لم تعد متاحة. أعد تحميل الصفحة لرؤية المدد."
+    },
+    {
+      "key": "app.plan.error.no_pending_change",
+      "format": "text",
+      "description": "Plan error no_pending_change",
+      "placeholders": [],
+      "meta": {},
+      "en": "There is no change waiting. Your plan stays as it is.",
+      "ar": "لا يوجد تغيير منتظر. تبقى خطتك كما هي."
+    },
+    {
+      "key": "app.plan.error.add_on_not_available",
+      "format": "text",
+      "description": "Plan error add_on_not_available",
+      "placeholders": [],
+      "meta": {},
+      "en": "This add-on is not sold on your plan.",
+      "ar": "هذه الإضافة غير متاحة على خطتك."
+    },
+    {
+      "key": "app.plan.error.add_on_already_active",
+      "format": "text",
+      "description": "Plan error add_on_already_active",
+      "placeholders": [],
+      "meta": {},
+      "en": "You already have this, as an add-on or in your plan.",
+      "ar": "هذه لديك بالفعل، كإضافة أو ضمن خطتك."
+    },
+    {
+      "key": "app.plan.upgrade.title_feature",
+      "format": "text",
+      "description": "Upgrade prompt title: a feature not in the plan",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not in your plan",
+      "ar": "غير مشمول في خطتك"
+    },
+    {
+      "key": "app.plan.upgrade.title_limit",
+      "format": "text",
+      "description": "Upgrade prompt title: a limit reached",
+      "placeholders": [],
+      "meta": {},
+      "en": "You reached a limit of your plan",
+      "ar": "بلغت حدًا من حدود خطتك"
+    },
+    {
+      "key": "app.plan.upgrade.feature",
+      "format": "text",
+      "description": "Upgrade prompt: the feature the plan leaves out",
+      "placeholders": ["feature"],
+      "meta": {},
+      "en": "{feature} is not part of your plan.",
+      "ar": "{feature} ليست ضمن خطتك."
+    },
+    {
+      "key": "app.plan.upgrade.other",
+      "format": "text",
+      "description": "Upgrade prompt: general wording",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan does not cover this.",
+      "ar": "خطتك لا تشمل هذا."
+    },
+    {
+      "key": "app.plan.upgrade.current",
+      "format": "text",
+      "description": "Upgrade prompt: the plan held",
+      "placeholders": ["plan"],
+      "meta": {},
+      "en": "You are on {plan}.",
+      "ar": "أنت على خطة {plan}."
+    },
+    {
+      "key": "app.plan.upgrade.next_feature",
+      "format": "text",
+      "description": "Upgrade prompt: what to do for a feature",
+      "placeholders": [],
+      "meta": {},
+      "en": "Move to a plan that includes it, or add it as an add-on where one is offered.",
+      "ar": "انتقل إلى خطة تشملها، أو أضفها كإضافة إن كانت متاحة."
+    },
+    {
+      "key": "app.plan.upgrade.next_limit",
+      "format": "text",
+      "description": "Upgrade prompt: what to do at a limit",
+      "placeholders": [],
+      "meta": {},
+      "en": "Move to a higher plan or add an add-on to get more.",
+      "ar": "انتقل إلى خطة أعلى أو أضف إضافة للحصول على المزيد."
+    },
+    {
+      "key": "app.plan.upgrade.ask_owner",
+      "format": "text",
+      "description": "Upgrade prompt: the person cannot change the plan",
+      "placeholders": [],
+      "meta": {},
+      "en": "Ask an owner of the company to change the plan.",
+      "ar": "اطلب من مالك الشركة تغيير الخطة."
+    },
+    {
+      "key": "app.plan.upgrade.see_plans",
+      "format": "text",
+      "description": "Upgrade prompt: button to the plan page",
+      "placeholders": [],
+      "meta": {},
+      "en": "See plans",
+      "ar": "عرض الخطط"
+    },
+    {
+      "key": "app.plan.upgrade.not_now",
+      "format": "text",
+      "description": "Upgrade prompt: close button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not now",
+      "ar": "ليس الآن"
+    },
+    {
+      "key": "app.plan.upgrade.limit.cards.one",
+      "format": "text",
+      "description": "Upgrade prompt: limit reached (cards), a limit of one",
+      "placeholders": ["count", "used"],
+      "meta": {},
+      "en": "Your plan includes {count} card and you have {used}.",
+      "ar": "تشمل خطتك {count} بطاقة ولديك {used}."
+    },
+    {
+      "key": "app.plan.upgrade.limit.cards.other",
+      "format": "text",
+      "description": "Upgrade prompt: limit reached (cards)",
+      "placeholders": ["count", "used"],
+      "meta": {},
+      "en": "Your plan includes {count} cards and you have {used}.",
+      "ar": "تشمل خطتك {count} بطاقات ولديك {used}."
+    },
+    {
+      "key": "app.plan.upgrade.limit.team_members.one",
+      "format": "text",
+      "description": "Upgrade prompt: limit reached (team_members), a limit of one",
+      "placeholders": ["count", "used"],
+      "meta": {},
+      "en": "Your plan includes {count} team member, counting open invitations, and you have {used}.",
+      "ar": "تشمل خطتك {count} عضو مع احتساب الدعوات المفتوحة ولديك {used}."
+    },
+    {
+      "key": "app.plan.upgrade.limit.team_members.other",
+      "format": "text",
+      "description": "Upgrade prompt: limit reached (team_members)",
+      "placeholders": ["count", "used"],
+      "meta": {},
+      "en": "Your plan includes {count} team members, counting open invitations, and you have {used}.",
+      "ar": "تشمل خطتك {count} أعضاء مع احتساب الدعوات المفتوحة ولديك {used}."
+    },
+    {
+      "key": "app.plan.upgrade.limit.accounts.one",
+      "format": "text",
+      "description": "Upgrade prompt: limit reached (accounts), a limit of one",
+      "placeholders": ["count", "used"],
+      "meta": {},
+      "en": "Your plan includes {count} account and you have {used}.",
+      "ar": "تشمل خطتك {count} حساب ولديك {used}."
+    },
+    {
+      "key": "app.plan.upgrade.limit.accounts.other",
+      "format": "text",
+      "description": "Upgrade prompt: limit reached (accounts)",
+      "placeholders": ["count", "used"],
+      "meta": {},
+      "en": "Your plan includes {count} accounts and you have {used}.",
+      "ar": "تشمل خطتك {count} حسابات ولديك {used}."
+    },
+    {
+      "key": "app.plan.upgrade.limit.payments_per_month.one",
+      "format": "text",
+      "description": "Upgrade prompt: limit reached (payments_per_month), a limit of one",
+      "placeholders": ["count", "used"],
+      "meta": {},
+      "en": "Your plan includes {count} payment a month and you have made {used} this month.",
+      "ar": "تشمل خطتك {count} دفعة في الشهر وقد أجريت {used} هذا الشهر."
+    },
+    {
+      "key": "app.plan.upgrade.limit.payments_per_month.other",
+      "format": "text",
+      "description": "Upgrade prompt: limit reached (payments_per_month)",
+      "placeholders": ["count", "used"],
+      "meta": {},
+      "en": "Your plan includes {count} payments a month and you have made {used} this month.",
+      "ar": "تشمل خطتك {count} دفعات في الشهر وقد أجريت {used} هذا الشهر."
+    },
+    {
+      "key": "app.plan.upgrade.limit.any.one",
+      "format": "text",
+      "description": "Upgrade prompt: limit reached (any), a limit of one",
+      "placeholders": ["count", "used", "what"],
+      "meta": {},
+      "en": "{what}: your plan includes {count} and you use {used}.",
+      "ar": "{what}: تشمل خطتك {count} وتستخدم {used}."
+    },
+    {
+      "key": "app.plan.upgrade.limit.any.other",
+      "format": "text",
+      "description": "Upgrade prompt: limit reached (any)",
+      "placeholders": ["count", "used", "what"],
+      "meta": {},
+      "en": "{what}: your plan includes {count} and you use {used}.",
+      "ar": "{what}: تشمل خطتك {count} وتستخدم {used}."
+    },
+    {
+      "key": "app.plan.feature.cards",
+      "format": "text",
+      "description": "Plan feature name: cards",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cards",
+      "ar": "البطاقات"
+    },
+    {
+      "key": "app.plan.feature.add_money",
+      "format": "text",
+      "description": "Plan feature name: add_money",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add money",
+      "ar": "إضافة أموال"
+    },
+    {
+      "key": "app.plan.feature.scheduled_payments",
+      "format": "text",
+      "description": "Plan feature name: scheduled_payments",
+      "placeholders": [],
+      "meta": {},
+      "en": "Scheduled payments",
+      "ar": "الدفعات المجدولة"
+    },
+    {
+      "key": "app.plan.feature.international_payments",
+      "format": "text",
+      "description": "Plan feature name: international_payments",
+      "placeholders": [],
+      "meta": {},
+      "en": "International payments",
+      "ar": "الدفعات الدولية"
+    },
+    {
+      "key": "app.plan.feature.currency_accounts",
+      "format": "text",
+      "description": "Plan feature name: currency_accounts",
+      "placeholders": [],
+      "meta": {},
+      "en": "Currency accounts",
+      "ar": "حسابات العملات"
+    },
+    {
+      "key": "app.plan.feature.exports",
+      "format": "text",
+      "description": "Plan feature name: exports",
+      "placeholders": [],
+      "meta": {},
+      "en": "Accounting exports",
+      "ar": "التصدير المحاسبي"
+    },
+    {
+      "key": "app.plan.feature.get_paid",
+      "format": "text",
+      "description": "Plan feature name: get_paid",
+      "placeholders": [],
+      "meta": {},
+      "en": "Get paid",
+      "ar": "استلام المدفوعات"
+    },
+    {
+      "key": "app.plan.feature.pay_links",
+      "format": "text",
+      "description": "Plan feature name: pay_links",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payment links",
+      "ar": "روابط الدفع"
+    },
+    {
+      "key": "app.plan.feature.spend",
+      "format": "text",
+      "description": "Plan feature name: spend",
+      "placeholders": [],
+      "meta": {},
+      "en": "Spend management",
+      "ar": "إدارة المصروفات"
+    },
+    {
+      "key": "app.plan.feature.spend_exports",
+      "format": "text",
+      "description": "Plan feature name: spend_exports",
+      "placeholders": [],
+      "meta": {},
+      "en": "Spend exports",
+      "ar": "تصدير المصروفات"
+    },
+    {
+      "key": "app.plan.feature.assistant",
+      "format": "text",
+      "description": "Plan feature name: assistant",
+      "placeholders": [],
+      "meta": {},
+      "en": "Assistant",
+      "ar": "المساعد"
+    },
+    {
+      "key": "app.plan.feature.team_invitations",
+      "format": "text",
+      "description": "Plan feature name: team_invitations",
+      "placeholders": [],
+      "meta": {},
+      "en": "Team invitations",
+      "ar": "دعوات الفريق"
+    },
+    {
+      "key": "app.plan.allowance.team_members",
+      "format": "text",
+      "description": "Plan allowance name: team_members",
+      "placeholders": [],
+      "meta": {},
+      "en": "Team members",
+      "ar": "أعضاء الفريق"
+    },
+    {
+      "key": "app.plan.allowance.cards",
+      "format": "text",
+      "description": "Plan allowance name: cards",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cards",
+      "ar": "البطاقات"
+    },
+    {
+      "key": "app.plan.allowance.accounts",
+      "format": "text",
+      "description": "Plan allowance name: accounts",
+      "placeholders": [],
+      "meta": {},
+      "en": "Accounts",
+      "ar": "الحسابات"
+    },
+    {
+      "key": "app.plan.allowance.payments_per_month",
+      "format": "text",
+      "description": "Plan allowance name: payments_per_month",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments a month",
+      "ar": "الدفعات في الشهر"
+    },
+    {
+      "key": "app.plan.public.title",
+      "format": "text",
+      "description": "Public pricing page with plans: title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Plans and prices",
+      "ar": "الخطط والأسعار"
+    },
+    {
+      "key": "app.plan.public.includes",
+      "format": "text",
+      "description": "Public pricing page: heading over what a plan includes",
+      "placeholders": [],
+      "meta": {},
+      "en": "Includes",
+      "ar": "تشمل"
+    },
+    {
+      "key": "app.plan.public.text",
+      "format": "text",
+      "description": "Public pricing page with plans: lede",
+      "placeholders": [],
+      "meta": {},
+      "en": "Pick the plan that fits your company. You can change it whenever you like.",
+      "ar": "اختر الخطة التي تناسب شركتك. يمكنك تغييرها متى شئت."
     }
   ]
 }

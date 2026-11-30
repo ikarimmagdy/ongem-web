@@ -6,6 +6,7 @@ import { useAsync } from './lib/useAsync';
 import { NAV } from './nav';
 import { featureOn, useFeatures } from './lib/features';
 import { navShown, useSpendAccess } from './spend/access';
+import { usePlan } from './plans/state';
 import { t } from './i18n';
 import { useSession } from './session';
 import { useAssistantControl } from './assistant/control';
@@ -91,13 +92,14 @@ export function CommandSearch() {
   );
   const spend = useSpendAccess();
   const flags = useFeatures();
+  const { subscription } = usePlan();
   const assistantOn = featureOn('assistant', flags);
   const options = useMemo(() => {
     const q = query.trim().toLowerCase();
     const match = (s: string) => !q || s.toLowerCase().includes(q);
     const tabs = visiblePaymentTabs(can, companyState).filter((x) => x.id !== 'all');
     const screens: Option[] = [
-      ...NAV.filter((n) => navShown(n.id, spend)).map((n) => ({
+      ...NAV.filter((n) => navShown(n.id, spend) && (n.id !== 'plan' || !!subscription)).map((n) => ({
         id: `screen-${n.id}`,
         group: 'screens' as const,
         label: n.label,
@@ -186,7 +188,7 @@ export function CommandSearch() {
     return q && assistantOn
       ? [...found, { id: 'ask', group: 'ask' as const, label: t('app.search.ask', { query: query.trim() }) }]
       : found;
-  }, [query, accounts, recipients, payments, cards, can, companyState, spend, assistantOn]);
+  }, [query, accounts, recipients, payments, cards, can, companyState, spend, assistantOn, subscription]);
   useEffect(() => setActive(0), [query]);
   const choose = (o: Option | undefined) => {
     if (!o) return;

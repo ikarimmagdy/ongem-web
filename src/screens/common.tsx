@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { errorText } from '../api/errors';
+import { ApiError, errorText, PLAN_UPGRADE_REQUIRED } from '../api/errors';
+import { UpgradePanel } from '../plans/UpgradePrompt';
 import type { Amount } from '../api/types';
 import {
   Button,
@@ -32,6 +33,9 @@ export function Load<T>({
     return <Skeleton label={has(k) ? t(k) : t('app.common.loading.other', { what: label })} />;
   }
   if (state.status === 'error') {
+    // OG-106: a read the plan refuses shows the upgrade prompt in its place, not a general error.
+    if (state.error instanceof ApiError && state.error.code === PLAN_UPGRADE_REQUIRED)
+      return <UpgradePanel refusal={state.error.plan} />;
     return (
       <Notice
         status="failure"

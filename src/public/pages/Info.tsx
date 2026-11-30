@@ -1,6 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { t, tList } from '../../i18n';
+import { planWord } from '../../api/errors';
+import { CONTENT_API_BASE, t, tList } from '../../i18n';
+import { brandOverride } from '../../lib/brand';
+import { formatNumber } from '../../lib/format';
+import { loadPublicCatalogue, type Catalogue } from '../../plans/api';
+import { money, savingText, termLabel, termPriceText } from '../../plans/words';
 import { useSession } from '../../session';
 import { CapabilityArt, GemGlow, PartnerArt, ShieldArt } from '../art';
 import {
@@ -87,30 +92,137 @@ export function WhoPage({ id }: { id: WhoId }) {
   );
 }
 
+/**
+ * OG-106 R14: the brand's plans as ongem-core serves them without a token. Every price, monthly equivalent and
+ * saving is the API's figure for the chosen term; nothing is computed or written here.
+ */
+function PricePlans({ catalogue }: { catalogue: Catalogue }) {
+  const terms = catalogue.terms.map((x) => x.months);
+  const [months, setMonths] = useState(terms[0] ?? 1);
+  const plans = [...catalogue.plans].sort((x, y) => x.rank - y.rank);
+  const titles = new Map(catalogue.featureCatalogue.map((f) => [f.key, f.title]));
+  return (
+    <div data-testid="pub-plans">
+      {terms.length > 1 && (
+        <div className="pub-terms" role="group" aria-label={t('app.plan.compare.term_label')}>
+          {terms.map((m) => (
+            <button
+              key={m}
+              type="button"
+              className={`pub-term${m === months ? ' is-active' : ''}`}
+              aria-pressed={m === months}
+              data-testid={`pub-term-${m}`}
+              onClick={() => setMonths(m)}
+            >
+              {termLabel(m)}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="pub-cards pub-cards--3">
+        {plans.map((plan) => {
+          const price = plan.prices.find((x) => x.termMonths === months);
+          const saving = price ? savingText(price, catalogue.currency) : null;
+          return (
+            <article key={plan.key} className="pub-card pub-plan" data-testid={`pub-plan-${plan.key}`}>
+              <h2 className="pub-h3">{plan.name}</h2>
+              {plan.description && <p>{plan.description}</p>}
+              {price && (
+                <p className="pub-plan__price" data-testid={`pub-plan-price-${plan.key}`}>
+                  {price.priceMinor === 0
+                    ? t('app.plan.price.free')
+                    : termPriceText(price, catalogue.currency)}
+                </p>
+              )}
+              {price && months !== 1 && price.priceMinor > 0 && (
+                <p data-testid={`pub-plan-per-month-${plan.key}`}>
+                  {t('app.plan.price.per_month', { amount: money(price.perMonthMinor, catalogue.currency) })}
+                </p>
+              )}
+              {saving && (
+                <p className="pub-plan__saving" data-testid={`pub-plan-saving-${plan.key}`}>
+                  {saving}
+                </p>
+              )}
+              <h3 className="pub-plan__sub">{t('app.plan.public.includes')}</h3>
+              <ul className="pub-list">
+                {plan.allowances.map((x) => (
+                  <li key={x.allowance}>
+                    {x.limit === null
+                      ? t('app.plan.compare.allowance_no_limit', {
+                          what: planWord('allowance', x.allowance, x.title),
+                        })
+                      : t('app.plan.compare.allowance', {
+                          what: planWord('allowance', x.allowance, x.title),
+                          limit: formatNumber(x.limit),
+                        })}
+                  </li>
+                ))}
+                {plan.features.map((key) => (
+                  <li key={key}>{planWord('feature', key, titles.get(key))}</li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function Pricing() {
+  // OG-106 R14: the plans when ongem-core serves a catalogue for the brand; no answer, a 404 or a failure keep the
+  // page as it was before plans (OG-034).
+  const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void loadPublicCatalogue(CONTENT_API_BASE, brandOverride()).then((c) => alive && setCatalogue(c));
+    return () => {
+      alive = false;
+    };
+  }, []);
   return (
     <div data-testid="public-pricing">
-      <PageHead title={t('web.pricing.title')} lede={t('web.pricing.text')} />
-      <section className="pub-section pub-section--tint">
-        <div className="pub-wrap">
-          <div className="pub-pricing" data-testid="pub-pricing">
-            <p>
-              <strong>{t('web.pricing.label')}</strong>
-            </p>
-            <ul className="pub-list">
-              {tList('web.pricing.points').map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            <div className="pub-cta-row">
-              <Link to="/contact" className="og-btn og-btn--secondary og-btn--md">
-                {t('web.nav.contact')}
-              </Link>
-              <DemoLink />
+      {catalogue ? (
+        <>
+          <PageHead title={t('app.plan.public.title')} lede={t('app.plan.public.text')} />
+          <section className="pub-section pub-section--tint">
+            <div className="pub-wrap">
+              <PricePlans catalogue={catalogue} />
+              <div className="pub-cta-row">
+                <Link to="/contact" className="og-btn og-btn--secondary og-btn--md">
+                  {t('web.nav.contact')}
+                </Link>
+                <DemoLink />
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
+        </>
+      ) : (
+        <>
+          <PageHead title={t('web.pricing.title')} lede={t('web.pricing.text')} />
+          <section className="pub-section pub-section--tint">
+            <div className="pub-wrap">
+              <div className="pub-pricing" data-testid="pub-pricing">
+                <p>
+                  <strong>{t('web.pricing.label')}</strong>
+                </p>
+                <ul className="pub-list">
+                  {tList('web.pricing.points').map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <div className="pub-cta-row">
+                  <Link to="/contact" className="og-btn og-btn--secondary og-btn--md">
+                    {t('web.nav.contact')}
+                  </Link>
+                  <DemoLink />
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
       <Faq items={faq()} tint={false} />
       <FinalCta />
     </div>

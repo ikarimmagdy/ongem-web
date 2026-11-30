@@ -31,6 +31,7 @@ import {
 import { DemoAssistant } from '../assistant/demoAssistant';
 import { DemoFx } from './demoFx';
 import { DemoSpend } from '../spend/demo';
+import { DemoPlans } from '../plans/demo';
 import { ApiError } from './errors';
 import { t } from '../i18n/store';
 import { normaliseIban, uaeIbanValid } from '../lib/iban';
@@ -133,7 +134,15 @@ export interface DemoOptions {
 
 /** A demo account of a company other than the person's default carries the company in its id, so ids never clash. */
 export type DemoScenario =
-  'readonly' | 'slow' | 'error' | 'currencies' | 'currencies_total' | 'invites' | 'spend_review';
+  | 'readonly'
+  | 'slow'
+  | 'error'
+  | 'currencies'
+  | 'currencies_total'
+  | 'invites'
+  | 'spend_review'
+  | 'plan_limits'
+  | 'plan_grace';
 
 const COMPANY_SUFFIX = /_(cmp_[A-Za-z0-9_]+)$/;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -237,6 +246,7 @@ export class DemoOnGemApi implements OnGemApi {
     require: (p) => this.require(p),
     now: () => this.now(),
     next: (p) => this.next(p),
+    enforcePlan: (allowance) => this.plans.enforce(allowance),
   });
 
   /**
@@ -252,7 +262,41 @@ export class DemoOnGemApi implements OnGemApi {
     now: () => this.now(),
     active: () => !IS_AE && (this.me_.companyId ?? null) === 'cmp_demo_northwind',
     review: () => this.opts.scenario === 'spend_review',
+    enforcePlan: (allowance) => this.plans.enforce(allowance),
   });
+
+  /**
+   * OG-106: the company's plan, add-ons and invoices (Ultra with one add-on). `?state=plan_limits` holds Pro with every
+   * allowance used up, `?state=plan_grace` a renewal that could not be collected.
+   */
+  get plans(): DemoPlans {
+    return (this.plansState ??= this.newPlans());
+  }
+  private plansState?: DemoPlans;
+  private newPlans = () =>
+    new DemoPlans({
+      log: (name, v) => this.log(name, v),
+      now: () => this.now(),
+      role: () => this.role,
+      currency: () => REGION_CONFIG.currency,
+      used: () => ({
+        team_members:
+          this.me_.memberships.length + this.invitesState.filter((i) => i.state === 'PENDING').length,
+        cards: this.cardsState.filter((c) => !['CANCELLED', 'REJECTED'].includes(c.state.toUpperCase()))
+          .length,
+        accounts: this.accountsState.filter((a) => a.status.toUpperCase() !== 'CLOSED').length,
+        payments_per_month: this.paymentsState.filter(
+          (p) =>
+            (p.createdAt ?? '').slice(0, 7) === this.now().slice(0, 7) &&
+            !['REFUSED', 'REJECTED', 'CANCELLED'].includes(p.state),
+        ).length,
+      }),
+      accountLast4: () => this.accountsState[0]?.last4 ?? null,
+      scenario: () =>
+        this.opts.scenario === 'plan_limits' || this.opts.scenario === 'plan_grace'
+          ? this.opts.scenario
+          : null,
+    });
 
   /** The table of currencies is answered quietly: it is read by the shell, not by a screen the tests count calls of. */
   currencies = async () => structuredClone(this.fx.currencies());
@@ -383,6 +427,7 @@ export class DemoOnGemApi implements OnGemApi {
     if (!invitableRoles(this.role).includes(r.role.toUpperCase())) throw new ApiError(403, 'forbidden');
     if (this.invitesState.some((i) => i.state === 'PENDING' && i.email.toLowerCase() === email.toLowerCase()))
       throw new ApiError(409, 'invite_exists');
+    this.plans.enforce('team_members');
     const invite: InviteView = {
       id: this.next('inv'),
       email,
@@ -700,6 +745,7 @@ export class DemoOnGemApi implements OnGemApi {
     if (r.recipientId && !this.recipientsState.some((x) => x.id === r.recipientId))
       this.notFound('recipient');
     const toCompanyId = this.destination(r);
+    this.plans.enforce('payments_per_month');
     const p: Payment = {
       id: this.next('pay'),
       state: 'DRAFT',

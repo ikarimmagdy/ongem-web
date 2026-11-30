@@ -1,5 +1,5 @@
 import { formatDate, formatMinor } from '../lib/format';
-import { t } from '../i18n/store';
+import { has, t, tn } from '../i18n/store';
 import { REGION_CONFIG } from '../region';
 
 const limit = (amountMinor: number) => formatMinor({ amountMinor, currency: REGION_CONFIG.currency });
@@ -21,13 +21,99 @@ export class ApiError extends Error {
     readonly until?: string,
     /** OG-087 `policy_invalid`: each problem's stable code (and English detail, for logs only). */
     readonly problems?: { code: string; detail?: string }[],
+    /** The problem document's other fields, as the API sent them (OG-106: `reason`, `refusals`, the plan refusal). */
+    readonly body?: Readonly<Record<string, unknown>>,
   ) {
     super(detail || code || `HTTP ${status}`);
+  }
+
+  /** OG-106: what the plan does not include or which limit was reached, on 403 `plan_upgrade_required`. */
+  get plan(): PlanRefusal | null {
+    return this.code === PLAN_UPGRADE_REQUIRED ? parsePlanRefusal(this.body) : null;
   }
 
   get forbidden(): boolean {
     return this.status === 403 && this.code !== 'reverification_cancelled';
   }
+}
+
+/** OG-106: the API refuses a feature the plan does not include, or an action over an allowance of the plan. */
+export const PLAN_UPGRADE_REQUIRED = 'plan_upgrade_required';
+
+export type PlanRefusal =
+  | { reason: 'feature'; feature: string; plan: string | null }
+  | {
+      reason: 'allowance';
+      allowance: string;
+      limit: number | null;
+      used: number | null;
+      plan: string | null;
+    };
+
+const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+/** The plan refusal of a problem document; null when it names neither a feature nor an allowance. */
+export function parsePlanRefusal(body: Readonly<Record<string, unknown>> | undefined): PlanRefusal | null {
+  if (!body) return null;
+  const plan = typeof body.plan === 'string' ? body.plan : null;
+  if (body.reason === 'feature' && typeof body.feature === 'string')
+    return { reason: 'feature', feature: body.feature, plan };
+  if (body.reason === 'allowance' && typeof body.allowance === 'string')
+    return {
+      reason: 'allowance',
+      allowance: body.allowance,
+      limit: num(body.limit),
+      used: num(body.used),
+      plan,
+    };
+  return null;
+}
+
+type PlanListener = (refusal: PlanRefusal | null) => void;
+const planListeners = new Set<PlanListener>();
+
+/** OG-106: the shell listens here and opens the upgrade prompt for an action the plan refused. */
+export function onPlanRefusal(listener: PlanListener): () => void {
+  planListeners.add(listener);
+  return () => {
+    planListeners.delete(listener);
+  };
+}
+
+/**
+ * OG-106: the one place a 403 `plan_upgrade_required` becomes an error. A refused action (a write) also tells the
+ * shell, which shows the upgrade prompt; a refused read is shown where the page shows it.
+ */
+export function planRefused(body: Readonly<Record<string, unknown>>, write: boolean): ApiError {
+  const e = new ApiError(
+    403,
+    PLAN_UPGRADE_REQUIRED,
+    typeof body.detail === 'string' ? body.detail : undefined,
+    undefined,
+    undefined,
+    undefined,
+    body,
+  );
+  if (write) planListeners.forEach((l) => l(e.plan));
+  return e;
+}
+
+/** A plan feature or allowance by its key: the content entry when there is one, else the API's title, else the key. */
+export function planWord(kind: 'feature' | 'allowance', key: string, title?: string | null): string {
+  const k = `app.plan.${kind}.${key}`;
+  return has(k) ? t(k) : title || key.replace(/_/g, ' ');
+}
+
+/** The sentence for a plan refusal: what the plan does not include, or the limit and how much of it is used. */
+export function planRefusalText(refusal: PlanRefusal | null, title?: string | null): string {
+  if (!refusal) return t('app.plan.upgrade.other');
+  if (refusal.reason === 'feature')
+    return t('app.plan.upgrade.feature', { feature: planWord('feature', refusal.feature, title) });
+  const { allowance, limit, used } = refusal;
+  if (limit === null) return t('app.plan.upgrade.other');
+  const k = `app.plan.upgrade.limit.${allowance}`;
+  const vars = { used: used ?? limit, what: planWord('allowance', allowance, title) };
+  return has(`${k}.other`) ? tn(k, limit, vars) : tn('app.plan.upgrade.limit.any', limit, vars);
 }
 
 /** OG-054: every error code of the multi-currency contract has its own sentence (`app.errors.<code>`, both languages). */
@@ -124,6 +210,8 @@ const KNOWN = new Set([
 /** The line a screen shows for a failure; anything unknown falls back to the API's own detail. */
 export function errorText(e: unknown): string {
   if (e instanceof ApiError) {
+    // OG-106: a plan refusal says what the plan does not include or which limit was reached, never a general refusal.
+    if (e.code === PLAN_UPGRADE_REQUIRED) return planRefusalText(e.plan);
     // OG-074: a card action waits after a password, email or second factor change; the sentence says until when.
     if (e.code === 'credential_change_wait')
       return e.until

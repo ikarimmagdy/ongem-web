@@ -38,6 +38,9 @@ import { useRecordingSettings } from './recording/privacy';
 import { EMPLOYEE_TABS, MORE, NAV, NAV_GROUPS, PHONE_TABS, pageTitle } from './nav';
 import { navShown, SpendAccessProvider, useSpendAccess } from './spend/access';
 import { SpendScreen } from './spend/SpendScreen';
+import { PlanScreen } from './plans/PlanScreen';
+import { PlanGate, PlanLoader, UpgradePrompt } from './plans/UpgradePrompt';
+import { navNeedsUpgrade, usePlan } from './plans/state';
 import { ACCEPTANCE_ENABLED } from './acceptance/api';
 import { t, useContent } from './i18n';
 import { DemoBar } from './public/DemoBar';
@@ -195,6 +198,7 @@ const NAV_ICON: Record<string, { d: string; cat: string }> = {
   documents: { d: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', cat: 'treasury' }, // content-check: ignore (SVG path)
   support: { d: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5', cat: 'compliance' }, // content-check: ignore (SVG path)
   spend: { d: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3', cat: 'cards' }, // content-check: ignore (SVG path)
+  plan: { d: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z', cat: 'treasury' }, // content-check: ignore (SVG path)
   settings: {
     d: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4', // content-check: ignore (SVG path)
     cat: 'banking',
@@ -242,6 +246,8 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
     !(spend.employeeOnly && pathname.startsWith('/spend'));
   // OG-101: rendered again when the brand's flags arrive; a tab of a feature that is off is left out.
   const flags = useFeatures();
+  // OG-106: rendered again when the company's subscription arrives (the Plan and billing entry, the upgrade marks).
+  const { subscription } = usePlan();
   const tabs = (spend.employeeOnly ? EMPLOYEE_TABS : PHONE_TABS).filter((n) => navOn(n.id, flags));
   usePageTitle();
   // FA-030: a System appearance follows the device on every screen.
@@ -463,6 +469,11 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
                             </span>
                           )}
                           <span className="fw-nav__label">{n.label}</span>
+                          {navNeedsUpgrade(n.id, subscription) && (
+                            <span className="fw-nav__upgrade" data-testid={`nav-upgrade-${n.id}`}>
+                              {t('app.plan.nav_upgrade')}
+                            </span>
+                          )}
                           {count > 0 && (
                             <>
                               <span
@@ -649,7 +660,9 @@ function CompanyScope() {
     <DraftProvider>
       <AssistantProvider>
         <SpendAccessProvider>
+          <PlanLoader />
           <Shell recording={recording}>
+            <UpgradePrompt />
             {recordingOn && (
               <Suspense fallback={null}>
                 <Recorder onSession={setRecording} />
@@ -682,6 +695,7 @@ function CompanyScope() {
               <Route path="/support/new" element={<SupportScreen />} />
               <Route path="/support/:id" element={<SupportScreen />} />
               <Route path="/settings" element={<SettingsScreen />} />
+              <Route path="/settings/plan" element={<PlanScreen />} />
               <Route path="/notifications" element={<NotificationsScreen />} />
               {ACCEPTANCE_ENABLED && (
                 <Route
@@ -721,7 +735,12 @@ function FeatureRoutes({ children }: { children: ReactNode }) {
   const flags = useFeatures();
   const { pathname } = useLocation();
   if (!pathOn(pathname, flags)) return <Navigate to="/" replace />;
-  return <Routes>{children}</Routes>;
+  // OG-106: a page the plan does not include stays, and shows the upgrade prompt in place of its content.
+  return (
+    <PlanGate>
+      <Routes>{children}</Routes>
+    </PlanGate>
+  );
 }
 
 /** OG-087: an EMPLOYEE has no Home of accounts and payments; their start is their card and expenses. */

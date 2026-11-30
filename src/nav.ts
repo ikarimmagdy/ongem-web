@@ -28,8 +28,11 @@ export const NAV: NavEntry[] = [
   { to: '/spend', id: 'spend' },
   { to: '/team', id: 'team' },
   { to: '/documents', id: 'documents' },
+  // OG-106: shown only while the brand sells plans (the shell asks GET /v1/subscription).
+  { to: '/settings/plan', id: 'plan' },
   { to: '/support', id: 'support' },
-  { to: '/settings', id: 'settings' },
+  // `end`, so Settings is not marked while Plan and billing (under /settings) is open.
+  { to: '/settings', id: 'settings', end: true },
 ].map(withLabel);
 
 /** OG-087: the entries an EMPLOYEE sees (their card, expenses and receipts, and their settings), nothing else. */
@@ -47,7 +50,7 @@ export const EMPLOYEE_TABS: NavEntry[] = [
 export const NAV_GROUPS: { id: string | null; ids: string[] }[] = [
   { id: null, ids: ['home'] },
   { id: 'money', ids: ['accounts', 'payments', 'get_paid', 'cards', 'spend'] },
-  { id: 'company', ids: ['team', 'documents'] },
+  { id: 'company', ids: ['team', 'documents', 'plan'] },
   { id: null, ids: ['support', 'settings'] },
 ];
 
@@ -67,7 +70,8 @@ export const MORE: NavEntry[] = [
   { to: '/support', id: 'support' },
   { to: '/team', id: 'team' },
   { to: '/documents', id: 'documents' },
-  { to: '/settings', id: 'settings' },
+  { to: '/settings/plan', id: 'plan' },
+  { to: '/settings', id: 'settings', end: true },
   { to: '/notifications', id: 'notifications' },
 ].map(withLabel);
 
@@ -95,6 +99,7 @@ const TITLES: [RegExp, string][] = [
   [/^\/onboarding/, 'onboarding'],
   [/^\/support\/new/, 'new_request'],
   [/^\/support/, 'support'],
+  [/^\/settings\/plan/, 'plan'],
   [/^\/settings/, 'settings'],
   [/^\/notifications/, 'notifications'],
 ];
