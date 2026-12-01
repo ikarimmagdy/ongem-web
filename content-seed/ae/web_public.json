@@ -2071,8 +2071,16 @@
       "description": "Page description for search results: pricing",
       "placeholders": [],
       "meta": {},
-      "en": "Pricing is agreed with each company when its account is set up. There is no public price list yet.",
-      "ar": "يُتفق على السعر مع كل شركة عند إعداد حسابها. لا توجد قائمة أسعار منشورة بعد."
+      "en": "Plans and prices for a business account, with what each plan includes.",
+      "ar": "خطط وأسعار الحساب التجاري وما تتضمنه كل خطة.",
+      "replaces": {
+        "en": [
+          "Pricing is agreed with each company when its account is set up. There is no public price list yet."
+        ],
+        "ar": [
+          "يُتفق على السعر مع كل شركة عند إعداد حسابها. لا توجد قائمة أسعار منشورة بعد."
+        ]
+      }
     },
     {
       "key": "web.page.pricing.title",
@@ -2080,8 +2088,18 @@
       "description": "Page title in the browser tab and search results: pricing",
       "placeholders": ["brand"],
       "meta": {},
-      "en": "Pricing: talk to us | {brand}",
-      "ar": "الأسعار: تحدث إلينا | {brand}"
+      "en": "Pricing | {brand}",
+      "ar": "الأسعار | {brand}",
+      "replaces": {
+        "en": [
+          "Pricing: talk to us | {brand}",
+          "Pricing: talk to us | OnGem"
+        ],
+        "ar": [
+          "الأسعار: تحدث إلينا | {brand}",
+          "الأسعار: تحدث إلينا | OnGem"
+        ]
+      }
     },
     {
       "key": "web.page.product.description",

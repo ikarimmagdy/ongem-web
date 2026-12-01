@@ -27,6 +27,7 @@ import {
   NOTICE_KINDS,
   DEMO_OWNER_THRESHOLD,
   DEMO_ONBOARDING_RULES,
+  demoHandover,
 } from './demoData';
 import { DemoAssistant } from '../assistant/demoAssistant';
 import { DemoFx } from './demoFx';
@@ -75,6 +76,7 @@ import type {
   CreateQuote,
   CreateMovement,
   MyInvite,
+  HandoverState,
 } from './types';
 
 /**
@@ -450,6 +452,41 @@ export class DemoOnGemApi implements OnGemApi {
     const revoked: InviteView = { ...i, state: 'REVOKED' };
     this.invitesState = this.invitesState.map((x) => (x.id === id ? revoked : x));
     return this.log('revokeInvite', revoked);
+  };
+
+  /** OG-108: the sample handover names the person's own company and masks their email as the API does. */
+  private handover(ref: string) {
+    if (!ref.startsWith(demoHandover.ref)) throw new ApiError(404, 'not_found');
+    const companyId = this.home ?? this.me_.memberships[0]?.companyId ?? '';
+    const companyName = this.me_.memberships.find((m) => m.companyId === companyId)?.companyName ?? '';
+    const [mailbox = '', domain = ''] = (this.me_.email ?? '').split('@');
+    const state: HandoverState = ref.includes('ended')
+      ? 'ended'
+      : ref.includes('claimed')
+        ? 'claimed'
+        : 'open';
+    return { companyId, companyName, emailHint: `${mailbox.slice(0, 1)}\u2022\u2022\u2022@${domain}`, state };
+  }
+
+  publicHandover = async (ref: string) => {
+    const { companyName, emailHint, state } = this.handover(ref);
+    return this.log('publicHandover', {
+      companyName,
+      emailHint,
+      state,
+      partnerName: demoHandover.partnerName,
+    });
+  };
+
+  openHandover = async (ref: string) => {
+    const { companyId, state } = this.handover(ref);
+    if (state === 'ended') throw new ApiError(409, 'handover_ended');
+    if (ref.includes('mismatch')) throw new ApiError(409, 'handover_email_mismatch');
+    return this.log('openHandover', {
+      companyId,
+      applicationId: this.applicationState.id,
+      state: 'claimed',
+    });
   };
 
   /** Any `demo_invite_` token joins the sample company once; anything else is an invitation no longer valid. */

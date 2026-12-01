@@ -63,6 +63,8 @@ import type {
   CreateMovement,
   Movement,
   MovementReceipt,
+  PublicHandover,
+  HandoverOpened,
 } from './types';
 import type { Whereami } from './live';
 
@@ -96,6 +98,16 @@ export interface OnGemApi {
   myInvites(): Promise<MyInvite[]>;
   /** OG-023 4.6: accepts one of them; 410 invite_not_valid, 409 membership_limit, 409 invalid_transition. */
   acceptMyInvite(inviteId: string): Promise<InviteAccepted>;
+  /**
+   * OG-108: what a handover link names (`GET /v1/public/handover/{ref}`), asked without a token, cookies or a device.
+   * 404 `not_found` for a link the API does not know.
+   */
+  publicHandover(ref: string): Promise<PublicHandover>;
+  /**
+   * OG-108: opens the handed-over application for the signed-in founder. 404 `not_found`, 409
+   * `handover_email_mismatch` (signed in with another email than the one the partner named), 409 `handover_ended`.
+   */
+  openHandover(ref: string): Promise<HandoverOpened>;
   me(): Promise<Me>;
   /** FA-029: the person's bound devices (GET /v1/devices), newest first. */
   devices(): Promise<DeviceView[]>;

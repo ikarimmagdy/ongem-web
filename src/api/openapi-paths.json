@@ -1,8 +1,22 @@
 {
   "/partner/v1/applications": [
+    "get",
     "post"
   ],
   "/partner/v1/applications/{id}": [
+    "get",
+    "put"
+  ],
+  "/partner/v1/applications/{id}/account": [
+    "get"
+  ],
+  "/partner/v1/applications/{id}/invitation": [
+    "post"
+  ],
+  "/partner/v1/applications/{id}/withdraw": [
+    "post"
+  ],
+  "/partner/v1/events": [
     "get"
   ],
   "/partner/v1/oauth/token": [
@@ -14,6 +28,9 @@
   "/partner/v1/owner-threshold": [
     "get"
   ],
+  "/partner/v1/sandbox/applications/{id}/outcome": [
+    "post"
+  ],
   "/partner/v1/webhooks": [
     "get",
     "put"
@@ -22,6 +39,9 @@
     "get"
   ],
   "/partner/v1/webhooks/deliveries/{id}/replay": [
+    "post"
+  ],
+  "/partner/v1/webhooks/replay": [
     "post"
   ],
   "/partner/v1/webhooks/secret/rotate": [
@@ -330,6 +350,9 @@
     "put"
   ],
   "/v1/onboarding/applications/{id}/submit": [
+    "post"
+  ],
+  "/v1/onboarding/handover/{ref}/open": [
     "post"
   ],
   "/v1/onboarding/owner-threshold": [
@@ -815,6 +838,40 @@
   "/v1/ops/overview": [
     "get"
   ],
+  "/v1/ops/partner-credential-requests/{id}/approve": [
+    "post"
+  ],
+  "/v1/ops/partner-credential-requests/{id}/issue": [
+    "post"
+  ],
+  "/v1/ops/partner-credential-requests/{id}/reject": [
+    "post"
+  ],
+  "/v1/ops/partner-credential-requests/{id}/withdraw": [
+    "post"
+  ],
+  "/v1/ops/partner-credentials/{clientId}/revoke": [
+    "post"
+  ],
+  "/v1/ops/partner-credentials/{clientId}/rotate": [
+    "post"
+  ],
+  "/v1/ops/partners": [
+    "get",
+    "post"
+  ],
+  "/v1/ops/partners/scopes": [
+    "get"
+  ],
+  "/v1/ops/partners/{partnerId}": [
+    "get"
+  ],
+  "/v1/ops/partners/{partnerId}/credential-requests": [
+    "post"
+  ],
+  "/v1/ops/partners/{partnerId}/settings": [
+    "put"
+  ],
   "/v1/ops/payment-requests": [
     "post"
   ],
@@ -1031,6 +1088,9 @@
     "get"
   ],
   "/v1/public/content/{channel}": [
+    "get"
+  ],
+  "/v1/public/handover/{ref}": [
     "get"
   ],
   "/v1/public/pay-links/{token}": [

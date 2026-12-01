@@ -1012,3 +1012,72 @@ a.og-btn:hover {
 .fw-upgrade .fw-actions {
   margin-block-start: var(--space-md);
 }
+
+/* OG-108 the founder handover link: one card at a form's width, the company and the way to sign up or sign in. */
+.fw-handover {
+  min-block-size: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--color-surface-canvas);
+  color: var(--color-text-primary);
+}
+.fw-handover__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  max-inline-size: 560px;
+  inline-size: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.fw-handover__lang {
+  background: none;
+  border: 0;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+  padding: var(--space-xs) var(--space-sm);
+}
+.fw-handover__lang:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+.fw-handover__main {
+  max-inline-size: 560px;
+  inline-size: 100%;
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+  padding-block-end: var(--space-xl);
+  box-sizing: border-box;
+}
+.fw-handover__state {
+  display: grid;
+  gap: var(--space-md);
+}
+.fw-handover__state p {
+  margin: 0;
+}
+.fw-handover__eyebrow {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+.fw-handover__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: var(--font-size-xl);
+  overflow-wrap: anywhere;
+}
+.fw-handover__email {
+  display: inline-block;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+.fw-handover .fw-actions {
+  margin-block-start: var(--space-sm);
+}
+.fw-handover a.og-btn {
+  text-decoration: none;
+}

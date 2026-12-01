@@ -52,6 +52,8 @@ export const paths = {
   submit: (id: string) => `/v1/onboarding/applications/${q(id)}/submit`,
   idCaptures: (id: string) => `/v1/onboarding/applications/${q(id)}/docv`,
   idCapture: (id: string, capture: string) => `/v1/onboarding/applications/${q(id)}/docv/${q(capture)}`,
+  publicHandover: (ref: string) => `/v1/public/handover/${q(ref)}`,
+  openHandover: (ref: string) => `/v1/onboarding/handover/${q(ref)}/open`,
   disclosuresRequired: '/v1/disclosures/required',
   disclosureVersion: (id: string) => `/v1/disclosures/versions/${q(id)}`,
   disclosureEvents: '/v1/disclosures/events',

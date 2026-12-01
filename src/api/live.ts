@@ -17,6 +17,7 @@ import type {
   CurrencyInfo,
   Corridor,
   InternationalRecipient,
+  PublicHandover,
 } from './types';
 
 export interface LiveOptions {
@@ -62,6 +63,47 @@ export interface Whereami {
   companyId: string | null;
   region: string | null;
   apiBaseUrl: string | null;
+}
+
+/**
+ * OG-108: the public read of a handover link, for a visitor who is not signed in. No Authorization header, no cookies
+ * and no device: the ref is only ever in the path, and it grants nothing.
+ */
+export async function readPublicHandover(
+  baseUrl: string,
+  ref: string,
+  fetchImpl: typeof fetch = (i, init) => fetch(i, init),
+): Promise<PublicHandover> {
+  let res: Response;
+  try {
+    res = await fetchImpl(baseUrl.replace(/\/$/, '') + paths.publicHandover(ref), {
+      method: 'GET',
+      headers: { Accept: 'application/json, application/problem+json' }, // content-check: ignore (media types)
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
+  } catch {
+    throw new ApiError(0, 'network');
+  }
+  let data: unknown = null;
+  try {
+    data = await res.json();
+  } catch {
+    data = null;
+  }
+  if (!res.ok) {
+    const problem = (data ?? {}) as { code?: string; detail?: string };
+    throw new ApiError(res.status, problem.code ?? null, problem.detail);
+  }
+  const body = (data ?? {}) as Partial<PublicHandover>;
+  if (typeof body.companyName !== 'string' || typeof body.state !== 'string')
+    throw new ApiError(502, 'invalid_answer');
+  return {
+    companyName: body.companyName,
+    emailHint: typeof body.emailHint === 'string' ? body.emailHint : '',
+    state: body.state,
+    partnerName: body.partnerName ?? null,
+  };
 }
 const DEVICE_PROOF = new Set(['device_proof_required', 'device_proof_invalid']);
 
@@ -297,6 +339,9 @@ export class LiveOnGemApi implements OnGemApi {
     return (await res.json()) as T;
   }
 
+  publicHandover: OnGemApi['publicHandover'] = (ref) =>
+    readPublicHandover(this.opts.baseUrl, ref, this.fetchImpl);
+  openHandover: OnGemApi['openHandover'] = (ref) => this.call('POST', paths.openHandover(ref));
   me: OnGemApi['me'] = () => this.call('GET', paths.me);
   devices: OnGemApi['devices'] = () => this.call('GET', paths.devices);
   revokeDevice: OnGemApi['revokeDevice'] = (id) => this.call('DELETE', paths.device(id));

@@ -11,7 +11,9 @@ async function record() {
         url.endsWith('/invites') ||
         /\/v1\/(currencies|corridors|international-recipients)$/.test(url)) &&
       (init.method ?? 'GET') === 'GET';
-    return new Response(page ? '{"items":[]}' : '{}', { status: 200 });
+    const handover = url.startsWith('/v1/public/handover/');
+    const body = page ? '{"items":[]}' : handover ? '{"companyName":"c","state":"open"}' : '{}';
+    return new Response(body, { status: 200 });
   }) as unknown as typeof fetch;
   const api = new LiveOnGemApi({
     baseUrl: '',
@@ -141,6 +143,9 @@ async function record() {
     api.cancelMovement('m'),
     api.requoteMovement('m', 'q'),
     api.movementReceipt('m'),
+    // OG-108 founder handover.
+    api.publicHandover('hnd_0123456789abcdef0123456789abcdef'),
+    api.openHandover('hnd_0123456789abcdef0123456789abcdef'),
   ]);
   return calls;
 }
@@ -156,7 +161,7 @@ function served(call: { method: string; path: string }) {
 describe('every live call is an ongem-core endpoint (OG-030 R8)', () => {
   it('every_live_call_is_in_the_openapi_AC_R8_1', async () => {
     const calls = await record();
-    expect(calls).toHaveLength(90);
+    expect(calls).toHaveLength(92);
     expect(calls.filter((c) => !served(c))).toEqual([]);
   });
 });

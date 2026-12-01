@@ -68,6 +68,12 @@ export const demoInviteCompany = IS_AE
   ? AE.demoInviteCompany
   : { companyId: 'cmp_demo_harbor', companyName: 'Harbor Studio LLC', invitedByName: 'Priya Shah' };
 
+/**
+ * OG-108: the sample handover link of the demo. Any ref that starts with `ref` is known; one that holds `claimed`,
+ * `ended` or `mismatch` shows that state for reviews. The formation partner is a made-up name.
+ */
+export const demoHandover = { ref: 'hnd_demo', partnerName: 'Brightline Formations' };
+
 const asOf = '2026-10-29T14:40:00Z';
 
 export const demoAccounts = IS_AE

@@ -24051,6 +24051,222 @@
       "meta": {},
       "en": "Pick the plan that fits your company. You can change it whenever you like.",
       "ar": "اختر الخطة التي تناسب شركتك. يمكنك تغييرها متى شئت."
+    },
+    {
+      "key": "app.handover.page_title",
+      "format": "text",
+      "description": "Browser tab title of the founder handover link page",
+      "placeholders": [],
+      "meta": {},
+      "en": "Continue your application",
+      "ar": "متابعة طلبك"
+    },
+    {
+      "key": "app.handover.page_description",
+      "format": "text",
+      "description": "Page description of the founder handover link page",
+      "placeholders": [],
+      "meta": {},
+      "en": "Continue the business account application that was started for your company.",
+      "ar": "تابع طلب فتح حساب الأعمال الذي بدأ لشركتك."
+    },
+    {
+      "key": "app.handover.loading",
+      "format": "text",
+      "description": "Handover link page: loading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading your application",
+      "ar": "جارٍ تحميل طلبك"
+    },
+    {
+      "key": "app.handover.eyebrow",
+      "format": "text",
+      "description": "Handover link page: line over the company name",
+      "placeholders": ["brand"],
+      "meta": {},
+      "en": "Your {brand} application",
+      "ar": "طلبك لدى {brand}"
+    },
+    {
+      "key": "app.handover.details",
+      "format": "text",
+      "description": "Handover link page: the company's details are already with us",
+      "placeholders": [],
+      "meta": {},
+      "en": "We already have your company's details, so you do not need to enter them again.",
+      "ar": "لدينا بيانات شركتك بالفعل، فلا حاجة إلى إدخالها مرة أخرى."
+    },
+    {
+      "key": "app.handover.details_from_partner",
+      "format": "text",
+      "description": "Handover link page: the partner already sent the company's details",
+      "placeholders": ["partner"],
+      "meta": {},
+      "en": "{partner} has already sent us your company's details, so you do not need to enter them again.",
+      "ar": "أرسلت إلينا {partner} بيانات شركتك بالفعل، فلا حاجة إلى إدخالها مرة أخرى."
+    },
+    {
+      "key": "app.handover.instruction",
+      "format": "text",
+      "description": "Handover link page: which email address to sign up or sign in with (the address is masked)",
+      "placeholders": ["email"],
+      "meta": {},
+      "en": "To continue, create your login or sign in with this email address: {email}. We open the application only for that address.",
+      "ar": "للمتابعة، أنشئ بيانات دخولك أو سجّل الدخول بعنوان البريد الإلكتروني التالي: {email}. نفتح الطلب لهذا العنوان فقط."
+    },
+    {
+      "key": "app.handover.instruction_plain",
+      "format": "text",
+      "description": "Handover link page: which email address to use, when no masked address is shown",
+      "placeholders": [],
+      "meta": {},
+      "en": "To continue, create your login or sign in with the email address your invitation was sent to. We open the application only for that address.",
+      "ar": "للمتابعة، أنشئ بيانات دخولك أو سجّل الدخول بعنوان البريد الإلكتروني الذي أُرسلت إليه دعوتك. نفتح الطلب لهذا العنوان فقط."
+    },
+    {
+      "key": "app.handover.create_login",
+      "format": "text",
+      "description": "Handover link page: button to sign up",
+      "placeholders": [],
+      "meta": {},
+      "en": "Create your login",
+      "ar": "إنشاء بيانات الدخول"
+    },
+    {
+      "key": "app.handover.sign_in",
+      "format": "text",
+      "description": "Handover link page: button to sign in",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sign in",
+      "ar": "تسجيل الدخول"
+    },
+    {
+      "key": "app.handover.not_found.title",
+      "format": "text",
+      "description": "Handover link page: the link is not valid",
+      "placeholders": [],
+      "meta": {},
+      "en": "This link is not valid",
+      "ar": "هذا الرابط غير صالح"
+    },
+    {
+      "key": "app.handover.not_found.text",
+      "format": "text",
+      "description": "Handover link page, signed out: what to do when the link is not valid",
+      "placeholders": [],
+      "meta": {},
+      "en": "Check that you opened the whole link from your invitation. If you already have a login, you can sign in.",
+      "ar": "تأكد من أنك فتحت الرابط كاملاً من دعوتك. إذا كانت لديك بيانات دخول بالفعل، يمكنك تسجيل الدخول."
+    },
+    {
+      "key": "app.handover.not_found.signed_in_text",
+      "format": "text",
+      "description": "Handover link page, signed in: the link is not valid",
+      "placeholders": [],
+      "meta": {},
+      "en": "This link does not lead to an application. Check that you opened the whole link from your invitation.",
+      "ar": "هذا الرابط لا يؤدي إلى أي طلب. تأكد من أنك فتحت الرابط كاملاً من دعوتك."
+    },
+    {
+      "key": "app.handover.claimed.title",
+      "format": "text",
+      "description": "Handover link page: the application was already opened",
+      "placeholders": [],
+      "meta": {},
+      "en": "This application has already been opened",
+      "ar": "تم فتح هذا الطلب من قبل"
+    },
+    {
+      "key": "app.handover.claimed.text",
+      "format": "text",
+      "description": "Handover link page: sign in to continue an application already opened (the address is masked)",
+      "placeholders": ["email"],
+      "meta": {},
+      "en": "Sign in with this email address to continue it: {email}",
+      "ar": "سجّل الدخول بعنوان البريد الإلكتروني التالي لمتابعته: {email}"
+    },
+    {
+      "key": "app.handover.claimed.text_plain",
+      "format": "text",
+      "description": "Handover link page: sign in to continue an application already opened, when no masked address is shown",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sign in with the email address your invitation was sent to and continue it.",
+      "ar": "سجّل الدخول بعنوان البريد الإلكتروني الذي أُرسلت إليه دعوتك لمتابعته."
+    },
+    {
+      "key": "app.handover.ended.title",
+      "format": "text",
+      "description": "Handover link page: the application is no longer open",
+      "placeholders": [],
+      "meta": {},
+      "en": "This application is no longer open",
+      "ar": "هذا الطلب لم يعد مفتوحاً"
+    },
+    {
+      "key": "app.handover.ended.text",
+      "format": "text",
+      "description": "Handover link page: what an ended application means",
+      "placeholders": [],
+      "meta": {},
+      "en": "It has been closed, so it cannot be continued from this link.",
+      "ar": "تم إغلاقه، ولا يمكن متابعته من هذا الرابط."
+    },
+    {
+      "key": "app.handover.unreachable",
+      "format": "text",
+      "description": "Handover link page: the application could not be loaded",
+      "placeholders": [],
+      "meta": {},
+      "en": "We could not load your application. Check your connection and try again.",
+      "ar": "تعذّر تحميل طلبك. تحقق من اتصالك وحاول مرة أخرى."
+    },
+    {
+      "key": "app.handover.opening",
+      "format": "text",
+      "description": "Handover link page, signed in: opening the application",
+      "placeholders": [],
+      "meta": {},
+      "en": "Opening your application",
+      "ar": "جارٍ فتح طلبك"
+    },
+    {
+      "key": "app.handover.open_failed",
+      "format": "text",
+      "description": "Handover link page, signed in: the application could not be opened",
+      "placeholders": [],
+      "meta": {},
+      "en": "We could not open your application. Try again.",
+      "ar": "تعذّر فتح طلبك. حاول مرة أخرى."
+    },
+    {
+      "key": "app.handover.mismatch.title",
+      "format": "text",
+      "description": "Handover link page: signed in with another email address than the application was sent to",
+      "placeholders": [],
+      "meta": {},
+      "en": "This application was sent to another email address",
+      "ar": "أُرسل هذا الطلب إلى عنوان بريد إلكتروني آخر"
+    },
+    {
+      "key": "app.handover.mismatch.text",
+      "format": "text",
+      "description": "Handover link page: what to do after signing in with another email address",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sign out, then sign in with the email address your invitation was sent to.",
+      "ar": "سجّل الخروج، ثم سجّل الدخول بعنوان البريد الإلكتروني الذي أُرسلت إليه دعوتك."
+    },
+    {
+      "key": "app.handover.continue",
+      "format": "text",
+      "description": "Handover link page, signed in: leave the link and go on to the app",
+      "placeholders": [],
+      "meta": {},
+      "en": "Continue to the app",
+      "ar": "المتابعة إلى التطبيق"
     }
   ]
 }

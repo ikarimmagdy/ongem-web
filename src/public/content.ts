@@ -120,6 +120,8 @@ export const APP_SEGMENTS = [
   'settings',
   'notifications',
   'invite',
+  // OG-108: the founder handover link; the sign-in state is read before it renders.
+  'start',
   ...(ACCEPTANCE_ENABLED ? ['get-paid'] : []),
 ];
 const APP_PATHS = new RegExp(`^/(${APP_SEGMENTS.join('|')})(/|$)`);

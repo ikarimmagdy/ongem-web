@@ -55,7 +55,7 @@ startTelemetry(
   telemetryConfig(import.meta.env, {
     service: 'ongem-web',
     version: __APP_VERSION__,
-    secretAfter: ['invite', 'pay'],
+    secretAfter: ['invite', 'pay', 'start'],
     demo: () => {
       try {
         return sessionStorage.getItem('ongem.demo') === '1';

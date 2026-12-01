@@ -906,3 +906,21 @@ export interface MovementReceipt {
   createdAt: string;
   settledAt?: string | null;
 }
+
+/** OG-108: where a founder handover link stands. The link routes only; it signs nobody in and grants nothing. */
+export type HandoverState = 'open' | 'claimed' | 'ended';
+
+/** `GET /v1/public/handover/{ref}`, read without sign-in: what the landing shows. `emailHint` is masked by the API. */
+export interface PublicHandover {
+  companyName: string;
+  emailHint: string;
+  state: HandoverState;
+  partnerName?: string | null;
+}
+
+/** `POST /v1/onboarding/handover/{ref}/open`: the company and application the signed-in founder now continues. */
+export interface HandoverOpened {
+  companyId: string;
+  applicationId: string;
+  state: string;
+}

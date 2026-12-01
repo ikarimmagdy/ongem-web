@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuthSession } from './auth';
 import { Md, t, tList, useChannels, useContent } from './i18n';
 import {
@@ -13,6 +13,8 @@ import {
   type Theme,
 } from './design-system';
 import { useBrandConfig, type Brand } from './lib/brand';
+import { HANDOVER_PATH, handoverPath, handoverRefOf, pendingHandover } from './lib/handover';
+import { HandoverScreen } from './screens/Handover';
 import { SessionProvider, useSession, type Mode } from './session';
 import { privacyLine, useRecordingSettings } from './recording/privacy';
 import { ACCEPTANCE_ENABLED, PAY_LINK_PATH } from './acceptance/flag';
@@ -129,7 +131,7 @@ export function Routed() {
   // Every text is read by key; a new language or a newer text from the API renders the page again (OG-033).
   useContent();
   const { mode, regionPending } = useSession();
-  const { pendingTask } = useAuthSession();
+  const { pendingTask, available: signInAvailable } = useAuthSession();
   const { pathname } = useLocation();
   // OG-058: a pay link is for a buyer, signed in or not; it never shows sign-in or the founder's shell.
   if (ACCEPTANCE_ENABLED && PAY_LINK_PATH.test(pathname))
@@ -140,6 +142,10 @@ export function Routed() {
         </Routes>
       </Suspense>
     );
+  // OG-108: a founder handover link answers signed out (the landing) and signed in (it opens the application). A
+  // sign-in that still has a task to finish shows sign-in first, as everywhere.
+  if (HANDOVER_PATH.test(pathname) && !pendingTask)
+    return <HandoverScreen handoverRef={handoverRefOf(pathname)} />;
   // Signed out, the public site answers its own paths (OG-032 R1, R5); every other path is sign-in, as before. A
   // sign-in that still has a task to finish (WEB-COR-07) always shows sign-in, so the task form is never hidden.
   // A path that is neither public nor the app's is the public not-found page, never sign-in (PS-008).
@@ -151,6 +157,10 @@ export function Routed() {
     );
   // OG-022 R25: no screen calls the API until the person's region is known.
   if (regionPending) return <Skeleton label={t('app.shell.loading_company')} />;
+  // OG-108: the founder came from a handover link and has now signed in: back to the link, which opens the
+  // application. The demo stands in for sign-in only in a build that has none.
+  const handover = mode === 'live' || !signInAvailable ? pendingHandover() : null;
+  if (handover) return <Navigate to={handoverPath(handover)} replace />;
   return (
     <Suspense fallback={<Skeleton label={t('app.shell.loading_company')} />}>
       <SignedIn />
