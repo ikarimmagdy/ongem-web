@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { errorText } from '../api/errors';
 import { ApiError } from '../api/errors';
+import type { OnGemApi } from '../api/client';
 import type {
   Application,
   ApplicationDocument,
@@ -550,6 +551,26 @@ function DocumentsCard({ app, sent, onSent }: { app: Application; sent: boolean;
 
 /** States in which the bank is deciding (the app's "The bank's review" step). */
 const WAITING = ['SUBMITTED', 'VERIFYING', 'PENDING_BANK', 'IN_REVIEW', 'MORE_INFO', 'EDD'];
+/**
+ * Submit. The founder's acceptances are recorded at the bank a moment after they are made, and the API refuses the
+ * submit until then (409 disclosure_not_accepted), so a founder who accepted everything is not told to accept again:
+ * wait until the bank has every acceptance, then submit once more.
+ */
+export async function submitOnceRecorded(api: OnGemApi, id: string, waitMs = 1000, tries = 20) {
+  try {
+    return await api.submitApplication(id);
+  } catch (e) {
+    if (!(e instanceof ApiError) || e.code !== 'disclosure_not_accepted') throw e;
+    let list = await api.requiredDisclosures();
+    if (!list.every((d) => d.acknowledged)) throw e;
+    for (let i = 0; i < tries && !list.every((d) => d.recorded); i++) {
+      await new Promise((r) => setTimeout(r, waitMs));
+      list = await api.requiredDisclosures();
+    }
+    return api.submitApplication(id);
+  }
+}
+
 export function OnboardingScreen() {
   const { api } = useSession();
   const [n, setN] = useState(0);
@@ -722,7 +743,7 @@ export function OnboardingScreen() {
                   <Button
                     data-testid="application-submit"
                     disabled={busy || !allAccepted}
-                    onClick={() => act(() => api.submitApplication(app.id))}
+                    onClick={() => act(() => submitOnceRecorded(api, app.id))}
                   >
                     {t('app.onboarding.submit')}
                   </Button>

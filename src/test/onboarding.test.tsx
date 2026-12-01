@@ -2,7 +2,9 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { DemoOnGemApi } from '../api/demo';
 import { demoApplication } from '../api/demoData';
-import { captureStatus, safeCaptureUrl } from '../screens/Onboarding';
+import type { OnGemApi } from '../api/client';
+import { ApiError } from '../api/errors';
+import { captureStatus, safeCaptureUrl, submitOnceRecorded } from '../screens/Onboarding';
 import { renderApp, chooseOption } from './render';
 
 describe('onboarding (OG-030 R6)', () => {
@@ -184,5 +186,38 @@ describe('requested documents (OG-109)', () => {
     );
     // The ID photo capture is still there beside it.
     expect(screen.getByTestId('id-capture-browser')).toBeInTheDocument();
+  });
+});
+
+describe('submit waits for the bank to record the acceptances', () => {
+  const lines = (recorded: boolean) =>
+    [{ versionId: 'dsv_1', type: 'E_SIGN', version: '1', title: 'E-Sign', sha256: 'x', subject: 'PERSON', acknowledged: true, recorded }];
+
+  it('a submit refused while the accepted disclosures are still being recorded is sent again once they are SUBMIT_RECORDED_1', async () => {
+    let submits = 0;
+    let reads = 0;
+    const api = {
+      submitApplication: async () => {
+        submits += 1;
+        if (submits === 1) throw new ApiError(409, 'disclosure_not_accepted', 'Accept these disclosures first: E_SIGN.');
+        return { id: 'app_1', state: 'SUBMITTED' };
+      },
+      requiredDisclosures: async () => lines(++reads > 2),
+    } as unknown as OnGemApi;
+    await expect(submitOnceRecorded(api, 'app_1', 1)).resolves.toMatchObject({ state: 'SUBMITTED' });
+    expect(submits).toBe(2);
+  });
+
+  it('a disclosure the founder has not accepted is still refused SUBMIT_RECORDED_2', async () => {
+    let submits = 0;
+    const api = {
+      submitApplication: async () => {
+        submits += 1;
+        throw new ApiError(409, 'disclosure_not_accepted', 'Accept these disclosures first: E_SIGN.');
+      },
+      requiredDisclosures: async () => [{ ...lines(false)[0], acknowledged: false }],
+    } as unknown as OnGemApi;
+    await expect(submitOnceRecorded(api, 'app_1', 1)).rejects.toMatchObject({ code: 'disclosure_not_accepted' });
+    expect(submits).toBe(1);
   });
 });
