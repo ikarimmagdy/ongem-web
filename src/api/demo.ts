@@ -77,6 +77,8 @@ import type {
   CreateMovement,
   MyInvite,
   HandoverState,
+  ApplicationDocument,
+  ApplicationDocuments,
 } from './types';
 
 /**
@@ -169,6 +171,7 @@ export class DemoOnGemApi implements OnGemApi {
   private cardsState: Card[] = demoCards();
   private applicationState: Application;
   private captures: IdCapture[] = [];
+  private documentsState: ApplicationDocuments = { requests: [], documents: [] };
   private fundingState: FundingSource[] = demoFundingSources();
   private schedulesState: PaymentSchedule[] = [];
   /** A schedule's next occurrence (from 0), as ongem-core keeps it. */
@@ -1241,6 +1244,65 @@ export class DemoOnGemApi implements OnGemApi {
     if (app.state !== 'READY_FOR_DISCLOSURES') throw new ApiError(409, 'invalid_state');
     this.applicationState = { ...app, state: 'SUBMITTED' };
     return this.log('submitApplication', this.applicationState);
+  };
+
+  applicationDocuments = async (id: string) => {
+    this.require(Permission.ONBOARDING_MANAGE);
+    if (id !== this.applicationState.id) this.notFound('application');
+    return this.log('applicationDocuments', this.documentsState);
+  };
+
+  /** The demo keeps the file's name and size only; nothing is stored or sent anywhere. */
+  uploadApplicationDocument = async (id: string, requestId: string, file: File) => {
+    this.require(Permission.ONBOARDING_MANAGE);
+    if (id !== this.applicationState.id) this.notFound('application');
+    const request =
+      this.documentsState.requests.find((r) => r.id === requestId && r.state === 'OPEN') ??
+      this.notFound('request');
+    const doc: ApplicationDocument = {
+      id: this.next('adoc'),
+      kind: request.kind,
+      ownerId: request.ownerId,
+      requestId,
+      name: file.name,
+      contentType: file.type,
+      sizeBytes: file.size,
+      status: 'SENT_TO_BANK',
+      rejection: null,
+      suppliedBy: 'FOUNDER',
+      replaceable: false,
+      at: this.now(),
+    };
+    this.documentsState = {
+      requests: this.documentsState.requests.map((r) =>
+        r.id === requestId ? { ...r, state: 'FULFILLED', documentId: doc.id, closedAt: doc.at } : r,
+      ),
+      documents: [...this.documentsState.documents, doc],
+    };
+    return this.log('uploadApplicationDocument', doc);
+  };
+
+  replaceApplicationDocument = async (id: string, documentId: string, file: File) => {
+    this.require(Permission.ONBOARDING_MANAGE);
+    if (id !== this.applicationState.id) this.notFound('application');
+    const old = this.documentsState.documents.find((d) => d.id === documentId) ?? this.notFound('document');
+    const doc: ApplicationDocument = {
+      ...old,
+      id: this.next('adoc'),
+      name: file.name,
+      sizeBytes: file.size,
+      at: this.now(),
+    };
+    this.documentsState = {
+      ...this.documentsState,
+      documents: [
+        ...this.documentsState.documents.map((d) =>
+          d.id === old.id ? { ...d, status: 'REPLACED' as const } : d,
+        ),
+        doc,
+      ],
+    };
+    return this.log('replaceApplicationDocument', doc);
   };
 
   /** The founder's own owner record; demo mode has no capture page, so `captureUrl` stays empty. */

@@ -691,6 +691,7 @@ function CompanyScope() {
               <Route path="/documents" element={<DocumentsScreen />} />
               <Route path="/more" element={<MoreScreen />} />
               <Route path="/onboarding" element={<OnboardingScreen />} />
+              <Route path="/onboarding/documents" element={<OnboardingScreen />} />
               <Route path="/support" element={<SupportScreen />} />
               <Route path="/support/new" element={<SupportScreen />} />
               <Route path="/support/:id" element={<SupportScreen />} />

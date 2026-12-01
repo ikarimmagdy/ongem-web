@@ -44,7 +44,8 @@ export function noticeRoute(link: string | null): string | null {
     case 'team':
       return '/team';
     case 'onboarding':
-      return '/onboarding';
+      // OG-109: "A document is needed" links to `onboarding/documents`, the requests on the application screen.
+      return id === 'documents' ? '/onboarding/documents' : '/onboarding';
     case 'settings':
       return '/settings';
     default:

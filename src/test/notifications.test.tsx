@@ -115,6 +115,7 @@ describe('notifications (M-3-R31 to R34, R36; OG-014 client)', () => {
     expect(noticeRoute('support/t1')).toBe('/support/t1');
     expect(noticeRoute('settings/devices')).toBe('/settings');
     expect(noticeRoute('onboarding/review')).toBe('/onboarding');
+    expect(noticeRoute('onboarding/documents')).toBe('/onboarding/documents');
     expect(noticeRoute('platform')).toBeNull();
     expect(noticeRoute(null)).toBeNull();
   });

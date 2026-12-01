@@ -418,6 +418,19 @@ export class LiveOnGemApi implements OnGemApi {
     this.call('PUT', paths.ownerIdentity(app, owner), { json: identity });
   confirmApplication: OnGemApi['confirmApplication'] = (id: string) => this.call('POST', paths.confirm(id));
   submitApplication: OnGemApi['submitApplication'] = (id: string) => this.call('POST', paths.submit(id));
+  applicationDocuments: OnGemApi['applicationDocuments'] = (id) =>
+    this.call('GET', paths.applicationDocuments(id));
+  uploadApplicationDocument: OnGemApi['uploadApplicationDocument'] = (id, requestId, file) => {
+    const form = new FormData();
+    form.append('requestId', requestId);
+    form.append('file', file, file.name);
+    return this.call('POST', paths.applicationDocuments(id), { form });
+  };
+  replaceApplicationDocument: OnGemApi['replaceApplicationDocument'] = (id, documentId, file) => {
+    const form = new FormData();
+    form.append('file', file, file.name);
+    return this.call('PUT', paths.applicationDocument(id, documentId), { form });
+  };
   startIdCapture: OnGemApi['startIdCapture'] = (id, document, sendSms) =>
     this.call('POST', paths.idCaptures(id), { json: { document, sendSms } });
   idCaptures: OnGemApi['idCaptures'] = (id) => this.call('GET', paths.idCaptures(id));

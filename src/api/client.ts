@@ -4,6 +4,8 @@ import type {
   AssistantDraft,
   AssistantTurn,
   Conversation,
+  ApplicationDocument,
+  ApplicationDocuments,
   IdCapture,
   IdDocument,
   RecordedEvent,
@@ -180,6 +182,20 @@ export interface OnGemApi {
   putOwnerIdentity(applicationId: string, ownerId: string, identity: OwnerIdentity): Promise<Owner>;
   confirmApplication(id: string): Promise<Application>;
   submitApplication(id: string): Promise<Application>;
+  /** OG-109: the documents asked for on the application and the documents on it. */
+  applicationDocuments(applicationId: string): Promise<ApplicationDocuments>;
+  /** OG-109: one file for an open request; the API reads its type from the bytes and checks it before storing it. */
+  uploadApplicationDocument(
+    applicationId: string,
+    requestId: string,
+    file: File,
+  ): Promise<ApplicationDocument>;
+  /** OG-109: a new file in place of a document this company uploaded that the bank does not have yet. */
+  replaceApplicationDocument(
+    applicationId: string,
+    documentId: string,
+    file: File,
+  ): Promise<ApplicationDocument>;
   /**
    * G-111: starts the caller's own ID capture; `captureUrl` is in this answer only. With [sendSms] the bank also texts
    * the link to the phone it holds.

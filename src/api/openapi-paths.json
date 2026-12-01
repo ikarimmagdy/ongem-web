@@ -10,6 +10,14 @@
   "/partner/v1/applications/{id}/account": [
     "get"
   ],
+  "/partner/v1/applications/{id}/documents": [
+    "get",
+    "post"
+  ],
+  "/partner/v1/applications/{id}/documents/{documentId}": [
+    "get",
+    "put"
+  ],
   "/partner/v1/applications/{id}/invitation": [
     "post"
   ],
@@ -338,6 +346,13 @@
   ],
   "/v1/onboarding/applications/{id}/confirm": [
     "post"
+  ],
+  "/v1/onboarding/applications/{id}/documents": [
+    "get",
+    "post"
+  ],
+  "/v1/onboarding/applications/{id}/documents/{documentId}": [
+    "put"
   ],
   "/v1/onboarding/applications/{id}/docv": [
     "get",

@@ -106,3 +106,83 @@ describe('ID document capture (G-111)', () => {
     });
   });
 });
+
+describe('requested documents (OG-109)', () => {
+  const held = () => ({ ...demoApplication(), state: 'MORE_INFO' });
+  const request = {
+    id: 'docreq_demo_1',
+    kind: 'FORMATION',
+    ownerId: null,
+    ownerName: null,
+    message: 'The bank asked for this document.',
+    state: 'OPEN' as const,
+    requestedBy: 'BANK',
+    documentId: null,
+    at: '2026-12-01T10:00:00Z',
+    closedAt: null,
+  };
+  const pdf = () => new File(['%PDF-1.4 demo'], 'articles.pdf', { type: 'application/pdf' });
+
+  it('shows an open request and uploads the file for it OG_109_R8_1', async () => {
+    const api = new DemoOnGemApi({ application: held() });
+    let requests = [request];
+    const sent: unknown[][] = [];
+    api.applicationDocuments = async () => ({
+      requests,
+      documents: sent.length
+        ? [
+            {
+              id: 'adoc_demo_1',
+              kind: 'FORMATION',
+              ownerId: null,
+              requestId: request.id,
+              name: 'articles.pdf',
+              contentType: 'application/pdf',
+              sizeBytes: 13,
+              status: 'SENT_TO_BANK' as const,
+              rejection: null,
+              suppliedBy: 'FOUNDER',
+              replaceable: false,
+              at: '2026-12-01T10:01:00Z',
+            },
+          ]
+        : [],
+    });
+    api.uploadApplicationDocument = async (...args) => {
+      sent.push(args);
+      requests = [{ ...request, state: 'FULFILLED' as const }] as never;
+      return (await api.applicationDocuments('app_demo_northwind')).documents[0]!;
+    };
+    renderApp('/onboarding/documents', { api });
+    expect(await screen.findByTestId('document-request-docreq_demo_1')).toHaveTextContent(
+      'Company formation document',
+    );
+    await userEvent.upload(screen.getByTestId('document-request-docreq_demo_1-file'), pdf());
+    await userEvent.click(screen.getByTestId('document-request-docreq_demo_1-send'));
+    expect(await screen.findByTestId('document-received')).toBeInTheDocument();
+    expect(sent[0]!.slice(0, 2)).toEqual(['app_demo_northwind', 'docreq_demo_1']);
+    expect(await screen.findByTestId('document-status-adoc_demo_1')).toHaveTextContent('Sent to the bank');
+    expect(screen.queryByTestId('document-request-docreq_demo_1')).not.toBeInTheDocument();
+  });
+
+  it('says in plain words why a file was refused, and asks for a file first OG_109_R8_2', async () => {
+    const { ApiError } = await import('../api/errors');
+    const api = new DemoOnGemApi({ application: held() });
+    api.applicationDocuments = async () => ({ requests: [request], documents: [] });
+    api.uploadApplicationDocument = async () => {
+      throw new ApiError(422, 'document_encrypted', 'The PDF is encrypted or password protected.');
+    };
+    renderApp('/onboarding', { api });
+    await userEvent.click(await screen.findByTestId('document-request-docreq_demo_1-send'));
+    expect(await screen.findByTestId('document-request-docreq_demo_1-error')).toHaveTextContent(
+      'Choose a file first',
+    );
+    await userEvent.upload(screen.getByTestId('document-request-docreq_demo_1-file'), pdf());
+    await userEvent.click(screen.getByTestId('document-request-docreq_demo_1-send'));
+    expect(await screen.findByTestId('document-request-docreq_demo_1-error')).toHaveTextContent(
+      'password protected',
+    );
+    // The ID photo capture is still there beside it.
+    expect(screen.getByTestId('id-capture-browser')).toBeInTheDocument();
+  });
+});

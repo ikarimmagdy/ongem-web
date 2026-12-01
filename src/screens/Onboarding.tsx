@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { errorText } from '../api/errors';
-import type { Application, IdCapture, IdDocument, RequiredDisclosure } from '../api/types';
+import { ApiError } from '../api/errors';
+import type {
+  Application,
+  ApplicationDocument,
+  ApplicationDocumentRequest,
+  ApplicationDocuments,
+  IdCapture,
+  IdDocument,
+  RequiredDisclosure,
+} from '../api/types';
 import {
   Button,
   Card,
@@ -347,6 +356,198 @@ function IdCaptureCard({ app }: { app: Application }) {
   );
 }
 
+const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
+const DOCUMENT_ACCEPT = 'application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png';
+
+function documentKind(kind: string): string {
+  if (kind === 'FORMATION') return t('app.onboarding.docs_kind_formation');
+  if (kind === 'ADDRESS_PROOF') return t('app.onboarding.docs_kind_address');
+  if (kind === 'IDENTITY') return t('app.onboarding.docs_kind_identity');
+  if (kind === 'TAX_ID') return t('app.onboarding.docs_kind_tax');
+  return t('app.onboarding.docs_kind_other');
+}
+
+function documentStatus(d: ApplicationDocument): { status: Status; text: string } {
+  if (d.status === 'SENT_TO_BANK') return { status: 'success', text: t('app.onboarding.docs_status_sent') };
+  if (d.status === 'ACCEPTED') return { status: 'success', text: t('app.onboarding.docs_status_accepted') };
+  if (d.status === 'REJECTED') return { status: 'failure', text: t('app.onboarding.docs_status_rejected') };
+  if (d.status === 'REPLACED') return { status: 'neutral', text: t('app.onboarding.docs_status_replaced') };
+  return { status: 'pending', text: t('app.onboarding.docs_status_scanning') };
+}
+
+/** The API's refusal of a file, in the founder's words; any other error keeps the API's own text. */
+function documentError(e: unknown): string {
+  const code = e instanceof ApiError ? e.code : '';
+  if (code === 'document_type_not_allowed') return t('app.onboarding.docs_error_type');
+  if (code === 'document_too_large') return t('app.onboarding.docs_error_large');
+  if (code === 'document_unreadable' || code === 'document_empty')
+    return t('app.onboarding.docs_error_unreadable');
+  if (code === 'document_encrypted') return t('app.onboarding.docs_error_encrypted');
+  if (code === 'document_active_content') return t('app.onboarding.docs_error_active');
+  if (code === 'document_rejected') return t('app.onboarding.docs_error_rejected');
+  if (code === 'document_scanning_unavailable') return t('app.onboarding.docs_error_unavailable');
+  if (code === 'document_request_closed') return t('app.onboarding.docs_error_closed');
+  return errorText(e);
+}
+
+/** One file field with its upload button: the file is checked for size here and for everything else by the API. */
+function DocumentUpload({
+  testId,
+  label,
+  onSend,
+}: {
+  testId: string;
+  label: string;
+  onSend: (file: File) => Promise<void>;
+}) {
+  const [file, setFile] = useState<File | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const send = async () => {
+    if (busy) return;
+    if (!file) return setError(t('app.onboarding.docs_error_choose'));
+    if (file.size > MAX_DOCUMENT_BYTES) return setError(t('app.onboarding.docs_error_large'));
+    setBusy(true);
+    setError(null);
+    try {
+      await onSend(file);
+      setFile(null);
+    } catch (e) {
+      setError(documentError(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="fw-form">
+      <Field label={t('app.onboarding.docs_choose')} hint={t('app.onboarding.docs_formats')}>
+        <input
+          data-testid={`${testId}-file`}
+          type="file"
+          accept={DOCUMENT_ACCEPT}
+          disabled={busy}
+          onChange={(e) => {
+            setFile(e.target.files?.[0] ?? null);
+            setError(null);
+          }}
+        />
+      </Field>
+      {busy && (
+        <p className="fw-hint" role="status" aria-live="polite" data-testid={`${testId}-progress`}>
+          <progress aria-label={t('app.onboarding.docs_uploading')} /> {t('app.onboarding.docs_uploading')}
+        </p>
+      )}
+      {error && (
+        <Notice status="failure">
+          <span data-testid={`${testId}-error`}>{error}</span>
+        </Notice>
+      )}
+      <Button data-testid={`${testId}-send`} disabled={busy} onClick={() => void send()}>
+        {label}
+      </Button>
+    </div>
+  );
+}
+
+/**
+ * OG-109: the documents asked for on the application. Each open request has its own upload; the file goes to the API,
+ * which reads its type from the bytes, checks it and passes it to the bank. A document this company uploaded that the
+ * bank does not have yet can be replaced. Nothing here reads a document back.
+ */
+function DocumentsCard({ app, sent, onSent }: { app: Application; sent: boolean; onSent: () => void }) {
+  const { api } = useSession();
+  const [n, setN] = useState(0);
+  const docs = useAsync<ApplicationDocuments>(
+    () => api.applicationDocuments(app.id),
+    [api, app.id, app.state, n],
+  );
+  const cardRef = useRef<HTMLDivElement>(null);
+  // The notification "A document is needed" links to /onboarding/documents: bring the card into view.
+  useEffect(() => {
+    if (window.location.pathname.endsWith('/documents') && docs.status === 'success')
+      cardRef.current?.scrollIntoView?.({ block: 'start' });
+  }, [docs.status]);
+  if (docs.status !== 'success') return null;
+  const open = docs.data.requests.filter((r) => r.state === 'OPEN');
+  const shown = docs.data.documents.filter((d) => d.status !== 'REPLACED');
+  if (open.length === 0 && shown.length === 0) return null;
+  // The screen keeps "received" (it reloads the application, which mounts this card again).
+  const done = () => {
+    setN((x) => x + 1);
+    onSent();
+  };
+  const about = (r: ApplicationDocumentRequest | ApplicationDocument, ownerName?: string | null) =>
+    r.ownerId
+      ? t('app.onboarding.docs_for_owner', {
+          name: ownerName ?? app.owners.find((o) => o.id === r.ownerId)?.name ?? '',
+        })
+      : t('app.onboarding.docs_for_company');
+  return (
+    <div ref={cardRef} data-testid="documents-card">
+      <Card title={t('app.onboarding.docs_title')}>
+        {open.length > 0 && <p className="fw-hint">{t('app.onboarding.docs_intro')}</p>}
+        {sent && (
+          <Notice status="success">
+            <span data-testid="document-received">{t('app.onboarding.docs_received')}</span>
+          </Notice>
+        )}
+        <ul className="fw-list">
+          {open.map((r) => (
+            <li key={r.id} className="fw-row fw-row--stack" data-testid={`document-request-${r.id}`}>
+              <span className="fw-row__main">
+                <strong>{documentKind(r.kind)}</strong>
+                <span className="fw-row__sub">{about(r, r.ownerName)}</span>
+                <span className="fw-row__sub">{r.message}</span>
+              </span>
+              <DocumentUpload
+                testId={`document-request-${r.id}`}
+                label={t('app.onboarding.docs_upload')}
+                onSend={async (file) => {
+                  await api.uploadApplicationDocument(app.id, r.id, file);
+                  done();
+                }}
+              />
+            </li>
+          ))}
+        </ul>
+        {shown.length > 0 && (
+          <>
+            <p className="fw-hint">{t('app.onboarding.docs_uploaded_list')}</p>
+            <ul className="fw-list">
+              {shown.map((d) => {
+                const s = documentStatus(d);
+                return (
+                  <li key={d.id} className="fw-row fw-row--stack" data-testid={`document-${d.id}`}>
+                    <span className="fw-row__main">
+                      <strong>{documentKind(d.kind)}</strong>
+                      <span className="fw-row__sub">
+                        <span data-mask="">{d.name}</span> · {about(d)}
+                      </span>
+                    </span>
+                    <StatusChip status={s.status}>
+                      <span data-testid={`document-status-${d.id}`}>{s.text}</span>
+                    </StatusChip>
+                    {d.replaceable && (
+                      <DocumentUpload
+                        testId={`document-replace-${d.id}`}
+                        label={t('app.onboarding.docs_replace')}
+                        onSend={async (file) => {
+                          await api.replaceApplicationDocument(app.id, d.id, file);
+                          done();
+                        }}
+                      />
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
+      </Card>
+    </div>
+  );
+}
+
 /** States in which the bank is deciding (the app's "The bank's review" step). */
 const WAITING = ['SUBMITTED', 'VERIFYING', 'PENDING_BANK', 'IN_REVIEW', 'MORE_INFO', 'EDD'];
 export function OnboardingScreen() {
@@ -361,6 +562,7 @@ export function OnboardingScreen() {
   const rules = useAsync(() => api.onboardingRules(), [api]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [documentSent, setDocumentSent] = useState(false);
   const inFlight = useRef(false);
   const act = (f: () => Promise<unknown>) => {
     if (inFlight.current) return;
@@ -441,6 +643,14 @@ export function OnboardingScreen() {
                 </Notice>
               )}
               {error && <Notice status="failure">{error}</Notice>}
+              <DocumentsCard
+                app={app}
+                sent={documentSent}
+                onSent={() => {
+                  setDocumentSent(true);
+                  refresh();
+                }}
+              />
               {WAITING.includes(app.state) && <IdCaptureCard app={app} />}
               <Card title={t('app.onboarding.owners')}>
                 {threshold.status === 'success' && (

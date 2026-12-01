@@ -3277,6 +3277,276 @@
       "ar": "جواز السفر"
     },
     {
+      "key": "app.onboarding.docs_title",
+      "format": "text",
+      "description": "Card title: documents asked for",
+      "placeholders": [],
+      "meta": {},
+      "en": "Documents we need from you",
+      "ar": "المستندات المطلوبة منك"
+    },
+    {
+      "key": "app.onboarding.docs_intro",
+      "format": "text",
+      "description": "Card intro: documents asked for",
+      "placeholders": [],
+      "meta": {},
+      "en": "Upload each document here. We check the file and pass it to the bank for you.",
+      "ar": "ارفع كل مستند هنا. نفحص الملف ثم نرسله إلى البنك نيابة عنك."
+    },
+    {
+      "key": "app.onboarding.docs_formats",
+      "format": "text",
+      "description": "Allowed files for a document upload",
+      "placeholders": [],
+      "meta": {},
+      "en": "A PDF, a JPEG or a PNG, at most 10 MB.",
+      "ar": "ملف PDF أو JPEG أو PNG بحجم لا يتجاوز 10 ميغابايت."
+    },
+    {
+      "key": "app.onboarding.docs_choose",
+      "format": "text",
+      "description": "Label of the file field of a document request",
+      "placeholders": [],
+      "meta": {},
+      "en": "File",
+      "ar": "الملف"
+    },
+    {
+      "key": "app.onboarding.docs_upload",
+      "format": "text",
+      "description": "Button: upload the chosen document",
+      "placeholders": [],
+      "meta": {},
+      "en": "Upload",
+      "ar": "رفع"
+    },
+    {
+      "key": "app.onboarding.docs_replace",
+      "format": "text",
+      "description": "Button: replace an uploaded document",
+      "placeholders": [],
+      "meta": {},
+      "en": "Replace the file",
+      "ar": "استبدال الملف"
+    },
+    {
+      "key": "app.onboarding.docs_uploading",
+      "format": "text",
+      "description": "Progress text while a document uploads",
+      "placeholders": [],
+      "meta": {},
+      "en": "Uploading and checking the file",
+      "ar": "جارٍ رفع الملف وفحصه"
+    },
+    {
+      "key": "app.onboarding.docs_for_company",
+      "format": "text",
+      "description": "Who a requested document is about: the company",
+      "placeholders": [],
+      "meta": {},
+      "en": "For the company",
+      "ar": "خاص بالشركة"
+    },
+    {
+      "key": "app.onboarding.docs_for_owner",
+      "format": "text",
+      "description": "Who a requested document is about: an owner",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "For {name}",
+      "ar": "خاص بـ {name}"
+    },
+    {
+      "key": "app.onboarding.docs_received",
+      "format": "text",
+      "description": "Notice after a document upload",
+      "placeholders": [],
+      "meta": {},
+      "en": "We have the file. Nothing else is needed for this document.",
+      "ar": "وصلنا الملف. لا يلزم شيء آخر لهذا المستند."
+    },
+    {
+      "key": "app.onboarding.docs_uploaded_list",
+      "format": "text",
+      "description": "Heading of the list of uploaded documents",
+      "placeholders": [],
+      "meta": {},
+      "en": "Documents received",
+      "ar": "المستندات المستلمة"
+    },
+    {
+      "key": "app.onboarding.docs_kind_formation",
+      "format": "text",
+      "description": "Document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "Company formation document",
+      "ar": "مستند تأسيس الشركة"
+    },
+    {
+      "key": "app.onboarding.docs_kind_address",
+      "format": "text",
+      "description": "Document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "Proof of address",
+      "ar": "إثبات العنوان"
+    },
+    {
+      "key": "app.onboarding.docs_kind_identity",
+      "format": "text",
+      "description": "Document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "Identity document",
+      "ar": "وثيقة الهوية"
+    },
+    {
+      "key": "app.onboarding.docs_kind_tax",
+      "format": "text",
+      "description": "Document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "Tax number document",
+      "ar": "مستند الرقم الضريبي"
+    },
+    {
+      "key": "app.onboarding.docs_kind_other",
+      "format": "text",
+      "description": "Document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "Other document",
+      "ar": "مستند آخر"
+    },
+    {
+      "key": "app.onboarding.docs_status_scanning",
+      "format": "text",
+      "description": "Document status",
+      "placeholders": [],
+      "meta": {},
+      "en": "Being checked",
+      "ar": "قيد الفحص"
+    },
+    {
+      "key": "app.onboarding.docs_status_accepted",
+      "format": "text",
+      "description": "Document status",
+      "placeholders": [],
+      "meta": {},
+      "en": "Received",
+      "ar": "تم الاستلام"
+    },
+    {
+      "key": "app.onboarding.docs_status_sent",
+      "format": "text",
+      "description": "Document status",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sent to the bank",
+      "ar": "أُرسل إلى البنك"
+    },
+    {
+      "key": "app.onboarding.docs_status_rejected",
+      "format": "text",
+      "description": "Document status",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not accepted",
+      "ar": "غير مقبول"
+    },
+    {
+      "key": "app.onboarding.docs_status_replaced",
+      "format": "text",
+      "description": "Document status",
+      "placeholders": [],
+      "meta": {},
+      "en": "Replaced",
+      "ar": "تم استبداله"
+    },
+    {
+      "key": "app.onboarding.docs_error_type",
+      "format": "text",
+      "description": "Upload error: wrong file type",
+      "placeholders": [],
+      "meta": {},
+      "en": "This file is not a PDF, a JPEG or a PNG.",
+      "ar": "هذا الملف ليس PDF أو JPEG أو PNG."
+    },
+    {
+      "key": "app.onboarding.docs_error_large",
+      "format": "text",
+      "description": "Upload error: file too large",
+      "placeholders": [],
+      "meta": {},
+      "en": "The file is too large. Send one of at most 10 MB.",
+      "ar": "الملف كبير جدًا. أرسل ملفًا لا يتجاوز 10 ميغابايت."
+    },
+    {
+      "key": "app.onboarding.docs_error_unreadable",
+      "format": "text",
+      "description": "Upload error: damaged file",
+      "placeholders": [],
+      "meta": {},
+      "en": "The file is damaged or incomplete. Try another copy.",
+      "ar": "الملف تالف أو غير مكتمل. جرّب نسخة أخرى."
+    },
+    {
+      "key": "app.onboarding.docs_error_encrypted",
+      "format": "text",
+      "description": "Upload error: password protected PDF",
+      "placeholders": [],
+      "meta": {},
+      "en": "The PDF is password protected. Remove the password and try again.",
+      "ar": "ملف PDF محمي بكلمة مرور. أزل كلمة المرور وحاول مرة أخرى."
+    },
+    {
+      "key": "app.onboarding.docs_error_active",
+      "format": "text",
+      "description": "Upload error: PDF with scripts or attachments",
+      "placeholders": [],
+      "meta": {},
+      "en": "The PDF contains scripts or attachments. Save it as a plain PDF and try again.",
+      "ar": "يحتوي ملف PDF على برمجيات أو مرفقات. احفظه كملف PDF عادي وحاول مرة أخرى."
+    },
+    {
+      "key": "app.onboarding.docs_error_rejected",
+      "format": "text",
+      "description": "Upload error: failed the security check",
+      "placeholders": [],
+      "meta": {},
+      "en": "The file did not pass our security check and was not kept. Try another copy.",
+      "ar": "لم يجتز الملف فحص الأمان ولم يُحفظ. جرّب نسخة أخرى."
+    },
+    {
+      "key": "app.onboarding.docs_error_unavailable",
+      "format": "text",
+      "description": "Upload error: files cannot be checked now",
+      "placeholders": [],
+      "meta": {},
+      "en": "We cannot check files right now, so nothing was uploaded. Try again later.",
+      "ar": "لا يمكننا فحص الملفات الآن، لذلك لم يُرفع شيء. حاول لاحقًا."
+    },
+    {
+      "key": "app.onboarding.docs_error_closed",
+      "format": "text",
+      "description": "Upload error: the request is closed",
+      "placeholders": [],
+      "meta": {},
+      "en": "This document is no longer needed.",
+      "ar": "لم يعد هذا المستند مطلوبًا."
+    },
+    {
+      "key": "app.onboarding.docs_error_choose",
+      "format": "text",
+      "description": "Upload error: no file chosen",
+      "placeholders": [],
+      "meta": {},
+      "en": "Choose a file first.",
+      "ar": "اختر ملفًا أولًا."
+    },
+    {
       "key": "app.onboarding.document",
       "format": "text",
       "description": "Field label: ID document type",

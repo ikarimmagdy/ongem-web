@@ -50,6 +50,9 @@ export const paths = {
     `/v1/onboarding/applications/${q(id)}/owners/${q(owner)}/identity`,
   confirm: (id: string) => `/v1/onboarding/applications/${q(id)}/confirm`,
   submit: (id: string) => `/v1/onboarding/applications/${q(id)}/submit`,
+  applicationDocuments: (id: string) => `/v1/onboarding/applications/${q(id)}/documents`,
+  applicationDocument: (id: string, document: string) =>
+    `/v1/onboarding/applications/${q(id)}/documents/${q(document)}`,
   idCaptures: (id: string) => `/v1/onboarding/applications/${q(id)}/docv`,
   idCapture: (id: string, capture: string) => `/v1/onboarding/applications/${q(id)}/docv/${q(capture)}`,
   publicHandover: (ref: string) => `/v1/public/handover/${q(ref)}`,

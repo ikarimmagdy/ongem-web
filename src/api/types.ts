@@ -419,6 +419,44 @@ export interface Application {
 /** The ID documents the bank's capture accepts (G-111). */
 export type IdDocument = 'DRIVERS_LICENSE' | 'PASSPORT' | 'ID_CARD';
 
+/** OG-109: a document asked for on the application (GET /v1/onboarding/applications/{id}/documents). */
+export interface ApplicationDocumentRequest {
+  id: string;
+  /** FORMATION, ADDRESS_PROOF, IDENTITY, TAX_ID or OTHER. */
+  kind: string;
+  ownerId: string | null;
+  ownerName: string | null;
+  message: string;
+  state: 'OPEN' | 'FULFILLED' | 'CANCELLED';
+  /** BANK, OPERATOR or SANDBOX. */
+  requestedBy: string;
+  documentId: string | null;
+  at: string;
+  closedAt: string | null;
+}
+
+/** OG-109: a document on the application; never its content. */
+export interface ApplicationDocument {
+  id: string;
+  kind: string;
+  ownerId: string | null;
+  requestId: string | null;
+  name: string;
+  contentType: string;
+  sizeBytes: number;
+  status: 'SCANNING' | 'ACCEPTED' | 'SENT_TO_BANK' | 'REJECTED' | 'REPLACED';
+  rejection: string | null;
+  /** PARTNER, FOUNDER or OPERATOR. */
+  suppliedBy: string;
+  replaceable: boolean;
+  at: string;
+}
+
+export interface ApplicationDocuments {
+  requests: ApplicationDocumentRequest[];
+  documents: ApplicationDocument[];
+}
+
 /**
  * The founder's own ID capture session (G-111, POST and GET /v1/onboarding/applications/{id}/docv). `stage` is WAITING
  * (no photos yet), CAPTURED (the bank is checking) or VERIFIED (`kycStatus` is the bank's answer). `captureUrl` comes back
