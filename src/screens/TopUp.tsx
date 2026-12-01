@@ -11,10 +11,10 @@ import {
   Input,
   KeyValue,
   Notice,
-  Select,
   StatusChip,
   type Status,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Select } from '../lib/Select';
 import { has, t } from '../i18n';
 import { decimalToMinor, formatMinor } from '../lib/format';
 import { useAsync } from '../lib/useAsync';

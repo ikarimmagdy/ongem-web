@@ -3,7 +3,7 @@ import { useId, type ReactNode } from 'react';
 import { formatMinor } from '../lib/format';
 import { REGION_CONFIG } from '../region';
 import { BRAND_ASSETS } from '../assets';
-import { CardFace, useTheme } from '../design-system';
+import { CardFace, useTheme } from '@ongem/design-system';
 import { useBrandConfig } from '../lib/brand';
 import type { ArtName } from './content';
 
@@ -36,9 +36,10 @@ function Svg({
  * own mark (OG-082), else the theme's favicon file; a brand with neither shows no mark.
  */
 export function Gem({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
-  const { theme, brand } = useTheme();
+  const { theme } = useTheme();
+  const brand = useBrandConfig();
   const file = theme.logo.favicon ? BRAND_ASSETS[theme.logo.favicon] : undefined;
-  const href = brand?.mark || file;
+  const href = brand.logo?.mark || file;
   if (!href) return null;
   return <image href={href} x={x} y={y} width={48 * s} height={48 * s} />;
 }

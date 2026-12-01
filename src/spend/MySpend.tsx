@@ -9,11 +9,11 @@ import {
   Input,
   KeyValue,
   Notice,
-  Select,
   StatusChip,
   TextArea,
   useToast,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Select } from '../lib/Select';
 import { t, tn } from '../i18n';
 import { decimalToMinor, formatBankDate, formatDate, formatMinor, minorToDecimal } from '../lib/format';
 import { today } from '../lib/schedule';

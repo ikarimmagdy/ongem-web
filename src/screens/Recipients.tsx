@@ -9,10 +9,10 @@ import {
   Input,
   Notice,
   PageHeader,
-  Select,
   StatusChip,
   useToast,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Select } from '../lib/Select';
 import { abaValid } from '../lib/aba';
 import { normaliseIban, uaeIbanValid } from '../lib/iban';
 import { t } from '../i18n';

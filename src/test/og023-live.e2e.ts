@@ -80,7 +80,7 @@ test.describe('@live OG-023 multi-company on dev', () => {
       await b.route('**/api-dev/v1/accounts', (route) =>
         route.continue({ headers: { ...route.request().headers(), 'x-company-id': target } }),
       );
-      await b.locator('[data-testid="nav-accounts"]:visible').first().click();
+      await b.locator('.og-side__nav a[href="/accounts"]:visible').first().click();
       await expect(b.getByText('You are no longer a member of that company.')).toBeVisible({
         timeout: 30_000,
       });
@@ -96,7 +96,7 @@ test.describe('@live OG-023 multi-company on dev', () => {
     await ev.step(`A invites B as ${ROLE} in Settings`, async () => {
       if (bAlreadyIn)
         throw new Blocked("B is already an ACTIVE member of A's company (an earlier run); no new invite");
-      await a.locator('[data-testid="nav-settings"]:visible').first().click();
+      await a.locator('.og-side__nav a[href="/settings"]:visible').first().click();
       await expect(a.getByTestId('settings-team')).toBeVisible();
       await a.getByTestId('invite-email').fill(founderB.email);
       await choose(a.getByTestId('invite-role'), ROLE);

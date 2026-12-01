@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { errorText } from '../api/errors';
 import type { Inbox, NoticeView } from '../api/types';
-import { Button, Card, EmptyState, Notice, PageHeader } from '../design-system';
+import { Button, Card, EmptyState, Icon, Notice, PageHeader } from '@ongem/design-system';
 import { formatDate } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
 import { useSession } from '../session';
@@ -53,8 +53,6 @@ export function noticeRoute(link: string | null): string | null {
   }
 }
 
-const BELL = 'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9'; // content-check: ignore (SVG path)
-
 /**
  * The bell in the top bar: the unread count (GET /v1/notifications/unread-count), read again on each page change, when
  * the window gets focus and after a notice is read.
@@ -76,23 +74,15 @@ export function NoticeBell() {
   const unread = count.status === 'success' ? count.data : 0;
   const label = unread ? t('app.notifications.bell_unread', { count: unread }) : t('app.notifications.title');
   return (
-    <Link to="/notifications" className="fw-bell" aria-label={label} data-testid="notice-bell">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        width="20"
-        height="20"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      >
-        <path d={BELL} />
-        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-      </svg>
+    <Link to="/notifications" className="og-iconbutton fw-bell" aria-label={label} data-testid="notice-bell">
+      <Icon name="bell" />
       {unread > 0 && (
-        <span className="fw-bell__count" data-testid="notice-bell-count">
-          {unread > 99 ? '99+' : unread}
-        </span>
+        <>
+          <span className="og-iconbutton__dot" aria-hidden="true" />
+          <span className="og-visually-hidden" data-testid="notice-bell-count">
+            {unread > 99 ? '99+' : unread}
+          </span>
+        </>
       )}
     </Link>
   );

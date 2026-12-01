@@ -5,7 +5,7 @@ import { ApiError, errorText, planRefused } from '../api/errors';
 import { plansNotOffered, type Catalogue } from '../plans/api';
 import { resetPlan } from '../plans/state';
 import { spendOf } from '../spend/api';
-import { asPhone, renderApp } from './render';
+import { asPhone, renderApp, navLink, findNav } from './render';
 
 /**
  * OG-106 subscription plans and add-ons in the founder web (contract WS
@@ -38,7 +38,7 @@ describe('OG-106 R12: Plan and billing', () => {
     expect(lines).toHaveTextContent('5 more cards');
     expect(lines).toHaveTextContent('US$5.00');
     // The page is in the side bar and named in the browser tab.
-    expect(screen.getByTestId('nav-plan')).toHaveAttribute('href', '/settings/plan');
+    expect(navLink('plan')!).toHaveAttribute('href', '/settings/plan');
     expect(document.title).toContain('Plan and billing');
   });
 
@@ -382,9 +382,9 @@ describe('OG-106 R12: Plan and billing', () => {
     api.plans.offered = false;
     const view = renderApp('/', { api });
     await screen.findByTestId('home-total');
-    expect(screen.queryByTestId('nav-plan')).toBeNull();
-    expect(screen.queryByTestId('nav-upgrade-cards')).toBeNull();
-    expect(screen.getByTestId('nav-cards')).toBeInTheDocument();
+    expect(navLink('plan')).toBeNull();
+    expect(navLink('cards')).not.toHaveTextContent('Upgrade');
+    expect(navLink('cards')!).toBeInTheDocument();
     view.unmount();
     // A direct link lands on Home like any page that does not exist, without an error.
     const direct = renderApp('/settings/plan', { api });
@@ -407,7 +407,7 @@ describe('OG-106 R12: Plan and billing', () => {
     api.plans.subscription = () => Promise.reject(new ApiError(404, null));
     renderApp('/cards', { api });
     await screen.findByTestId('cards-list');
-    expect(screen.queryByTestId('nav-plan')).toBeNull();
+    expect(navLink('plan')).toBeNull();
     expect(screen.queryByTestId('upgrade-panel')).toBeNull();
     expect(screen.queryByRole('alert')).toBeNull();
     expect(plansNotOffered(new ApiError(404, null))).toBe(true);
@@ -421,7 +421,7 @@ describe('OG-106 R13: the upgrade prompt', () => {
     const api = demo({ scenario: 'plan_limits' });
     renderApp('/', { api });
     await screen.findByTestId('home-total');
-    await screen.findByTestId('nav-plan');
+    await findNav('plan');
     let error: ApiError | null = null;
     act(() => {
       error = planRefused(
@@ -455,9 +455,9 @@ describe('OG-106 R13: the upgrade prompt', () => {
     expect(panel).toHaveTextContent('Spend exports is not part of your plan.');
     expect(within(panel).getByTestId('upgrade-panel-plans')).toHaveAttribute('href', '/settings/plan');
     // Unlike a brand flag (OG-101), the entry is not hidden; the pages the plan includes open as before.
-    expect(screen.getByTestId('nav-spend')).toBeInTheDocument();
-    expect(screen.getByTestId('nav-cards')).toBeInTheDocument();
-    expect(screen.queryByTestId('nav-upgrade-cards')).toBeNull();
+    expect(navLink('spend')!).toBeInTheDocument();
+    expect(navLink('cards')!).toBeInTheDocument();
+    expect(navLink('cards')).not.toHaveTextContent('Upgrade');
     expect(api.calls).not.toContain('spendExports');
   });
 
@@ -473,7 +473,7 @@ describe('OG-106 R13: the upgrade prompt', () => {
     };
     renderApp('/cards', { api });
     expect(await screen.findByTestId('upgrade-panel')).toHaveTextContent('Cards is not part of your plan.');
-    expect(screen.getByTestId('nav-upgrade-cards')).toHaveTextContent('Upgrade');
+    expect(navLink('cards')!).toHaveTextContent('Upgrade');
     expect(screen.queryByTestId('cards-list')).toBeNull();
   });
 

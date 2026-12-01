@@ -13,7 +13,7 @@ import {
   recordingSettings,
   setRecordingSettings,
 } from '../recording/privacy';
-import { renderApp } from './render';
+import { renderApp, navLink } from './render';
 
 // Recording is on when ongem-core says so (OG-073); these tests cover the recorder itself, so they turn it on the way
 // the server's answer does (the shell loads the recorder lazily, OG-055).
@@ -70,11 +70,11 @@ describe('recording (OG-031 R5, R6, R8)', () => {
     const api = new DemoOnGemApi();
     renderApp('/', { api });
     await screen.findByTestId('home-total');
-    await userEvent.click(screen.getAllByTestId('nav-accounts')[0]!);
+    await userEvent.click(navLink('accounts')!);
     await screen.findByTestId('accounts-list');
     await userEvent.click(screen.getByTestId('account-acc_demo_ops'));
     await screen.findByTestId('account-detail');
-    await userEvent.click(screen.getAllByTestId('nav-settings')[0]!);
+    await userEvent.click(navLink('settings')!);
     await screen.findByTestId('sign-out');
     await userEvent.click(screen.getByTestId('sign-out'));
     await waitFor(() => expect(api.recorded.length).toBeGreaterThan(4));
@@ -83,7 +83,8 @@ describe('recording (OG-031 R5, R6, R8)', () => {
       expect.arrayContaining(['/', '/accounts', '/accounts/acc_demo_ops', '/settings']),
     );
     const actions = api.recorded.filter((e) => e.type === 'ACTION').map((e) => e.name);
-    expect(actions).toEqual(expect.arrayContaining(['nav-accounts', 'account-acc_demo_ops', 'sign-out']));
+    // The design system's side menu links carry no test id, so their action is named by their text.
+    expect(actions).toEqual(expect.arrayContaining(['Accounts', 'account-acc_demo_ops', 'sign-out']));
     expect(api.calls).toContain('startRecording');
   });
 

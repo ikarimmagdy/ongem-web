@@ -6,7 +6,7 @@ import { demoMe } from '../api/demoData';
 import { ApiError } from '../api/errors';
 import type { Me } from '../api/types';
 import { setLocale, t } from '../i18n';
-import { asPhone, renderApp } from './render';
+import { asPhone, renderApp, navLink, findSearch } from './render';
 
 /** OG-035: information structure and Home (spec ongem-engineering/specs/OG-035-app-structure-home). */
 
@@ -43,7 +43,12 @@ function quiet() {
   return api;
 }
 
-const count = (needle: string) => (document.body.textContent ?? '').split(needle).length - 1;
+/** How often [needle] appears in the shell (the side menu and the top bar), not in the page content. */
+const count = (needle: string) =>
+  Array.from(document.querySelectorAll('.og-side, .og-topbar'))
+    .map((el) => el.textContent ?? '')
+    .join(' ')
+    .split(needle).length - 1;
 
 describe('OG-035 R1: the company shows once, as the switcher', () => {
   it('AC_R1_1 the company name appears once, at the top of the side bar, and not in the top bar', async () => {
@@ -51,7 +56,7 @@ describe('OG-035 R1: the company shows once, as the switcher', () => {
     await screen.findByTestId('home-total');
     await waitFor(() => expect(screen.getByTestId('side-company')).toHaveTextContent('Northwind Labs LLC'));
     expect(count('Northwind Labs LLC')).toBe(1);
-    expect(document.querySelector('header.fw-topbar')).not.toHaveTextContent('Northwind Labs LLC');
+    expect(document.querySelector('header.og-topbar')).not.toHaveTextContent('Northwind Labs LLC');
   });
 
   it('AC_R1_1 on a phone the name starts the top bar, once', async () => {
@@ -81,35 +86,32 @@ describe('OG-035 R1: the company shows once, as the switcher', () => {
 });
 
 describe('OG-035 R2: a compact balance card', () => {
-  it('AC_R2_1 title, total, accounts, then actions, in that order, the total aligned to the start', async () => {
+  it('AC_R2_1 the actions head the page, then the total in the balance panel, then the accounts (design system 1.0.0)', async () => {
     renderApp('/');
     const card = await screen.findByTestId('home-balance');
     const total = await within(card).findByTestId('home-total');
-    const list = await within(card).findByTestId('home-breakdown');
-    const actions = within(card).getByTestId('home-actions');
-    const title = within(card).getByRole('heading', { name: t('app.home.available') });
-    expect(title.compareDocumentPosition(total) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const actions = screen.getByTestId('home-actions');
+    const list = await screen.findByTestId('home-breakdown');
+    expect(actions.compareDocumentPosition(total) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(total.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(list.compareDocumentPosition(actions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(total).toHaveClass('fw-total');
+    expect(within(total).getByText('Total balance (USD)')).toBeInTheDocument();
     const css = readFileSync('src/app-shell.css', 'utf8');
-    expect(css).toMatch(/\.fw-total \{[^}]*text-align: start;/);
+    expect(css).toMatch(/\.fw-ov__figures \.fw-total \{[^}]*text-align: start;/);
     expect(
       within(actions)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['Send', 'Add money', 'Ask for help']); // FA-023: one verb for paying
+    ).toEqual(['Send money', 'Add money']); // FA-023: one verb for paying
+    expect(screen.getByTestId('home-help')).toHaveTextContent('Ask for help');
   });
 
-  it('AC_R2_2 a Viewer sees Ask for help only; a frozen company has no New payment or Add money', async () => {
+  it('AC_R2_2 a Viewer has no payment action but Ask for help; a frozen company has no New payment or Add money', async () => {
     const { unmount } = renderApp('/', { api: asRole('VIEWER') });
     let actions = await screen.findByTestId('home-actions');
     await screen.findByTestId('home-total');
-    expect(
-      within(actions)
-        .getAllByRole('link')
-        .map((a) => a.textContent),
-    ).toEqual(['Ask for help']);
+    expect(within(actions).queryAllByRole('link')).toHaveLength(0);
+    expect(await screen.findByTestId('home-help')).toBeInTheDocument();
     unmount();
     renderApp('/', { api: withState('FROZEN') });
     await screen.findByTestId('company-read-only');
@@ -120,9 +122,9 @@ describe('OG-035 R2: a compact balance card', () => {
 
   it('AC_R2_3 on a phone the actions are one grid row of equal columns (layout checked at 390 px in e2e)', () => {
     const css = readFileSync('src/app-shell.css', 'utf8');
-    const phone = css.slice(css.indexOf('@media (max-width: 900px)'));
+    const phone = css.slice(css.indexOf('@media (max-width: 700px)', css.indexOf('The overview')));
     expect(phone).toMatch(
-      /\.fw-home-actions \{\s*display: grid;\s*grid-auto-flow: column;\s*grid-auto-columns: minmax\(0, 1fr\);/,
+      /\.fw-ov \.fw-home-actions \{\s*display: grid;\s*grid-auto-flow: column;\s*grid-auto-columns: minmax\(0, 1fr\);/,
     );
   });
 });
@@ -202,33 +204,33 @@ describe('OG-035 R3: Needs you', () => {
     expect(screen.queryByTestId('needs-error')).not.toBeInTheDocument();
   });
 
-  it('AC_R3_5 the source order is balance, Needs you, recent payments; a wide grid puts Needs you in the end column', async () => {
+  it('AC_R3_5 the source order is balance, recent activity, then Needs you in the end column with the team', async () => {
     renderApp('/');
     const balance = await screen.findByTestId('home-balance');
     const needs = screen.getByTestId('home-needs');
     const recent = screen.getByTestId('home-recent');
-    expect(balance.compareDocumentPosition(needs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(needs.compareDocumentPosition(recent) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(balance.compareDocumentPosition(recent) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(recent.compareDocumentPosition(needs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(needs.closest('.fw-ov__side')).not.toBeNull();
     const css = readFileSync('src/app-shell.css', 'utf8');
     expect(css).toMatch(
-      /@media \(min-width: 1024px\) \{\s*\.fw-home \{[^}]*'balance needs'\s*'recent needs'/,
+      /\.fw-ov__two \{\s*display: grid;\s*grid-template-columns: minmax\(0, 1\.65fr\) minmax\(0, 1fr\);/,
     );
   });
 });
 
 describe('OG-035 R4: recent payments by payee', () => {
-  it('AC_R4_1 payee and amount first, then a status badge and the date', async () => {
+  it('AC_R4_1 payee and rail first, then the date, a status pill and the amount', async () => {
     renderApp('/');
-    const row = await screen.findByTestId('recent-pay_demo_approval');
-    await waitFor(() => expect(row).toHaveTextContent('Harbor Rent Co'));
-    // OG-040: one table row: payee, status badge, date, amount (a phone lays it out as payee and amount, then the rest).
-    const [payee, status, date, amount] = row.querySelectorAll('td');
-    expect(payee).toHaveTextContent('Harbor Rent Co');
-    expect(amount).toHaveTextContent('US$4,200.00');
-    expect(status!.querySelector('.og-chip')).toHaveTextContent('Waiting for approval');
-    expect(date).toHaveTextContent('29 Oct 2026');
+    const title = await screen.findByTestId('recent-pay_demo_approval');
+    await waitFor(() => expect(title).toHaveTextContent('Harbor Rent Co'));
+    const row = title.closest('li')!;
+    expect(row).toHaveTextContent('ACH out');
+    expect(row.querySelector('.og-row-item__value')).toHaveTextContent('US$4,200.00');
+    expect(row.querySelector('.og-row-item__status')).toHaveTextContent('Waiting for approval');
+    expect(row.querySelector('.og-row-item__meta')).toHaveTextContent('29 Oct 2026');
     const transfer = await screen.findByTestId('recent-pay_demo_2');
-    await waitFor(() => expect(transfer.querySelector('.fw-row__payee')).toHaveTextContent('Tax reserve'));
+    await waitFor(() => expect(transfer).toHaveTextContent('Tax reserve'));
   });
 });
 
@@ -393,26 +395,30 @@ describe('OG-035 R8: phone tabs and More', () => {
     expect(await screen.findByTestId('explore-demo')).toBeInTheDocument();
   });
 
-  it('AC_R8_3 a wide side bar has the eight entries, Spend while the company has it on and Plan and billing while plans are sold (OG-106)', async () => {
+  it('AC_R8_3 a wide side bar has the founder overview entries, Spend while the company has it on and Plan and billing while plans are sold (OG-106)', async () => {
     renderApp('/');
-    const side = document.querySelector('.fw-side nav') as HTMLElement;
     await screen.findByTestId('home-total');
-    expect(
-      within(side)
-        .getAllByRole('link')
-        .map((a) => a.querySelector('.fw-nav__label')?.textContent),
-    ).toEqual([
-      'Home',
-      'Accounts',
-      'Payments',
-      'Cards',
-      'Spend',
-      'Team',
-      'Documents',
-      'Plan and billing',
-      'Support',
-      'Settings',
-    ]);
+    const side = document.querySelector('.og-side__nav') as HTMLElement;
+    await waitFor(() =>
+      expect(
+        within(side)
+          .getAllByRole('treeitem')
+          .map((a) => a.querySelector('.og-nav__label')?.textContent),
+      ).toEqual([
+        'Overview',
+        'Accounts',
+        'Payments',
+        'Cards',
+        'Spend',
+        'Team',
+        'Statements',
+        'Recipients',
+        'Plan and billing',
+        'Settings',
+      ]),
+    );
+    // Support is the help card at the foot of the side menu.
+    expect(screen.getByTestId('side-help')).toHaveTextContent('Need help?');
   });
 });
 
@@ -427,7 +433,6 @@ describe('OG-035 R9: assistant and command search', () => {
       expect(fab).toHaveAccessibleName('Open the assistant');
       await userEvent.click(fab);
       expect(await screen.findByTestId('assistant-panel')).toBeInTheDocument();
-      expect(screen.queryByTestId('command-search-open')).not.toBeInTheDocument();
     } finally {
       undo();
     }
@@ -435,7 +440,7 @@ describe('OG-035 R9: assistant and command search', () => {
 
   it('AC_R9_2 Ctrl K opens the search; it finds an account and Enter opens it; Escape returns focus', async () => {
     renderApp('/');
-    const button = await screen.findByTestId('command-search-open');
+    const button = await findSearch();
     await userEvent.keyboard('{Control>}k{/Control}');
     const input = await screen.findByTestId('command-search-input');
     expect(input).toHaveAttribute('role', 'combobox');
@@ -459,7 +464,7 @@ describe('OG-035 R9: assistant and command search', () => {
   it('AC_R9_3 Ask the assistant opens it and sends the query', async () => {
     const api = new DemoOnGemApi();
     renderApp('/', { api });
-    await userEvent.click(await screen.findByTestId('command-search-open'));
+    await userEvent.click(await findSearch());
     await userEvent.type(await screen.findByTestId('command-search-input'), 'Show my cards');
     await userEvent.click(screen.getByTestId('search-option-ask'));
     expect(await screen.findByTestId('assistant-panel')).toBeInTheDocument();
@@ -477,7 +482,7 @@ describe('OG-035 R10: permissions, read-only, Arabic', () => {
     await waitFor(() => expect(screen.queryByTestId('payments-tab-send')).not.toBeInTheDocument());
     expect(screen.queryByTestId('payments-tab-add_money')).not.toBeInTheDocument();
     expect(screen.queryByTestId('payments-tab-approvals')).not.toBeInTheDocument();
-    await userEvent.click(screen.getAllByTestId('nav-home')[0]!);
+    await userEvent.click(navLink('home')!);
     await screen.findByTestId('needs-list');
     expect(screen.queryByTestId('need-approval-pay_demo_approval')).not.toBeInTheDocument();
   });

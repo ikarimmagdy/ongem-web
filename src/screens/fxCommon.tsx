@@ -1,7 +1,7 @@
 import { useEffect, useState, type ComponentProps } from 'react';
 import { Permission } from '../api/client';
 import type { Account, Corridor, CurrencyAccountOptions, FxQuote } from '../api/types';
-import { Button, Input, KeyValue } from '../design-system';
+import { Button, Input, KeyValue } from '@ongem/design-system';
 import { formatMinor } from '../lib/format';
 import { rateLine, secondsLeft } from '../lib/fx';
 import { useAsync } from '../lib/useAsync';
@@ -25,7 +25,8 @@ export interface FxFeatures {
 
 const OFF: CurrencyAccountOptions = { enabled: false, items: [] };
 
-export function useFxFeatures(reload = 0) {
+/** `enabled` false asks nothing and offers nothing (an EMPLOYEE's shell has no accounts to read). */
+export function useFxFeatures(reload = 0, enabled = true) {
   const { api, can } = useSession();
   const view = can(Permission.PAYMENT_VIEW);
   const opener = can(Permission.ACCOUNT_OPEN);
@@ -34,6 +35,8 @@ export function useFxFeatures(reload = 0) {
   const international = featureOn('international_payments', flags);
   const currencies = featureOn('currency_accounts', flags);
   return useAsync<FxFeatures>(async () => {
+    if (!enabled)
+      return { corridors: [], options: OFF, accounts: [], abroad: false, convert: false, open: false };
     const [corridors, options, accounts] = await Promise.all([
       view && international ? api.corridors().catch(() => []) : Promise.resolve([]),
       currencies ? api.currencyAccountOptions().catch(() => OFF) : Promise.resolve(OFF),
@@ -48,7 +51,7 @@ export function useFxFeatures(reload = 0) {
       convert: currencies && new Set(active.map((a) => a.currency)).size > 1,
       open: currencies && opener && options.enabled && options.items.some((o) => !o.open),
     };
-  }, [api, view, opener, reload, international, currencies]);
+  }, [api, view, opener, reload, international, currencies, enabled]);
 }
 
 /** The amount field with the currency's own prefix (US$, EUR, JPY), never a fixed one. */

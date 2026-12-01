@@ -2,17 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import type { Account, Statement, Transaction } from '../api/types';
 import { errorText } from '../api/errors';
-import {
-  Button,
-  Card,
-  EmptyState,
-  KeyValue,
-  Modal,
-  Notice,
-  PageHeader,
-  StatusChip,
-  Table,
-} from '../design-system';
+import { Button, Card, EmptyState, KeyValue, Notice, PageHeader, StatusChip } from '@ongem/design-system';
+import { Modal, Table } from '../lib/ui';
 import { formatBankDate, formatDate, formatMinor, formatPeriod } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
 import { featureOn, useFeatures } from '../lib/features';

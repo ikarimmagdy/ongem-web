@@ -65,7 +65,7 @@ test.describe('@live OG-024 accounting exports on dev', () => {
     let accountId = '';
     await ev.step('A signs in and opens an account of the company', async () => {
       const path = await signInFounder(a, founderA);
-      await a.locator('[data-testid="nav-accounts"]:visible').first().click();
+      await a.locator('.og-side__nav a[href="/accounts"]:visible').first().click();
       const first = a.locator('[data-testid^="account-acc"]').first();
       await expect(first).toBeVisible({ timeout: 30_000 });
       accountId = (await first.getAttribute('data-testid'))!.replace('account-', '');

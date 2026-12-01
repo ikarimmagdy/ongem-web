@@ -23,9 +23,12 @@ describe('OG-049 Home across accounts', () => {
   });
 
   it('one currency keeps its exact total and never asks the API for an indicative one', async () => {
+    // Design system 1.0.0 overview: the total is the posted balance (available plus funds on hold); available sits
+    // under it.
     const api = new DemoOnGemApi();
     renderApp('/', { api });
-    expect(await screen.findByTestId('home-total')).toHaveTextContent('US$159,550.16');
+    expect(await screen.findByTestId('home-total')).toHaveTextContent('US$161,900.16');
+    expect(screen.getByTestId('home-balance')).toHaveTextContent('US$159,550.16');
     expect(screen.queryByTestId('home-indicative')).not.toBeInTheDocument();
     expect(api.calls).not.toContain('accountsTotal');
   });

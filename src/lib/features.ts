@@ -170,6 +170,7 @@ export const pathOn = (pathname: string, flags: FeatureFlags = current): boolean
 /** The feature behind a side bar, tab bar or More entry (`nav.ts` ids), where it has one. */
 export const NAV_FEATURES: Readonly<Record<string, FeatureKey>> = {
   cards: 'cards',
+  exchange: 'currency_accounts',
   get_paid: 'get_paid',
   spend: 'spend',
   support: 'support',

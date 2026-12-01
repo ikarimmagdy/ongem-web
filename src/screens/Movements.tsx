@@ -10,7 +10,8 @@ import type {
   MovementFx,
   MovementReceipt,
 } from '../api/types';
-import { Button, Card, EmptyState, KeyValue, Modal, Notice, StatusChip, Stepper } from '../design-system';
+import { Button, Card, EmptyState, KeyValue, Notice, StatusChip, Stepper } from '@ongem/design-system';
+import { Modal } from '../lib/ui';
 import { formatDate, formatMinor } from '../lib/format';
 import {
   CANCELLABLE,

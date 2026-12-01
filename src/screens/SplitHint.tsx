@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { EmptyState } from '../design-system';
+import { EmptyState } from '@ongem/design-system';
 
 /** The detail column before anything is picked, on wide screens only (UX-17): no empty half page. */
 export function SplitHint({ title, children }: { title: string; children: ReactNode }) {

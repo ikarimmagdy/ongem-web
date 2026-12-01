@@ -1,18 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ApiError, errorText } from '../api/errors';
-import {
-  Button,
-  Card,
-  EmptyState,
-  Field,
-  Input,
-  Modal,
-  Notice,
-  Select,
-  Skeleton,
-  StatusChip,
-  Table,
-} from '../design-system';
+import { Button, Card, EmptyState, Field, Input, Notice, StatusChip } from '@ongem/design-system';
+import { Select } from '../lib/Select';
+import { Modal, Skeleton, Table } from '../lib/ui';
 import { has, t } from '../i18n';
 import { durationMs } from '../lib/duration';
 import { formatDate, formatMinor } from '../lib/format';

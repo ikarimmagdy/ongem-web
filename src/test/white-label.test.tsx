@@ -24,7 +24,8 @@ const scanned = [
   'CompanySwitcher.tsx',
   'nav.ts',
   'screens',
-  'design-system/components',
+  'lib/ui.tsx',
+  'lib/Select.tsx',
   'public',
   'acceptance',
   'spend',
@@ -50,7 +51,8 @@ const sources = scanned.flatMap(files).filter((f) => /\.(tsx?|json)$/.test(f) &&
 const BRAND = /\bongem\b/i;
 // Not copy: package and virtual module names in imports, storage keys and internal ids (`ongem.demo`,
 // `ongem-demo-stub`), the API's approver value `ONGEM`, and asset and video file names.
-const IMPORT = /^\s*(import|export)\b.*from\s+'[^']*';?\s*$|^\s*import\s+'[^']*';?\s*$/;
+const IMPORT =
+  /^\s*(import|export)\b.*from\s+'[^']*';?\s*$|^\s*import\s+'[^']*';?\s*$|^\s*\}\s*from\s+'[^']*';?\s*$/;
 const INTERNAL = /(['"`])ongem[.-][\w.:/-]*\1/gi;
 const API_VALUE = /'ONGEM'/g;
 const ASSET = /['"/#][\w./-]*ongem[\w-]*(\.(png|svg|jpe?g|webp|webm|vtt))?['"]/gi;

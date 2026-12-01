@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ApiError, errorText } from '../api/errors';
-import type { Status } from '../design-system';
+import type { Status } from '@ongem/design-system';
 import { has, t } from '../i18n';
 
 /** Every error code of the spend contract, new and reused, with its own sentence `app.spend.error.<code>`. */

@@ -2,17 +2,8 @@ import { useRef, useState, type ReactNode } from 'react';
 import { Permission } from '../api/client';
 import { errorText } from '../api/errors';
 import type { Corridor, InternationalRecipient } from '../api/types';
-import {
-  Button,
-  Card,
-  EmptyState,
-  Field,
-  Input,
-  Notice,
-  Select,
-  StatusChip,
-  useToast,
-} from '../design-system';
+import { Button, Card, EmptyState, Field, Input, Notice, StatusChip, useToast } from '@ongem/design-system';
+import { Select } from '../lib/Select';
 import {
   recipientFormErrors,
   recipientRequest,

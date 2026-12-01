@@ -1,6 +1,6 @@
 import type { Account, Corridor, FxQuote, Movement, MovementLeg } from '../api/types';
 import { dateLocale, has, t } from '../i18n/store';
-import type { Status } from '../design-system';
+import type { Status } from '@ongem/design-system';
 
 /**
  * OG-054 words and rules shared by the multi-currency screens. A provider or bank adapter is never named: the only

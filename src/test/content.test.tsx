@@ -145,7 +145,7 @@ describe('content (OG-033)', () => {
     await act(() => setLocale('ar'));
     renderApp('/');
     const total = await screen.findByTestId('home-total');
-    expect(total.textContent).toMatch(/^US\$[\d,]+\.\d{2}$/);
+    expect(total.querySelector('.og-stat-block__value')!.textContent).toMatch(/^US\$[\d,]+\.\d{2}$/);
     expect(document.body.textContent).not.toMatch(/[٠-٩]/);
   });
 

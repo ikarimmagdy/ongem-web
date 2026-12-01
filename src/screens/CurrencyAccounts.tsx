@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Account, CurrencyAccountOptions, ReceivingDetails } from '../api/types';
 import { errorText } from '../api/errors';
-import { Button, Card, Field, Input, KeyValue, Modal, Notice, Select } from '../design-system';
+import { Button, Card, Field, Input, KeyValue, Notice } from '@ongem/design-system';
+import { Select } from '../lib/Select';
+import { Modal } from '../lib/ui';
 import { t } from '../i18n';
 import { useSession } from '../session';
 import { CopyValue } from './fxCommon';

@@ -1,3 +1,6 @@
+// The founder web's select (OG-050), kept from its own design system copy: @ongem/design-system 1.0.0's Select takes no
+// test id, ref or key handler, which the web's forms and tests rely on.
+
 import {
   forwardRef,
   useCallback,

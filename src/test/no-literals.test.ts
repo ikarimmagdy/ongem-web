@@ -4,8 +4,8 @@ import { join, relative } from 'node:path';
 
 const root = join(__dirname, '..');
 const scanned = [
-  'design-system/components',
-  'design-system/styles.css',
+  'lib/ui.tsx',
+  'lib/Select.tsx',
   'web.css',
   'app-shell.css',
   'SignedIn.tsx',

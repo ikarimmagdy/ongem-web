@@ -1,7 +1,7 @@
 import { Fragment, useRef, useState } from 'react';
 import { errorText } from '../api/errors';
 import type { KindPreference, NotificationPreferences, PreferenceChange, SmsConsentText } from '../api/types';
-import { Button, Card, Field, Input, Notice } from '../design-system';
+import { Button, Card, Field, Input, Notice } from '@ongem/design-system';
 import { useAsync } from '../lib/useAsync';
 import { useSession } from '../session';
 import { FilterChips, Load } from './common';

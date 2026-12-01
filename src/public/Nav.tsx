@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FocusEvent, type RefObject } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Logo, logoImage, useDismiss, useTheme } from '../design-system';
+import { Logo, logoImage, useTheme } from '@ongem/design-system';
+import { useDismiss } from '../lib/useDismiss';
 import { getLocale, LanguageSwitch, t, tList, useContent } from '../i18n';
 import { groupOf, legalSlugs, legalTitle, navGroups, navLinks, type NavGroup } from './content';
 import { BLANK_IMAGE, useFirstPaint } from './first-paint';
@@ -398,9 +399,9 @@ export function Header({ path }: { path?: string }) {
 
 /** The wordmark in light ink for the navy footer in every theme (PS-025); the theme's name where it has no file. */
 function FooterLogo() {
-  const { theme, brand } = useTheme();
+  const { theme } = useTheme();
   const firstPaint = useFirstPaint();
-  const logo = logoImage(theme, brand, 'dark');
+  const logo = logoImage(theme, 'dark');
   if (!logo.src) return <span className="og-logo og-logo--text">{logo.alt}</span>;
   return (
     <span className="og-logo og-logo--image og-logo--ink pub-footer__logo">

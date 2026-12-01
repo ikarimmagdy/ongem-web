@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CardWidgetKind, CardWidgetSession } from '../api/types';
-import { Button, KeyValue, Notice } from '../design-system';
+import { Button, KeyValue, Notice } from '@ongem/design-system';
 import { t } from '../i18n';
 import { IS_AE } from '../region';
 

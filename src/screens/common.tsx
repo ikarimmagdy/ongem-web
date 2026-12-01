@@ -2,15 +2,8 @@ import type { ComponentProps, ReactNode } from 'react';
 import { ApiError, errorText, PLAN_UPGRADE_REQUIRED } from '../api/errors';
 import { UpgradePanel } from '../plans/UpgradePrompt';
 import type { Amount } from '../api/types';
-import {
-  Button,
-  DatePicker,
-  Input,
-  Notice,
-  Skeleton,
-  type DatePickerProps,
-  type Status,
-} from '../design-system';
+import { Button, DatePicker, Input, Notice, type DatePickerProps, type Status } from '@ongem/design-system';
+import { Skeleton } from '../lib/ui';
 import { formatMinor } from '../lib/format';
 import { dateLocale, has, t } from '../i18n';
 import { IS_AE, REGION_CONFIG } from '../region';

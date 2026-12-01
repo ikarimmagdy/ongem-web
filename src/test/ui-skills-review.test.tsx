@@ -1,16 +1,16 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Logo, ThemeProvider } from '../design-system';
+import { Logo, ThemeProvider } from '@ongem/design-system';
 import { pageTitle } from '../nav';
 import { applicationLabel, applicationSentence, paymentLabel } from '../lib/states';
 import { paymentKind } from '../screens/Payments';
-import { asPhone, renderApp } from './render';
+import { asPhone, renderApp, findSearch } from './render';
 
 /** UI Skills review of 2026-11-07 (ongem-engineering outputs/review/ui-skills-2026-11-07, spec OG-030 R12 to R21). */
 describe('UI Skills review 2026-11-07 (OG-030 R-UX)', () => {
   it('AC_R12_1 the assistant never floats over a desktop page: the top bar search opens it (superseded by OG-035 R9)', async () => {
     renderApp('/');
-    const search = await screen.findByTestId('command-search-open');
+    const search = await findSearch();
     expect(search.closest('header')).not.toBeNull();
     expect(screen.queryByTestId('assistant-open')).not.toBeInTheDocument();
   });
@@ -66,13 +66,15 @@ describe('UI Skills review 2026-11-07 (OG-030 R-UX)', () => {
     expect(timeline.querySelectorAll('.fw-timeline__date').length).toBeGreaterThan(0);
   });
 
-  it('AC_R17_1 Home leads with the total, its breakdown and quick actions as buttons', async () => {
+  it('AC_R17_1 Home leads with the actions as buttons, then the total, then its breakdown (design system 1.0.0)', async () => {
     renderApp('/');
+    const actions = await screen.findByTestId('home-actions');
     const balance = await screen.findByTestId('home-balance');
     expect(await within(balance).findByTestId('home-total')).toBeInTheDocument();
-    expect(await within(balance).findByTestId('home-breakdown')).toBeInTheDocument();
-    const actions = within(balance).getByTestId('home-actions');
+    const breakdown = await screen.findByTestId('home-breakdown');
     for (const a of within(actions).getAllByRole('link')) expect(a.className).toMatch(/og-btn/);
+    expect(actions.compareDocumentPosition(balance) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(balance.compareDocumentPosition(breakdown) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const recent = screen.getByTestId('home-recent');
     expect(balance.compareDocumentPosition(recent) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -89,7 +91,9 @@ describe('UI Skills review 2026-11-07 (OG-030 R-UX)', () => {
     window.matchMedia = ((q: string) => ({
       matches: q.includes('min-width'),
       media: q,
-    })) as typeof window.matchMedia;
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    })) as unknown as typeof window.matchMedia;
     try {
       renderApp('/cards');
       expect(await screen.findByTestId('cards-list')).toHaveClass('fw-card-tiles');

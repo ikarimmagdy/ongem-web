@@ -9,25 +9,34 @@ export interface NavEntry {
   readonly label: string;
 }
 
-const withLabel = (n: { to: string; id: string; end?: boolean }): NavEntry => ({
-  ...n,
+/** `key` names the content key when it is not `app.nav.<id>` (the side menu's Overview and Statements). */
+const withLabel = (n: { to: string; id: string; end?: boolean; key?: string }): NavEntry => ({
+  to: n.to,
+  id: n.id,
+  ...(n.end ? { end: true } : {}),
   get label() {
-    return t(`app.nav.${n.id}`);
+    return t(n.key ?? `app.nav.${n.id}`);
   },
 });
 
-/** The side bar on wide screens (OG-035 R8); `id` names the test id `nav-<id>` and the content key `app.nav.<id>`. */
+/**
+ * The screens of the side menu and the command search (OG-035 R8, design system 1.0.0 founder overview); `id` names the
+ * content key `app.nav.<id>` unless `key` says otherwise. Support is the side menu's help card, not an entry.
+ */
 export const NAV: NavEntry[] = [
-  { to: '/', id: 'home', end: true },
+  { to: '/', id: 'home', end: true, key: 'app.nav.overview' },
   { to: '/accounts', id: 'accounts' },
   { to: '/payments', id: 'payments' },
   // OG-039 Get paid: only in a build with payment acceptance on (VITE_ACCEPTANCE_ENABLED, never AE).
   ...(ACCEPTANCE_ENABLED ? [{ to: '/get-paid', id: 'get_paid' }] : []),
   { to: '/cards', id: 'cards' },
+  // OG-054: only while the company holds accounts in more than one currency (`useFxFeatures().convert`).
+  { to: '/payments/convert', id: 'exchange' },
   // OG-087: shown only while the company's spend programme is ACTIVE (the shell asks GET /v1/spend/program).
   { to: '/spend', id: 'spend' },
   { to: '/team', id: 'team' },
-  { to: '/documents', id: 'documents' },
+  { to: '/documents', id: 'documents', key: 'app.nav.statements' },
+  { to: '/payments/recipients', id: 'recipients' },
   // OG-106: shown only while the brand sells plans (the shell asks GET /v1/subscription).
   { to: '/settings/plan', id: 'plan' },
   { to: '/support', id: 'support' },
@@ -46,12 +55,24 @@ export const EMPLOYEE_TABS: NavEntry[] = [
   { to: '/more', id: 'more' },
 ].map(withLabel);
 
-/** OG-040: the side menu in groups (a heading where it helps, `app.nav.group.<id>`; null is a group without one). */
+/** The side menu (founder overview design): the screens, then a divider and the company's own settings. */
 export const NAV_GROUPS: { id: string | null; ids: string[] }[] = [
-  { id: null, ids: ['home'] },
-  { id: 'money', ids: ['accounts', 'payments', 'get_paid', 'cards', 'spend'] },
-  { id: 'company', ids: ['team', 'documents', 'plan'] },
-  { id: null, ids: ['support', 'settings'] },
+  {
+    id: null,
+    ids: [
+      'home',
+      'accounts',
+      'payments',
+      'get_paid',
+      'cards',
+      'exchange',
+      'spend',
+      'team',
+      'documents',
+      'recipients',
+    ],
+  },
+  { id: null, ids: ['plan', 'settings'] },
 ];
 
 /** The phone tab bar (OG-035 R8): Pay sits in the centre and opens Send. */

@@ -10,11 +10,10 @@ import {
   Input,
   Notice,
   PageHeader,
-  Skeleton,
   StatusChip,
-  Table,
   Tabs,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Skeleton, Table } from '../lib/ui';
 import { has, t } from '../i18n';
 import { formatBankDate, formatDate, formatMinor } from '../lib/format';
 import { useAsync } from '../lib/useAsync';

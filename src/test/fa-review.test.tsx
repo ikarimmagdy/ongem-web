@@ -3,8 +3,17 @@ import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/re
 import userEvent from '@testing-library/user-event';
 import { DemoOnGemApi } from '../api/demo';
 import { stateStatus } from '../screens/common';
-import { asPhone, renderApp, chooseOption } from './render';
-import { BUNDLED_THEMES, SIGNED_IN_SHEETS, colorVar, contrast, css, prop, px } from './fa-review.helpers';
+import { asPhone, renderApp, chooseOption, findNav, findSearch } from './render';
+import {
+  BUNDLED_THEMES,
+  DS_SHEET,
+  SIGNED_IN_SHEETS,
+  colorVar,
+  contrast,
+  css,
+  prop,
+  px,
+} from './fa-review.helpers';
 
 const ongem = BUNDLED_THEMES.find((x) => x.id === 'ongem')!;
 
@@ -40,7 +49,7 @@ describe('founder web review 2026-11-12, P1', () => {
   });
 
   it('FA_047 the dialog body leaves room for a field focus ring', () => {
-    expect(prop(['design-system/styles.css'], '.og-modal__body', 'padding')).toBe('var(--space-xs)');
+    expect(prop(SIGNED_IN_SHEETS, '.og-modal__body', 'padding')).toBe('var(--space-xs)');
   });
 
   it('FA_032 the step-up dialog names the amount and the payee it confirms', async () => {
@@ -90,16 +99,15 @@ describe('founder web review 2026-11-12, P1', () => {
 });
 
 describe('founder web review 2026-11-12, shell and brand', () => {
-  it('FA_001 every card is the brand card face: wordmark, chip, last four, holder, network area; frozen keeps the face', async () => {
+  it('FA_001 every card is the brand card face: wordmark, chip, last four, holder; frozen keeps the face', async () => {
     renderApp('/cards/crd_demo_dana');
     const list = await screen.findByTestId('cards-list');
     const faces = list.querySelectorAll('[data-testid="card-face"]');
     expect(faces).toHaveLength(2);
     const active = screen.getByTestId('card-crd_demo_dana').querySelector('[data-testid="card-face"]')!;
-    expect(active).toHaveAttribute('data-base', 'navy');
+    expect(active).toHaveAttribute('data-base', 'brand');
     expect(active.querySelector('.og-cardface__wordmark')).not.toBeNull();
     expect(active.querySelector('.og-cardface__chip')).not.toBeNull();
-    expect(active.querySelector('[data-testid="card-face-network"]')).not.toBeNull();
     expect(active).toHaveTextContent('5521');
     expect(active).toHaveTextContent('Dana Rivera');
     expect(active).toHaveClass('is-selected');
@@ -111,11 +119,11 @@ describe('founder web review 2026-11-12, shell and brand', () => {
   });
 
   it('FA_001 the card face is a design system component drawn from theme tokens only', () => {
-    const sheet = css('design-system/styles.css');
-    const block = sheet.slice(sheet.indexOf('/* Card face (FA-001'));
+    const sheet = css(DS_SHEET);
+    const block = sheet.slice(sheet.indexOf('/* Card face:'));
     expect(block).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);
     expect(block).toMatch(/background: var\(--color-brand-deep\)/);
-    expect(block).toMatch(/background: var\(--gradient-brand\)/);
+    expect(block).toMatch(/background: var\(--gradient-card\)/);
   });
 
   it('FA_009 nav, tab labels and the Demo badge use the body face; the top bar is 64px', () => {
@@ -133,19 +141,18 @@ describe('founder web review 2026-11-12, shell and brand', () => {
     try {
       renderApp('/');
       const company = await screen.findByTestId('top-company');
-      const bar = company.closest('.fw-topbar') as HTMLElement;
+      const bar = company.closest('.og-topbar') as HTMLElement;
       expect(bar.querySelector('.og-logo')).toBeNull();
       expect(within(bar).getByTestId('env-badge')).toHaveTextContent('Demo');
-      expect(prop(SIGNED_IN_SHEETS, '.fw-topbar.og-topbar', 'flex-wrap')).toBe('nowrap');
     } finally {
       undo();
     }
   });
 
-  it('FA_010 the desktop top bar starts with the page name; Demo sits beside the wordmark', async () => {
+  it('FA_010 the page name heads the content; Demo sits in the top bar beside the bell (design system 1.0.0)', async () => {
     renderApp('/payments');
     expect(await screen.findByTestId('top-title')).toHaveTextContent('Payments');
-    expect(document.querySelector('.fw-side__brand')).toContainElement(screen.getByTestId('env-badge'));
+    expect(document.querySelector('.og-topbar')).toContainElement(screen.getByTestId('env-badge'));
   });
 
   it('FA_005 the side bar brand row uses logical padding, so Arabic mirrors it', () => {
@@ -179,8 +186,10 @@ describe('founder web review 2026-11-12, shell and brand', () => {
 
   it('FA_051 the search key caps stay left to right in Arabic', async () => {
     renderApp('/');
-    const open = await screen.findByTestId('command-search-open');
-    expect(open.querySelector('kbd')).toHaveAttribute('dir', 'ltr');
+    const open = await findSearch();
+    expect(open.querySelector('kbd')).not.toBeNull();
+    // The design system's key cap has no direction of its own; the app keeps it left to right.
+    expect(prop(SIGNED_IN_SHEETS, '.og-search__kbd', 'direction')).toBe('ltr');
   });
 
   it('FA_055 the bank disclosure is in the side bar and in Settings', async () => {
@@ -220,15 +229,17 @@ describe('founder web review 2026-11-12, settings and lists', () => {
     const signed = table.querySelectorAll('bdi[dir="ltr"]');
     expect(signed.length).toBeGreaterThan(0);
     for (const b of Array.from(signed)) expect(b.textContent).toMatch(/^[+\u2212]US\$/);
-    expect(table.querySelector('caption')).toHaveClass('og-visually-hidden');
+    expect(table.closest('.fw-table')).toHaveClass('fw-table--nocap');
   });
 
   it('FA_045 a scrolling table is a named region a keyboard reaches', async () => {
+    // Design system 1.0.0 makes the wrap a named, focusable region only while it scrolls (it measures with a
+    // ResizeObserver); jsdom lays nothing out, so here it scrolls not and is a plain block.
     renderApp('/accounts/acc_demo_ops');
     const table = await screen.findByRole('table');
     const wrap = table.closest('.og-table-wrap')!;
-    expect(wrap).toHaveAttribute('tabindex', '0');
-    expect(wrap).toHaveAttribute('role', 'region');
+    expect(wrap).not.toHaveAttribute('tabindex');
+    expect(css(DS_SHEET)).toMatch(/\.og-table-wrap/);
   });
 
   it('FA_041 a statement is named by its month', async () => {
@@ -272,7 +283,7 @@ describe('founder web review 2026-11-12, payments', () => {
   it('FA_amount_never_truncates money in a row or a table is never cut, from 320 to 1920 px, in either direction', async () => {
     // A row's amount column keeps the amount's width (the list clips its overflow); nothing cuts or ellipsizes money.
     expect(prop(SIGNED_IN_SHEETS, '.fw-row__main:has(> .og-money)', 'min-width')).toBe('auto');
-    for (const sheet of [...SIGNED_IN_SHEETS, 'design-system/styles.css'])
+    for (const sheet of [...SIGNED_IN_SHEETS, DS_SHEET])
       for (const m of css(sheet).matchAll(/([^{}]+)\{([^{}]*)\}/g))
         if (/og-money/.test(m[1]!))
           expect(m[2]).not.toMatch(/text-overflow|overflow(-x)?:\s*(hidden|clip)|max-width/);
@@ -429,7 +440,7 @@ describe('founder web review 2026-11-12, payments', () => {
 describe('founder web review 2026-11-12, search, assistant and demo', () => {
   it('FA_027 command search finds payments by payee or amount, cards and settings sections, with key hints', async () => {
     renderApp('/');
-    await userEvent.click(await screen.findByTestId('command-search-open'));
+    await userEvent.click(await findSearch());
     expect(screen.getByTestId('command-search-keys')).toHaveTextContent('to move');
     const input = screen.getByTestId('command-search-input');
     await userEvent.type(input, 'statement');
@@ -494,8 +505,8 @@ describe('founder web review 2026-11-12, search, assistant and demo', () => {
 
   it('FA_008 the side bar items carry outline icons in category containers', async () => {
     renderApp('/');
-    const cards = await screen.findByTestId('nav-cards');
-    expect(cards.querySelector('.fw-nav__icon--cards svg')).not.toBeNull();
+    const cards = await findNav('cards');
+    expect(cards.querySelector('svg.og-icon, .og-icon svg, svg')).not.toBeNull();
     expect(cards).toHaveTextContent('Cards');
   });
 

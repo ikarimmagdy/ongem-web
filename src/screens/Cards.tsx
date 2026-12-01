@@ -11,7 +11,7 @@ import {
   PageHeader,
   StatusChip,
   type CardFaceProps,
-} from '../design-system';
+} from '@ongem/design-system';
 import type { Card as CardModel } from '../api/types';
 import { t } from '../i18n';
 import { useAsync } from '../lib/useAsync';
@@ -29,13 +29,13 @@ const WIDGET_LABELS: Record<CardWidgetKind, string> = {
   ACTIVATE: 'app.cards.widget_activate',
 };
 
-/** One card face for a card (FA-001): navy for virtual cards, white for physical ones, frost when frozen. */
+/** One card face for a card (FA-001): the brand's card gradient for virtual cards, white for physical ones, frost when frozen. */
 function faceOf(c: CardModel): CardFaceProps {
   return {
     last4: c.last4,
     holder: c.holderName,
     kind: human(c.form),
-    base: c.form === 'PHYSICAL' ? 'white' : 'navy',
+    base: c.form === 'PHYSICAL' ? 'white' : 'brand',
     frozen: c.state === 'FROZEN',
     frozenLabel: human('FROZEN'),
     status: c.state === 'ACTIVE' || c.state === 'FROZEN' ? undefined : human(c.state),

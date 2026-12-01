@@ -9,10 +9,23 @@ async function demo(page: Page) {
   await expect(page.getByTestId('home-total')).toBeVisible();
 }
 
+/** The side menu's paths by entry (the design system's menu has no test ids); Support is the help card. */
+const SIDE: Record<string, string> = {
+  accounts: '/accounts',
+  payments: '/payments',
+  cards: '/cards',
+  team: '/team',
+  documents: '/documents',
+  settings: '/settings',
+};
+
 async function nav(page: Page, label: string) {
-  // OG-035 R8: the side bar on a wide screen; on a phone the tab bar, Pay for Payments, and More for the rest.
-  const side = page.locator(`.fw-side [data-testid="nav-${label}"]:visible`);
-  if (await side.count()) return side.first().click();
+  // OG-035 R8: the side menu on a wide screen; on a phone the tab bar, Pay for Payments, and More for the rest.
+  const side =
+    label === 'support'
+      ? page.locator('[data-testid="side-help"] button:visible')
+      : page.locator(`.og-side__nav a[href="${SIDE[label]}"]:visible`);
+  if (page.viewportSize()!.width >= 901 && (await side.count())) return side.first().click();
   const tab = page.locator(`[data-testid="tab-${label}"]:visible`);
   if (await tab.count()) return tab.first().click();
   if (label === 'payments') {
@@ -32,7 +45,7 @@ async function toggleAssistant(page: Page) {
     await page.getByTestId('assistant-input').press('Escape');
     return;
   }
-  await page.getByTestId('command-search-open').click();
+  await page.locator('.og-topbar .og-search').click();
   await page.getByTestId('command-search-input').fill('Assistant');
   await page.getByTestId('search-option-screen-assistant').click();
 }
@@ -67,7 +80,9 @@ test('journeys_desktop_and_mobile_AC_R1_2', async ({ page }, info) => {
       .locator('a', { hasText: 'Accounts' })
       .first(),
   ).toBeVisible();
-  await expect(page.locator('.fw-side')).toBeVisible({ visible: !mobile });
+  // The side menu shows on a wide screen; on a phone it is the drawer behind the menu button.
+  if (mobile) await expect(page.locator('.og-side__nav')).not.toBeInViewport();
+  else await expect(page.locator('.og-side__nav')).toBeInViewport();
   await noSideScroll(page);
   await axe(page);
   await page.screenshot({ path: `e2e-output/screens/${info.project.name}-home.png`, fullPage: true });
@@ -368,7 +383,7 @@ test('UX_09 the assistant button never covers the last field or button of a form
 test('UX_12 the top bar is one row on a phone', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'phone layout');
   await demo(page);
-  const bar = (await page.locator('.fw-topbar').boundingBox())!;
+  const bar = (await page.locator('.og-topbar').boundingBox())!;
   expect(bar.height).toBeLessThanOrEqual(72);
   // OG-035 R1: the company switcher starts the bar where the logo was.
   await expect(page.getByTestId('top-company')).toBeVisible();
@@ -395,7 +410,7 @@ test('UX_17 wide screens: content keeps a readable width and list screens fill t
   await nav(page, 'payments');
   await expect(page.getByTestId('payments-list')).toBeVisible();
   await noSideScroll(page);
-  const width = await page.locator('.fw-content').evaluate((e) => e.getBoundingClientRect().width);
+  const width = await page.locator('.og-shell__content').evaluate((e) => e.getBoundingClientRect().width);
   const hint = page.getByTestId('split-hint');
   if (info.project.name === 'desktop') {
     expect(width).toBeLessThanOrEqual(1280);
@@ -426,8 +441,8 @@ test('AC_R18_2 the assistant never covers content, titles name the page, contras
     const bar = (await page.getByTestId('bottom-nav').boundingBox())!;
     expect(f.y + f.height).toBeLessThanOrEqual(bar.y);
   } else {
-    const s = (await page.getByTestId('command-search-open').boundingBox())!;
-    const h = (await page.locator('header.fw-topbar').boundingBox())!;
+    const s = (await page.locator('.og-topbar .og-search').boundingBox())!;
+    const h = (await page.locator('header.og-topbar').boundingBox())!;
     expect(s.y >= h.y && s.y + s.height <= h.y + h.height + 1).toBeTruthy();
   }
   const goSettings = () => nav(page, 'settings');
@@ -475,21 +490,21 @@ test('OG-035 AC_R2_3 AC_R3_5 AC_R5_2 Home layout: actions on one row, Needs you 
   const balance = (await page.getByTestId('home-balance').boundingBox())!;
   const needs = (await page.getByTestId('home-needs').boundingBox())!;
   const recent = (await page.getByTestId('home-recent').boundingBox())!;
+  // Design system 1.0.0 overview: recent activity, then Needs you in the end column beside it (under it on a phone).
+  expect(recent.y).toBeGreaterThan(balance.y + balance.height - 1);
   if (mobile) {
-    expect(needs.y, 'AC_R3_5 after balance').toBeGreaterThan(balance.y + balance.height - 1);
-    expect(recent.y, 'AC_R3_5 before recent').toBeGreaterThan(needs.y + needs.height - 1);
+    expect(needs.y, 'AC_R3_5 after recent').toBeGreaterThan(recent.y + recent.height - 1);
   } else {
-    expect(needs.x, 'AC_R3_5 end column').toBeGreaterThan(balance.x + balance.width - 1);
-    expect(Math.abs(needs.y - balance.y)).toBeLessThanOrEqual(2);
-    expect(recent.y).toBeGreaterThan(balance.y + balance.height - 1);
+    expect(needs.x, 'AC_R3_5 end column').toBeGreaterThan(recent.x + recent.width - 1);
+    expect(Math.abs(needs.y - recent.y)).toBeLessThanOrEqual(2);
   }
   const text = (await page.locator('.fw-appsteps__text').boundingBox())!;
   const action = (await page.getByTestId('application-action').boundingBox())!;
   if (mobile) expect(action.y, 'AC_R5_2 under the text').toBeGreaterThanOrEqual(text.y + text.height - 1);
   else expect(action.x).toBeGreaterThan(text.x + text.width - 1);
   const total = (await page.getByTestId('home-total').boundingBox())!;
-  const rows = (await page.getByTestId('home-breakdown').boundingBox())!;
-  expect(Math.abs(total.x - rows.x), 'AC_R2_1 total starts where the accounts start').toBeLessThanOrEqual(2);
+  const split = (await page.locator('.fw-ov__split').boundingBox())!;
+  expect(Math.abs(total.x - split.x), 'AC_R2_1 total starts where available starts').toBeLessThanOrEqual(2);
   await noSideScroll(page);
 });
 

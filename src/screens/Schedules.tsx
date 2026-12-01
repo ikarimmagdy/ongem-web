@@ -9,10 +9,10 @@ import {
   Field,
   Input,
   Notice,
-  Select,
   StatusChip,
   type Status,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Select } from '../lib/Select';
 import { decimalToMinor, formatMinor } from '../lib/format';
 import { T, has, t } from '../i18n';
 import { formatDay, frequencyText, today } from '../lib/schedule';

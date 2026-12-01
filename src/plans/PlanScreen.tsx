@@ -5,16 +5,14 @@ import {
   Button,
   Card,
   KeyValue,
-  Modal,
   Notice,
   PageHeader,
-  Skeleton,
   StatusChip,
-  Table,
   useToast,
   type Column,
   type Status,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Modal, Skeleton, Table } from '../lib/ui';
 import { t } from '../i18n';
 import { featureOn, useFeatures } from '../lib/features';
 import { formatDate, formatNumber } from '../lib/format';

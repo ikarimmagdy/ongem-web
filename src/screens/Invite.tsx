@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { errorText } from '../api/errors';
 import type { InviteAccepted } from '../api/types';
-import { Button, Card, Notice, PageHeader } from '../design-system';
+import { Button, Card, Notice, PageHeader } from '@ongem/design-system';
 import { t } from '../i18n';
 import { useSession } from '../session';
 import { human } from './common';

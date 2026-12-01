@@ -9,10 +9,10 @@ import {
   Input,
   Notice,
   PageHeader,
-  Select,
   StatusChip,
   TextArea,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Select } from '../lib/Select';
 import { formatDate } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
 import { useDrafts } from '../assistant/drafts';

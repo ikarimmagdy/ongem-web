@@ -90,7 +90,7 @@ describe('UX review 2026-11-07', () => {
     try {
       renderApp('/');
       await screen.findByTestId('home-total');
-      expect(document.querySelector('.fw-topbar [data-testid="top-company"]')).toHaveTextContent(
+      expect(document.querySelector('.og-topbar [data-testid="top-company"]')).toHaveTextContent(
         'Northwind Labs LLC',
       );
     } finally {

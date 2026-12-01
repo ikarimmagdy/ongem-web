@@ -1,4 +1,4 @@
-import type { Theme } from '../design-system/theme';
+import type { Theme } from '@ongem/design-system';
 
 /**
  * The processor's elements styled from OnGem's theme tokens (OG-039): light or dark from the theme's mode, the accent

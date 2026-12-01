@@ -1,13 +1,15 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BUNDLED_THEMES } from '../design-system/theme/sources';
-import type { Theme } from '../design-system/theme/types';
+import { BUNDLED_THEMES } from '@ongem/design-system';
+import type { Theme } from '@ongem/design-system';
 
 /** Helpers for the UI and UX review of 2026-11-12 (FA-xxx): read the stylesheets the signed-in app draws with. */
 const root = join(__dirname, '..');
 export const css = (file: string) => readFileSync(join(root, file), 'utf8');
 export const SIGNED_IN_SHEETS = ['web.css', 'app-shell.css'];
+/** The design system's stylesheet, as the package ships it. */
+export const DS_SHEET = '../node_modules/@ongem/design-system/dist/styles.css';
 
 /** Every declaration block for [selector] in [sheet], in source order (the last one wins at equal specificity). */
 export function rules(sheet: string, selector: string): string[] {

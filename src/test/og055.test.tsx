@@ -15,9 +15,9 @@ import { DemoAcceptance } from '../acceptance/demo';
 import { stripeAppearance } from '../acceptance/appearance';
 import { minorOf } from '../acceptance/GetPaid';
 import { stripeFor } from '../acceptance/StripeSurfaces';
-import themes from '../themes/ongem-themes.json';
-import type { Theme } from '../design-system/theme';
-import { renderApp } from './render';
+import themes from '@ongem/design-system/themes/ongem-themes.json';
+import type { Theme } from '@ongem/design-system';
+import { renderApp, findNav } from './render';
 
 vi.hoisted(() => {
   vi.stubEnv('VITE_ACCEPTANCE_ENABLED', 'true');
@@ -82,7 +82,7 @@ describe('OG-055 Get paid with Stripe (web)', { timeout: 20000 }, () => {
     expect(screen.getByText(/Read live from the provider/)).toBeInTheDocument();
     expect(screen.getByRole('table', { name: 'Payments' })).toHaveTextContent('The card was declined.');
     expect(screen.getByRole('table', { name: 'Payouts' })).toHaveTextContent('Arrived');
-    expect(await screen.findByTestId('nav-get_paid')).toBeInTheDocument();
+    expect(await findNav('get_paid')).toBeInTheDocument();
   });
 
   it('OG055_owner_links_the_ongem_account_as_payout_destination_then_pays_out', async () => {

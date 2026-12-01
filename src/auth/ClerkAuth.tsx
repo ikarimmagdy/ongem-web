@@ -13,7 +13,7 @@ import {
 import { isReverificationCancelledError } from '@clerk/react/errors';
 import { useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import type { ReverificationHint } from '../api/reverify';
-import { activeTheme, useTheme } from '../design-system';
+import { activeTheme, useTheme } from '@ongem/design-system';
 import { clerkAppearance } from './appearance';
 import { CLERK_PUBLISHABLE_KEY } from './key';
 import { AuthProvider, NO_AUTH, type AuthSession } from './session';

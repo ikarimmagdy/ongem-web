@@ -2,17 +2,9 @@ import { useState } from 'react';
 import { invitableRoles, Permission } from '../api/client';
 import { errorText } from '../api/errors';
 import type { InviteView } from '../api/types';
-import {
-  Button,
-  Card,
-  EmptyState,
-  Field,
-  Input,
-  Notice,
-  Select,
-  Skeleton,
-  StatusChip,
-} from '../design-system';
+import { Button, Card, EmptyState, Field, Input, Notice, StatusChip } from '@ongem/design-system';
+import { Select } from '../lib/Select';
+import { Skeleton } from '../lib/ui';
 import { formatDate } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';

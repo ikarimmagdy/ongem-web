@@ -7,12 +7,12 @@ import {
   Field,
   Input,
   KeyValue,
-  Modal,
   Notice,
   StatusChip,
   TextArea,
   useToast,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Modal } from '../lib/ui';
 import { t } from '../i18n';
 import { decimalToMinor, formatDate, formatMinor, minorToDecimal } from '../lib/format';
 import { useAsync } from '../lib/useAsync';

@@ -24,7 +24,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['src/design-system/theme/**/*.ts', '**/*.test.{ts,tsx}', 'src/test/**'],
+    files: ['**/*.test.{ts,tsx}', 'src/test/**'],
     rules: { 'no-restricted-syntax': 'off' },
   },
   {

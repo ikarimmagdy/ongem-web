@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
 import { CLERK_PUBLISHABLE_KEY } from './auth/key';
 import { AuthProvider, NO_AUTH } from './auth/session';
-import { BUNDLED_THEMES, defaultTheme, themeToCssVars } from './design-system';
+import { BUNDLED_THEMES, defaultTheme, themeToCssVars } from '@ongem/design-system';
 import { brand } from './lib/brand';
 import { pageMeta, siteRoutes } from './public/content';
 import { notFoundMeta } from './public/pages/NotFound';

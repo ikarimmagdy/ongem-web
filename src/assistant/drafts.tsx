@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import { useNavigate } from 'react-router-dom';
 import { ApiError, errorText } from '../api/errors';
 import type { AssistantDraft } from '../api/types';
-import { useToast } from '../design-system';
+import { useToast } from '@ongem/design-system';
 import { t } from '../i18n';
 import { REGION_CONFIG } from '../region';
 import { useSession } from '../session';

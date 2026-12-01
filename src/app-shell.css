@@ -1824,3 +1824,282 @@
   gap: var(--space-sm) var(--space-md);
   align-items: end;
 }
+
+/* Design system 1.0.0: the signed-in shell is the design system's AppShell (variant app); what the founder web adds. */
+.fw-app .og-shell__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+.fw-app .fw-side__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.fw-app .fw-side__disclosure {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+.fw-app .fw-side__company .og-sidecard,
+.fw-switcher--card {
+  width: 100%;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+}
+.fw-switcher--card .fw-bell__count {
+  margin-inline-start: auto;
+}
+.fw-app .og-topbar__right {
+  gap: var(--space-sm);
+  align-items: center;
+}
+.fw-app .fw-bell {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+.fw-app .fw-crumbs {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+.fw-app .fw-crumbs ol {
+  display: flex;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fw-app .fw-crumbs li + li::before {
+  content: '/';
+  margin-inline-end: var(--space-xs);
+  color: var(--color-text-muted);
+}
+.fw-app .fw-crumbs a {
+  color: inherit;
+}
+@media (max-width: 900px) {
+  .fw-app .og-shell__content {
+    padding-bottom: calc(var(--space-3xl) * 2);
+  }
+  .fw-app .og-topbar .fw-topbar__company {
+    display: inline-flex;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .fw-app .fw-bottom__list {
+    margin: 0;
+  }
+  /* The search field shrinks to its icon on a phone; its words stay for screen readers (the design system hides them
+     from everyone, which leaves the button without a name). */
+  .fw-app .og-topbar .og-search__placeholder {
+    display: inline;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The overview (founder overview design, design system gallery `?view=overview`). */
+.fw-ov {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+.fw-ov .og-page-header {
+  margin-block-end: 0;
+}
+.fw-ov .fw-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.fw-ov .fw-home-actions .og-btn {
+  gap: var(--space-sm);
+  text-decoration: none;
+}
+.fw-ov__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+.fw-ov__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+}
+.fw-ov__hero > * {
+  padding: var(--space-xl);
+  min-width: 0;
+}
+.fw-ov__hero > * + * {
+  border-inline-start: 1px solid var(--color-border-default);
+}
+.fw-ov__balance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  position: relative;
+}
+.fw-ov__chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.fw-ov__chart-head .og-segmented {
+  margin-inline-start: auto;
+}
+.fw-ov__figures {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.fw-ov__figures .fw-total {
+  text-align: start;
+}
+.fw-ov__mixed-title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+.fw-ov__split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-3xl) * 2.75), 1fr));
+  row-gap: var(--space-md);
+  border-top: 1px solid var(--color-border-default);
+  padding-top: var(--space-lg);
+}
+.fw-ov__split > * + * {
+  border-inline-start: 1px solid var(--color-border-default);
+  padding-inline-start: var(--space-lg);
+}
+.fw-ov__split .og-money,
+.fw-ov__flow .og-money {
+  overflow-wrap: anywhere;
+}
+.fw-ov__inline {
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  text-decoration: none;
+}
+.fw-ov__inline:hover {
+  color: var(--color-text-link);
+}
+.fw-ov__chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.fw-ov__three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+.fw-ov__two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.fw-ov__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+.fw-ov__cardslot {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-xs);
+}
+.fw-ov__flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-3xl) * 3), 1fr));
+  gap: var(--space-md);
+}
+.fw-ov__flowtotal {
+  font-family: var(--font-figure);
+  font-weight: var(--font-figure-weight);
+  font-size: var(--font-size-2xl);
+  font-variant-numeric: tabular-nums;
+}
+.fw-ov__flowtotal .og-money {
+  font: inherit;
+}
+.fw-ov__ccy {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-body-strong-weight);
+}
+.fw-ov__institution {
+  display: block;
+}
+.fw-ov .og-row-item__subtitle > [data-mask] + .fw-ov__institution {
+  margin-block-start: calc(var(--space-xs) / 2);
+}
+.fw-ov .og-panel__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.fw-ov .og-panel__link {
+  text-decoration: none;
+}
+.fw-ov .fw-needs .fw-needs__list {
+  margin: 0;
+}
+@media (max-width: 1200px) {
+  .fw-ov__three {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fw-ov__two,
+  .fw-ov__hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fw-ov__hero > * + * {
+    border-inline-start: none;
+    border-top: 1px solid var(--color-border-default);
+  }
+}
+@media (max-width: 700px) {
+  .fw-ov__three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fw-ov__hero > * {
+    padding: var(--space-lg);
+  }
+  .fw-ov__split {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .fw-ov__figures .og-stat-block--xl .og-money {
+    font-size: var(--font-size-3xl);
+    overflow-wrap: anywhere;
+  }
+  .fw-ov__split > * + * {
+    border-inline-start: none;
+    padding-inline-start: 0;
+  }
+  .fw-ov .fw-home-actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .fw-ov .fw-home-actions .og-btn {
+    padding-inline: var(--space-xs);
+    white-space: normal;
+  }
+}
+/* FA-051: the search key cap reads left to right in Arabic too. */
+.og-search__kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

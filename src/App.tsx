@@ -1,18 +1,20 @@
-import { lazy, Suspense, useEffect, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuthSession } from './auth';
-import { Md, t, tList, useChannels, useContent } from './i18n';
+import { getLocale, Md, t, tList, useChannels, useContent } from './i18n';
 import {
   Button,
+  configureFormat,
+  LocaleProvider,
   Notice,
-  Skeleton,
   ThemeProvider,
   ToastProvider,
-  validateTheme,
-  type BrandFace,
-  type Theme,
-} from './design-system';
-import { useBrandConfig, type Brand } from './lib/brand';
+  useLocale,
+} from '@ongem/design-system';
+import { IS_AE, REGION_CONFIG } from './region';
+import { Skeleton } from './lib/ui';
+import { useBrandConfig } from './lib/brand';
+import { brandThemes, THEME_STORAGE_PREFIX } from './lib/appearance';
 import { HANDOVER_PATH, handoverPath, handoverRefOf, pendingHandover } from './lib/handover';
 import { HandoverScreen } from './screens/Handover';
 import { SessionProvider, useSession, type Mode } from './session';
@@ -24,6 +26,13 @@ import { usePageHead } from './public/seo';
 import './web.css';
 
 export { NAV } from './nav';
+
+// The design system's figures (StatBlock, Money) in the region's money style: US$ in the US build, AED 1,250.00 in AE.
+configureFormat({
+  timeZone: REGION_CONFIG.timeZone,
+  timeZoneLabel: REGION_CONFIG.zoneLabel,
+  currencySymbols: IS_AE ? {} : { USD: 'US$' },
+});
 
 // The signed-in shell and its screens are a separate chunk, so the first screen loads only what sign-in needs (OG-030-N3).
 const loadSignedIn = () => import('./SignedIn');
@@ -168,41 +177,30 @@ export function Routed() {
   );
 }
 
-/** A theme the brand serves in full (`theme.tokens`), when it is a valid ongem-theme/v1 theme. */
-function servedTheme(tokens: unknown): Theme | null {
-  if (!tokens) return null;
-  const r = validateTheme(tokens);
-  return r.ok ? r.theme : null;
-}
-
-/**
- * OG-082: what the theme provider needs from the brand: its name and logo URLs, and its themes, served in full
- * (`theme.tokens`) or named from the bundled ones (`theme.light`, `theme.dark`).
- */
-export function brandFace(brand: Brand): BrandFace {
-  const light = servedTheme(brand.theme.tokens?.light);
-  const dark = servedTheme(brand.theme.tokens?.dark);
-  return {
-    name: brand.names.product,
-    wordmark: brand.logo?.wordmark ?? null,
-    mark: brand.logo?.mark ?? null,
-    favicon: brand.logo?.favicon ?? null,
-    light: light?.id ?? brand.theme.light,
-    dark: dark?.id ?? brand.theme.dark,
-    themes: [light, dark].filter((x): x is Theme => x !== null),
-  };
+/** The design system's chrome words (Copy, Show amount, Notifications) follow the app's language (src/i18n). */
+function ChromeLocale() {
+  useContent();
+  const locale = getLocale();
+  const { locale: chrome, setLocale } = useLocale();
+  useLayoutEffect(() => {
+    if (chrome !== locale) setLocale(locale);
+  }, [chrome, locale, setLocale]);
+  return null;
 }
 
 export function App({ initialMode }: { initialMode?: Mode } = {}) {
   const brand = useBrandConfig();
-  const face = useMemo(() => brandFace(brand), [brand]);
+  const themes = useMemo(() => brandThemes(brand), [brand]);
   return (
-    <ThemeProvider brand={face}>
-      <ToastProvider>
-        <SessionProvider initialMode={initialMode}>
-          <Routed />
-        </SessionProvider>
-      </ToastProvider>
+    <ThemeProvider storagePrefix={THEME_STORAGE_PREFIX} brandThemes={themes}>
+      <LocaleProvider storagePrefix={THEME_STORAGE_PREFIX}>
+        <ChromeLocale />
+        <ToastProvider>
+          <SessionProvider initialMode={initialMode}>
+            <Routed />
+          </SessionProvider>
+        </ToastProvider>
+      </LocaleProvider>
     </ThemeProvider>
   );
 }

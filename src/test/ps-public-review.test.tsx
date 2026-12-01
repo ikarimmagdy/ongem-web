@@ -334,7 +334,7 @@ describe('public site review fixes (US)', () => {
     const art = readFileSync(join(root, 'src/public/art.tsx'), 'utf8');
     // OG-082: the brand's mark file, else the theme's favicon file; never a drawing.
     expect(art).toMatch(/BRAND_ASSETS\[theme\.logo\.favicon\]/);
-    expect(art).toMatch(/brand\?\.mark/);
+    expect(art).toMatch(/brand\.logo\?\.mark/);
     expect(art).not.toMatch(/points="0,14 14,0 34,0 48,14 24,44"/);
     expect(art).not.toMatch(/points="0,140 140,0/);
   });

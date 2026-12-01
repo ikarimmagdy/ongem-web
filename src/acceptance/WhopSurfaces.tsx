@@ -12,8 +12,8 @@ import {
   type Appearance,
 } from '@whop/elements-react';
 import { errorText } from '../api/errors';
-import { Notice } from '../design-system';
-import { useTheme } from '../design-system/theme/ThemeProvider';
+import { Notice } from '@ongem/design-system';
+import { useTheme } from '@ongem/design-system';
 import { t } from '../i18n';
 import { AcceptanceApi, minorFromMajor, type PayoutDestination } from './api';
 import { elementsAppearance } from './appearance';

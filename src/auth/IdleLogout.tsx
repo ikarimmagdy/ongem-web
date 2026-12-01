@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, Modal } from '../design-system';
+import { Button } from '@ongem/design-system';
+import { Modal } from '../lib/ui';
 import { t, tn } from '../i18n';
 import { startIdleWatch, type IdleState, type IdleWatch } from '../lib/idle';
 import { useSession } from '../session';

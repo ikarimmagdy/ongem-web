@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { useState } from 'react';
-import { Select } from '../design-system';
+import { Select } from '../lib/Select';
 import { renderApp } from './render';
 
 // OG-051: the open and low items of the OG-050 web register (ongem-engineering/outputs/review/og050-2026-11-17/web).
@@ -31,7 +31,7 @@ describe('OG-051 web register follow-up', () => {
     render(<Chooser />);
     const value = screen.getByTestId('pick').querySelector('.og-select__value')!;
     expect(value).toHaveClass('og-select__value--placeholder');
-    expect(read('src/design-system/styles.css')).toMatch(
+    expect(read('src/web.css')).toMatch(
       /\.og-select__value--placeholder \{\s*color: var\(--color-text-muted\);/,
     );
   });

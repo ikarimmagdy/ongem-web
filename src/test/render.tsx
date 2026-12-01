@@ -1,9 +1,10 @@
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
+import { NAV } from '../nav';
 import { MemoryRouter } from 'react-router-dom';
 import { Routed } from '../App';
 import type { OnGemApi } from '../api/client';
 import { AuthProvider, NO_AUTH, type AuthSession } from '../auth';
-import { ThemeProvider, ToastProvider } from '../design-system';
+import { ThemeProvider, ToastProvider } from '@ongem/design-system';
 import { SessionProvider, type Mode } from '../session';
 
 /** The whole founder web at [route], in demo mode by default, with no sign-in key (as this build has). */
@@ -87,3 +88,29 @@ export async function chooseDate(trigger: HTMLElement, day: string): Promise<voi
   }
   throw new Error(`day ${day} not reached`);
 }
+
+/**
+ * A side menu entry by its `NAV` id (the design system's menu carries no test ids): the link to the entry's screen in
+ * the side menu, or for Support the side menu's help card.
+ */
+export function navLink(id: string): HTMLElement | null {
+  if (id === 'support') return document.querySelector<HTMLElement>('[data-testid="side-help"]');
+  const to = NAV.find((n) => n.id === id)?.to;
+  return to ? document.querySelector<HTMLElement>(`.og-side__nav a[href="${to}"]`) : null;
+}
+
+/** Waits for the side menu entry [id] (see `navLink`). */
+export const findNav = (id: string) =>
+  waitFor(() => {
+    const el = navLink(id);
+    if (!el) throw new Error(`no side menu entry ${id}`);
+    return el;
+  });
+
+/** The top bar's search field (the design system's), which opens the command search. */
+export const findSearch = () =>
+  waitFor(() => {
+    const el = document.querySelector<HTMLElement>('.og-topbar .og-search');
+    if (!el) throw new Error('no search field');
+    return el;
+  });

@@ -8,7 +8,7 @@ import type { AssistantDraft } from '../api/types';
 import { matches, routeFor } from '../assistant/drafts';
 import { AuthProvider, type AuthSession } from '../auth';
 import { SessionProvider, useSession } from '../session';
-import { asPhone, renderApp, chooseOption } from './render';
+import { asPhone, renderApp, chooseOption, navLink } from './render';
 
 const slow = <T,>(f: () => Promise<T>) => new Promise<T>((r) => setTimeout(() => r(f()), 20));
 
@@ -83,7 +83,7 @@ describe('review fixes: payments and drafts', () => {
     const sent = (await api.payments()).items[0]!;
     expect(await screen.findByTestId(`payment-${sent.id}`)).toBeInTheDocument();
 
-    await userEvent.click(screen.getAllByTestId('nav-cards')[0]!);
+    await userEvent.click(navLink('cards')!);
     await userEvent.click(await screen.findByTestId('card-crd_demo_dana'));
     await userEvent.click(await screen.findByTestId('card-freeze'));
     await screen.findByTestId('card-unfreeze');

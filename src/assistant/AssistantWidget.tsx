@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { errorText } from '../api/errors';
 import type { AssistantDraft, AssistantTurn } from '../api/types';
-import { Button, Input } from '../design-system';
+import { Button, Input } from '@ongem/design-system';
 import { t } from '../i18n';
 import { useSession } from '../session';
 import { useDrafts } from './drafts';

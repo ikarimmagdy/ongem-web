@@ -138,7 +138,12 @@ export function brandManifest(env: Record<string, string | undefined>) {
   const brand = bundle.brands[id && bundle.brands[id] ? id : bundle.default];
   // The icons, share images and videos in public/ carry the default brand; another brand gets its own icon only.
   const own = brand.id === bundle.default;
-  const themes = JSON.parse(readFileSync(new URL('./src/themes/ongem-themes.json', import.meta.url), 'utf8'));
+  const themes = JSON.parse(
+    readFileSync(
+      new URL('./node_modules/@ongem/design-system/dist/themes/ongem-themes.json', import.meta.url),
+      'utf8',
+    ),
+  );
   const theme = themes.themes.find((t: { id: string }) => t.id === brand.theme.light) ?? themes.themes[0];
   const canvas: string = theme.color.surface.canvas;
   const manifest = {
@@ -254,7 +259,7 @@ const devApi = {
 const CHUNK_GROUPS = [
   { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 3 },
   { name: 'content', test: /ongem-content(?!-ar)/, priority: 2 },
-  { name: 'design-system', test: /src[\\/](design-system|themes)[\\/].*\.(tsx?|json)$/, priority: 1 },
+  { name: 'design-system', test: /node_modules[\\/]@ongem[\\/]design-system[\\/]/, priority: 1 },
 ];
 
 export default defineConfig(({ isSsrBuild }) => ({
@@ -267,6 +272,8 @@ export default defineConfig(({ isSsrBuild }) => ({
           output: { codeSplitting: { includeDependenciesRecursively: false, groups: CHUNK_GROUPS } },
         },
       },
+  // The design system's ES modules import directories and CSS, which Node cannot load: the prerender bundles it.
+  ssr: { noExternal: ['@ongem/design-system'] },
   server: { port: 5190, strictPort: true, proxy: devApi },
   preview: { port: 5190, strictPort: true, proxy: devApi, headers: securityHeaders() },
   test: {
@@ -274,6 +281,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    server: { deps: { inline: ['@ongem/design-system'] } },
     exclude: [...configDefaults.exclude, '**/*.e2e.ts', 'e2e-output/**'],
   },
 }));

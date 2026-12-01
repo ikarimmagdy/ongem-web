@@ -10,14 +10,13 @@ import {
   Field,
   Input,
   KeyValue,
-  Modal,
   Notice,
   PageHeader,
-  Select,
-  Skeleton,
   StatusChip,
   TextArea,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Select } from '../lib/Select';
+import { Modal, Skeleton } from '../lib/ui';
 import { decimalToMinor, formatDate, formatMinor, minorToDecimal } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
 import { paymentLabel } from '../lib/states';

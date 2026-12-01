@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Button, Modal, Notice, StatusChip } from './design-system';
+import { Avatar, Button, CompanyCard, Icon, Notice, StatusPill, initialsOf } from '@ongem/design-system';
+import { Modal } from './lib/ui';
 import type { Membership, MyInvite } from './api/types';
 import { errorText } from './api/errors';
 import { formatDate } from './lib/format';
@@ -40,12 +41,15 @@ export function CompanySwitcher({
   partial = false,
   invites = [],
   onAccept,
+  card = false,
 }: {
   companies: Membership[];
   current: Membership | undefined;
   onPick(companyId: string, region: string | null): void;
   partial?: boolean;
   invites?: MyInvite[];
+  /** The side menu's company card (design system 1.0.0): initials, the name and the kind of account. */
+  card?: boolean;
   onAccept?(invite: MyInvite): Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
@@ -72,10 +76,17 @@ export function CompanySwitcher({
       {t('app.shell.companies_partial')}
     </span>
   );
+  const accountKind = t('app.shell.company_account', {
+    region: regionName(current?.region ?? companies[0]?.region),
+  });
   if (companies.length < 2 && invites.length === 0)
     return (
       <>
-        <span className="fw-company">{current?.companyName}</span>
+        {card && current?.companyName ? (
+          <CompanyCard name={current.companyName} detail={accountKind} />
+        ) : (
+          <span className="fw-company">{current?.companyName}</span>
+        )}
         {partialNote}
       </>
     );
@@ -88,7 +99,7 @@ export function CompanySwitcher({
     <>
       <button
         type="button"
-        className="fw-switcher"
+        className={card ? 'og-sidecard og-sidecard--link fw-switcher fw-switcher--card' : 'fw-switcher'}
         data-testid="company-switcher"
         aria-haspopup="dialog"
         aria-label={t('app.shell.switch_company_label_region', {
@@ -98,7 +109,15 @@ export function CompanySwitcher({
         })}
         onClick={() => setOpen(true)}
       >
-        <span className="fw-switcher__name">{currentName}</span>
+        {card && <Avatar name={currentName} initials={initialsOf(currentName)} tone="solid" shape="square" />}
+        {card ? (
+          <span className="og-sidecard__text">
+            <span className="og-sidecard__title fw-switcher__name">{currentName}</span>
+            <span className="og-sidecard__detail">{accountKind}</span>
+          </span>
+        ) : (
+          <span className="fw-switcher__name">{currentName}</span>
+        )}
         {invites.length > 0 && (
           <span className="fw-bell__count" data-testid="switcher-invites" aria-hidden="true">
             {invites.length}
@@ -109,7 +128,11 @@ export function CompanySwitcher({
             {unreadElsewhere}
           </span>
         )}
-        <span aria-hidden="true" className="fw-switcher__chevron" />
+        {card ? (
+          <Icon name="chevronRight" size="sm" className="og-sidecard__chevron" />
+        ) : (
+          <span aria-hidden="true" className="fw-switcher__chevron" />
+        )}
       </button>
       {partialNote}
       <Modal
@@ -146,7 +169,7 @@ export function CompanySwitcher({
                   </span>
                   {mark && (
                     <span data-testid={`company-state-${m.companyId}`}>
-                      <StatusChip status="neutral">{mark}</StatusChip>
+                      <StatusPill tone="neutral">{mark}</StatusPill>
                     </span>
                   )}
                   {unread > 0 && (

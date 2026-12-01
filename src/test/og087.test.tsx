@@ -13,7 +13,7 @@ import { POLICY_PROBLEM_CODES, SPEND_ERROR_CODES, policyProblemTexts, spendError
 import { demoEmployeeMe } from '../spend/demo';
 import { expensePaging } from '../spend/Expenses';
 import { spendPeriodValid } from '../spend/Exports';
-import { chooseDate, chooseOption, renderApp } from './render';
+import { chooseDate, chooseOption, renderApp, navLink, findNav } from './render';
 
 const root = join(__dirname, '..', '..');
 
@@ -46,14 +46,14 @@ describe('OG-087 spend section behind the programme', () => {
     expect(await screen.findByTestId('spend-off')).toHaveTextContent(
       'Company cards and expenses are not turned on',
     );
-    expect(screen.queryByTestId('nav-spend')).toBeNull();
+    expect(navLink('spend')).toBeNull();
     expect(off.calls).toContain('spendProgram');
     expect(off.calls).not.toContain('spendTeams');
     first.unmount();
 
     const on = finance();
     renderApp('/spend', { api: on });
-    expect(await screen.findByTestId('nav-spend')).toHaveTextContent('Spend');
+    expect(await findNav('spend')).toHaveTextContent('Spend');
     const overview = await screen.findByTestId('spend-overview');
     expect(within(overview).getByTestId('spend-count-open')).toHaveTextContent('7');
     expect(within(overview).getByTestId('spend-count-pending')).toHaveTextContent('0');
@@ -65,8 +65,8 @@ describe('OG-087 spend section behind the programme', () => {
   it('OG087_a_member_without_spend_permissions_sees_no_spend', async () => {
     const api = asRole('MEMBER');
     renderApp('/', { api });
-    await screen.findByTestId('nav-home');
-    expect(screen.queryByTestId('nav-spend')).toBeNull();
+    await findNav('home');
+    expect(navLink('spend')).toBeNull();
     expect(api.calls).not.toContain('spendProgram');
   });
 
@@ -567,12 +567,13 @@ describe('OG-087 employee view', () => {
     const card = await screen.findByTestId('my-card');
     expect(card).toHaveTextContent('•••• 4417');
     expect(screen.getByTestId('my-card-state')).toHaveTextContent('Active');
-    const side = document.querySelector('.fw-side nav') as HTMLElement;
+    const side = document.querySelector('.og-side__nav') as HTMLElement;
     expect(
       within(side)
-        .getAllByRole('link')
-        .map((a) => a.querySelector('.fw-nav__label')?.textContent),
+        .getAllByRole('treeitem')
+        .map((a) => a.querySelector('.og-nav__label')?.textContent),
     ).toEqual(['Spend', 'Settings']);
+    expect(screen.queryByTestId('side-help')).not.toBeInTheDocument();
     expect(screen.getByTestId('spend-needs')).toHaveTextContent('1 expense needs a receipt.');
     expect(screen.getByTestId('my-receipt-threshold')).toHaveTextContent('US$50.00');
     expect(api.calls).not.toContain('accounts');

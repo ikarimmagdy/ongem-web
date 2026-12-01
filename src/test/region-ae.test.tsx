@@ -103,7 +103,9 @@ describe('AE build shows UAE content only (OG-022 R18)', () => {
       unmount();
     }
     renderApp('/');
-    expect(await screen.findByTestId('home-total')).toHaveTextContent(/^AED \d/);
+    expect(
+      (await screen.findByTestId('home-total')).querySelector('.og-stat-block__value'),
+    ).toHaveTextContent(/^AED \d/);
     expect(text()).toContain('Dune Trading LLC');
     expect(text()).toMatch(/AE•• •••• \d{4}/);
   }, 30_000);

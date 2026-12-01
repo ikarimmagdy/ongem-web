@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { errorText } from '../api/errors';
 import type { Account, RequiredDisclosure, Statement } from '../api/types';
-import { Button, Card, EmptyState, Modal, Notice, PageHeader, Select } from '../design-system';
+import { Button, Card, EmptyState, Notice, PageHeader } from '@ongem/design-system';
+import { Select } from '../lib/Select';
+import { Modal } from '../lib/ui';
 import { useAsync } from '../lib/useAsync';
 import { featureOn, useFeatures } from '../lib/features';
 import { formatPeriod } from '../lib/format';

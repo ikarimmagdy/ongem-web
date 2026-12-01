@@ -1,7 +1,15 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { Skeleton as DsSkeleton, Table as DsTable, type Column } from '@ongem/design-system';
+import { t } from '../i18n/store';
 
-export interface ModalProps {
+/**
+ * What the founder web needs from three design system components that @ongem/design-system 1.0.0 does not offer yet:
+ * a dialog with a hidden title and a close button that leaves the page behind it inert (FA-027, FA-033, OG-050), a table
+ * whose caption is for screen readers only and whose rows stack on a phone (FA-011, OG-050), and the loading and empty
+ * words in the reader's language. The look is the design system's own classes.
+ */
+interface ModalProps {
   open: boolean;
   title: ReactNode;
   onClose(): void;
@@ -82,12 +90,12 @@ export function Modal({ open, title, onClose, children, footer, hideTitle = fals
         aria-labelledby={titleId}
         tabIndex={-1}
       >
-        <div className={closeLabel ? 'og-modal__head' : undefined}>
+        <div className={closeLabel ? 'fw-modal__head' : undefined}>
           <h2 id={titleId} className={hideTitle ? 'og-visually-hidden' : 'og-modal__title'}>
             {title}
           </h2>
           {closeLabel && (
-            <button type="button" className="og-modal__close" aria-label={closeLabel} onClick={onClose}>
+            <button type="button" className="fw-modal__close" aria-label={closeLabel} onClick={onClose}>
               <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                 <path d="M4 4l8 8M12 4l-8 8" />
               </svg>
@@ -100,4 +108,36 @@ export function Modal({ open, title, onClose, children, footer, hideTitle = fals
     </div>,
     document.body,
   );
+}
+
+export function Table<T>({
+  hideCaption = false,
+  stack = false,
+  empty,
+  ...rest
+}: {
+  caption: ReactNode;
+  columns: Column<T>[];
+  rows: T[];
+  rowKey(row: T): string;
+  empty?: ReactNode;
+  initialSort?: { key: string; dir: 'asc' | 'desc' };
+  onRowClick?(row: T): void;
+  /** The caption is read by screen readers but not shown, where the card's title already names the table (FA-011). */
+  hideCaption?: boolean;
+  /** OG-050: on a phone each row becomes two columns (the cells stacked, the amount at the end). */
+  stack?: boolean;
+}) {
+  const cls = ['fw-table', hideCaption && 'fw-table--nocap', stack && 'fw-table--stack']
+    .filter(Boolean)
+    .join(' ');
+  return (
+    <div className={cls}>
+      <DsTable {...rest} empty={empty ?? t('app.ds.nothing_to_show')} />
+    </div>
+  );
+}
+
+export function Skeleton({ lines, label }: { lines?: number; label?: string }) {
+  return <DsSkeleton lines={lines} label={label ?? t('app.ds.loading')} />;
 }

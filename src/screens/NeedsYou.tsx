@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Button, Card, EmptyState, Notice, Skeleton } from '../design-system';
+import type { ReactNode } from 'react';
+import { Button, EmptyState, Notice, Panel } from '@ongem/design-system';
+import { Skeleton } from '../lib/ui';
 import { formatMinor } from '../lib/format';
 import type { NeedItem } from '../lib/needs';
 import { t } from '../i18n';
@@ -50,23 +52,29 @@ export function NeedsYou({
   loading,
   failed,
   onRetry,
+  headerAction,
 }: {
   items: NeedItem[];
   loading: boolean;
   failed: boolean;
   onRetry(): void;
+  /** A link at the header's end (Ask for help). */
+  headerAction?: ReactNode;
 }) {
   return (
-    <Card
+    <Panel
       title={t('app.home.needs.title')}
       className="fw-needs"
       data-testid="home-needs"
-      actions={
-        items.length > 0 ? (
-          <span className="fw-needs__count" aria-hidden="true">
-            {items.length}
-          </span>
-        ) : undefined
+      headerEnd={
+        <>
+          {items.length > 0 && (
+            <span className="fw-needs__count" aria-hidden="true">
+              {items.length}
+            </span>
+          )}
+          {headerAction}
+        </>
       }
     >
       {items.length > 0 && (
@@ -113,6 +121,6 @@ export function NeedsYou({
           <EmptyState title={t('app.home.needs.empty')}>{t('app.home.needs.empty_text')}</EmptyState>
         </div>
       )}
-    </Card>
+    </Panel>
   );
 }

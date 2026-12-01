@@ -1,6 +1,6 @@
 // content-check: data (a local developer tool, English only, never in a product build)
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Button, Notice } from '../design-system';
+import { Button, Notice } from '@ongem/design-system';
 import { AuthProvider, type AuthSession } from './session';
 
 /**

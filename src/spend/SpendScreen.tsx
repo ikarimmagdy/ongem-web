@@ -1,6 +1,7 @@
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Permission } from '../api/client';
-import { Card, EmptyState, KeyValue, Notice, PageHeader, Skeleton, StatusChip } from '../design-system';
+import { Card, EmptyState, KeyValue, Notice, PageHeader, StatusChip } from '@ongem/design-system';
+import { Skeleton } from '../lib/ui';
 import { t } from '../i18n';
 import { formatBankDate } from '../lib/format';
 import { useAsync } from '../lib/useAsync';

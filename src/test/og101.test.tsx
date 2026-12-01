@@ -1,7 +1,7 @@
 import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { setFeatures } from '../lib/features';
-import { asPhone, renderApp } from './render';
+import { asPhone, renderApp, navLink } from './render';
 
 /** OG-101 (ADR-0060): a feature that is off for the brand has no menu entry, tab, button or page in the founder web. */
 
@@ -14,7 +14,7 @@ describe('OG-101 R6: with every feature on, nothing changes', () => {
     renderApp('/payments');
     await screen.findByTestId('payments-tab-all');
     ['home', 'accounts', 'payments', 'cards', 'team', 'documents', 'support', 'settings'].forEach((id) =>
-      expect(screen.getByTestId(`nav-${id}`)).toBeInTheDocument(),
+      expect(navLink(id)!).toBeInTheDocument(),
     );
     expect(screen.getByTestId('payments-tab-scheduled')).toBeInTheDocument();
     expect(screen.getByTestId('payments-tab-add_money')).toBeInTheDocument();
@@ -26,9 +26,9 @@ describe('OG-101 R6: a feature that is off is hidden', () => {
     setFeatures({ cards: false, support: false, team_invitations: false, add_money: false });
     renderApp('/');
     await home();
-    ['cards', 'support', 'team'].forEach((id) => expect(screen.queryByTestId(`nav-${id}`)).toBeNull());
+    ['cards', 'support', 'team'].forEach((id) => expect(navLink(id)).toBeNull());
     ['home', 'accounts', 'payments', 'documents', 'settings'].forEach((id) =>
-      expect(screen.getByTestId(`nav-${id}`)).toBeInTheDocument(),
+      expect(navLink(id)!).toBeInTheDocument(),
     );
     expect(screen.queryByTestId('home-help')).toBeNull();
     expect(screen.queryByTestId('home-add-money')).toBeNull();
@@ -38,11 +38,11 @@ describe('OG-101 R6: a feature that is off is hidden', () => {
   it('AC_R6_4 flags that arrive after the first render take the entry away', async () => {
     renderApp('/');
     await home();
-    expect(screen.getByTestId('nav-cards')).toBeInTheDocument();
+    expect(navLink('cards')!).toBeInTheDocument();
     act(() => setFeatures({ cards: false }));
-    await waitFor(() => expect(screen.queryByTestId('nav-cards')).toBeNull());
+    await waitFor(() => expect(navLink('cards')).toBeNull());
     act(() => setFeatures({ cards: true }));
-    await waitFor(() => expect(screen.getByTestId('nav-cards')).toBeInTheDocument());
+    await waitFor(() => expect(navLink('cards')!).toBeInTheDocument());
   });
 
   it('AC_R6_5 a direct link to its page lands on Home, like any page that does not exist', async () => {
@@ -91,7 +91,7 @@ describe('OG-101 R6: a feature that is off is hidden', () => {
     await screen.findByTestId('documents-disclosures');
     expect(screen.queryByTestId('documents-statements')).toBeNull();
     expect(screen.queryByTestId('export-activity')).toBeNull();
-    expect(screen.getByTestId('nav-documents')).toBeInTheDocument();
+    expect(navLink('documents')!).toBeInTheDocument();
   });
 
   it('AC_R6_8 on a phone the Cards tab and the assistant button are gone, and More lists no entry of an off feature', async () => {

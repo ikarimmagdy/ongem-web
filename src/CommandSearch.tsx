@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Permission } from './api/client';
-import { Modal } from './design-system';
+import { Modal } from './lib/ui';
 import { useAsync } from './lib/useAsync';
 import { NAV } from './nav';
 import { featureOn, useFeatures } from './lib/features';
@@ -22,23 +22,17 @@ interface Option {
   to?: string;
 }
 
-const SHORTCUTS = 'Meta+K Control+K'; // content-check: ignore (key names)
 /** Key caps, not words: the same in every language. */
-const KEYCAP_MAC = '⌘ K'; // content-check: ignore (key cap)
-const KEYCAP_OTHER = 'Ctrl K'; // content-check: ignore (key cap)
 const KEY_ARROWS = '↑ ↓'; // content-check: ignore (key cap)
 const KEY_ENTER = 'Enter'; // content-check: ignore (key cap)
 const KEY_ESC = 'Esc'; // content-check: ignore (key cap)
-
-const isMac = () =>
-  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 /** True for Cmd K on a Mac and Ctrl K elsewhere (either is accepted everywhere). */
 export const isSearchShortcut = (e: { key: string; metaKey: boolean; ctrlKey: boolean }) =>
   (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
 
 /**
- * The desktop command search (OG-035 R9): a button in the top bar and Cmd K or Ctrl K. It finds screens, accounts and
+ * The command search (OG-035 R9): the top bar's search field and Cmd K or Ctrl K. It finds screens, accounts and
  * recipients by name, and with a query offers "Ask the assistant", which opens the assistant and sends the query.
  */
 export function CommandSearch() {
@@ -50,16 +44,28 @@ export function CommandSearch() {
   const [active, setActive] = useState(0);
   const base = useId();
   useEffect(() => {
-    const onKey = (e: globalThis.KeyboardEvent) => {
-      if (isSearchShortcut(e)) {
-        e.preventDefault();
-        // FA-033: never over another dialog (a step-up confirmation): the open dialog keeps the keyboard.
-        if (document.querySelector('[aria-modal="true"]')) return;
-        setOpen(true);
-      }
+    // The shell's search field (design system AppShell) opens this search, not the shell's own quick jump: the press is
+    // taken before it reaches the field, and the shortcut before it reaches the document.
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target instanceof Element) || !e.target.closest('.og-topbar .og-search')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(true);
     };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (!isSearchShortcut(e)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      // FA-033: never over another dialog (a step-up confirmation): the open dialog keeps the keyboard.
+      if (document.querySelector('[aria-modal="true"]')) return;
+      setOpen(true);
+    };
+    document.addEventListener('click', onClick, true);
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      window.removeEventListener('keydown', onKey, true);
+    };
   }, []);
   useEffect(() => {
     if (!open) setQuery('');
@@ -99,7 +105,14 @@ export function CommandSearch() {
     const match = (s: string) => !q || s.toLowerCase().includes(q);
     const tabs = visiblePaymentTabs(can, companyState).filter((x) => x.id !== 'all');
     const screens: Option[] = [
-      ...NAV.filter((n) => navShown(n.id, spend) && (n.id !== 'plan' || !!subscription)).map((n) => ({
+      // Currency exchange and Recipients are payment tabs below, so they are listed once.
+      ...NAV.filter(
+        (n) =>
+          navShown(n.id, spend) &&
+          (n.id !== 'plan' || !!subscription) &&
+          n.id !== 'exchange' &&
+          n.id !== 'recipients',
+      ).map((n) => ({
         id: `screen-${n.id}`,
         group: 'screens' as const,
         label: n.label,
@@ -216,31 +229,6 @@ export function CommandSearch() {
   const current = options[active];
   return (
     <>
-      <button
-        type="button"
-        className="fw-search"
-        data-testid="command-search-open"
-        aria-haspopup="dialog"
-        aria-keyshortcuts={SHORTCUTS}
-        onClick={() => setOpen(true)}
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          width="16"
-          height="16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </svg>
-        <span>{t('app.search.open')}</span>
-        <kbd className="fw-search__kbd" dir="ltr">
-          {isMac() ? KEYCAP_MAC : KEYCAP_OTHER}
-        </kbd>
-      </button>
       <Modal open={open} title={t('app.search.title')} onClose={() => setOpen(false)} hideTitle>
         <div className="fw-palette" data-testid="command-search">
           <input

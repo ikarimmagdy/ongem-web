@@ -7,7 +7,7 @@ import { DemoOnGemApi } from '../api/demo';
 import { ApiError } from '../api/errors';
 import { taskReturnUrl } from '../auth/ClerkAuth';
 import { AuthProvider, NO_AUTH, type AuthSession } from '../auth';
-import { ThemeProvider, ToastProvider } from '../design-system';
+import { ThemeProvider, ToastProvider } from '@ongem/design-system';
 import { SessionProvider } from '../session';
 import { asPhone, renderApp } from './render';
 

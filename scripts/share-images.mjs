@@ -4,7 +4,7 @@
 import { chromium } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
 
-const theme = JSON.parse(readFileSync('src/themes/ongem-themes.json', 'utf8')).themes.find(
+const theme = JSON.parse(readFileSync('node_modules/@ongem/design-system/dist/themes/ongem-themes.json', 'utf8')).themes.find(
   (t) => t.id === 'ongem',
 );
 const c = theme.color;

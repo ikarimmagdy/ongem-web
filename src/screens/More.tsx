@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Button, PageHeader } from '../design-system';
+import { Button, PageHeader } from '@ongem/design-system';
 import { useAsync } from '../lib/useAsync';
 import { useFeatures } from '../lib/features';
 import { MORE } from '../nav';

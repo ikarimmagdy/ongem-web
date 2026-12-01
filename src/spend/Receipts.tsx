@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Permission } from '../api/client';
-import { Button, Card, EmptyState, Field, Notice, Select, useToast } from '../design-system';
+import { Button, Card, EmptyState, Field, Notice, useToast } from '@ongem/design-system';
+import { Select } from '../lib/Select';
 import { t } from '../i18n';
 import { formatBankDate, formatDate, formatMinor } from '../lib/format';
 import { useAsync } from '../lib/useAsync';

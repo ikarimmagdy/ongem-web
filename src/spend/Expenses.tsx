@@ -7,14 +7,13 @@ import {
   EmptyState,
   Field,
   KeyValue,
-  Modal,
   Notice,
-  Select,
   StatusChip,
-  Table,
   TextArea,
   useToast,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Select } from '../lib/Select';
+import { Modal, Table } from '../lib/ui';
 import { t } from '../i18n';
 import { decimalToMinor, formatBankDate, formatDate, minorToDecimal } from '../lib/format';
 import { useAsync } from '../lib/useAsync';

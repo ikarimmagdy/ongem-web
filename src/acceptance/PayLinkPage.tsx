@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ApiError } from '../api/errors';
-import { Button, Card, Logo, Notice, Skeleton } from '../design-system';
+import { Button, Card, Logo, Notice } from '@ongem/design-system';
+import { Skeleton } from '../lib/ui';
 import { has, LanguageSwitch, t, useChannels, useContent } from '../i18n';
 import { formatDate, formatMinor } from '../lib/format';
 import { useAsync } from '../lib/useAsync';

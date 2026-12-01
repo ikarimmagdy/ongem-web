@@ -16,14 +16,14 @@ import {
   Card,
   Field,
   Input,
-  Modal,
   Notice,
   PageHeader,
-  Select,
   StatusChip,
   Stepper,
   type Status,
-} from '../design-system';
+} from '@ongem/design-system';
+import { Select } from '../lib/Select';
+import { Modal } from '../lib/ui';
 import { t } from '../i18n';
 import { useAsync } from '../lib/useAsync';
 import { applicationLabel } from '../lib/states';

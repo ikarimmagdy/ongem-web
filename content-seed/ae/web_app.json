@@ -21569,6 +21569,751 @@
       "meta": {},
       "en": "Continue to the app",
       "ar": "المتابعة إلى التطبيق"
+    },
+    {
+      "key": "app.nav.overview",
+      "format": "text",
+      "description": "Side menu: the overview (home) screen",
+      "placeholders": [],
+      "meta": {},
+      "en": "Overview",
+      "ar": "نظرة عامة"
+    },
+    {
+      "key": "app.nav.exchange",
+      "format": "text",
+      "description": "Side menu: currency exchange (converting between the company's currency accounts)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Currency exchange",
+      "ar": "صرف العملات"
+    },
+    {
+      "key": "app.nav.recipients",
+      "format": "text",
+      "description": "Side menu: recipients (people and businesses the company pays)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Recipients",
+      "ar": "المستفيدون"
+    },
+    {
+      "key": "app.nav.statements",
+      "format": "text",
+      "description": "Side menu: statements and documents",
+      "placeholders": [],
+      "meta": {},
+      "en": "Statements",
+      "ar": "الكشوفات"
+    },
+    {
+      "key": "app.nav.with_upgrade",
+      "format": "text",
+      "description": "Side menu entry of a feature outside the company's plan: the entry, then the upgrade mark",
+      "placeholders": [
+        "label",
+        "upgrade"
+      ],
+      "meta": {},
+      "en": "{label}, {upgrade}",
+      "ar": "{label}، {upgrade}"
+    },
+    {
+      "key": "app.shell.company_account",
+      "format": "text",
+      "description": "Side menu company card: the kind of account, by the company's region",
+      "placeholders": [
+        "region"
+      ],
+      "meta": {},
+      "en": "{region} business account",
+      "ar": "حساب أعمال في {region}"
+    },
+    {
+      "key": "app.shell.help_title",
+      "format": "text",
+      "description": "Side menu help card title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Need help?",
+      "ar": "تحتاج إلى مساعدة؟"
+    },
+    {
+      "key": "app.shell.help_text",
+      "format": "text",
+      "description": "Side menu help card line when no request is open",
+      "placeholders": [],
+      "meta": {},
+      "en": "Chat with our team",
+      "ar": "تحدث مع فريقنا"
+    },
+    {
+      "key": "app.shell.help_open.one",
+      "format": "text",
+      "description": "Side menu help card line: one support request is open",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} open request",
+      "ar": "{count} طلب مفتوح"
+    },
+    {
+      "key": "app.shell.help_open.other",
+      "format": "text",
+      "description": "Side menu help card line: open support requests",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} open requests",
+      "ar": "{count} طلبات مفتوحة"
+    },
+    {
+      "key": "app.home.greeting.morning",
+      "format": "text",
+      "description": "Overview heading before noon, with the founder's first name",
+      "placeholders": [
+        "name"
+      ],
+      "meta": {},
+      "en": "Good morning, {name}",
+      "ar": "صباح الخير يا {name}"
+    },
+    {
+      "key": "app.home.greeting.afternoon",
+      "format": "text",
+      "description": "Overview heading in the afternoon, with the founder's first name",
+      "placeholders": [
+        "name"
+      ],
+      "meta": {},
+      "en": "Good afternoon, {name}",
+      "ar": "مساء الخير يا {name}"
+    },
+    {
+      "key": "app.home.greeting.evening",
+      "format": "text",
+      "description": "Overview heading in the evening, with the founder's first name",
+      "placeholders": [
+        "name"
+      ],
+      "meta": {},
+      "en": "Good evening, {name}",
+      "ar": "مساء الخير يا {name}"
+    },
+    {
+      "key": "app.home.send_money",
+      "format": "text",
+      "description": "Overview action: send a payment",
+      "placeholders": [],
+      "meta": {},
+      "en": "Send money",
+      "ar": "إرسال الأموال"
+    },
+    {
+      "key": "app.home.exchange",
+      "format": "text",
+      "description": "Overview action: convert between currencies",
+      "placeholders": [],
+      "meta": {},
+      "en": "Exchange",
+      "ar": "صرف"
+    },
+    {
+      "key": "app.home.balance_label",
+      "format": "text",
+      "description": "Overview: the name of the balance panel for screen readers",
+      "placeholders": [],
+      "meta": {},
+      "en": "Balance",
+      "ar": "الرصيد"
+    },
+    {
+      "key": "app.home.total",
+      "format": "text",
+      "description": "Overview: the total balance in one currency (posted balance across the accounts)",
+      "placeholders": [
+        "currency"
+      ],
+      "meta": {},
+      "en": "Total balance ({currency})",
+      "ar": "إجمالي الرصيد ({currency})"
+    },
+    {
+      "key": "app.home.total_hint",
+      "format": "text",
+      "description": "Overview: what the total balance means, behind the info mark",
+      "placeholders": [
+        "currency"
+      ],
+      "meta": {},
+      "en": "Available balance and funds on hold, across your {currency} accounts.",
+      "ar": "الرصيد المتاح والأموال المحجوزة في جميع حساباتك بعملة {currency}."
+    },
+    {
+      "key": "app.home.change.30d",
+      "format": "text",
+      "description": "Overview: what the change badge compares against",
+      "placeholders": [],
+      "meta": {},
+      "en": "over the last 30 days",
+      "ar": "خلال آخر 30 يومًا"
+    },
+    {
+      "key": "app.home.available_label",
+      "format": "text",
+      "description": "Overview: available balance label",
+      "placeholders": [],
+      "meta": {},
+      "en": "Available balance",
+      "ar": "الرصيد المتاح"
+    },
+    {
+      "key": "app.home.available_meta",
+      "format": "text",
+      "description": "Overview: what the available balance is for",
+      "placeholders": [],
+      "meta": {},
+      "en": "Ready to send or spend",
+      "ar": "جاهز للإرسال أو الإنفاق"
+    },
+    {
+      "key": "app.home.on_hold",
+      "format": "text",
+      "description": "Overview: funds on hold (posted balance less available balance)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Funds on hold",
+      "ar": "أموال محجوزة"
+    },
+    {
+      "key": "app.home.on_hold_meta",
+      "format": "text",
+      "description": "Overview: funds on hold line when no payment is on its way",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not yet available to spend",
+      "ar": "غير متاحة للإنفاق بعد"
+    },
+    {
+      "key": "app.home.on_the_way.one",
+      "format": "text",
+      "description": "Overview: one payment on its way, a link to payments",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} payment on the way",
+      "ar": "{count} دفعة في الطريق"
+    },
+    {
+      "key": "app.home.on_the_way.other",
+      "format": "text",
+      "description": "Overview: payments on their way, a link to payments",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} payments on the way",
+      "ar": "{count} دفعات في الطريق"
+    },
+    {
+      "key": "app.home.amount_hidden",
+      "format": "text",
+      "description": "Overview: read by screen readers where an amount is hidden",
+      "placeholders": [],
+      "meta": {},
+      "en": "Amount hidden",
+      "ar": "المبلغ مخفي"
+    },
+    {
+      "key": "app.home.mixed_note",
+      "format": "text",
+      "description": "Overview: accounts in several currencies have no exact total",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your accounts hold more than one currency, so there is no single total.",
+      "ar": "حساباتك بأكثر من عملة، لذلك لا يوجد إجمالي واحد."
+    },
+    {
+      "key": "app.home.range_label",
+      "format": "text",
+      "description": "Overview chart: the name of the range choice",
+      "placeholders": [],
+      "meta": {},
+      "en": "Chart range",
+      "ar": "مدة الرسم البياني"
+    },
+    {
+      "key": "app.home.range.7d",
+      "format": "text",
+      "description": "Overview chart range button: 7 days",
+      "placeholders": [],
+      "meta": {},
+      "en": "7D",
+      "ar": "7 أيام"
+    },
+    {
+      "key": "app.home.range.30d",
+      "format": "text",
+      "description": "Overview chart range button: 30 days",
+      "placeholders": [],
+      "meta": {},
+      "en": "30D",
+      "ar": "30 يومًا"
+    },
+    {
+      "key": "app.home.range.90d",
+      "format": "text",
+      "description": "Overview chart range button: 90 days",
+      "placeholders": [],
+      "meta": {},
+      "en": "90D",
+      "ar": "90 يومًا"
+    },
+    {
+      "key": "app.home.range.1y",
+      "format": "text",
+      "description": "Overview chart range button: 1 year",
+      "placeholders": [],
+      "meta": {},
+      "en": "1Y",
+      "ar": "سنة"
+    },
+    {
+      "key": "app.home.range_long.7d",
+      "format": "text",
+      "description": "Overview chart range read aloud: 7 days",
+      "placeholders": [],
+      "meta": {},
+      "en": "7 days",
+      "ar": "7 أيام"
+    },
+    {
+      "key": "app.home.range_long.30d",
+      "format": "text",
+      "description": "Overview chart range read aloud: 30 days",
+      "placeholders": [],
+      "meta": {},
+      "en": "30 days",
+      "ar": "30 يومًا"
+    },
+    {
+      "key": "app.home.range_long.90d",
+      "format": "text",
+      "description": "Overview chart range read aloud: 90 days",
+      "placeholders": [],
+      "meta": {},
+      "en": "90 days",
+      "ar": "90 يومًا"
+    },
+    {
+      "key": "app.home.range_long.1y",
+      "format": "text",
+      "description": "Overview chart range read aloud: 1 year",
+      "placeholders": [],
+      "meta": {},
+      "en": "1 year",
+      "ar": "سنة واحدة"
+    },
+    {
+      "key": "app.home.chart_label",
+      "format": "text",
+      "description": "Overview chart name for screen readers",
+      "placeholders": [
+        "range",
+        "currency"
+      ],
+      "meta": {},
+      "en": "Total {currency} balance over the last {range}",
+      "ar": "إجمالي الرصيد بعملة {currency} خلال آخر {range}"
+    },
+    {
+      "key": "app.home.chart_loading",
+      "format": "text",
+      "description": "Overview chart and cash flow while transactions load",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading activity",
+      "ar": "جارٍ تحميل الحركات"
+    },
+    {
+      "key": "app.home.chart_error",
+      "format": "text",
+      "description": "Overview chart and cash flow when transactions could not be read",
+      "placeholders": [
+        "error"
+      ],
+      "meta": {},
+      "en": "Activity could not be loaded. {error}",
+      "ar": "تعذر تحميل الحركات. {error}"
+    },
+    {
+      "key": "app.home.chart_empty",
+      "format": "text",
+      "description": "Overview chart and cash flow with nothing to show",
+      "placeholders": [],
+      "meta": {},
+      "en": "No activity to show yet.",
+      "ar": "لا توجد حركات لعرضها بعد."
+    },
+    {
+      "key": "app.home.covers_from",
+      "format": "text",
+      "description": "Overview chart and cash flow: the figures start later than the period because only the newest transactions were read",
+      "placeholders": [
+        "date"
+      ],
+      "meta": {},
+      "en": "Covers activity from {date}.",
+      "ar": "تشمل الحركات من {date}."
+    },
+    {
+      "key": "app.home.only_currency",
+      "format": "text",
+      "description": "Overview chart and cash flow when accounts hold several currencies",
+      "placeholders": [
+        "currency"
+      ],
+      "meta": {},
+      "en": "{currency} accounts only.",
+      "ar": "حسابات {currency} فقط."
+    },
+    {
+      "key": "app.home.view_all",
+      "format": "text",
+      "description": "Overview panel link: open the full list",
+      "placeholders": [],
+      "meta": {},
+      "en": "View all",
+      "ar": "عرض الكل"
+    },
+    {
+      "key": "app.home.manage",
+      "format": "text",
+      "description": "Overview panel link: open the screen to manage it",
+      "placeholders": [],
+      "meta": {},
+      "en": "Manage",
+      "ar": "إدارة"
+    },
+    {
+      "key": "app.home.no_accounts",
+      "format": "text",
+      "description": "Overview accounts panel with no account",
+      "placeholders": [],
+      "meta": {},
+      "en": "No accounts yet.",
+      "ar": "لا توجد حسابات بعد."
+    },
+    {
+      "key": "app.home.receiving_title",
+      "format": "text",
+      "description": "Overview accounts panel: the routing and account number row before they are shown",
+      "placeholders": [],
+      "meta": {},
+      "en": "Routing and account number",
+      "ar": "رقم التوجيه ورقم الحساب"
+    },
+    {
+      "key": "app.home.receiving_sub",
+      "format": "text",
+      "description": "Overview accounts panel: the details are read only when asked",
+      "placeholders": [],
+      "meta": {},
+      "en": "To give to someone who pays you",
+      "ar": "لمشاركتها مع من يدفع لك"
+    },
+    {
+      "key": "app.home.receiving_error",
+      "format": "text",
+      "description": "Overview accounts panel: the details could not be read",
+      "placeholders": [],
+      "meta": {},
+      "en": "The details could not be loaded. Try again.",
+      "ar": "تعذر تحميل البيانات. حاول مرة أخرى."
+    },
+    {
+      "key": "app.home.routing_sub",
+      "format": "text",
+      "description": "Overview accounts panel: what the routing number is for",
+      "placeholders": [],
+      "meta": {},
+      "en": "For bank transfers",
+      "ar": "للتحويلات البنكية"
+    },
+    {
+      "key": "app.home.other_balances",
+      "format": "text",
+      "description": "Overview accounts panel: the row for accounts in other currencies",
+      "placeholders": [
+        "currencies"
+      ],
+      "meta": {},
+      "en": "{currencies} balances",
+      "ar": "أرصدة {currencies}"
+    },
+    {
+      "key": "app.home.other_accounts.one",
+      "format": "text",
+      "description": "Overview accounts panel: one account in another currency",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} account",
+      "ar": "{count} حساب"
+    },
+    {
+      "key": "app.home.other_accounts.other",
+      "format": "text",
+      "description": "Overview accounts panel: accounts in other currencies",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} accounts",
+      "ar": "{count} حسابات"
+    },
+    {
+      "key": "app.home.open_currency",
+      "format": "text",
+      "description": "Overview accounts panel: the offer to open accounts in other currencies",
+      "placeholders": [
+        "currencies"
+      ],
+      "meta": {},
+      "en": "Open a {currencies} account",
+      "ar": "افتح حسابًا بعملة {currencies}"
+    },
+    {
+      "key": "app.home.open_currency_sub",
+      "format": "text",
+      "description": "Overview accounts panel: under the open account offer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Hold and receive other currencies",
+      "ar": "احتفظ بعملات أخرى واستلمها"
+    },
+    {
+      "key": "app.home.no_cards",
+      "format": "text",
+      "description": "Overview cards panel with no card",
+      "placeholders": [],
+      "meta": {},
+      "en": "No cards yet.",
+      "ar": "لا توجد بطاقات بعد."
+    },
+    {
+      "key": "app.home.physical_card",
+      "format": "text",
+      "description": "Overview cards panel: the physical card row",
+      "placeholders": [],
+      "meta": {},
+      "en": "Physical card",
+      "ar": "البطاقة المادية"
+    },
+    {
+      "key": "app.home.not_activated",
+      "format": "text",
+      "description": "Overview cards panel: a physical card waiting to be activated",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not activated",
+      "ar": "غير مفعّلة"
+    },
+    {
+      "key": "app.home.virtual_cards",
+      "format": "text",
+      "description": "Overview cards panel: the virtual cards row",
+      "placeholders": [],
+      "meta": {},
+      "en": "Virtual cards",
+      "ar": "البطاقات الافتراضية"
+    },
+    {
+      "key": "app.home.cards_active.one",
+      "format": "text",
+      "description": "Overview cards panel: one active virtual card",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} active",
+      "ar": "{count} نشطة"
+    },
+    {
+      "key": "app.home.cards_active.other",
+      "format": "text",
+      "description": "Overview cards panel: active virtual cards",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} active",
+      "ar": "{count} نشطة"
+    },
+    {
+      "key": "app.home.cards_frozen.one",
+      "format": "text",
+      "description": "Overview cards panel: one frozen virtual card",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} frozen",
+      "ar": "{count} مجمدة"
+    },
+    {
+      "key": "app.home.cards_frozen.other",
+      "format": "text",
+      "description": "Overview cards panel: frozen virtual cards",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} frozen",
+      "ar": "{count} مجمدة"
+    },
+    {
+      "key": "app.home.list_separator",
+      "format": "text",
+      "description": "Between items in a short list (1 active, 1 frozen)",
+      "placeholders": [],
+      "meta": {},
+      "en": ", ",
+      "ar": "، "
+    },
+    {
+      "key": "app.home.cash_flow",
+      "format": "text",
+      "description": "Overview panel title: money in and out",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cash flow",
+      "ar": "التدفق النقدي"
+    },
+    {
+      "key": "app.home.cash_flow_period",
+      "format": "text",
+      "description": "Overview cash flow: the name of the period choice",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cash flow period",
+      "ar": "فترة التدفق النقدي"
+    },
+    {
+      "key": "app.home.cash_flow_label",
+      "format": "text",
+      "description": "Overview cash flow chart name for screen readers",
+      "placeholders": [
+        "period"
+      ],
+      "meta": {},
+      "en": "Money in and out by day, {period}",
+      "ar": "الأموال الواردة والصادرة يوميًا، {period}"
+    },
+    {
+      "key": "app.home.this_month",
+      "format": "text",
+      "description": "Overview cash flow period",
+      "placeholders": [],
+      "meta": {},
+      "en": "This month",
+      "ar": "هذا الشهر"
+    },
+    {
+      "key": "app.home.last_month",
+      "format": "text",
+      "description": "Overview cash flow period",
+      "placeholders": [],
+      "meta": {},
+      "en": "Last month",
+      "ar": "الشهر الماضي"
+    },
+    {
+      "key": "app.home.net",
+      "format": "text",
+      "description": "Overview cash flow: the net figure, read by screen readers",
+      "placeholders": [],
+      "meta": {},
+      "en": "Net cash flow",
+      "ar": "صافي التدفق النقدي"
+    },
+    {
+      "key": "app.home.money_in",
+      "format": "text",
+      "description": "Overview cash flow: money in",
+      "placeholders": [],
+      "meta": {},
+      "en": "Money in",
+      "ar": "الأموال الواردة"
+    },
+    {
+      "key": "app.home.money_out",
+      "format": "text",
+      "description": "Overview cash flow: money out",
+      "placeholders": [],
+      "meta": {},
+      "en": "Money out",
+      "ar": "الأموال الصادرة"
+    },
+    {
+      "key": "app.home.activity",
+      "format": "text",
+      "description": "Overview: the name of the activity tabs",
+      "placeholders": [],
+      "meta": {},
+      "en": "Activity",
+      "ar": "النشاط"
+    },
+    {
+      "key": "app.home.recent_activity",
+      "format": "text",
+      "description": "Overview tab: recent payments",
+      "placeholders": [],
+      "meta": {},
+      "en": "Recent activity",
+      "ar": "النشاط الأخير"
+    },
+    {
+      "key": "app.home.upcoming",
+      "format": "text",
+      "description": "Overview tab: scheduled payments and payments waiting for approval",
+      "placeholders": [],
+      "meta": {},
+      "en": "Upcoming",
+      "ar": "القادمة"
+    },
+    {
+      "key": "app.home.upcoming_count",
+      "format": "text",
+      "description": "Overview tab with how many are upcoming",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "Upcoming ({count})",
+      "ar": "القادمة ({count})"
+    },
+    {
+      "key": "app.home.no_upcoming",
+      "format": "text",
+      "description": "Overview upcoming tab with nothing upcoming",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing upcoming.",
+      "ar": "لا يوجد شيء قادم."
+    },
+    {
+      "key": "app.home.invited",
+      "format": "text",
+      "description": "Overview team panel: a person invited who has not joined yet",
+      "placeholders": [],
+      "meta": {},
+      "en": "Invited",
+      "ar": "مدعو"
     }
   ]
 }

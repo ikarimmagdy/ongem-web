@@ -3,8 +3,8 @@ import type { OnGemApi } from '../api/client';
 import { ACCEPTANCE_ENABLED, AcceptanceApi, minorFromMajor } from '../acceptance/api';
 import { elementsAppearance, hueOf, nearestAccent } from '../acceptance/appearance';
 import { MORE, NAV, pageTitle } from '../nav';
-import themes from '../themes/ongem-themes.json';
-import type { Theme } from '../design-system/theme';
+import themes from '@ongem/design-system/themes/ongem-themes.json';
+import type { Theme } from '@ongem/design-system';
 
 /** OG-039 payment acceptance in the founder web (ADR-0055 proposed): off by default, styled from the theme, core-driven. */
 describe('OG-039 Get paid', () => {
