@@ -44,6 +44,7 @@ import { IS_AE, REGION, REGION_CONFIG } from '../region';
 import { REVERIFICATION_CANCELLED } from './reverify';
 import type {
   Account,
+  AssistantStreamEvent,
   RecordedEvent,
   Application,
   Card,
@@ -1610,6 +1611,19 @@ export class DemoOnGemApi implements OnGemApi {
   sendAssistantMessage = async (_id: string, text: string) => {
     this.calls.push('sendAssistantMessage');
     return this.assistant.answer(text);
+  };
+
+  /** OG-111 R10: the demo answer, told as the live stream tells it: each read, then the reply word by word. */
+  streamAssistantMessage = async (id: string, text: string, onEvent: (e: AssistantStreamEvent) => void) => {
+    this.calls.push('streamAssistantMessage');
+    // The same answer as a plain message (a test may stand in for it), told as events.
+    const turn = await this.sendAssistantMessage(id, text);
+    turn.reads.forEach((r, seq) => {
+      onEvent({ type: 'tool', seq, tool: r.tool, state: 'started' });
+      onEvent({ type: 'tool', seq, tool: r.tool, state: 'done', ok: r.ok, errorCode: r.errorCode ?? null });
+    });
+    for (const word of turn.reply.match(/\S+\s*|\s+/g) ?? []) onEvent({ type: 'delta', text: word });
+    return turn;
   };
 
   rateAssistantTurn = async (id: string, rating: 'UP' | 'DOWN') =>

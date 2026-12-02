@@ -571,6 +571,21 @@ export interface AssistantTurn {
   rating?: string | null;
 }
 
+/**
+ * OG-111 R10: one event of a streamed turn. A `tool` event says which read the assistant is making through the
+ * customer MCP and how it ended; `delta` is the next words of the reply. The finished turn ends the stream.
+ */
+export type AssistantStreamEvent =
+  | {
+      type: 'tool';
+      seq: number;
+      tool: string;
+      state: 'started' | 'done';
+      ok?: boolean;
+      errorCode?: string | null;
+    }
+  | { type: 'delta'; text: string };
+
 export interface Conversation {
   id: string;
   channel: string;

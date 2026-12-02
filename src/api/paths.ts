@@ -79,6 +79,7 @@ export const paths = {
   verifySmsNumber: '/v1/notifications/sms-number/verify',
   conversations: '/v1/assistant/conversations',
   messages: (id: string) => `/v1/assistant/conversations/${q(id)}/messages`,
+  messagesStream: (id: string) => `/v1/assistant/conversations/${q(id)}/messages/stream`,
   turnFeedback: (id: string) => `/v1/assistant/turns/${q(id)}/feedback`,
   confirmDraft: (id: string) => `/v1/assistant/drafts/${q(id)}/confirm`,
   abandonDraft: (id: string) => `/v1/assistant/drafts/${q(id)}/abandon`,

@@ -2,6 +2,7 @@ import type { OnGemApi } from './client';
 import { deviceProof, registration, type DeviceKeys } from './device';
 import { ApiError, PLAN_UPGRADE_REQUIRED, planRefused } from './errors';
 import { paths } from './paths';
+import { readTurnStream, TURN_STREAM } from './sse';
 import { REGION } from '../region';
 import { REVERIFICATION_CANCELLED, REVERIFICATION_REQUIRED, type ReverificationHint } from './reverify';
 import type {
@@ -258,6 +259,8 @@ export class LiveOnGemApi implements OnGemApi {
     body?: Body,
     accept?: string,
     idempotencyKey?: string,
+    /** Reads a successful answer itself (OG-111: a stream of events), instead of JSON or a file. */
+    read?: (res: Response) => Promise<T>,
   ): Promise<T> {
     const key = method === 'GET' ? null : (idempotencyKey ?? this.newKey());
     // Binding the device itself never needs one, nor does whereami, which is asked before the person's region is known
@@ -335,6 +338,7 @@ export class LiveOnGemApi implements OnGemApi {
       throw new ApiError(res.status, p.code ?? null, p.detail, where, p.until ?? undefined, problems, p);
     }
     if (res.status === 204) return undefined as T;
+    if (read) return read(res);
     if (accept) return (await res.blob()) as T;
     return (await res.json()) as T;
   }
@@ -499,6 +503,10 @@ export class LiveOnGemApi implements OnGemApi {
     this.call('POST', paths.conversations, { json: { channel, recordingSessionId } });
   sendAssistantMessage: OnGemApi['sendAssistantMessage'] = (id, text) =>
     this.call('POST', paths.messages(id), { json: { text } });
+  streamAssistantMessage: OnGemApi['streamAssistantMessage'] = (id, text, onEvent) =>
+    this.call('POST', paths.messagesStream(id), { json: { text } }, TURN_STREAM, undefined, (res) =>
+      readTurnStream(res, onEvent),
+    );
   rateAssistantTurn: OnGemApi['rateAssistantTurn'] = (id, rating) =>
     this.call('POST', paths.turnFeedback(id), { json: { rating } });
   confirmAssistantDraft: OnGemApi['confirmAssistantDraft'] = (id, resultRef) =>

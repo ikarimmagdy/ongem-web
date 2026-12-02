@@ -12,6 +12,8 @@ async function record() {
         /\/v1\/(currencies|corridors|international-recipients)$/.test(url)) &&
       (init.method ?? 'GET') === 'GET';
     const handover = url.startsWith('/v1/public/handover/');
+    // OG-111 R10: the streamed turn answers server-sent events that end with the turn.
+    if (url.endsWith('/messages/stream')) return new Response('event:turn\ndata:{}\n\n', { status: 200 });
     const body = page ? '{"items":[]}' : handover ? '{"companyName":"c","state":"open"}' : '{}';
     return new Response(body, { status: 200 });
   }) as unknown as typeof fetch;
@@ -97,6 +99,7 @@ async function record() {
     api.attachToTicket('t', file),
     api.startConversation('WEB'),
     api.sendAssistantMessage('c', 'hi'),
+    api.streamAssistantMessage('c', 'hi', () => undefined),
     api.rateAssistantTurn('t', 'UP'),
     api.confirmAssistantDraft('d', 'p'),
     api.abandonAssistantDraft('d'),
@@ -161,7 +164,7 @@ function served(call: { method: string; path: string }) {
 describe('every live call is an ongem-core endpoint (OG-030 R8)', () => {
   it('every_live_call_is_in_the_openapi_AC_R8_1', async () => {
     const calls = await record();
-    expect(calls).toHaveLength(92);
+    expect(calls).toHaveLength(93);
     expect(calls.filter((c) => !served(c))).toEqual([]);
   });
 });

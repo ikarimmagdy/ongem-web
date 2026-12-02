@@ -73,4 +73,30 @@ describe('assistant widget on the web (OG-031 R4)', () => {
     await userEvent.click(within(turn).getByRole('button', { name: 'Helpful' }));
     expect(api.calls).toContain('rateAssistantTurn');
   });
+  it('the turn shows each read and the reply as they stream AC_R10_4', async () => {
+    const api = new DemoOnGemApi();
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    const real = api.streamAssistantMessage;
+    api.streamAssistantMessage = async (id, text, onEvent) => {
+      onEvent({ type: 'tool', seq: 0, tool: 'list_accounts', state: 'started' });
+      await gate;
+      onEvent({ type: 'tool', seq: 0, tool: 'list_accounts', state: 'done', ok: true });
+      onEvent({ type: 'tool', seq: 1, tool: 'list_cards', state: 'done', ok: false, errorCode: 'forbidden' });
+      return real(id, text, () => undefined);
+    };
+    renderApp('/', { api });
+    await userEvent.click(await screen.findByTestId('assistant-open'));
+    await userEvent.type(screen.getByTestId('assistant-input'), 'What is my balance?');
+    await userEvent.click(screen.getByTestId('assistant-send'));
+    const live = await screen.findByTestId('assistant-live');
+    expect(live).toHaveAttribute('aria-busy', 'true');
+    expect(within(live).getByTestId('assistant-tool')).toHaveTextContent('Checking your accounts');
+    expect(within(live).getByTestId('assistant-tool')).toHaveAttribute('data-state', 'running');
+    expect(within(live).getByTestId('assistant-tool').textContent).not.toMatch(/_/);
+    release();
+    await screen.findByTestId('assistant-turn');
+    expect(screen.queryByTestId('assistant-live')).toBeNull();
+    expect(api.calls).toContain('streamAssistantMessage');
+  });
 });

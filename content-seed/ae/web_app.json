@@ -867,6 +867,66 @@
       "ar": "المعاملات"
     },
     {
+      "key": "app.assistant.topic.other",
+      "format": "text",
+      "description": "What the assistant read, when it is none of the other topics",
+      "placeholders": [],
+      "meta": {},
+      "en": "your information",
+      "ar": "معلوماتك"
+    },
+    {
+      "key": "app.assistant.thinking",
+      "format": "text",
+      "description": "Assistant panel: shown while the answer is being prepared, before any words arrive",
+      "placeholders": [],
+      "meta": {},
+      "en": "Working on it",
+      "ar": "جارٍ التحضير"
+    },
+    {
+      "key": "app.assistant.tool.done",
+      "format": "text",
+      "description": "Assistant tool card: a read that finished; {topic} is what was read, for example your accounts",
+      "placeholders": [
+        "topic"
+      ],
+      "meta": {},
+      "en": "Checked {topic}",
+      "ar": "تم الاطلاع على {topic}"
+    },
+    {
+      "key": "app.assistant.tool.failed",
+      "format": "text",
+      "description": "Assistant tool card: a read that could not be made; {topic} is what it tried to read",
+      "placeholders": [
+        "topic"
+      ],
+      "meta": {},
+      "en": "Could not check {topic}",
+      "ar": "تعذّر الاطلاع على {topic}"
+    },
+    {
+      "key": "app.assistant.tool.list_label",
+      "format": "text",
+      "description": "Screen reader label of the list of what the assistant is reading",
+      "placeholders": [],
+      "meta": {},
+      "en": "What the assistant is checking",
+      "ar": "ما يطّلع عليه المساعد"
+    },
+    {
+      "key": "app.assistant.tool.running",
+      "format": "text",
+      "description": "Assistant tool card: a read in progress; {topic} is what is being read",
+      "placeholders": [
+        "topic"
+      ],
+      "meta": {},
+      "en": "Checking {topic}",
+      "ar": "جارٍ الاطلاع على {topic}"
+    },
+    {
       "key": "app.cards.back",
       "format": "text",
       "description": "Back button on a narrow screen",

@@ -269,6 +269,27 @@
   flex-direction: column;
   gap: var(--space-md);
 }
+.fw-assistant__tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fw-assistant__tool {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border-subtle);
+  border-inline-start-width: 3px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+.fw-assistant__tool[data-state='done'] {
+  border-inline-start-color: var(--color-status-success-fg);
+}
+.fw-assistant__tool[data-state='failed'] {
+  border-inline-start-color: var(--color-status-danger-fg);
+}
 .fw-assistant__draft {
   display: flex;
   flex-direction: column;

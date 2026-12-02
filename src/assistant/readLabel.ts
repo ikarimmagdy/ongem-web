@@ -18,6 +18,7 @@ const TOPICS: Record<string, string> = {
   get_ticket: 'support',
   list_applications: 'application',
   get_application: 'application',
+  list_application_documents: 'application',
   required_disclosures: 'disclosures',
 };
 
@@ -35,4 +36,14 @@ export function readLabel(tools: string[]): string | null {
           last: topics[topics.length - 1]!,
         });
   return t('app.assistant.read.checked', { list });
+}
+
+/**
+ * OG-111 R10: one read the assistant is making, while it runs and when it ended: "Checking your accounts",
+ * "Checked your accounts", "Could not check your accounts". A tool with no topic is "your information", never its name.
+ */
+export function toolLabel(tool: string, state: 'started' | 'done', ok = true): string {
+  const topic = t(`app.assistant.topic.${TOPICS[tool] ?? 'other'}`);
+  if (state === 'started') return t('app.assistant.tool.running', { topic });
+  return ok ? t('app.assistant.tool.done', { topic }) : t('app.assistant.tool.failed', { topic });
 }

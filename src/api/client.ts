@@ -2,6 +2,7 @@ import type {
   Account,
   AccountsTotal,
   AssistantDraft,
+  AssistantStreamEvent,
   AssistantTurn,
   Conversation,
   ApplicationDocument,
@@ -245,6 +246,12 @@ export interface OnGemApi {
   // OG-031: the assistant (reads and drafts only) and screen and action recording.
   startConversation(channel: string, recordingSessionId?: string | null): Promise<Conversation>;
   sendAssistantMessage(conversationId: string, text: string): Promise<AssistantTurn>;
+  /** OG-111 R10: the same turn, streamed: [onEvent] sees each read and the reply's words before the turn returns. */
+  streamAssistantMessage(
+    conversationId: string,
+    text: string,
+    onEvent: (e: AssistantStreamEvent) => void,
+  ): Promise<AssistantTurn>;
   rateAssistantTurn(turnId: string, rating: 'UP' | 'DOWN'): Promise<AssistantTurn>;
   /** The founder did the drafted action in the normal screen; step-up for money, card and recipient kinds. */
   confirmAssistantDraft(draftId: string, resultRef: string): Promise<AssistantDraft>;

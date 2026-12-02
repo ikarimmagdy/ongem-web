@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { errorText } from '../api/errors';
-import type { AssistantDraft, AssistantTurn } from '../api/types';
+import type { AssistantDraft, AssistantStreamEvent, AssistantTurn } from '../api/types';
 import { Button, Input } from '@ongem/design-system';
 import { t } from '../i18n';
 import { useSession } from '../session';
 import { useDrafts } from './drafts';
-import { readLabel } from './readLabel';
+import { readLabel, toolLabel } from './readLabel';
 import { useAssistantControl } from './control';
 
 /** FA-054: a reply's "- " lines are a list, the other lines paragraphs; never raw markers. */
@@ -34,6 +34,44 @@ function Reply({ text }: { text: string }) {
   );
 }
 
+type ToolRun = { seq: number; tool: string; state: 'started' | 'done'; ok: boolean };
+
+/** The turn being answered (OG-111 R10): the founder's words, each read as it runs, and the reply so far. */
+interface LiveTurn {
+  text: string;
+  tools: ToolRun[];
+  reply: string;
+}
+
+function applyEvent(live: LiveTurn, e: AssistantStreamEvent): LiveTurn {
+  if (e.type === 'delta') return { ...live, reply: live.reply + e.text };
+  const run: ToolRun = { seq: e.seq, tool: e.tool, state: e.state, ok: e.ok ?? true };
+  const known = live.tools.some((x) => x.seq === e.seq);
+  return {
+    ...live,
+    tools: known ? live.tools.map((x) => (x.seq === e.seq ? run : x)) : [...live.tools, run],
+  };
+}
+
+/** The reads of a turn as cards: what the assistant looked at, with its own rights, and how each ended. */
+function ToolCards({ tools }: { tools: ToolRun[] }) {
+  if (!tools.length) return null;
+  return (
+    <ul className="fw-assistant__tools" aria-label={t('app.assistant.tool.list_label')}>
+      {tools.map((x) => (
+        <li
+          key={x.seq}
+          className="fw-assistant__tool"
+          data-testid="assistant-tool"
+          data-state={x.state === 'started' ? 'running' : x.ok ? 'done' : 'failed'}
+        >
+          {toolLabel(x.tool, x.state, x.ok)}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * The assistant (OG-031 R4): reads and drafts only; a draft opens the normal screen for the founder to confirm. A
  * floating button opens it on a phone; on a desktop the command search opens it (OG-035 R9).
@@ -51,6 +89,7 @@ export function AssistantWidget({
   const { open, setOpen, pending, clearPending } = useAssistantControl();
   const [conversation, setConversation] = useState<string | null>(null);
   const [turns, setTurns] = useState<AssistantTurn[]>([]);
+  const [live, setLive] = useState<LiveTurn | null>(null);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +99,7 @@ export function AssistantWidget({
   const opened = useRef(false);
   useEffect(() => {
     end.current?.scrollIntoView?.({ block: 'end' });
-  }, [turns]);
+  }, [turns, live]);
   useEffect(() => {
     if (open) input.current?.focus();
     else if (opened.current) root.current?.querySelector<HTMLButtonElement>('.fw-assistant__fab')?.focus();
@@ -78,12 +117,17 @@ export function AssistantWidget({
     try {
       const id = conversation ?? (await api.startConversation('WEB', recordingSessionId)).id;
       setConversation(id);
-      const turn = await api.sendAssistantMessage(id, message);
-      setTurns((x) => [...x, turn]);
       setText('');
+      setLive({ text: message, tools: [], reply: '' });
+      // OG-111 R10: the reads and the reply's words show as they come; the finished turn replaces them.
+      const turn = await api.streamAssistantMessage(id, message, (e) =>
+        setLive((x) => (x ? applyEvent(x, e) : x)),
+      );
+      setTurns((x) => [...x, turn]);
     } catch (err) {
       setError(errorText(err));
     } finally {
+      setLive(null);
       setBusy(false);
     }
   };
@@ -202,6 +246,21 @@ export function AssistantWidget({
                 </div>
               );
             })}
+            {live && (
+              <div className="fw-thread" data-testid="assistant-live" aria-busy="true">
+                <div className="fw-msg fw-msg--mine" data-mask="">
+                  {live.text}
+                </div>
+                <ToolCards tools={live.tools} />
+                <div className="fw-msg" data-testid="assistant-live-reply">
+                  {live.reply ? (
+                    <Reply text={live.reply} />
+                  ) : (
+                    <span className="fw-row__sub">{t('app.assistant.thinking')}</span>
+                  )}
+                </div>
+              </div>
+            )}
             {error && <p className="fw-stale">{error}</p>}
             <div ref={end} />
           </div>

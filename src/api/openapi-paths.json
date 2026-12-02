@@ -167,6 +167,9 @@
   "/v1/assistant/conversations/{id}/messages": [
     "post"
   ],
+  "/v1/assistant/conversations/{id}/messages/stream": [
+    "post"
+  ],
   "/v1/assistant/drafts/{id}/abandon": [
     "post"
   ],
