@@ -6,6 +6,9 @@ import {
   AvatarMenu,
   Button,
   HelpCard,
+  Icon,
+  MenuEntry,
+  MenuPopover,
   Notice,
   StatusPill,
   type NavGroup,
@@ -129,6 +132,10 @@ const APP_ICONS: Record<string, string> = {
   get_paid: 'M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8', // content-check: ignore (SVG path)
   spend: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3', // content-check: ignore (SVG path)
   plan: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z', // content-check: ignore (SVG path)
+  move: 'M5 8h14l-3.5-3.5M19 16H5l3.5 3.5', // content-check: ignore (SVG path)
+  receive: 'M17 7 7 17M15 17H7V9', // content-check: ignore (SVG path)
+  plus: 'M12 5v14M5 12h14', // content-check: ignore (SVG path)
+  logout: 'M14 4.5h4A1.5 1.5 0 0 1 19.5 6v12a1.5 1.5 0 0 1-1.5 1.5h-4M10 8l-4 4 4 4M6 12h9.5', // content-check: ignore (SVG path)
 };
 
 /** One glyph per phone tab; Pay is the centre tab, drawn larger (OG-035 R8). */
@@ -314,6 +321,50 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
     tickets.status === 'success'
       ? tickets.data.filter((x) => !['RESOLVED', 'CLOSED'].includes(x.status.toUpperCase())).length
       : 0;
+  const active = state === 'ACTIVE';
+  const canPay = can(Permission.PAYMENT_CREATE) && active && !spend.employeeOnly;
+  const moveItems = [
+    canPay && (
+      <MenuEntry
+        key="send"
+        testId="move-send"
+        icon="send"
+        title={t('app.home.send_money')}
+        detail={t('app.shell.move_send_detail')}
+        to="/payments/new"
+      />
+    ),
+    canPay && fx.status === 'success' && fx.data.convert && (
+      <MenuEntry
+        key="exchange"
+        testId="move-exchange"
+        icon="exchange"
+        title={t('app.home.exchange')}
+        detail={t('app.shell.move_exchange_detail')}
+        to="/payments/convert"
+      />
+    ),
+    canPay && featureOn('add_money', flags) && (
+      <MenuEntry
+        key="add"
+        testId="move-add"
+        icon="plus"
+        title={t('app.home.add_money')}
+        detail={t('app.shell.move_add_detail')}
+        to="/payments/top-up"
+      />
+    ),
+    !spend.employeeOnly && (
+      <MenuEntry
+        key="receive"
+        testId="move-receive"
+        icon="receive"
+        title={t('app.shell.move_receive')}
+        detail={t('app.shell.move_receive_detail')}
+        to="/accounts"
+      />
+    ),
+  ].filter(Boolean);
   const personName =
     [person?.legalFirstName, person?.legalLastName].filter(Boolean).join(' ') || person?.email || '';
   const byId = new Map(NAV.map((n) => [n.id, n]));
@@ -386,15 +437,58 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
                 {switcher(false)}
               </span>
             )}
+            {ready && wide && moveItems.length > 0 && (
+              // Design v7: Move money in the top bar, a menu of the ways money moves that this person may use.
+              <MenuPopover
+                testId="move-money"
+                buttonClassName="og-btn og-btn--primary og-btn--md fw-move"
+                button={
+                  <>
+                    <Icon name="move" />
+                    {t('app.shell.move_money')}
+                  </>
+                }
+              >
+                {moveItems}
+              </MenuPopover>
+            )}
             {demoBadge}
             {ready && <NoticeBell />}
             {ready && wide && (
               <AvatarMenu
                 name={personName}
-                detail={membership ? human(membership.role) : undefined}
+                detail={
+                  membership
+                    ? [human(membership.role), person?.email].filter(Boolean).join(' · ')
+                    : undefined
+                }
                 items={[
-                  { label: t('app.nav.settings'), onSelect: () => navigate('/settings') },
-                  { label: t('app.common.sign_out'), onSelect: leave },
+                  {
+                    label: t('app.nav.settings'),
+                    detail: membership?.companyName,
+                    icon: 'settings',
+                    testId: 'profile-settings',
+                    onSelect: () => navigate('/settings'),
+                  },
+                  {
+                    label: t('app.nav.notifications'),
+                    detail: t('app.shell.profile_notifications'),
+                    icon: 'bell',
+                    testId: 'profile-notifications',
+                    onSelect: () => navigate('/notifications'),
+                  },
+                  ...(supportOn
+                    ? [
+                        {
+                          label: t('app.shell.help_title'),
+                          detail: t('app.shell.help_text'),
+                          icon: 'help',
+                          testId: 'profile-help',
+                          onSelect: () => navigate('/support'),
+                        },
+                      ]
+                    : []),
+                  { label: t('app.common.sign_out'), icon: 'logout', testId: 'profile-sign-out', onSelect: leave },
                 ]}
               />
             )}

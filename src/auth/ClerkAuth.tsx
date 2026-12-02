@@ -11,10 +11,12 @@ import {
   useUser,
 } from '@clerk/react';
 import { isReverificationCancelledError } from '@clerk/react/errors';
+import { arSA } from '@clerk/localizations/ar-SA';
 import { useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import type { ReverificationHint } from '../api/reverify';
 import { activeTheme, useTheme } from '@ongem/design-system';
 import { clerkAppearance } from './appearance';
+import { t, useContent } from '../i18n';
 import { CLERK_PUBLISHABLE_KEY } from './key';
 import { AuthProvider, NO_AUTH, type AuthSession } from './session';
 
@@ -31,13 +33,13 @@ function withoutHeader(appearance: ReturnType<typeof clerkAppearance>) {
 
 function ThemedSignIn() {
   const { theme } = useTheme();
-  const appearance = useMemo(() => clerkAppearance(theme), [theme]);
+  const appearance = useMemo(() => clerkAppearance(theme, { embedded: true }), [theme]);
   return <SignIn routing="hash" signUpUrl={SIGN_UP_URL} appearance={withoutHeader(appearance)} />;
 }
 
 function ThemedSignUp() {
   const { theme } = useTheme();
-  const appearance = useMemo(() => clerkAppearance(theme), [theme]);
+  const appearance = useMemo(() => clerkAppearance(theme, { embedded: true }), [theme]);
   return <SignUp routing="hash" signInUrl={SIGN_IN_URL} appearance={withoutHeader(appearance)} />;
 }
 
@@ -47,7 +49,7 @@ const TASK_URLS = { 'choose-organization': '/', 'reset-password': '/', 'setup-mf
 /** Clerk's form for a pending session's task, themed; after it the console reloads on the page the person was on. */
 function ThemedTask({ task }: { task: string }) {
   const { theme } = useTheme();
-  const appearance = useMemo(() => clerkAppearance(theme), [theme]);
+  const appearance = useMemo(() => clerkAppearance(theme, { embedded: true }), [theme]);
   const done = typeof window === 'undefined' ? '/' : taskReturnUrl(window.location);
   if (task === 'reset-password')
     return <TaskResetPassword redirectUrlComplete={done} appearance={appearance} />;
@@ -147,10 +149,28 @@ function Bridge({ children }: { children: ReactNode }) {
   return <AuthProvider value={value}>{children}</AuthProvider>;
 }
 
+/** Clerk's Arabic, with our words where it has none (the field placeholders). */
+function arabic() {
+  return {
+    ...arSA,
+    formFieldInputPlaceholder__emailAddress: t('web.auth.placeholder_email'),
+    formFieldInputPlaceholder__emailAddress_username: t('web.auth.placeholder_email'),
+    formFieldInputPlaceholder__password: t('web.auth.placeholder_password'),
+    formFieldInputPlaceholder__signUpPassword: t('web.auth.placeholder_password'),
+  };
+}
+
 export function ClerkAuth({ children }: { children: ReactNode }) {
+  // Clerk's own words (labels, buttons, codes, errors) follow the app's language; English is Clerk's default.
+  const locale = useContent();
   if (!CLERK_PUBLISHABLE_KEY) return <AuthProvider value={NO_AUTH}>{children}</AuthProvider>;
   return (
-    <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY} afterSignOutUrl="/" taskUrls={TASK_URLS}>
+    <ClerkProvider
+      publishableKey={CLERK_PUBLISHABLE_KEY}
+      afterSignOutUrl="/"
+      taskUrls={TASK_URLS}
+      localization={locale === 'ar' ? arabic() : undefined}
+    >
       <Bridge>{children}</Bridge>
     </ClerkProvider>
   );

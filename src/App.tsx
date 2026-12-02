@@ -5,6 +5,7 @@ import { getLocale, Md, t, tList, useChannels, useContent } from './i18n';
 import {
   Button,
   configureFormat,
+  Icon,
   LocaleProvider,
   Notice,
   ThemeProvider,
@@ -54,10 +55,14 @@ function prefetchAfterLoad(load: () => Promise<unknown>, delayMs = 1500): () => 
   };
 }
 
+/** The brand panel's marks, one per promise (decorative; the words carry the meaning). */
+const AUTH_POINT_ICONS = ['lock', 'team', 'eyeOff'] as const;
+
 /**
- * Sign-in and sign-up with the Clerk customer instance, in the same frame as the public site: its header and footer, the
- * form as the one card on the page beside a short reminder of what is inside (UX-04). With no key the build says so and
- * offers demo mode (OG-030 R1); `?mode=sign-up` shows the sign-up form (OG-032 R5).
+ * Sign-in and sign-up with the Clerk customer instance, under the public site's header and above its footer (UX-04):
+ * the design v7 brand panel beside the form, the form on the page itself with no card around it and none from Clerk
+ * (`clerkAppearance` embedded). With no key the build says so and offers demo mode (OG-030 R1); `?mode=sign-up` shows
+ * the sign-up form (OG-032 R5).
  */
 export function SignInScreen() {
   const auth = useAuthSession();
@@ -84,50 +89,62 @@ export function SignInScreen() {
     <div className="pub fw-auth">
       <Header />
       <main className="fw-auth__main" id="main">
-        <div className="pub-wrap fw-auth__grid">
-          {/* Not a landmark of its own: the form section beside it carries the same name (axe landmark-unique). */}
-          <div className="fw-auth__intro">
-            <p className="pub-eyebrow">{t('web.auth.eyebrow')}</p>
-            <h1 id="auth-title" className="pub-display fw-auth__title">
-              {signUp ? t('web.auth.sign_up_title') : t('web.auth.sign_in_title')}
-            </h1>
-            <p className="pub-lede">{signUp ? t('web.auth.sign_up_lede') : t('web.auth.sign_in_intro')}</p>
-            <ul className="pub-list fw-auth__points">
-              {tList('web.auth.promises').map((p) => (
-                <li key={p}>{p}</li>
+        <div className="fw-auth__split">
+          {/* The brand panel (design v7 sign-in): words only, the form beside it is the page's one task. */}
+          <div className="fw-auth__brand">
+            <div className="fw-auth__brand-copy">
+              <p className="fw-auth__eyebrow">{t('web.auth.eyebrow')}</p>
+              <p className="fw-auth__brand-title">{t('web.auth.brand_title')}</p>
+              <p className="fw-auth__brand-lede">
+                {signUp ? t('web.auth.sign_up_lede') : t('web.auth.sign_in_intro')}
+              </p>
+            </div>
+            <ul className="fw-auth__points">
+              {tList('web.auth.promises').map((p, i) => (
+                <li key={p}>
+                  <span className="fw-auth__point-icon" aria-hidden="true">
+                    <Icon name={AUTH_POINT_ICONS[i % AUTH_POINT_ICONS.length] ?? 'check'} />
+                  </span>
+                  <span>{p}</span>
+                </li>
               ))}
             </ul>
           </div>
-          <section
-            className="fw-auth__form"
-            aria-label={signUp ? t('web.auth.sign_up_title') : t('web.auth.sign_in_title')}
-          >
-            {auth.pendingTask && auth.Task ? (
-              <auth.Task task={auth.pendingTask} />
-            ) : !auth.available ? (
-              <Notice status="info">
-                <Md k="web.auth.not_configured" />
-              </Notice>
-            ) : !auth.loaded || !Form ? (
-              <Skeleton label={t('web.auth.loading')} />
-            ) : (
-              <div data-testid={signUp ? 'auth-sign-up' : 'auth-sign-in'}>
-                <Form />
+          <section className="fw-auth__form" aria-labelledby="auth-title">
+            <div className="fw-auth__card">
+              <div className="fw-auth__head">
+                <h1 id="auth-title" className="fw-auth__title">
+                  {signUp ? t('web.auth.sign_up_title') : t('web.auth.sign_in_title')}
+                </h1>
+                <p className="fw-auth__sub">{signUp ? t('web.auth.sign_up_sub') : t('web.auth.sign_in_sub')}</p>
               </div>
-            )}
-            <div className="fw-auth__demo">
-              <Button
-                data-testid="explore-demo"
-                variant={auth.available ? 'secondary' : 'primary'}
-                onClick={enterDemo}
-              >
-                {t('web.auth.demo')}
-              </Button>
-              <p className="fw-auth__hint">{t('web.auth.demo_hint')}</p>
+              {auth.pendingTask && auth.Task ? (
+                <auth.Task task={auth.pendingTask} />
+              ) : !auth.available ? (
+                <Notice status="info">
+                  <Md k="web.auth.not_configured" />
+                </Notice>
+              ) : !auth.loaded || !Form ? (
+                <Skeleton label={t('web.auth.loading')} />
+              ) : (
+                <div data-testid={signUp ? 'auth-sign-up' : 'auth-sign-in'}>
+                  <Form />
+                </div>
+              )}
+              <div className="fw-auth__demo">
+                <Button
+                  data-testid="explore-demo"
+                  variant={auth.available ? 'secondary' : 'primary'}
+                  onClick={enterDemo}
+                >
+                  {t('web.auth.demo')}
+                </Button>
+                <p className="fw-auth__hint">{t('web.auth.demo_hint')}</p>
+              </div>
+              <p className="fw-privacy" data-testid="privacy-line">
+                {privacyLine(recordingSettings)}
+              </p>
             </div>
-            <p className="fw-privacy" data-testid="privacy-line">
-              {privacyLine(recordingSettings)}
-            </p>
           </section>
         </div>
       </main>

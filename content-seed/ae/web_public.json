@@ -335,6 +335,51 @@
       "ar": "أنشئ حسابك في {brand}"
     },
     {
+      "key": "web.auth.brand_title",
+      "format": "text",
+      "description": "Sign-in page: headline on the brand panel beside the form",
+      "placeholders": [],
+      "meta": {},
+      "en": "The business account for founders working from anywhere.",
+      "ar": "حساب الأعمال للمؤسسين الذين يبنون من أي مكان."
+    },
+    {
+      "key": "web.auth.sign_in_sub",
+      "format": "text",
+      "description": "Sign-in page: line under the form's heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Use the email you opened the account with.",
+      "ar": "استخدم البريد الإلكتروني الذي فتحت به الحساب."
+    },
+    {
+      "key": "web.auth.sign_up_sub",
+      "format": "text",
+      "description": "Sign-up page: line under the form's heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Start with your work email. It takes a few minutes.",
+      "ar": "ابدأ ببريدك الإلكتروني للعمل. يستغرق الأمر بضع دقائق."
+    },
+    {
+      "key": "web.auth.placeholder_email",
+      "format": "text",
+      "description": "Sign-in and sign-up form: placeholder in the email field (Arabic; Clerk's Arabic has none)",
+      "placeholders": [],
+      "meta": {},
+      "en": "you@company.com",
+      "ar": "you@company.com"
+    },
+    {
+      "key": "web.auth.placeholder_password",
+      "format": "text",
+      "description": "Sign-in and sign-up form: placeholder in the password field (Arabic; Clerk's Arabic has none)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Enter your password",
+      "ar": "أدخل كلمة المرور"
+    },
+    {
       "key": "web.bank_statement",
       "format": "text",
       "description": "Who provides the banking services; the ¹ points to disclosure 1",

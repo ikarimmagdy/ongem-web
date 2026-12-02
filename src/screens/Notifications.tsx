@@ -2,7 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { errorText } from '../api/errors';
 import type { Inbox, NoticeView } from '../api/types';
-import { Button, EmptyState, Icon, Notice, PageHeader } from '@ongem/design-system';
+import {
+  Button,
+  EmptyState,
+  Icon,
+  MenuEntry,
+  MenuPopover,
+  Notice,
+  PageHeader,
+  type MenuTone,
+} from '@ongem/design-system';
 import './payments.css';
 import { formatDate } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
@@ -61,6 +70,7 @@ export function noticeRoute(link: string | null): string | null {
 export function NoticeBell() {
   const { api } = useSession();
   const location = useLocation();
+  const navigate = useNavigate();
   const [n, setN] = useState(0);
   useEffect(() => {
     const again = () => setN((x) => x + 1);
@@ -73,19 +83,78 @@ export function NoticeBell() {
   }, []);
   const count = useAsync(() => api.unreadCount(), [api, location.pathname, n]);
   const unread = count.status === 'success' ? count.data : 0;
+  // Design v7: the bell opens the newest notices in place; the inbox is one link away.
+  const [opened, setOpened] = useState(0);
+  const inbox = useAsync(
+    () => (opened ? api.notifications() : Promise.resolve(null)),
+    [api, opened, n],
+  );
+  const latest = inbox.status === 'success' && inbox.data ? inbox.data.items.slice(0, 5) : [];
   const label = unread ? t('app.notifications.bell_unread', { count: unread }) : t('app.notifications.title');
+  const changed = () => window.dispatchEvent(new Event(NOTICES_CHANGED));
+  const open = async (notice: NoticeView) => {
+    if (!notice.readAt) await api.readNotification(notice.id).then(changed, () => undefined);
+    const to = noticeRoute(notice.link);
+    navigate(to ?? '/notifications');
+  };
   return (
-    <Link to="/notifications" className="og-iconbutton fw-bell" aria-label={label} data-testid="notice-bell">
-      <Icon name="bell" />
-      {unread > 0 && (
-        <>
-          <span className="og-iconbutton__dot" aria-hidden="true" />
-          <span className="og-visually-hidden" data-testid="notice-bell-count">
-            {unread > 99 ? '99+' : unread}
-          </span>
-        </>
-      )}
-    </Link>
+    <span className="fw-bellmenu" onClickCapture={() => setOpened((x) => x + 1)}>
+      <MenuPopover
+        testId="notice-bell"
+        buttonClassName="og-iconbutton fw-bell"
+        buttonLabel={label}
+        width="lg"
+        button={
+          <>
+            <Icon name="bell" />
+            {unread > 0 && (
+              <>
+                <span className="og-iconbutton__dot" aria-hidden="true" />
+                <span className="og-visually-hidden" data-testid="notice-bell-count">
+                  {unread > 99 ? '99+' : unread}
+                </span>
+              </>
+            )}
+          </>
+        }
+        title={t('app.notifications.title')}
+        note={unread ? t('app.notifications.menu_new', { count: unread }) : t('app.notifications.menu_all_read')}
+        headAction={
+          unread
+            ? {
+                label: t('app.notifications.mark_all_read'),
+                onSelect: () => void api.readAllNotifications().then(changed, () => undefined),
+              }
+            : undefined
+        }
+        footer={{ label: t('app.notifications.menu_see_all'), to: '/notifications' }}
+      >
+        {inbox.status === 'loading' || (inbox.status === 'success' && !inbox.data) ? (
+          <li className="fw-bellmenu__state">{t('app.notifications.menu_loading')}</li>
+        ) : inbox.status === 'error' ? (
+          <li className="fw-bellmenu__state">{errorText(inbox.error)}</li>
+        ) : latest.length === 0 ? (
+          <li className="fw-bellmenu__state">{t('app.notifications.empty_title')}</li>
+        ) : (
+          latest.map((x) => {
+            const look = lookOf(x.category);
+            return (
+              <MenuEntry
+                key={x.id}
+                testId={`bell-notice-${x.id}`}
+                icon={look.icon}
+                tone={look.tone as MenuTone}
+                title={x.title}
+                detail={`${x.body} · ${formatDate(x.occurredAt, { time: true })}`}
+                unread={!x.readAt}
+                unreadLabel={t('app.notifications.unread_prefix')}
+                onSelect={() => void open(x)}
+              />
+            );
+          })
+        )}
+      </MenuPopover>
+    </span>
   );
 }
 

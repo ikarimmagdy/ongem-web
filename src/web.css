@@ -1102,3 +1102,46 @@ a.og-btn:hover {
 .fw-handover a.og-btn {
   text-decoration: none;
 }
+
+/* Clerk's fields (sign in, sign up, codes, the account dialog) as our inputs: Clerk's own field style wins over its
+   appearance objects, so the class names from auth/appearance.ts carry them, on tokens only. */
+.og-clerk-input.og-clerk-input {
+  min-height: 44px;
+  padding-inline: var(--space-md);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control, var(--radius-md));
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+  box-shadow: none;
+  font-size: var(--font-size-sm);
+}
+.og-clerk-input.og-clerk-input:hover {
+  border-color: var(--color-text-secondary);
+}
+.og-clerk-input.og-clerk-input:focus,
+.og-clerk-input.og-clerk-input:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-focus, 0 0 0 3px var(--color-selection-bg));
+  outline: none;
+}
+.og-clerk-otp.og-clerk-otp {
+  min-height: 48px;
+  font-family: var(--font-mono, var(--font-body));
+  font-size: var(--font-size-lg);
+}
+
+/* Design v7 top bar menus: Move money (a filled button opening the ways money moves) and the bell's newest notices. */
+.fw-move.og-btn {
+  gap: var(--space-sm);
+  min-height: 40px;
+  padding-inline: calc(var(--space-md) + 2px);
+  border-radius: var(--radius-control, var(--radius-md));
+}
+.fw-bellmenu {
+  display: inline-flex;
+}
+.fw-bellmenu__state {
+  padding: var(--space-md) calc(var(--space-sm) + 2px);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}

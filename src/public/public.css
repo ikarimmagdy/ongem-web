@@ -762,27 +762,128 @@
   }
 }
 
-/* Sign-in and sign-up in the site frame (UX-04): the form is the one card on the page. */
+/* Sign-in and sign-up (design v7): the brand panel beside the form, in the site frame (UX-04). */
 .fw-auth__main {
-  padding-block: var(--space-3xl);
+  background: var(--color-surface-canvas);
 }
-.fw-auth__grid {
+.fw-auth__split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-  gap: var(--space-3xl);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: calc(100vh - 64px);
 }
-.fw-auth__title {
-  max-width: 16ch;
+.fw-auth__brand {
+  --auth-ink: var(--color-action-primary-text);
+  --auth-soft: color-mix(in srgb, var(--auth-ink) 74%, transparent);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2xl);
+  padding: var(--space-3xl) max(var(--space-2xl), calc((100vw - 1200px) / 2));
+  padding-inline-end: var(--space-2xl);
+  color: var(--auth-ink);
+  background:
+    radial-gradient(
+      380px 380px at 100% 0%,
+      color-mix(in srgb, var(--color-brand-signature-soft) 45%, transparent),
+      transparent 70%
+    ),
+    var(--gradient-brand);
+}
+[dir='rtl'] .fw-auth__brand {
+  background:
+    radial-gradient(
+      380px 380px at 0% 0%,
+      color-mix(in srgb, var(--color-brand-signature-soft) 45%, transparent),
+      transparent 70%
+    ),
+    var(--gradient-brand);
+}
+.fw-auth__brand-copy {
+  max-width: 44ch;
+}
+.fw-auth__eyebrow {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-body-strong-weight);
+  color: var(--auth-soft);
+}
+.fw-auth__brand-title {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: calc(var(--font-size-xl) + 8px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--auth-ink);
+}
+.fw-auth__brand-lede {
+  margin: var(--space-md) 0 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  color: var(--auth-soft);
 }
 .fw-auth__points {
-  color: var(--color-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 380px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fw-auth__points li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--auth-ink) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--auth-ink) 14%, transparent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-body-strong-weight);
+}
+.fw-auth__point-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--auth-ink) 16%, transparent);
 }
 .fw-auth__form {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3xl) var(--space-xl);
 }
+.fw-auth__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 400px;
+}
+.fw-auth__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: calc(var(--font-size-xl) + 4px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-heading);
+}
+.fw-auth__sub {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+/* Clerk draws no card of its own here: the page is the frame (see auth/appearance.ts). */
 .fw-auth__form .og-signin__clerk,
 .fw-auth__form .cl-rootBox,
 .fw-auth__form .cl-cardBox {
@@ -794,22 +895,43 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm) var(--space-md);
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid var(--color-border-default);
 }
 .fw-auth__hint {
   margin: 0;
   font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
 }
+.fw-auth .fw-privacy {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+:lang(ar) .fw-auth__title,
+:lang(ar) .fw-auth__brand-title {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
 @media (max-width: 900px) {
-  .fw-auth__main {
-    padding-block: var(--space-xl);
-  }
-  .fw-auth__grid {
+  .fw-auth__split {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-xl);
+    min-height: 0;
+  }
+  .fw-auth__brand {
+    padding: var(--space-xl) var(--space-lg);
+    gap: var(--space-lg);
+  }
+  .fw-auth__brand-title {
+    max-width: 22ch;
+    font-size: calc(var(--font-size-xl) + 1px);
   }
   .fw-auth__points {
     display: none;
+  }
+  .fw-auth__form {
+    align-items: flex-start;
+    padding: var(--space-xl) var(--space-lg) var(--space-2xl);
   }
 }
 
@@ -1901,27 +2023,6 @@ p.pub-more {
   min-height: 28px;
 }
 
-/* Sign-in: the form side is one card. */
-.fw-auth__title {
-  font-size: clamp(var(--font-size-2xl), 3vw, calc(var(--font-size-3xl) + var(--space-sm)));
-  letter-spacing: var(--font-display-tracking, -0.025em);
-  line-height: 1.12;
-}
-.fw-auth__form {
-  background: var(--color-surface-card);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-xl);
-  padding: var(--space-xl);
-}
-:lang(ar) .fw-auth__title {
-  letter-spacing: 0;
-  line-height: 1.3;
-}
-@media (max-width: 640px) {
-  .fw-auth__form {
-    padding: var(--space-lg);
-  }
-}
 
 @media print {
   .pub *,

@@ -16915,6 +16915,44 @@
       "ar": "{label}، {count}"
     },
     {
+      "key": "app.notifications.menu_new",
+      "format": "text",
+      "description": "Bell menu: beside the title, how many are unread",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} new",
+      "ar": "{count} جديدة"
+    },
+    {
+      "key": "app.notifications.menu_all_read",
+      "format": "text",
+      "description": "Bell menu: beside the title when nothing is unread",
+      "placeholders": [],
+      "meta": {},
+      "en": "All read",
+      "ar": "كلها مقروءة"
+    },
+    {
+      "key": "app.notifications.menu_see_all",
+      "format": "text",
+      "description": "Bell menu: link at the foot to the inbox",
+      "placeholders": [],
+      "meta": {},
+      "en": "See all notifications",
+      "ar": "عرض كل الإشعارات"
+    },
+    {
+      "key": "app.notifications.menu_loading",
+      "format": "text",
+      "description": "Bell menu: while the newest notices load",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading notifications",
+      "ar": "جارٍ تحميل الإشعارات"
+    },
+    {
       "key": "app.demo.notice_kind.money_in",
       "format": "text",
       "description": "Notice kind label (OG-014)",
@@ -26406,6 +26444,69 @@
       "meta": {},
       "en": "{count} open requests",
       "ar": "{count} طلبات مفتوحة"
+    },
+    {
+      "key": "app.shell.move_money",
+      "format": "text",
+      "description": "Top bar button that opens the ways to move money",
+      "placeholders": [],
+      "meta": {},
+      "en": "Move money",
+      "ar": "تحويل الأموال"
+    },
+    {
+      "key": "app.shell.move_send_detail",
+      "format": "text",
+      "description": "Move money menu: line under Send money",
+      "placeholders": [],
+      "meta": {},
+      "en": "Pay a recipient by bank transfer",
+      "ar": "ادفع لمستفيد بتحويل بنكي"
+    },
+    {
+      "key": "app.shell.move_exchange_detail",
+      "format": "text",
+      "description": "Move money menu: line under Exchange",
+      "placeholders": [],
+      "meta": {},
+      "en": "Between your currency accounts",
+      "ar": "بين حساباتك بالعملات"
+    },
+    {
+      "key": "app.shell.move_add_detail",
+      "format": "text",
+      "description": "Move money menu: line under Add money",
+      "placeholders": [],
+      "meta": {},
+      "en": "From your account at another bank",
+      "ar": "من حسابك في بنك آخر"
+    },
+    {
+      "key": "app.shell.move_receive",
+      "format": "text",
+      "description": "Move money menu: receive money (opens the accounts and their details)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Receive money",
+      "ar": "استلام الأموال"
+    },
+    {
+      "key": "app.shell.move_receive_detail",
+      "format": "text",
+      "description": "Move money menu: line under Receive money",
+      "placeholders": [],
+      "meta": {},
+      "en": "Share your account details",
+      "ar": "شارك تفاصيل حسابك"
+    },
+    {
+      "key": "app.shell.profile_notifications",
+      "format": "text",
+      "description": "Profile menu: line under Notifications",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your inbox and what we send you",
+      "ar": "صندوق الوارد وما نرسله إليك"
     },
     {
       "key": "app.home.greeting.morning",

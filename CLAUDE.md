@@ -12,7 +12,7 @@ Workspace rules live in the OnGem workspace `Career/Others/other-1/` (WS): `cons
 ## Tech stack
 
 - ongem-admin's stack and versions: Vite 8, React 18, TypeScript strict, React Router 7, Vitest 5, the shared design system
-  `@ongem/design-system` (git dependency pinned to a tag, v1.0.1 since 2 Dec 2026), Clerk `@clerk/react`, Vitest and
+  `@ongem/design-system` (git dependency pinned to a tag, v1.3.0 since 3 Dec 2026), Clerk `@clerk/react`, Vitest and
   Testing Library, ESLint 9, Prettier, Playwright with axe. Pinned versions (`.npmrc` save-exact).
 
 ## Where things live
@@ -358,3 +358,20 @@ Workspace rules live in the OnGem workspace `Career/Others/other-1/` (WS): `cons
 - 2026-12-02: design system v1.0.1 (pin `#v1.0.1`). Workarounds gone: `lib/useDismiss.ts` and `lib/useAnchor.ts` (the package's `useDismiss`), the copied Modal, Table and Skeleton in `lib/ui.tsx` (now the package's; `Modal` only adds `inertPage`, FA-033), the copied select in `lib/Select.tsx` (now the package's Select, an option with value '' marked `placeholder`, W-12), `CommandSearch`'s capture of the search field's click and of Cmd K (AppShell `onSearch`, which opens it once the person is known and never over another dialog), Home's `PanelRoute` (PanelLink `to`), the app's `formatMoney` (the package's, in the currency's minor units; Home's StatBlocks pass the API table's exponent), and in the CSS the environment badge, menu panel, dialog head, table caption and stacked rows, placeholder colour, dialog focus ring room, the phone search field's name, the key cap direction and the tab bar's list margin. The Upgrade mark is the menu entry's `extra` (a StatusPill) with `extraLabel`; the help card shows the open requests as its `count`; menu links carry `nav-<id>` test ids (`navLink`, and the recorder names their action by it). The tab bar now centres Pay (the package's `og-nav` drops the list's padding too). `ssr.noExternal` stays: the prerender bundles the package so the logo has its built URL. Lint, typecheck, 697 tests, content check and the US and AE builds pass.
 - 2026-12-02: security patch: react-router-dom 7.18.7 (react-router 7.18.7, GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj) and typescript-eslint 8.74.0 (minimatch 11.0.10); cross-spawn 7.1.2 and ws 8.23.1 moved in the lockfile inside their parents' ranges, no overrides. `npm audit` 11 (1 critical, 3 high, 7 moderate) to 0.
 - 2026-12-02: design v7 (OnGem Web App Prototype), design system v1.1.0 (pin `#v1.1.0`, tokens v7). Fonts: Sora 500 to 700, Geist 400 to 600 and Geist Mono 400 and 500 replace Inter (`src/fonts.ts`; `@fontsource/sora`, `geist`, `geist-mono`; the share images and the video recorder use Sora and Geist). Home sized to the prototype in `app-shell.css`: balance panel 0.82 to 1.3 with the prototype's padding, available and on hold always side by side, panels 16 px apart (three panels 1.05, 1, 1.05; activity 1.55 to 1), cash flow money in and out side by side; a "Design v7" block for the phone tab bar (10.5 px labels, active in violet without a tint, Pay a 44 px rounded square) and the phone overview (24 px greeting, 42 px actions). Captures and differences: WS `specs/OG-035-app-structure-home/outputs/review/prototype-match/`. Lint, typecheck, 707 tests, content check and the US and AE builds pass.
+- 2026-12-03: prototype match v2 (WS `specs/OG-035-app-structure-home/outputs/review/prototype-match/v2-2026-12-03.md`),
+  design system v1.3.0 (pin `#v1.3.0`). Inner screens laid out as the OnGem Web App Prototype: Payments as a hub
+  (in-flight hero, Needs you, On the way, Scheduled, payment detail in a side sheet, `Drawer` in `screens/common.tsx`),
+  Recipients and Notifications (`payments.css`, `drawer.css`); Send (`SendForm.tsx`, step track, route card, summary
+  panel), Exchange, Add money and Scheduled (`flow.css`); Cards, Team, Settings and Accounts on the navy hero band
+  (`HeroBand`, `SetRow`, `Tile`, `Ring`, `LineIcon` in `common.tsx`; `hero.css`, `cards.css`, `team.css`,
+  `settings.css`, `accounts.css`); Statements, Help, the application and More (`documents.css`, `support.css`,
+  `onboarding.css`, `more.css`, `glyphs.tsx`). Sign-in and sign-up: the brand panel beside the form, the form on the
+  page with no card; Clerk themed with `clerkAppearance(theme, { embedded: true })` (no card, shadow, border or grey
+  footer of its own, our button without Clerk's gradient and arrow, inputs through the `og-clerk-input` class in
+  `web.css`), the account dialog keeps one card; Clerk speaks Arabic with `@clerk/localizations` 4.23.0 `arSA` and our
+  placeholders. Clerk's "Development mode" badge comes from the development instance and stays. Top bar: Move money
+  (`MenuPopover`: send, exchange, add money, receive), the bell opens the five newest notices (Mark all read, See all),
+  the profile menu with icons and detail lines. New texts `web.auth.brand_title|sign_in_sub|sign_up_sub|placeholder_*`,
+  `app.shell.move_*`, `app.shell.profile_notifications`, `app.notifications.menu_*` and the screens' keys in both seeds
+  (ongem-core's seed needs the `web_app` ones too). Tests `design-v7-menus.test.tsx`, `proto-flows.test.tsx`,
+  `prototype-v2-cards.test.tsx`, `prototype-docs.test.tsx`.
