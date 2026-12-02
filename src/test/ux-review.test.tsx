@@ -82,7 +82,8 @@ describe('UX review 2026-11-07', () => {
   it('UX_11 an owner and the identity form stack instead of sharing a narrow row', async () => {
     renderApp('/onboarding');
     const rows = await screen.findAllByTestId(/^owner-row-/);
-    for (const r of rows) expect(r).toHaveClass('fw-row--stack');
+    // Prototype match 2026-12-03: each owner is its own card, the identity form below the name (a column).
+    for (const r of rows) expect(r).toHaveClass('fw-ob-owner');
   });
 
   it('UX_12 the top bar on a narrow screen starts with the company switcher (OG-035 R1 replaces the logo there)', async () => {
@@ -110,12 +111,7 @@ describe('UX review 2026-11-07', () => {
   });
 
   it('UX_17 a list screen explains its detail column before anything is picked, and Home uses both columns', async () => {
-    // Design v7: Payments, Accounts and Cards open their first item or a side sheet, so they have no detail column to explain.
-    for (const path of ['/support']) {
-      const { unmount } = renderApp(path);
-      expect(await screen.findByTestId('split-hint')).toBeInTheDocument();
-      unmount();
-    }
+    // Design v7: Payments opens a side sheet, Accounts and Cards their first item, Support the help centre.
     // Prototype v2 (OG-035, 3 Dec 2026): Accounts and Cards show the first account or card at once, at every width.
     for (const [path, detail] of [
       ['/accounts', 'account-detail'],
@@ -126,6 +122,11 @@ describe('UX review 2026-11-07', () => {
       expect(screen.queryByTestId('split-hint')).toBeNull();
       unmount();
     }
+    // Prototype match 2026-12-03: Support opens on the help centre (questions, conversations), not an empty detail.
+    const help = renderApp('/support');
+    expect(await screen.findByTestId('help-questions')).toBeInTheDocument();
+    expect(await screen.findByTestId('tickets-list')).toBeInTheDocument();
+    help.unmount();
     renderApp('/');
     const grid = await screen.findByTestId('home-grid');
     expect(within(grid).getByTestId('home-recent')).toBeInTheDocument();

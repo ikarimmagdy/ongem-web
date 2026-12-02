@@ -13,13 +13,12 @@ import type {
 } from '../api/types';
 import {
   Button,
-  Card,
   Field,
   Input,
   Notice,
   PageHeader,
+  Panel,
   StatusChip,
-  Stepper,
   type Status,
 } from '@ongem/design-system';
 import { Select } from '../lib/Select';
@@ -32,6 +31,10 @@ import { acceptedOwnerIds, IS_AE, type OwnerIdType } from '../region';
 const ID_TEST = IS_AE ? 'id' : 'ssn';
 import { useSession } from '../session';
 import { Load, stateStatus } from './common';
+import { Glyph } from './glyphs';
+import './documents.css';
+import './support.css';
+import './onboarding.css';
 
 /**
  * An owner's ID number, by the ID types the programme accepts that are issued in this region (OG-070
@@ -297,7 +300,7 @@ function IdCaptureCard({ app }: { app: Application }) {
 
   const s = capture ? captureStatus(capture) : null;
   return (
-    <Card title={t('app.onboarding.capture_title')}>
+    <Panel title={t('app.onboarding.capture_title')}>
       <p>{t('app.onboarding.capture_intro')}</p>
       {capture && s && (
         <p data-testid="id-capture-status">
@@ -353,7 +356,7 @@ function IdCaptureCard({ app }: { app: Application }) {
           )}
         </div>
       )}
-    </Card>
+    </Panel>
   );
 }
 
@@ -485,7 +488,7 @@ function DocumentsCard({ app, sent, onSent }: { app: Application; sent: boolean;
       : t('app.onboarding.docs_for_company');
   return (
     <div ref={cardRef} data-testid="documents-card">
-      <Card title={t('app.onboarding.docs_title')}>
+      <Panel title={t('app.onboarding.docs_title')}>
         {open.length > 0 && <p className="fw-hint">{t('app.onboarding.docs_intro')}</p>}
         {sent && (
           <Notice status="success">
@@ -544,7 +547,7 @@ function DocumentsCard({ app, sent, onSent }: { app: Application; sent: boolean;
             </ul>
           </>
         )}
-      </Card>
+      </Panel>
     </div>
   );
 }
@@ -571,12 +574,91 @@ export async function submitOnceRecorded(api: OnGemApi, id: string, waitMs = 100
   }
 }
 
+/** One line of the side list: what the application still asks for, done or not. */
+interface Ask {
+  id: string;
+  name: string;
+  sub?: string;
+  done: boolean;
+}
+
+/** The hero's four steps, each done, current (the first not done) or still to come. */
+function HeroSteps({ steps }: { steps: Array<{ id: string; label: string; done: boolean }> }) {
+  const current = steps.findIndex((x) => !x.done);
+  return (
+    <ol className="fw-ob-steps" aria-label={t('app.onboarding.steps')} data-testid="application-steps">
+      {steps.map((x, i) => {
+        const state = x.done ? 'ok' : i === current ? 'on' : '';
+        return (
+          <li
+            key={x.id}
+            className={state ? `is-${state}` : undefined}
+            aria-current={i === current ? 'step' : undefined}
+            data-testid={`application-step-${x.id}`}
+          >
+            <i aria-hidden="true">{x.done ? <Glyph name="check" size={14} /> : i + 1}</i>
+            <span>{x.label}</span>
+            <span className="og-visually-hidden">
+              {t(x.done ? 'app.onboarding.done' : 'app.onboarding.to_do')}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function AskList({ asks }: { asks: Ask[] }) {
+  const done = asks.filter((a) => a.done).length;
+  const all = done === asks.length;
+  return (
+    <Panel title={t('app.onboarding.asks_title')} className="fw-ob-aside" data-testid="application-asks">
+      <div className="fw-ob-count">
+        <span>{t(all ? 'app.onboarding.asks_all_set' : 'app.onboarding.asks_progress')}</span>
+        <b>{t('app.onboarding.asks_count', { done: String(done), total: String(asks.length) })}</b>
+      </div>
+      <div
+        className="fw-ob-bar"
+        role="progressbar"
+        aria-label={t('app.onboarding.asks_progress')}
+        aria-valuemin={0}
+        aria-valuemax={asks.length}
+        aria-valuenow={done}
+      >
+        <i style={{ inlineSize: `${asks.length ? Math.round((done / asks.length) * 100) : 0}%` }} />
+      </div>
+      <ul className="fw-ob-req">
+        {asks.map((a) => (
+          <li key={a.id} className={a.done ? 'is-done' : undefined} data-testid={`application-ask-${a.id}`}>
+            <span className="fw-ob-req__d" aria-hidden="true">
+              <Glyph name="check" size={12} />
+            </span>
+            <div>
+              <div className="fw-ob-req__n">
+                {a.name}
+                <span className="og-visually-hidden">
+                  {' '}
+                  {t(a.done ? 'app.onboarding.done' : 'app.onboarding.to_do')}
+                </span>
+              </div>
+              {a.sub && <div className="fw-ob-req__s">{a.sub}</div>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="fw-ob-aside__note">{t('app.onboarding.asks_note')}</p>
+    </Panel>
+  );
+}
+
 export function OnboardingScreen() {
   const { api } = useSession();
   const [n, setN] = useState(0);
   const refresh = () => setN((x) => x + 1);
   const apps = useAsync(() => api.applications(), [api, n]);
   const disclosures = useAsync(() => api.requiredDisclosures(), [api, n]);
+  // The company's name for the hero, from the person's memberships; the hero says "Your company" without it.
+  const me = useAsync(() => api.me(), [api]);
   // OG-069: the share at or above which owners are listed and verified, as configured in ongem-core.
   const threshold = useAsync(() => api.ownerThreshold(), [api]);
   // OG-070: the onboarding rules in force (ID types, owner limit), configuration in ongem-core.
@@ -611,144 +693,207 @@ export function OnboardingScreen() {
           const maxOwners = rules.status === 'success' ? rules.data.ownerLimits.maxOwners : null;
           const overLimit = maxOwners !== null && app.owners.length > maxOwners;
           const allAccepted = discs.every((d) => d.acknowledged);
+          const confirmed = app.state !== 'COLLECTING';
+          const sent = !['COLLECTING', 'READY_FOR_DISCLOSURES'].includes(app.state);
+          const company =
+            me.status === 'success'
+              ? me.data.memberships.find((m) => m.companyId === app.companyId)?.companyName
+              : undefined;
+          const steps = [
+            { id: 'owners', label: t('app.onboarding.step_owners'), done: missing.length === 0 },
+            { id: 'confirm', label: t('app.onboarding.confirm_details'), done: confirmed },
+            {
+              id: 'disclosures',
+              label: t('app.onboarding.disclosures'),
+              done: confirmed && disclosures.status === 'success' && allAccepted,
+            },
+            { id: 'submit', label: t('app.onboarding.submit'), done: sent },
+          ];
+          const asks: Ask[] = [
+            ...app.owners.map((o) => ({
+              id: `owner-${o.id}`,
+              name: t('app.onboarding.ask_owner', { name: o.name }),
+              sub: t('app.onboarding.ask_owner_sub', { percent: String(o.ownershipPercent) }),
+              done: !missing.includes(o),
+            })),
+            {
+              id: 'confirm',
+              name: t('app.onboarding.confirm_details'),
+              sub: t('app.onboarding.ask_confirm_sub'),
+              done: confirmed,
+            },
+            ...discs.map((d) => ({
+              id: `disclosure-${d.versionId}`,
+              name: d.title,
+              sub: t('app.onboarding.ask_disclosure_sub'),
+              done: d.acknowledged,
+            })),
+            {
+              id: 'submit',
+              name: t('app.onboarding.submit'),
+              sub: t('app.onboarding.ask_submit_sub'),
+              done: sent,
+            },
+          ];
+          const doneCount = asks.filter((a) => a.done).length;
           return (
             <>
-              <Card
-                title={
-                  <>
-                    {t('app.onboarding.status')}{' '}
-                    <StatusChip status={stateStatus(app.state)}>
-                      <span data-testid="application-state">{applicationLabel(app.state)}</span>
-                    </StatusChip>
-                  </>
-                }
-              >
-                <Stepper
-                  label={t('app.onboarding.steps')}
-                  items={[
-                    {
-                      id: 'owners',
-                      label: t('app.onboarding.step_owners'),
-                      statusText: t(missing.length ? 'app.onboarding.to_do' : 'app.onboarding.done'),
-                      status: missing.length ? 'pending' : 'success',
-                      current: missing.length > 0,
-                    },
-                    {
-                      id: 'confirm',
-                      label: t('app.onboarding.confirm_details'),
-                      statusText: t(
-                        app.state === 'COLLECTING' ? 'app.onboarding.to_do' : 'app.onboarding.done',
-                      ),
-                      status: app.state === 'COLLECTING' ? 'pending' : 'success',
-                    },
-                    {
-                      id: 'disclosures',
-                      label: t('app.onboarding.disclosures'),
-                      statusText: t(allAccepted ? 'app.onboarding.done' : 'app.onboarding.to_do'),
-                      status: allAccepted ? 'success' : 'pending',
-                    },
-                    {
-                      id: 'submit',
-                      label: t('app.onboarding.submit'),
-                      statusText: applicationLabel(app.state),
-                      status: stateStatus(app.state),
-                    },
-                  ]}
-                />
-              </Card>
-              {WAITING.includes(app.state) && (
-                <Notice status="info">
-                  <span role="status" aria-live="polite" data-testid="bank-waiting">
-                    {t('app.onboarding.bank_waiting')}
-                  </span>
-                </Notice>
-              )}
-              {error && <Notice status="failure">{error}</Notice>}
-              <DocumentsCard
-                app={app}
-                sent={documentSent}
-                onSent={() => {
-                  setDocumentSent(true);
-                  refresh();
-                }}
-              />
-              {WAITING.includes(app.state) && <IdCaptureCard app={app} />}
-              <Card title={t('app.onboarding.owners')}>
-                {threshold.status === 'success' && (
-                  <p className="fw-hint" data-testid="owners-threshold">
-                    {t('app.onboarding.owners_threshold', {
-                      percent: String(threshold.data.collectAtOrAbove),
-                    })}
-                  </p>
-                )}
-                <ul className="fw-list">
-                  {app.owners.map((o) => (
-                    <li key={o.id} className="fw-row fw-row--stack" data-testid={`owner-row-${o.id}`}>
-                      <span className="fw-row__main">
-                        <strong>{o.name}</strong>
-                        <span className="fw-row__sub">
-                          {o.ownershipPercent}%{' '}
-                          {o.idLast4 ? (
-                            <span data-mask="">{t('app.onboarding.id_ending', { last4: o.idLast4 })}</span>
-                          ) : missing.includes(o) ? (
-                            t('app.onboarding.id_needed')
-                          ) : (
-                            t('app.onboarding.id_not_required')
-                          )}
-                        </span>
+              <section className="fw-ob-hero" aria-labelledby="ob-hero-company">
+                <div className="fw-ob-hero__in">
+                  <svg className="fw-ob-hero__art" viewBox="0 0 300 300" aria-hidden="true">
+                    <circle cx="150" cy="150" r="140" />
+                    <circle cx="150" cy="150" r="104" />
+                    <circle cx="150" cy="150" r="68" />
+                  </svg>
+                  <div className="fw-ob-hero__copy">
+                    <p className="fw-help-hero__lbl">{t('app.onboarding.hero_label')}</p>
+                    <h2 id="ob-hero-company" className="fw-ob-hero__co">
+                      {company || t('app.onboarding.hero_company')}
+                    </h2>
+                    <div className="fw-ob-hero__stats">
+                      <span className="fw-ob-stat">
+                        <i className={`fw-ob-stat__dot fw-ob-stat__dot--${stateStatus(app.state)}`} />
+                        {t('app.onboarding.status')}{' '}
+                        <b data-testid="application-state">{applicationLabel(app.state)}</b>
                       </span>
-                      {missing.includes(o) && idTypes.length > 0 && (
-                        <OwnerId app={app} ownerId={o.id} types={idTypes} onDone={refresh} />
-                      )}
-                    </li>
-                  ))}
-                </ul>
-                {missing.length > 0 && rules.status !== 'loading' && idTypes.length === 0 && (
-                  <Notice
-                    status="failure"
-                    action={
-                      <Button variant="secondary" onClick={rules.reload}>
-                        {t('app.common.try_again')}
+                      <span className="fw-ob-stat">
+                        <Glyph name="doc" size={14} />
+                        {t('app.onboarding.hero_done', {
+                          done: String(doneCount),
+                          total: String(asks.length),
+                        })}
+                      </span>
+                      <span className="fw-ob-stat">
+                        <Glyph name="users" size={14} />
+                        {t('app.onboarding.hero_owners', { count: String(app.owners.length) })}
+                      </span>
+                    </div>
+                  </div>
+                  <HeroSteps steps={steps} />
+                </div>
+              </section>
+              <div className="fw-ob">
+                <div className="fw-ob__main">
+                  {WAITING.includes(app.state) && (
+                    <div className="fw-ob-note fw-ob-note--info">
+                      <Glyph name="clock" size={16} />
+                      <span role="status" aria-live="polite" data-testid="bank-waiting">
+                        {t('app.onboarding.bank_waiting')}
+                      </span>
+                    </div>
+                  )}
+                  {error && <Notice status="failure">{error}</Notice>}
+                  <DocumentsCard
+                    app={app}
+                    sent={documentSent}
+                    onSent={() => {
+                      setDocumentSent(true);
+                      refresh();
+                    }}
+                  />
+                  {WAITING.includes(app.state) && <IdCaptureCard app={app} />}
+                  <Panel title={t('app.onboarding.owners')} className="fw-ob-owners">
+                    {threshold.status === 'success' && (
+                      <p className="fw-ob-lead" data-testid="owners-threshold">
+                        {t('app.onboarding.owners_threshold', {
+                          percent: String(threshold.data.collectAtOrAbove),
+                        })}
+                      </p>
+                    )}
+                    <ul className="fw-ob-people">
+                      {app.owners.map((o) => {
+                        const needs = missing.includes(o);
+                        return (
+                          <li key={o.id} className="fw-ob-owner" data-testid={`owner-row-${o.id}`}>
+                            <div className="fw-ob-owner__top">
+                              <span className="fw-ob-owner__av" aria-hidden="true">
+                                {o.name
+                                  .split(/\s+/)
+                                  .filter(Boolean)
+                                  .slice(0, 2)
+                                  .map((w) => w[0])
+                                  .join('')
+                                  .toUpperCase()}
+                              </span>
+                              <span className="fw-ob-owner__t">
+                                <strong>{o.name}</strong>
+                                <span className="fw-ob-owner__s">
+                                  {o.ownershipPercent}%{' '}
+                                  {o.idLast4 ? (
+                                    <span data-mask="">
+                                      {t('app.onboarding.id_ending', { last4: o.idLast4 })}
+                                    </span>
+                                  ) : needs ? (
+                                    t('app.onboarding.id_needed')
+                                  ) : (
+                                    t('app.onboarding.id_not_required')
+                                  )}
+                                </span>
+                              </span>
+                              <StatusChip status={needs ? 'pending' : 'success'}>
+                                {t(needs ? 'app.onboarding.to_do' : 'app.onboarding.done')}
+                              </StatusChip>
+                            </div>
+                            {needs && idTypes.length > 0 && (
+                              <OwnerId app={app} ownerId={o.id} types={idTypes} onDone={refresh} />
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    {missing.length > 0 && rules.status !== 'loading' && idTypes.length === 0 && (
+                      <Notice
+                        status="failure"
+                        action={
+                          <Button variant="secondary" onClick={rules.reload}>
+                            {t('app.common.try_again')}
+                          </Button>
+                        }
+                      >
+                        <span data-testid="owner-id-types-unavailable">
+                          {t('app.onboarding.id_types_unavailable')}
+                        </span>
+                      </Notice>
+                    )}
+                  </Panel>
+                  {app.state === 'COLLECTING' && overLimit && (
+                    <Notice status="failure">
+                      <span data-testid="owner-limit">
+                        {t('app.onboarding.owner_limit', {
+                          max: String(maxOwners),
+                          count: String(app.owners.length),
+                        })}
+                      </span>
+                    </Notice>
+                  )}
+                  {app.state === 'COLLECTING' && (
+                    <div className="fw-ob-actions">
+                      <Button
+                        data-testid="application-confirm"
+                        disabled={busy || missing.length > 0 || overLimit}
+                        onClick={() => act(() => api.confirmApplication(app.id))}
+                      >
+                        {t('app.onboarding.confirm_details')}
                       </Button>
-                    }
-                  >
-                    <span data-testid="owner-id-types-unavailable">
-                      {t('app.onboarding.id_types_unavailable')}
-                    </span>
-                  </Notice>
-                )}
-              </Card>
-              {app.state === 'COLLECTING' && overLimit && (
-                <Notice status="failure">
-                  <span data-testid="owner-limit">
-                    {t('app.onboarding.owner_limit', {
-                      max: String(maxOwners),
-                      count: String(app.owners.length),
-                    })}
-                  </span>
-                </Notice>
-              )}
-              {app.state === 'COLLECTING' && (
-                <Button
-                  data-testid="application-confirm"
-                  disabled={busy || missing.length > 0 || overLimit}
-                  onClick={() => act(() => api.confirmApplication(app.id))}
-                >
-                  {t('app.onboarding.confirm_details')}
-                </Button>
-              )}
-              {app.state === 'READY_FOR_DISCLOSURES' && (
-                <Card title={t('app.onboarding.disclosures')}>
-                  <Disclosures list={discs} onDone={refresh} />
-                  <Button
-                    data-testid="application-submit"
-                    disabled={busy || !allAccepted}
-                    onClick={() => act(() => submitOnceRecorded(api, app.id))}
-                  >
-                    {t('app.onboarding.submit')}
-                  </Button>
-                </Card>
-              )}
+                    </div>
+                  )}
+                  {app.state === 'READY_FOR_DISCLOSURES' && (
+                    <Panel title={t('app.onboarding.disclosures')}>
+                      <Disclosures list={discs} onDone={refresh} />
+                      <div className="fw-ob-actions">
+                        <Button
+                          data-testid="application-submit"
+                          disabled={busy || !allAccepted}
+                          onClick={() => act(() => submitOnceRecorded(api, app.id))}
+                        >
+                          {t('app.onboarding.submit')}
+                        </Button>
+                      </div>
+                    </Panel>
+                  )}
+                </div>
+                <AskList asks={asks} />
+              </div>
             </>
           );
         }}

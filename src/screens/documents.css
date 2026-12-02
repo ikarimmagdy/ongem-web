@@ -1,0 +1,322 @@
+/* Shared row pieces of the prototype's Statements, Help and onboarding lists (screens/glyphs.tsx draws the icons). */
+.fw-glyph {
+  flex: none;
+}
+[dir='rtl'] .fw-glyph--dir {
+  transform: scaleX(-1);
+}
+.fw-doc-tile {
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+}
+.fw-doc-tile--bank {
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--color-category-banking-bg);
+  color: var(--color-category-banking);
+}
+.fw-doc-tile--violet {
+  background: var(--color-selection-bg);
+  color: var(--color-selection-text);
+}
+.fw-doc-tile--mint {
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-text);
+}
+.fw-doc-tile--blue {
+  background: var(--color-status-info-bg);
+  color: var(--color-status-info-text);
+}
+.fw-doc-tile--amber {
+  background: var(--color-status-pending-bg);
+  color: var(--color-status-pending-text);
+}
+
+/* Documents: statements by account on the start, exports and agreements beside them. */
+.fw-docs-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-areas: 'main exports' 'main agree';
+  grid-template-rows: auto 1fr;
+  gap: var(--space-md) var(--space-lg);
+  align-items: start;
+}
+.fw-docs-page > :not(.fw-docs-page__exports):not(.fw-docs-page__agree) {
+  grid-area: main;
+  min-width: 0;
+}
+.fw-docs-page__exports {
+  grid-area: exports;
+  min-width: 0;
+}
+.fw-docs-page__exports[hidden] + .fw-docs-page__agree,
+.fw-docs-page__agree {
+  grid-area: agree;
+  min-width: 0;
+}
+.fw-docs-page__exports[hidden] {
+  display: none;
+}
+.fw-docs-page__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.fw-docs-page__h {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-heading);
+}
+.fw-doc-panels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.fw-doc-panel {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.fw-doc-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-block-end: 1px solid var(--color-border-default);
+}
+.fw-doc-panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: calc(var(--font-size-md) + 1px);
+  color: var(--color-text-heading);
+}
+.fw-doc-panel__end {
+  flex: none;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.fw-doc-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fw-doc-rows > li + li {
+  border-block-start: 1px solid var(--color-border-default);
+}
+.fw-doc-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  inline-size: 100%;
+  min-block-size: 64px;
+  padding: var(--space-sm) var(--space-lg);
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+}
+button.fw-doc-row {
+  cursor: pointer;
+}
+button.fw-doc-row:hover {
+  background: var(--color-surface-sunken);
+}
+button.fw-doc-row:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: -2px;
+}
+.fw-doc-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fw-doc-row__name {
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-heading);
+}
+.fw-doc-row__sub {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+.fw-doc-row__go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-secondary);
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-pill);
+  padding: 2px var(--space-xs) 2px var(--space-sm);
+}
+.fw-doc-empty {
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+.fw-docs-page .og-panel--flush > .og-panel__header {
+  padding: var(--space-md) var(--space-lg);
+  border-block-end: 1px solid var(--color-border-default);
+  margin: 0;
+}
+.fw-docs-page .og-panel--flush {
+  gap: 0;
+}
+.fw-docs-page .og-panel--flush > .og-notice {
+  margin: var(--space-md) var(--space-lg);
+}
+
+/* The export card (shared with the account screen) sized as the prototype's side panels. */
+.fw-docs-page__exports .og-card__title {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: calc(var(--font-size-md) + 1px);
+  color: var(--color-text-heading);
+}
+.fw-docs-page__exports [data-testid='export-activity'] > p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+.fw-docs-page__exports [data-testid='export-activity'] > h3 {
+  margin: var(--space-sm) 0 0;
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid var(--color-border-default);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-heading);
+}
+.fw-docs-page .fw-docs__pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+.fw-docs-page .og-panel__title {
+  font-size: calc(var(--font-size-md) + 1px);
+}
+
+/* The statement as a printed page. */
+.fw-paper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  font-size: var(--font-size-sm);
+}
+.fw-paper__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-block-end: var(--space-sm);
+  border-block-end: 2px solid var(--color-text-heading);
+}
+.fw-paper__head strong {
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+  color: var(--color-text-heading);
+}
+.fw-paper__head span {
+  color: var(--color-text-secondary);
+}
+.fw-paper small,
+.fw-paper__sum dt {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-block-end: 2px;
+}
+.fw-paper__who {
+  padding-block-end: var(--space-sm);
+  border-block-end: 1px solid var(--color-border-default);
+}
+.fw-paper__sum {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding-block-end: var(--space-sm);
+  border-block-end: 1px solid var(--color-border-default);
+}
+.fw-paper__sum dd {
+  margin: 0;
+  font-weight: var(--font-body-strong-weight);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-heading);
+}
+.fw-paper__lines {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.fw-paper__lines th {
+  text-align: start;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-muted);
+  padding: var(--space-xs) 0;
+  border-block-end: 1px solid var(--color-border-default);
+}
+.fw-paper__lines td {
+  padding: var(--space-xs) 0;
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+.fw-paper__lines .is-end {
+  text-align: end;
+}
+.fw-paper__lines .is-in {
+  color: var(--color-status-success-text);
+}
+
+@media (max-width: 1100px) {
+  .fw-docs-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'main' 'exports' 'agree';
+    grid-template-rows: auto;
+  }
+}
+@media (max-width: 640px) {
+  .fw-doc-panel__head,
+  .fw-doc-row,
+  .fw-doc-empty,
+  .fw-docs-page .og-panel--flush > .og-panel__header {
+    padding-inline: var(--space-md);
+  }
+  .fw-doc-row__go {
+    font-size: 0;
+    gap: 0;
+    padding: 2px;
+  }
+  .fw-paper__sum {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

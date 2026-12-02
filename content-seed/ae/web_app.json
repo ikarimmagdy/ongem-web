@@ -6603,6 +6603,300 @@
       "ar": "الدعم"
     },
     {
+      "key": "app.support.hero_label",
+      "format": "text",
+      "description": "Help: small label above the help heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Help centre",
+      "ar": "مركز المساعدة"
+    },
+    {
+      "key": "app.support.hero_title",
+      "format": "text",
+      "description": "Help: the hero heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "How can we help?",
+      "ar": "كيف يمكننا مساعدتك؟"
+    },
+    {
+      "key": "app.support.hero_text",
+      "format": "text",
+      "description": "Help: the line under the hero heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Search the answers first. If you still need us, a person on our team answers your message here.",
+      "ar": "ابحث في الإجابات أولا. وإذا احتجت إلينا، يرد أحد أفراد فريقنا على رسالتك هنا."
+    },
+    {
+      "key": "app.support.search_label",
+      "format": "text",
+      "description": "Help: the search field's name",
+      "placeholders": [],
+      "meta": {},
+      "en": "Search help",
+      "ar": "البحث في المساعدة"
+    },
+    {
+      "key": "app.support.search_placeholder",
+      "format": "text",
+      "description": "Help: search field placeholder",
+      "placeholders": [],
+      "meta": {},
+      "en": "Search: statements, approvals, accounts",
+      "ar": "ابحث: كشوف الحساب، الموافقات، الحسابات"
+    },
+    {
+      "key": "app.support.sample_payment",
+      "format": "text",
+      "description": "Help hero: decorative sample conversation, the payment it is about",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payment to Atlas Freight",
+      "ar": "دفعة إلى أطلس للشحن"
+    },
+    {
+      "key": "app.support.sample_you",
+      "format": "text",
+      "description": "Help hero: decorative sample conversation, the founder's name tag",
+      "placeholders": [],
+      "meta": {},
+      "en": "You",
+      "ar": "أنت"
+    },
+    {
+      "key": "app.support.sample_ask",
+      "format": "text",
+      "description": "Help hero: decorative sample conversation, the founder's question",
+      "placeholders": [],
+      "meta": {},
+      "en": "The supplier says it has not arrived. Can you check?",
+      "ar": "يقول المورد إنها لم تصل. هل يمكنكم التحقق؟"
+    },
+    {
+      "key": "app.support.sample_us",
+      "format": "text",
+      "description": "Help hero: decorative sample conversation, the support name tag",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "{brand} support",
+      "ar": "دعم {brand}"
+    },
+    {
+      "key": "app.support.sample_answer",
+      "format": "text",
+      "description": "Help hero: decorative sample conversation, the support answer",
+      "placeholders": [],
+      "meta": {},
+      "en": "It left us on Tuesday and reached their bank this morning. They should see it today.",
+      "ar": "خرجت منا يوم الثلاثاء ووصلت إلى بنكهم هذا الصباح. يفترض أن يروها اليوم."
+    },
+    {
+      "key": "app.support.sample_thanks",
+      "format": "text",
+      "description": "Help hero: decorative sample conversation, the founder's thanks",
+      "placeholders": [],
+      "meta": {},
+      "en": "Perfect, thanks.",
+      "ar": "ممتاز، شكرا."
+    },
+    {
+      "key": "app.support.topics",
+      "format": "text",
+      "description": "Help: name of the group of topic buttons",
+      "placeholders": [],
+      "meta": {},
+      "en": "Help topics",
+      "ar": "مواضيع المساعدة"
+    },
+    {
+      "key": "app.support.topic_general",
+      "format": "text",
+      "description": "Help: the topic of general questions",
+      "placeholders": [],
+      "meta": {},
+      "en": "Getting started",
+      "ar": "البدء"
+    },
+    {
+      "key": "app.support.topic_sub.general",
+      "format": "text",
+      "description": "Help: under the Getting started topic",
+      "placeholders": [],
+      "meta": {},
+      "en": "Opening and approval",
+      "ar": "فتح الحساب والموافقة"
+    },
+    {
+      "key": "app.support.topic_sub.accounts",
+      "format": "text",
+      "description": "Help: under the accounts topic",
+      "placeholders": [],
+      "meta": {},
+      "en": "Balances, details, statements",
+      "ar": "الأرصدة والتفاصيل وكشوف الحساب"
+    },
+    {
+      "key": "app.support.topic_sub.payments",
+      "format": "text",
+      "description": "Help: under the payments topic",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sending, timing, returns",
+      "ar": "الإرسال والمواعيد والمرتجعات"
+    },
+    {
+      "key": "app.support.topic_sub.cards",
+      "format": "text",
+      "description": "Help: under the cards topic",
+      "placeholders": [],
+      "meta": {},
+      "en": "Freeze, limits, team cards",
+      "ar": "التجميد والحدود وبطاقات الفريق"
+    },
+    {
+      "key": "app.support.topic_sub.approvals",
+      "format": "text",
+      "description": "Help: under the approvals topic",
+      "placeholders": [],
+      "meta": {},
+      "en": "Roles and second approvals",
+      "ar": "الأدوار والموافقة الثانية"
+    },
+    {
+      "key": "app.support.topic_sub.companies",
+      "format": "text",
+      "description": "Help: under the several companies topic",
+      "placeholders": [],
+      "meta": {},
+      "en": "One login, each company apart",
+      "ar": "تسجيل دخول واحد، وكل شركة منفصلة"
+    },
+    {
+      "key": "app.support.topic_sub.assistant",
+      "format": "text",
+      "description": "Help: under the assistant topic",
+      "placeholders": [],
+      "meta": {},
+      "en": "What it reads and drafts",
+      "ar": "ما يقرؤه وما يعده من مسودات"
+    },
+    {
+      "key": "app.support.questions",
+      "format": "text",
+      "description": "Help: panel of common questions",
+      "placeholders": [],
+      "meta": {},
+      "en": "Common questions",
+      "ar": "أسئلة شائعة"
+    },
+    {
+      "key": "app.support.show_all",
+      "format": "text",
+      "description": "Help: clear the topic filter",
+      "placeholders": [],
+      "meta": {},
+      "en": "Show all",
+      "ar": "عرض الكل"
+    },
+    {
+      "key": "app.support.no_match",
+      "format": "text",
+      "description": "Help: no question matches the search",
+      "placeholders": [
+        "query"
+      ],
+      "meta": {},
+      "en": "No answers match “{query}”. Message us and a person will answer.",
+      "ar": "لا توجد إجابات تطابق “{query}”. راسلنا وسيرد عليك أحد أفراد فريقنا."
+    },
+    {
+      "key": "app.support.conversations",
+      "format": "text",
+      "description": "Help: panel listing the person's support requests",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your conversations",
+      "ar": "محادثاتك"
+    },
+    {
+      "key": "app.support.person_title",
+      "format": "text",
+      "description": "Help: panel on reaching a person",
+      "placeholders": [],
+      "meta": {},
+      "en": "Talk to a person",
+      "ar": "تحدث إلى شخص"
+    },
+    {
+      "key": "app.support.person_messages",
+      "format": "text",
+      "description": "Help: lead of the in-app messages line",
+      "placeholders": [],
+      "meta": {},
+      "en": "Messages here.",
+      "ar": "الرسائل هنا."
+    },
+    {
+      "key": "app.support.person_messages_text",
+      "format": "text",
+      "description": "Help: in-app messages line",
+      "placeholders": [],
+      "meta": {},
+      "en": "A person on our team answers, and the reply shows in your conversations.",
+      "ar": "يرد أحد أفراد فريقنا، ويظهر الرد في محادثاتك."
+    },
+    {
+      "key": "app.support.person_email",
+      "format": "text",
+      "description": "Help: lead of the email line",
+      "placeholders": [],
+      "meta": {},
+      "en": "Email.",
+      "ar": "البريد الإلكتروني."
+    },
+    {
+      "key": "app.support.person_email_text",
+      "format": "text",
+      "description": "Help: email line",
+      "placeholders": [
+        "supportEmail"
+      ],
+      "meta": {},
+      "en": "{supportEmail}, for anything that is not urgent.",
+      "ar": "{supportEmail}، لأي أمر غير عاجل."
+    },
+    {
+      "key": "app.support.person_card",
+      "format": "text",
+      "description": "Help: lead of the lost card line",
+      "placeholders": [],
+      "meta": {},
+      "en": "Card lost or stolen?",
+      "ar": "فقدت بطاقتك أو سرقت؟"
+    },
+    {
+      "key": "app.support.person_card_text",
+      "format": "text",
+      "description": "Help: lost card line",
+      "placeholders": [],
+      "meta": {},
+      "en": "Freeze it in Cards first. It takes a second and you can undo it.",
+      "ar": "جمدها من صفحة البطاقات أولا. يستغرق ذلك ثانية ويمكنك التراجع عنه."
+    },
+    {
+      "key": "app.support.start",
+      "format": "text",
+      "description": "Help: button to start a new request",
+      "placeholders": [],
+      "meta": {},
+      "en": "Start a conversation",
+      "ar": "ابدأ محادثة"
+    },
+    {
       "key": "app.topup.account_at_other_bank",
       "format": "text",
       "description": "Name of a linked account without a nickname",
@@ -10715,6 +11009,71 @@
       "meta": {},
       "en": "Statements show here once an account is open.",
       "ar": "تظهر كشوف الحساب هنا بعد فتح حساب."
+    },
+    {
+      "key": "app.documents.monthly",
+      "format": "text",
+      "description": "Documents: under a statement's month",
+      "placeholders": [],
+      "meta": {},
+      "en": "Monthly statement",
+      "ar": "كشف شهري"
+    },
+    {
+      "key": "app.documents.view",
+      "format": "text",
+      "description": "Documents: the open tag at the end of a statement row",
+      "placeholders": [],
+      "meta": {},
+      "en": "View",
+      "ar": "عرض"
+    },
+    {
+      "key": "app.documents.paper_title",
+      "format": "text",
+      "description": "Statement view: the page's heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Account statement",
+      "ar": "كشف الحساب"
+    },
+    {
+      "key": "app.documents.money_in",
+      "format": "text",
+      "description": "Statement view: total money in for the month",
+      "placeholders": [],
+      "meta": {},
+      "en": "Money in",
+      "ar": "الأموال الواردة"
+    },
+    {
+      "key": "app.documents.money_out",
+      "format": "text",
+      "description": "Statement view: total money out for the month",
+      "placeholders": [],
+      "meta": {},
+      "en": "Money out",
+      "ar": "الأموال الصادرة"
+    },
+    {
+      "key": "app.documents.no_lines",
+      "format": "text",
+      "description": "Statement view: a month with no transactions",
+      "placeholders": [],
+      "meta": {},
+      "en": "No transactions this month.",
+      "ar": "لا توجد معاملات هذا الشهر."
+    },
+    {
+      "key": "app.documents.version",
+      "format": "text",
+      "description": "Documents: an agreement's version under its title",
+      "placeholders": [
+        "version"
+      ],
+      "meta": {},
+      "en": "Version {version}",
+      "ar": "الإصدار {version}"
     },
     {
       "key": "app.team.invitations",
@@ -16560,6 +16919,144 @@
       "meta": {},
       "en": "No ID needed",
       "ar": "لا حاجة إلى الهوية"
+    },
+    {
+      "key": "app.onboarding.hero_label",
+      "format": "text",
+      "description": "Onboarding hero: small label above the company name",
+      "placeholders": [],
+      "meta": {},
+      "en": "New business account",
+      "ar": "حساب أعمال جديد"
+    },
+    {
+      "key": "app.onboarding.hero_company",
+      "format": "text",
+      "description": "Onboarding hero: the company when its name is not known",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your company",
+      "ar": "شركتك"
+    },
+    {
+      "key": "app.onboarding.hero_done",
+      "format": "text",
+      "description": "Onboarding hero: how many of the asked items are done",
+      "placeholders": [
+        "done",
+        "total"
+      ],
+      "meta": {},
+      "en": "{done} of {total} done",
+      "ar": "تم {done} من {total}"
+    },
+    {
+      "key": "app.onboarding.hero_owners",
+      "format": "text",
+      "description": "Onboarding hero: how many owners the application lists",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "Owners listed: {count}",
+      "ar": "المالكون المدرجون: {count}"
+    },
+    {
+      "key": "app.onboarding.asks_title",
+      "format": "text",
+      "description": "Onboarding: side panel listing what the application asks for",
+      "placeholders": [],
+      "meta": {},
+      "en": "What we ask for",
+      "ar": "ما نطلبه منك"
+    },
+    {
+      "key": "app.onboarding.asks_progress",
+      "format": "text",
+      "description": "Onboarding: label of the progress bar",
+      "placeholders": [],
+      "meta": {},
+      "en": "Progress",
+      "ar": "التقدم"
+    },
+    {
+      "key": "app.onboarding.asks_all_set",
+      "format": "text",
+      "description": "Onboarding: progress label when everything is done",
+      "placeholders": [],
+      "meta": {},
+      "en": "All set",
+      "ar": "اكتمل كل شيء"
+    },
+    {
+      "key": "app.onboarding.asks_count",
+      "format": "text",
+      "description": "Onboarding: progress count",
+      "placeholders": [
+        "done",
+        "total"
+      ],
+      "meta": {},
+      "en": "{done} of {total}",
+      "ar": "{done} من {total}"
+    },
+    {
+      "key": "app.onboarding.asks_note",
+      "format": "text",
+      "description": "Onboarding: note under the side list",
+      "placeholders": [],
+      "meta": {},
+      "en": "The list follows your application. What you have done is saved, so you can close this and come back.",
+      "ar": "تتبع القائمة طلبك. ما أنجزته محفوظ، لذا يمكنك إغلاق هذه الصفحة والعودة لاحقا."
+    },
+    {
+      "key": "app.onboarding.ask_owner",
+      "format": "text",
+      "description": "Onboarding side list: an owner's identity",
+      "placeholders": [
+        "name"
+      ],
+      "meta": {},
+      "en": "ID for {name}",
+      "ar": "هوية {name}"
+    },
+    {
+      "key": "app.onboarding.ask_owner_sub",
+      "format": "text",
+      "description": "Onboarding side list: under an owner's identity",
+      "placeholders": [
+        "percent"
+      ],
+      "meta": {},
+      "en": "Owns {percent}% of the company",
+      "ar": "يملك {percent}% من الشركة"
+    },
+    {
+      "key": "app.onboarding.ask_confirm_sub",
+      "format": "text",
+      "description": "Onboarding side list: under Confirm details",
+      "placeholders": [],
+      "meta": {},
+      "en": "One look at the company and its owners",
+      "ar": "نظرة واحدة على الشركة ومالكيها"
+    },
+    {
+      "key": "app.onboarding.ask_disclosure_sub",
+      "format": "text",
+      "description": "Onboarding side list: under an agreement to accept",
+      "placeholders": [],
+      "meta": {},
+      "en": "Read and accept",
+      "ar": "اقرأ ووافق"
+    },
+    {
+      "key": "app.onboarding.ask_submit_sub",
+      "format": "text",
+      "description": "Onboarding side list: under Submit to the bank",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank reviews it and decides",
+      "ar": "يراجعه البنك ويتخذ القرار"
     },
     {
       "key": "app.demo.ticket.ops_author",

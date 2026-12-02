@@ -3,12 +3,12 @@ import { useLocation, useNavigate, useParams, useSearchParams } from 'react-rout
 import { errorText } from '../api/errors';
 import {
   Button,
-  Card,
   EmptyState,
   Field,
   Input,
   Notice,
   PageHeader,
+  Panel,
   StatusChip,
   TextArea,
 } from '@ongem/design-system';
@@ -18,9 +18,14 @@ import { useAsync } from '../lib/useAsync';
 import { useDrafts } from '../assistant/drafts';
 import { useSession } from '../session';
 import { Load, human, stateStatus } from './common';
-import { SplitHint } from './SplitHint';
 import { DisputeForm } from './Dispute';
-import { t } from '../i18n';
+import { has, t } from '../i18n';
+import { capIds, faq } from '../public/content';
+import { SITE } from '../public/site';
+import { useBrandConfig } from '../lib/brand';
+import { Glyph, type GlyphName } from './glyphs';
+import './documents.css';
+import './support.css';
 
 const CATEGORIES = ['PAYMENT', 'CARD', 'ACCOUNT', 'ONBOARDING', 'DISPUTE', 'OTHER'];
 
@@ -54,7 +59,7 @@ function NewTicket() {
     }
   };
   return (
-    <Card title={t('app.support.new_request')} data-testid="ticket-form">
+    <Panel title={t('app.support.new_request')} data-testid="ticket-form">
       <div className="fw-form">
         <Field label={t('app.support.subject')}>
           <Input
@@ -88,7 +93,7 @@ function NewTicket() {
           {t('app.support.send_request')}
         </Button>
       </div>
-    </Card>
+    </Panel>
   );
 }
 
@@ -136,22 +141,28 @@ function Ticket({ id }: { id: string }) {
   return (
     <Load state={ticket} label="ticket">
       {(tk) => (
-        <Card
+        <Panel
           title={tk.ticket.subject}
           data-testid="ticket-detail"
-          actions={<StatusChip status={stateStatus(tk.ticket.status)}>{human(tk.ticket.status)}</StatusChip>}
+          headerEnd={
+            <StatusChip status={stateStatus(tk.ticket.status)}>{human(tk.ticket.status)}</StatusChip>
+          }
         >
-          <div className="fw-thread" data-testid="ticket-thread">
+          <div className="fw-help-thread" data-testid="ticket-thread">
             {tk.messages.map((m) => (
-              <div key={m.id} className={`fw-msg${m.authorKind === 'MEMBER' ? ' fw-msg--mine' : ''}`}>
-                <div className="fw-msg__who">
+              <div
+                key={m.id}
+                className={`fw-help-bubble${m.authorKind === 'MEMBER' ? ' fw-help-bubble--mine' : ''}`}
+              >
+                <div className="fw-help-bubble__who">
                   {m.authorName} · {formatDate(m.at, { time: true })}
                 </div>
                 <p className="og-message__body">{m.body}</p>
               </div>
             ))}
             {tk.attachments.map((a) => (
-              <div key={a.id} className="fw-row__sub" data-testid="ticket-attachment">
+              <div key={a.id} className="fw-help-attach" data-testid="ticket-attachment">
+                <Glyph name="doc" size={14} />
                 {t('app.support.attached', { name: a.name })}
               </div>
             ))}
@@ -188,19 +199,232 @@ function Ticket({ id }: { id: string }) {
             </div>
             {error && <Notice status="failure">{error}</Notice>}
           </div>
-        </Card>
+        </Panel>
       )}
     </Load>
   );
 }
 
-export function SupportScreen() {
+/** The help topics: getting started, then each capability that has questions (cards only where the region has them). */
+type Topic = { id: string; label: string; sub: string; icon: GlyphName; tone: string };
+const TOPIC_LOOK: Record<string, { icon: GlyphName; tone: string }> = {
+  general: { icon: 'building', tone: 'blue' },
+  accounts: { icon: 'in', tone: 'mint' },
+  payments: { icon: 'out', tone: '' },
+  cards: { icon: 'card', tone: 'violet' },
+  approvals: { icon: 'shield', tone: 'mint' },
+  companies: { icon: 'users', tone: 'blue' },
+  assistant: { icon: 'chat', tone: 'violet' },
+};
+
+function topics(): Topic[] {
+  return ['general', ...capIds()]
+    .filter((id) => faq(id as 'general').length > 0)
+    .map((id) => ({
+      id,
+      label: id === 'general' ? t('app.support.topic_general') : t(`web.product.${id}.nav`),
+      sub: has(`app.support.topic_sub.${id}`) ? t(`app.support.topic_sub.${id}`) : '',
+      ...(TOPIC_LOOK[id] ?? { icon: 'help' as GlyphName, tone: '' }),
+    }));
+}
+
+/** A question's answer without the public site's footnote marks (the notes live on the site's pages). */
+const plain = (s: string) => s.replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]/g, '').trim();
+
+function Questions({ query, topic, list }: { query: string; topic: string; list: Topic[] }) {
+  const q = query.trim().toLowerCase();
+  const rows = list
+    .filter((tp) => !topic || tp.id === topic)
+    .flatMap((tp) => faq(tp.id as 'general').map((f) => ({ ...f, tp })))
+    .filter((f) => !q || `${f.q} ${f.a}`.toLowerCase().includes(q));
+  if (!rows.length)
+    return (
+      <p className="fw-doc-empty" data-testid="help-no-match">
+        {t('app.support.no_match', { query: query.trim() })}
+      </p>
+    );
+  return (
+    <div data-testid="help-questions">
+      {rows.map((f, i) => (
+        <details key={`${f.tp.id}-${f.q}`} className="fw-faq" open={Boolean(q) && i === 0}>
+          <summary>
+            <span>
+              <span className="fw-faq__tag">{f.tp.label}</span>
+              {f.q}
+            </span>
+            <Glyph name="chevd" size={16} />
+          </summary>
+          <p className="fw-faq__a">{plain(f.a)}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function Conversations({ current }: { current?: string }) {
   const { api } = useSession();
+  const navigate = useNavigate();
+  const list = useAsync(() => api.tickets(), [api, current]);
+  return (
+    <Panel title={t('app.support.conversations')} padding="flush" className="fw-help-panel">
+      <Load state={list} label="tickets">
+        {(rows) =>
+          rows.length ? (
+            <ul className="fw-doc-rows" data-testid="tickets-list">
+              {rows.map((r) => {
+                const done = stateStatus(r.status) === 'success';
+                return (
+                  <li key={r.id}>
+                    <button
+                      className={`fw-doc-row${r.id === current ? ' is-active' : ''}`}
+                      aria-current={r.id === current ? 'true' : undefined}
+                      data-testid={`ticket-${r.id}`}
+                      onClick={() => navigate(`/support/${r.id}`)}
+                    >
+                      <span className={`fw-doc-tile ${done ? 'fw-doc-tile--mint' : 'fw-doc-tile--violet'}`}>
+                        <Glyph name={done ? 'check' : 'chat'} size={16} />
+                      </span>
+                      <span className="fw-doc-row__text">
+                        <span className="fw-doc-row__name">{r.subject}</span>
+                        <span className="fw-doc-row__sub">{formatDate(r.updatedAt)}</span>
+                      </span>
+                      <StatusChip status={stateStatus(r.status)}>{human(r.status)}</StatusChip>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <div className="fw-help-empty">
+              <EmptyState title={t('app.support.empty_title')}>{t('app.support.empty_text')}</EmptyState>
+            </div>
+          )
+        }
+      </Load>
+    </Panel>
+  );
+}
+
+function Contact() {
+  const navigate = useNavigate();
+  const brand = useBrandConfig();
+  const line = (icon: GlyphName, lead: string, text: string) => (
+    <li className="fw-help-contact__ln">
+      <Glyph name={icon} size={16} />
+      <span>
+        <strong>{lead}</strong> {text}
+      </span>
+    </li>
+  );
+  return (
+    <Panel title={t('app.support.person_title')} className="fw-help-panel">
+      <ul className="fw-help-contact">
+        {line('chat', t('app.support.person_messages'), t('app.support.person_messages_text'))}
+        {brand.support.email &&
+          line('mail', t('app.support.person_email'), t('app.support.person_email_text'))}
+        {SITE.cards && line('shield', t('app.support.person_card'), t('app.support.person_card_text'))}
+      </ul>
+      <Button variant="secondary" data-testid="help-start" onClick={() => navigate('/support/new')}>
+        <Glyph name="chat" size={16} />
+        {t('app.support.start')}
+      </Button>
+    </Panel>
+  );
+}
+
+/** Help (prototype Help): answers first in a search and by topic, then the person's conversations and how to reach us. */
+function HelpHome() {
+  const [query, setQuery] = useState('');
+  const [topic, setTopic] = useState('');
+  const list = topics();
+  return (
+    <>
+      <section className="fw-help-hero" aria-labelledby="help-hero-title">
+        <div className="fw-help-hero__in">
+          <div>
+            <p className="fw-help-hero__lbl">{t('app.support.hero_label')}</p>
+            <h2 id="help-hero-title" className="fw-help-hero__big">
+              {t('app.support.hero_title')}
+            </h2>
+            <p className="fw-help-hero__meta">{t('app.support.hero_text')}</p>
+            <label className="fw-help-search">
+              <Glyph name="search" size={18} />
+              <input
+                type="search"
+                data-testid="help-search"
+                value={query}
+                placeholder={t('app.support.search_placeholder')}
+                aria-label={t('app.support.search_label')}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
+          </div>
+          <div className="fw-help-hero__thread" aria-hidden="true">
+            <div className="fw-help-hero__att">
+              <Glyph name="out" size={14} />
+              {t('app.support.sample_payment')}
+            </div>
+            <div className="fw-help-hero__b fw-help-hero__b--me">
+              <span>{t('app.support.sample_you')}</span>
+              {t('app.support.sample_ask')}
+            </div>
+            <div className="fw-help-hero__b fw-help-hero__b--us">
+              <span>{t('app.support.sample_us')}</span>
+              {t('app.support.sample_answer')}
+            </div>
+            <div className="fw-help-hero__b fw-help-hero__b--me">{t('app.support.sample_thanks')}</div>
+          </div>
+        </div>
+      </section>
+      <div className="fw-help-topics" role="group" aria-label={t('app.support.topics')}>
+        {list.map((tp) => (
+          <button
+            key={tp.id}
+            type="button"
+            className="fw-help-topic"
+            aria-pressed={topic === tp.id}
+            data-testid={`help-topic-${tp.id}`}
+            onClick={() => setTopic(topic === tp.id ? '' : tp.id)}
+          >
+            <span className={`fw-doc-tile fw-help-topic__tile${tp.tone ? ` fw-doc-tile--${tp.tone}` : ''}`}>
+              <Glyph name={tp.icon} size={18} />
+            </span>
+            <span className="fw-doc-row__text">
+              <span className="fw-help-topic__n">{tp.label}</span>
+              {tp.sub && <span className="fw-doc-row__sub">{tp.sub}</span>}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="fw-help-grid">
+        <Panel
+          title={t('app.support.questions')}
+          padding="flush"
+          className="fw-help-panel"
+          headerEnd={
+            topic ? (
+              <button type="button" className="og-panel__link" onClick={() => setTopic('')}>
+                {t('app.support.show_all')}
+              </button>
+            ) : undefined
+          }
+        >
+          <Questions query={query} topic={topic} list={list} />
+        </Panel>
+        <div className="fw-help-stack">
+          <Conversations />
+          <Contact />
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function SupportScreen() {
   const { id } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
   const isNew = location.pathname.endsWith('/support/new');
-  const list = useAsync(() => api.tickets(), [api, id, isNew]);
   const detail = isNew || Boolean(id);
   return (
     <>
@@ -209,53 +433,26 @@ export function SupportScreen() {
         subtitle={t('app.support.subtitle')}
         actions={
           <Button data-testid="ticket-new" onClick={() => navigate('/support/new')}>
+            <Glyph name="chat" size={16} />
             {t('app.support.new_request')}
           </Button>
         }
       />
-      <div className={`fw-split${detail ? ' has-detail' : ''}`}>
-        <div className="fw-split__list">
-          <Load state={list} label="tickets">
-            {(rows) =>
-              rows.length ? (
-                <ul className="fw-list" data-testid="tickets-list">
-                  {rows.map((r) => (
-                    <li key={r.id}>
-                      <button
-                        className={`fw-row${r.id === id ? ' is-active' : ''}`}
-                        data-testid={`ticket-${r.id}`}
-                        onClick={() => navigate(`/support/${r.id}`)}
-                      >
-                        <span className="fw-row__main">
-                          <strong>{r.subject}</strong>
-                          <span className="fw-row__sub">{formatDate(r.updatedAt)}</span>
-                        </span>
-                        <StatusChip status={stateStatus(r.status)}>{human(r.status)}</StatusChip>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <EmptyState title={t('app.support.empty_title')}>{t('app.support.empty_text')}</EmptyState>
-              )
-            }
-          </Load>
-        </div>
-        <div>
-          {detail && (
+      {detail ? (
+        <div className="fw-help-detail">
+          <div className="fw-help-detail__list">
+            <Conversations current={id} />
+          </div>
+          <div className="fw-help-detail__main">
             <Button variant="ghost" className="fw-split__back" onClick={() => navigate('/support')}>
               {t('app.support.back')}
             </Button>
-          )}
-          {isNew ? (
-            <NewTicket />
-          ) : id ? (
-            <Ticket id={id} />
-          ) : (
-            <SplitHint title={t('app.support.pick_title')}>{t('app.support.pick_text')}</SplitHint>
-          )}
+            {isNew ? <NewTicket /> : id ? <Ticket id={id} /> : null}
+          </div>
         </div>
-      </div>
+      ) : (
+        <HelpHome />
+      )}
     </>
   );
 }
