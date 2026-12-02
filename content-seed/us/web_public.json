@@ -368,7 +368,7 @@
       "placeholders": [],
       "meta": {},
       "en": "you@company.com",
-      "ar": "you@company.com"
+      "ar": "أدخل بريدك الإلكتروني"
     },
     {
       "key": "web.auth.placeholder_password",
