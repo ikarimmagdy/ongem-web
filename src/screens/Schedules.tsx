@@ -20,6 +20,7 @@ import { useAsync } from '../lib/useAsync';
 import { REGION_CONFIG } from '../region';
 import { useSession } from '../session';
 import { Amt, currencyPrefix, DateInput, Load, PrefixedInput } from './common';
+import './flow.css';
 
 /** A schedule's state in words, the same as the app's (G-120). */
 export function scheduleState(state: string): { status: Status; text: string } {
@@ -285,60 +286,66 @@ function NewSchedule({
           label={REGION_CONFIG.amountLabel}
           error={amount && !minor ? t('app.schedules.form.amount_error') : undefined}
         >
-          <PrefixedInput
-            prefix={currencyPrefix()}
-            data-testid="schedule-amount"
-            data-mask=""
-            inputMode="decimal"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
+          <span className="fw-amount-in">
+            <PrefixedInput
+              prefix={currencyPrefix()}
+              data-testid="schedule-amount"
+              data-mask=""
+              inputMode="decimal"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+            />
+          </span>
         </Field>
-        <Field label={t('app.schedules.form.how_often')}>
-          <Select
-            data-testid="schedule-frequency"
-            value={frequency}
-            onChange={(v) => setFrequency(v as 'DAILY' | 'WEEKLY' | 'MONTHLY')}
-            options={[
-              { value: 'DAILY', label: t('app.schedules.form.days') },
-              { value: 'WEEKLY', label: t('app.schedules.form.weeks') },
-              { value: 'MONTHLY', label: t('app.schedules.form.months') },
-            ]}
-          />
-        </Field>
-        <Field
-          label={t('app.schedules.form.every')}
-          hint={
-            Number.isInteger(every) && every >= 1
-              ? frequencyText(frequency, every)
-              : t('app.schedules.form.whole_number')
-          }
-        >
-          <Input
-            data-testid="schedule-interval"
-            inputMode="numeric"
-            value={interval}
-            onChange={(e) => setEvery(e.target.value.replace(/\D/g, ''))}
-          />
-        </Field>
-        <Field
-          label={t('app.schedules.form.first_on')}
-          error={start && !dateOk ? t('app.schedules.form.start_error') : undefined}
-        >
-          <DateInput data-testid="schedule-start" value={start} onChange={setStart} />
-        </Field>
-        <Field label={t('app.schedules.form.ends')}>
-          <Select
-            data-testid="schedule-ends"
-            value={ends}
-            onChange={(v) => setEnds(v as Ends)}
-            options={[
-              { value: 'never', label: t('app.schedules.form.ends_never') },
-              { value: 'count', label: t('app.schedules.form.ends_count') },
-              { value: 'date', label: t('app.schedules.form.ends_date') },
-            ]}
-          />
-        </Field>
+        <div className="fw-form-pair">
+          <Field label={t('app.schedules.form.how_often')}>
+            <Select
+              data-testid="schedule-frequency"
+              value={frequency}
+              onChange={(v) => setFrequency(v as 'DAILY' | 'WEEKLY' | 'MONTHLY')}
+              options={[
+                { value: 'DAILY', label: t('app.schedules.form.days') },
+                { value: 'WEEKLY', label: t('app.schedules.form.weeks') },
+                { value: 'MONTHLY', label: t('app.schedules.form.months') },
+              ]}
+            />
+          </Field>
+          <Field
+            label={t('app.schedules.form.every')}
+            hint={
+              Number.isInteger(every) && every >= 1
+                ? frequencyText(frequency, every)
+                : t('app.schedules.form.whole_number')
+            }
+          >
+            <Input
+              data-testid="schedule-interval"
+              inputMode="numeric"
+              value={interval}
+              onChange={(e) => setEvery(e.target.value.replace(/\D/g, ''))}
+            />
+          </Field>
+        </div>
+        <div className="fw-form-pair">
+          <Field
+            label={t('app.schedules.form.first_on')}
+            error={start && !dateOk ? t('app.schedules.form.start_error') : undefined}
+          >
+            <DateInput data-testid="schedule-start" value={start} onChange={setStart} />
+          </Field>
+          <Field label={t('app.schedules.form.ends')}>
+            <Select
+              data-testid="schedule-ends"
+              value={ends}
+              onChange={(v) => setEnds(v as Ends)}
+              options={[
+                { value: 'never', label: t('app.schedules.form.ends_never') },
+                { value: 'count', label: t('app.schedules.form.ends_count') },
+                { value: 'date', label: t('app.schedules.form.ends_date') },
+              ]}
+            />
+          </Field>
+        </div>
         {ends === 'count' && (
           <Field label={t('app.schedules.form.count')}>
             <Input
@@ -407,7 +414,7 @@ export function Schedules() {
   const accs = accounts.status === 'success' ? accounts.data.filter((a) => a.status === 'ACTIVE') : [];
   const recs = recipients.status === 'success' ? recipients.data : [];
   return (
-    <div className="fw-stack" data-testid="schedules">
+    <div className="fw-stack fw-moneyforms" data-testid="schedules">
       <Card title={t('app.schedules.title')}>
         <Load state={list} label={t('app.schedules.loading.list')}>
           {(items) =>

@@ -22,6 +22,7 @@ import { normaliseIban, uaeIbanValid } from '../lib/iban';
 import { IS_AE, REGION_CONFIG } from '../region';
 import { useSession } from '../session';
 import { AcctLast4, currencyPrefix, Load, PrefixedInput } from './common';
+import './flow.css';
 
 /** A funding source's state in words, the same as the app's (G-40). */
 export function fundingState(state: string): { status: Status; text: string } {
@@ -317,14 +318,16 @@ function TopUpForm({ sources, accounts }: { sources: FundingSource[]; accounts: 
           })}
           error={amount && !minor ? t('app.topup.form.amount_error') : undefined}
         >
-          <PrefixedInput
-            prefix={currencyPrefix()}
-            data-testid="topup-amount"
-            data-mask=""
-            inputMode="decimal"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
+          <span className="fw-amount-in">
+            <PrefixedInput
+              prefix={currencyPrefix()}
+              data-testid="topup-amount"
+              data-mask=""
+              inputMode="decimal"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+            />
+          </span>
         </Field>
         <Field label={t('app.topup.form.reference')}>
           <Input
@@ -359,7 +362,7 @@ export function TopUp() {
   const check = (id: string) => run(async () => void (await api.fundingSource(id)).id).then(refresh);
   const remove = (id: string) => run(async () => void (await api.removeFundingSource(id)).id).then(refresh);
   return (
-    <div className="fw-stack" data-testid="topup">
+    <div className="fw-stack fw-moneyforms fw-moneyforms--pair" data-testid="topup">
       <Card title={t('app.topup.sources.title')}>
         <Load state={sources} label={t('app.topup.loading.sources')}>
           {(list) =>

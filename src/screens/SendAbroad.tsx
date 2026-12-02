@@ -13,6 +13,7 @@ import { useSession } from '../session';
 import { AcctLast4, Last4, Load } from './common';
 import { MoneyInput, QuoteLines, useCountdown } from './fxCommon';
 import { AddInternationalRecipient } from './InternationalRecipients';
+import './flow.css';
 
 export const ABROAD_STEPS = ['corridor', 'recipient', 'amount', 'quote'] as const;
 type Step = (typeof ABROAD_STEPS)[number];
@@ -137,7 +138,7 @@ export function SendAbroadScreen() {
           }
         };
         return (
-          <div className="fw-send">
+          <div className="fw-flow fw-send">
             <Card
               title={t('app.fx.abroad.title')}
               data-testid="abroad-form"
@@ -321,13 +322,15 @@ export function SendAbroadScreen() {
                             : undefined
                     }
                   >
-                    <MoneyInput
-                      currency={corridor.destinationCurrency}
-                      data-testid="abroad-amount"
-                      data-mask=""
-                      value={amount}
-                      onChange={(e) => setAmount(e.target.value)}
-                    />
+                    <span className="fw-amount-in">
+                      <MoneyInput
+                        currency={corridor.destinationCurrency}
+                        data-testid="abroad-amount"
+                        data-mask=""
+                        value={amount}
+                        onChange={(e) => setAmount(e.target.value)}
+                      />
+                    </span>
                   </Field>
                   <Field label={t('app.payments.form.reference')}>
                     <Input

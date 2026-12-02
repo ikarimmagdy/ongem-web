@@ -1,0 +1,489 @@
+/*
+ * Money flows (send, convert, add money, schedule) in the OnGem Web App Prototype's layout: a numbered step track,
+ * questions as headings, a large amount, a route card, a summary panel with a header rule, and the review's money flow
+ * band. Two classes where app-shell.css styles `.fw-send` with one, so these win wherever the bundle puts them.
+ */
+.fw-send.fw-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+  max-width: calc(var(--space-4xl) * 16);
+}
+@media (min-width: 1180px) {
+  .fw-send.fw-flow {
+    grid-template-columns: minmax(0, 1fr) calc(var(--space-4xl) * 5);
+  }
+  .fw-flow .fw-send__summary {
+    position: sticky;
+    inset-block-start: var(--space-lg);
+  }
+}
+.fw-flow__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+.fw-flow .fw-flow__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: none;
+}
+.fw-flow__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.fw-flow__q {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: calc(var(--font-size-xl) + 2px);
+  letter-spacing: var(--font-display-tracking, -0.015em);
+  color: var(--color-text-heading);
+}
+.fw-flow__note {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+:lang(ar) .fw-flow__q {
+  letter-spacing: 0;
+}
+
+/* The step track: numbered marks on a line, the current one filled, done ones ticked. */
+.fw-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+.fw-steps__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space-xs) * 1.75);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-label-weight);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+.fw-steps__item::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--space-md) - 2px);
+  inset-inline-start: -50%;
+  inset-inline-end: 50%;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-default);
+}
+.fw-steps__item:first-child::before {
+  display: none;
+}
+.fw-steps__item--done::before,
+.fw-steps__item--current::before {
+  background: var(--gradient-card, var(--color-action-primary-bg));
+}
+.fw-steps__mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: calc(var(--space-xl) - 2px);
+  height: calc(var(--space-xl) - 2px);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-border-default);
+  background: var(--color-surface-card);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-weight: var(--font-body-strong-weight);
+}
+.fw-steps__item--current {
+  color: var(--color-text-heading);
+}
+.fw-steps__item--current .fw-steps__mark {
+  border-color: var(--color-action-primary-bg);
+  background: var(--color-action-primary-bg);
+  color: var(--color-action-primary-text);
+  box-shadow: 0 0 0 var(--space-xs) var(--color-selection-bg);
+}
+.fw-steps__item--done .fw-steps__mark {
+  border-color: var(--color-action-primary-bg);
+  color: var(--color-action-primary-bg);
+}
+
+/* The chosen payee, as a raised row. */
+.fw-payee {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) calc(var(--space-sm) + var(--space-xs));
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-card);
+}
+.fw-payee__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fw-payee__text b {
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-heading);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fw-payee__text small {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* The large amount: the currency and the figure in the display face, one bordered box. */
+.fw-amount-in .fw-prefixed {
+  align-items: center;
+  gap: var(--space-xs);
+  padding: calc(var(--space-sm) + 2px) var(--space-md);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+}
+.fw-amount-in .fw-prefixed:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-focus);
+}
+.fw-amount-in .fw-prefixed__prefix {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-figure, var(--font-display));
+  font-size: calc(var(--font-size-2xl) - 2px);
+  font-weight: var(--font-label-weight);
+  color: var(--color-text-secondary);
+}
+.fw-amount-in .og-input {
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  background: none;
+  font-family: var(--font-figure, var(--font-display));
+  font-size: calc(var(--font-size-2xl) - 2px);
+  font-weight: var(--font-display-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--color-text-heading);
+  box-shadow: none;
+  outline: none;
+}
+.fw-amount-in .og-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* How it arrives: a route card, the chosen one ringed. */
+.fw-route {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: center;
+  padding: calc(var(--space-sm) + var(--space-xs)) var(--space-md);
+  border: 1px solid var(--color-action-primary-bg);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-card);
+  box-shadow: 0 0 0 3px var(--color-selection-bg);
+}
+.fw-route__tile {
+  display: grid;
+  place-items: center;
+  width: calc(var(--space-xl) + var(--space-xs) + 2px);
+  height: calc(var(--space-xl) + var(--space-xs) + 2px);
+  border-radius: var(--radius-pill);
+  background: var(--color-category-banking-bg);
+  color: var(--color-category-banking);
+}
+.fw-route__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.fw-route__name {
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-heading);
+}
+.fw-route__sub {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* The summary beside the form: a white panel, the title over a rule, values at the end. */
+.fw-flow .fw-send__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-card);
+}
+.fw-flow__summary-title,
+.fw-flow .fw-send__summary > .og-card__title {
+  margin: 0;
+  padding: var(--space-md) calc(var(--space-md) + var(--space-xs) + 2px);
+  border-block-end: 1px solid var(--color-border-default);
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: calc(var(--font-size-md) + 1px);
+  color: var(--color-text-heading);
+}
+.fw-flow .fw-send__summary > .og-kv {
+  padding: var(--space-md) calc(var(--space-md) + var(--space-xs) + 2px) var(--space-lg);
+  gap: calc(var(--space-sm) + 2px);
+  font-size: var(--font-size-sm);
+}
+.fw-flow .fw-send__summary .og-kv__row {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.fw-flow .fw-send__summary .og-kv dd {
+  text-align: end;
+  font-weight: var(--font-label-weight);
+}
+
+/* A flush panel with a body: the review's details. */
+.fw-xpanel__body {
+  padding: var(--space-lg);
+}
+.fw-xpanel .og-kv {
+  gap: calc(var(--space-sm) + 2px);
+}
+
+/* The review: from, the amount on a dashed line, to, on the brand band. */
+.fw-moneyflow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: calc(var(--space-sm) + 2px);
+  align-items: center;
+  padding: var(--space-lg) var(--space-md);
+  border-radius: var(--radius-panel);
+  background: var(--gradient-brand, var(--color-brand-deep));
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-raised);
+}
+.fw-moneyflow__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--space-xs) * 1.5);
+  min-width: 0;
+  text-align: center;
+}
+.fw-moneyflow__node b {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-body-strong-weight);
+}
+.fw-moneyflow__node small,
+.fw-moneyflow__mid small {
+  font-size: var(--font-size-xs);
+  opacity: 0.8;
+  text-align: center;
+}
+.fw-moneyflow__mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.fw-moneyflow__amt {
+  font-family: var(--font-figure, var(--font-display));
+  font-weight: var(--font-display-weight);
+  font-size: calc(var(--font-size-lg) + 2px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.fw-moneyflow__line {
+  display: block;
+  width: 100%;
+  height: 0;
+  border-block-start: 2px dashed currentColor;
+  opacity: 0.55;
+}
+@media (max-width: 560px) {
+  .fw-moneyflow {
+    padding: var(--space-md) var(--space-sm);
+    gap: var(--space-xs);
+  }
+  .fw-moneyflow__amt {
+    font-size: var(--font-size-md);
+  }
+  .fw-steps__item {
+    font-size: calc(var(--font-size-xs) - 1px);
+  }
+}
+
+/* The confirmation after sending, as the prototype's success row: a large tick in a soft ring, the words beside it. */
+.fw-sent.fw-sent {
+  align-items: flex-start;
+  text-align: start;
+  border-color: var(--color-border-default);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-panel);
+}
+.fw-sent.fw-sent .fw-sent__mark {
+  width: calc(var(--space-2xl) + var(--space-sm));
+  height: calc(var(--space-2xl) + var(--space-sm));
+  box-shadow: 0 0 0 var(--space-sm) var(--color-status-success-bg);
+  margin-block-end: var(--space-sm);
+}
+.fw-sent.fw-sent .fw-sent__actions {
+  justify-content: flex-start;
+}
+
+/* Convert: the sell and receive legs around a round swap mark, the quote lines under a rule. */
+.fw-fxbox {
+  display: flex;
+  flex-direction: column;
+}
+.fw-fxleg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+}
+.fw-fxswap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-inline: var(--space-lg);
+}
+.fw-fxswap::before,
+.fw-fxswap::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-default);
+}
+.fw-fxswap__mark {
+  display: grid;
+  place-items: center;
+  width: calc(var(--space-xl) + var(--space-xs));
+  height: calc(var(--space-xl) + var(--space-xs));
+  border-radius: var(--radius-pill);
+  background: var(--color-action-primary-bg);
+  color: var(--color-action-primary-text);
+  box-shadow: var(--shadow-primary, none);
+}
+.fw-fxlines {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-sm) + 2px);
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  border-block-start: 1px solid var(--color-border-default);
+}
+.fw-fxlines .fw-actions {
+  margin-block-start: var(--space-sm);
+}
+
+/* An empty money flow (nothing to convert yet): an icon tile, a title and the reason. */
+.fw-flow-empty {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+.fw-flow-empty__tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--space-xl) + var(--space-sm));
+  height: calc(var(--space-xl) + var(--space-sm));
+  border-radius: var(--radius-pill);
+  background: var(--color-category-global-bg);
+  color: var(--color-category-global);
+}
+.fw-flow-empty p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* A flush panel's title over a rule, as the prototype's panel heads. */
+.fw-xpanel.og-panel--flush {
+  gap: 0;
+}
+.fw-xpanel.og-panel--flush > .og-panel__header {
+  padding: var(--space-md) calc(var(--space-md) + var(--space-xs) + 2px);
+  border-block-end: 1px solid var(--color-border-default);
+}
+.fw-fxswap__mark {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.fw-fxswap__mark:hover:not(:disabled) {
+  background: var(--color-action-primary-hover-bg);
+}
+.fw-fxswap__mark:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+.fw-fxswap__mark:disabled {
+  cursor: default;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+  box-shadow: none;
+}
+.fw-fxswap__mark .og-icon {
+  transform: rotate(90deg);
+}
+
+.fw-fxbox .fw-fxlines .fw-actions > .og-btn {
+  flex: 1 1 auto;
+}
+
+/* Add money and scheduled payments: the list on top, the forms in panels at a form's width, side by side when wide. */
+.fw-moneyforms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+}
+@media (min-width: 1180px) {
+  .fw-moneyforms--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fw-moneyforms--pair > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+.fw-moneyforms > .og-card {
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+.fw-form-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+}
+@media (min-width: 640px) {
+  .fw-form-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Figures and the currency read left to right in Arabic too (Latin digits). */
+.fw-amount-in .fw-prefixed {
+  direction: ltr;
+}

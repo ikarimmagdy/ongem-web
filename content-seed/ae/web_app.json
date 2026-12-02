@@ -11668,6 +11668,116 @@
       "ar": "الملخص"
     },
     {
+      "key": "app.payments.flow.steps",
+      "format": "text",
+      "description": "Send form: name of the step track",
+      "placeholders": [],
+      "meta": {},
+      "en": "Steps of the payment",
+      "ar": "خطوات الدفعة"
+    },
+    {
+      "key": "app.payments.flow.step.recipient",
+      "format": "text",
+      "description": "Send form step track: choose who to pay",
+      "placeholders": [],
+      "meta": {},
+      "en": "Recipient",
+      "ar": "المستفيد"
+    },
+    {
+      "key": "app.payments.flow.step.amount",
+      "format": "text",
+      "description": "Send form step track: the amount",
+      "placeholders": [],
+      "meta": {},
+      "en": "Amount",
+      "ar": "المبلغ"
+    },
+    {
+      "key": "app.payments.flow.step.delivery",
+      "format": "text",
+      "description": "Send form step track: how the money arrives",
+      "placeholders": [],
+      "meta": {},
+      "en": "Delivery",
+      "ar": "طريقة الوصول"
+    },
+    {
+      "key": "app.payments.flow.step.review",
+      "format": "text",
+      "description": "Send form step track: review and send",
+      "placeholders": [],
+      "meta": {},
+      "en": "Review",
+      "ar": "المراجعة"
+    },
+    {
+      "key": "app.payments.flow.step_done",
+      "format": "text",
+      "description": "Send form step track: read by screen readers after a finished step",
+      "placeholders": [],
+      "meta": {},
+      "en": "done",
+      "ar": "مكتملة"
+    },
+    {
+      "key": "app.payments.flow.who",
+      "format": "text",
+      "description": "Send form: heading of the recipient section",
+      "placeholders": [],
+      "meta": {},
+      "en": "Who are you paying?",
+      "ar": "لمن تدفع؟"
+    },
+    {
+      "key": "app.payments.flow.how_much",
+      "format": "text",
+      "description": "Send form: heading of the amount section",
+      "placeholders": [],
+      "meta": {},
+      "en": "How much?",
+      "ar": "كم المبلغ؟"
+    },
+    {
+      "key": "app.payments.flow.arrives",
+      "format": "text",
+      "description": "Send form: heading of the section that says how the money moves",
+      "placeholders": [],
+      "meta": {},
+      "en": "How it arrives",
+      "ar": "كيف يصل المبلغ"
+    },
+    {
+      "key": "app.payments.flow.amount_placeholder",
+      "format": "text",
+      "description": "Send form: placeholder in the empty amount field",
+      "placeholders": [],
+      "meta": {},
+      "en": "0.00",
+      "ar": "0.00"
+    },
+    {
+      "key": "app.payments.flow.reference",
+      "format": "text",
+      "description": "Send review: label of the reference line",
+      "placeholders": [],
+      "meta": {},
+      "en": "Reference",
+      "ar": "المرجع"
+    },
+    {
+      "key": "app.payments.review.send_amount",
+      "format": "text",
+      "description": "Send review: the send button with the amount",
+      "placeholders": [
+        "amount"
+      ],
+      "meta": {},
+      "en": "Send {amount}",
+      "ar": "إرسال {amount}"
+    },
+    {
       "key": "app.search.group.cards",
       "format": "text",
       "description": "Command search group heading (FA-027)",
@@ -13876,6 +13986,15 @@
       "meta": {},
       "en": "Accept and convert",
       "ar": "قبول وتحويل"
+    },
+    {
+      "key": "app.fx.convert.swap",
+      "format": "text",
+      "description": "Convert form: button that swaps the account to sell from and the account to convert into",
+      "placeholders": [],
+      "meta": {},
+      "en": "Swap the two accounts",
+      "ar": "تبديل الحسابين"
     },
     {
       "key": "app.fx.abroad.action",

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { errorText } from '../api/errors';
 import type { Account, FxQuote, Movement } from '../api/types';
-import { Button, Card, Field, KeyValue, Notice } from '@ongem/design-system';
+import { Button, Field, Icon, KeyValue, Notice, Panel } from '@ongem/design-system';
 import { Select } from '../lib/Select';
 import { decimalToMinor, formatMinor } from '../lib/format';
 import { bankOf, institutionLabel } from '../lib/fx';
@@ -11,6 +11,7 @@ import { t } from '../i18n';
 import { useSession } from '../session';
 import { Load } from './common';
 import { MoneyInput, QuoteLines, useCountdown } from './fxCommon';
+import './flow.css';
 
 /**
  * How a conversion from [from] into [to] is funded (contract 6.1): one bank needs nothing more; across banks the money
@@ -114,16 +115,26 @@ export function ConvertScreen() {
         };
         if (targets.length === 0 && accs.length) {
           return (
-            <Notice status="info">
-              <span data-testid="convert-none">{t('app.fx.convert.none')}</span>
-            </Notice>
+            <Panel className="fw-xpanel" title={t('app.fx.convert.title')}>
+              <div className="fw-flow-empty">
+                <span className="fw-flow-empty__tile" aria-hidden="true">
+                  <Icon name="exchange" />
+                </span>
+                <p data-testid="convert-none">{t('app.fx.convert.none')}</p>
+              </div>
+            </Panel>
           );
         }
         return (
-          <div className="fw-send">
-            <Card title={t('app.fx.convert.title')} data-testid="convert-form">
+          <div className="fw-flow fw-send">
+            <Panel
+              padding="flush"
+              className="fw-xpanel"
+              title={t('app.fx.convert.title')}
+              data-testid="convert-form"
+            >
               {quote ? (
-                <>
+                <div className="fw-fxlines">
                   <QuoteLines quote={quote} left={left} />
                   {route?.via && (
                     <p className="fw-row__sub" data-testid="convert-via">
@@ -149,90 +160,117 @@ export function ConvertScreen() {
                       </Button>
                     )}
                   </div>
-                </>
+                </div>
               ) : (
                 <form
-                  className="fw-form"
+                  className="fw-fxbox"
                   noValidate
                   onSubmit={(e) => {
                     e.preventDefault();
                     void ask();
                   }}
                 >
-                  <Field
-                    label={t('app.fx.convert.from')}
-                    hint={
-                      available ? (
-                        <span data-mask="">
-                          {t('app.payments.form.available', { amount: formatMinor(available) })}
-                        </span>
-                      ) : undefined
-                    }
-                  >
-                    <Select
-                      data-testid="convert-from"
-                      value={fromA?.id ?? ''}
-                      onChange={(v) => {
-                        setFrom(v);
-                        setTo('');
+                  <div className="fw-fxleg">
+                    <Field
+                      label={t('app.fx.convert.from')}
+                      hint={
+                        available ? (
+                          <span data-mask="">
+                            {t('app.payments.form.available', { amount: formatMinor(available) })}
+                          </span>
+                        ) : undefined
+                      }
+                    >
+                      <Select
+                        data-testid="convert-from"
+                        value={fromA?.id ?? ''}
+                        onChange={(v) => {
+                          setFrom(v);
+                          setTo('');
+                        }}
+                        options={accs.map((a) => ({ value: a.id, label: label(a) }))}
+                      />
+                    </Field>
+                    <Field
+                      label={t('app.fx.convert.amount', { currency: fromA?.currency ?? '' })}
+                      error={
+                        (amount || tried) && !minor
+                          ? t('app.fx.amount_error', { currency: fromA?.currency ?? '' })
+                          : over && available
+                            ? t('app.payments.form.over_balance', { amount: formatMinor(available) })
+                            : undefined
+                      }
+                    >
+                      <span className="fw-amount-in">
+                        <MoneyInput
+                          currency={fromA?.currency ?? ''}
+                          data-testid="convert-amount"
+                          data-mask=""
+                          autoComplete="off"
+                          value={amount}
+                          onChange={(e) => setAmount(e.target.value)}
+                        />
+                      </span>
+                    </Field>
+                  </div>
+                  <div className="fw-fxswap">
+                    <button
+                      type="button"
+                      className="fw-fxswap__mark"
+                      data-testid="convert-swap"
+                      aria-label={t('app.fx.convert.swap')}
+                      disabled={!toA}
+                      onClick={() => {
+                        if (!fromA || !toA) return;
+                        setFrom(toA.id);
+                        setTo(fromA.id);
                       }}
-                      options={accs.map((a) => ({ value: a.id, label: label(a) }))}
-                    />
-                  </Field>
-                  <Field
-                    label={t('app.fx.convert.to')}
-                    error={tried && !toA ? t('app.fx.convert.to_error') : undefined}
-                  >
-                    <Select
-                      data-testid="convert-to"
-                      value={toA?.id ?? ''}
-                      onChange={setTo}
-                      options={[
-                        { value: '', label: t('app.payments.form.choose_account') },
-                        ...targets.map((a) => ({ value: a.id, label: label(a) })),
-                      ]}
-                    />
-                  </Field>
-                  {route?.missing && fromA && toA && (
-                    <Notice status="info">
-                      <span data-testid="convert-via-missing">
-                        {t('app.fx.convert.via_missing', {
-                          currency: fromA.currency,
-                          institution: institutionLabel(toA) ?? t('app.fx.other_bank'),
-                        })}
-                      </span>{' '}
-                      <Link to={`/accounts?open=${fromA.currency}`}>{t('app.fx.convert.via_open')}</Link>
-                    </Notice>
-                  )}
-                  <Field
-                    label={t('app.fx.convert.amount', { currency: fromA?.currency ?? '' })}
-                    error={
-                      (amount || tried) && !minor
-                        ? t('app.fx.amount_error', { currency: fromA?.currency ?? '' })
-                        : over && available
-                          ? t('app.payments.form.over_balance', { amount: formatMinor(available) })
-                          : undefined
-                    }
-                  >
-                    <MoneyInput
-                      currency={fromA?.currency ?? ''}
-                      data-testid="convert-amount"
-                      data-mask=""
-                      value={amount}
-                      onChange={(e) => setAmount(e.target.value)}
-                    />
-                  </Field>
-                  {failure && <Notice status="failure">{failure}</Notice>}
-                  <div className="fw-actions">
-                    <Button type="submit" data-testid="convert-quote" disabled={busy || over}>
-                      {t('app.fx.quote.get')}
-                    </Button>
+                    >
+                      <Icon name="exchange" />
+                    </button>
+                  </div>
+                  <div className="fw-fxleg">
+                    <Field
+                      label={t('app.fx.convert.to')}
+                      error={tried && !toA ? t('app.fx.convert.to_error') : undefined}
+                    >
+                      <Select
+                        data-testid="convert-to"
+                        value={toA?.id ?? ''}
+                        onChange={setTo}
+                        options={[
+                          { value: '', label: t('app.payments.form.choose_account') },
+                          ...targets.map((a) => ({ value: a.id, label: label(a) })),
+                        ]}
+                      />
+                    </Field>
+                    {route?.missing && fromA && toA && (
+                      <Notice status="info">
+                        <span data-testid="convert-via-missing">
+                          {t('app.fx.convert.via_missing', {
+                            currency: fromA.currency,
+                            institution: institutionLabel(toA) ?? t('app.fx.other_bank'),
+                          })}
+                        </span>{' '}
+                        <Link to={`/accounts?open=${fromA.currency}`}>{t('app.fx.convert.via_open')}</Link>
+                      </Notice>
+                    )}
+                  </div>
+                  <div className="fw-fxlines">
+                    {failure && <Notice status="failure">{failure}</Notice>}
+                    <div className="fw-actions">
+                      <Button type="submit" data-testid="convert-quote" disabled={busy || over}>
+                        {t('app.fx.quote.get')}
+                      </Button>
+                    </div>
                   </div>
                 </form>
               )}
-            </Card>
-            <aside className="fw-send__summary" aria-label={t('app.payments.summary.title')}>
-              <h2 className="og-card__title">{t('app.payments.summary.title')}</h2>
+            </Panel>
+            <aside className="fw-send__summary" aria-labelledby="convert-summary-title">
+              <h2 id="convert-summary-title" className="fw-flow__summary-title">
+                {t('app.payments.summary.title')}
+              </h2>
               <KeyValue
                 items={[
                   {
