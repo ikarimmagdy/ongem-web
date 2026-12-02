@@ -110,7 +110,8 @@ describe('UX review 2026-11-07', () => {
   });
 
   it('UX_17 a list screen explains its detail column before anything is picked, and Home uses both columns', async () => {
-    for (const path of ['/payments', '/accounts', '/cards', '/support']) {
+    // Design v7: Payments is a hub whose payments open in a side sheet, so it has no detail column to explain.
+    for (const path of ['/accounts', '/cards', '/support']) {
       const { unmount } = renderApp(path);
       expect(await screen.findByTestId('split-hint')).toBeInTheDocument();
       unmount();

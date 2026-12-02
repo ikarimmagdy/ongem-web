@@ -1,0 +1,88 @@
+/* The side sheet (prototype drawer): from the inline end, full width on a phone. */
+.fw-drawer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+.fw-drawer__scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-brand-deep) 36%, transparent);
+}
+.fw-drawer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: min(480px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-card);
+  border-inline-start: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-raised);
+  animation: fw-drawer-in 0.2s ease;
+}
+@keyframes fw-drawer-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+[dir='rtl'] .fw-drawer {
+  animation-name: fw-drawer-in-rtl;
+}
+@keyframes fw-drawer-in-rtl {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-drawer {
+    animation: none;
+  }
+}
+.fw-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: calc(var(--space-sm) + var(--space-xs)) var(--space-md);
+  padding-inline-start: var(--space-lg);
+  border-bottom: 1px solid var(--color-border-default);
+}
+.fw-drawer__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-heading);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fw-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-lg) - var(--space-xs) / 2);
+}
+.fw-drawer__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  padding: calc(var(--space-sm) + var(--space-xs) + 2px) var(--space-lg);
+  border-top: 1px solid var(--color-border-default);
+}
+@media (max-width: 640px) {
+  .fw-drawer__body {
+    padding: var(--space-md);
+  }
+  .fw-drawer__foot {
+    padding-inline: var(--space-md);
+  }
+}
+.fw-drawer__body > * {
+  flex-shrink: 0;
+}

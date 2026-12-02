@@ -63,7 +63,7 @@ describe('UI Skills review 2026-11-07 (OG-030 R-UX)', () => {
     renderApp('/payments/pay_demo_1');
     const timeline = await screen.findByTestId('payment-timeline');
     expect(timeline.querySelector('.og-chip, [class*="status-chip"]')).toBeNull();
-    expect(timeline.querySelectorAll('.fw-timeline__date').length).toBeGreaterThan(0);
+    expect(timeline.querySelectorAll('.fw-tl__date').length).toBeGreaterThan(0);
   });
 
   it('AC_R17_1 Home leads with the actions as buttons, then the total, then its breakdown (design system 1.0.0)', async () => {

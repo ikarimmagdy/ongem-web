@@ -107,7 +107,7 @@ describe('recording masks every sensitive screen (OG-031 R6)', () => {
         await userEvent.type(screen.getByTestId('recipient-routing'), TYPED.routing);
         await userEvent.type(screen.getByTestId('recipient-account'), TYPED.account);
         await userEvent.click(screen.getByTestId('recipient-save'));
-        await screen.findByText('Globex LLC', { selector: 'strong' });
+        await screen.findByText('Globex LLC', { selector: '.fw-rname__n' });
       })),
       ...(await recordWhile('/cards/crd_demo_dana', async () => {
         await screen.findByTestId('card-detail');

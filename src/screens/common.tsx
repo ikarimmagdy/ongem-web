@@ -1,8 +1,18 @@
-import type { ComponentProps, ReactNode } from 'react';
+import { useEffect, useId, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import './drawer.css';
 import { ApiError, errorText, PLAN_UPGRADE_REQUIRED } from '../api/errors';
 import { UpgradePanel } from '../plans/UpgradePrompt';
 import type { Amount } from '../api/types';
-import { Button, DatePicker, Input, Notice, type DatePickerProps, type Status } from '@ongem/design-system';
+import {
+  Button,
+  DatePicker,
+  Icon,
+  Input,
+  Notice,
+  type DatePickerProps,
+  type Status,
+} from '@ongem/design-system';
 import { Skeleton } from '../lib/ui';
 import { formatMinor } from '../lib/format';
 import { dateLocale, has, t } from '../i18n';
@@ -170,3 +180,83 @@ export const currencyPrefix = () =>
   formatMinor({ amountMinor: 0, currency: REGION_CONFIG.currency })
     .replace(/[\d.,\s\u00a0]/g, '')
     .trim();
+
+/**
+ * A side sheet over the page (the prototype's drawer): a modal dialog from the inline end, with its title, a close
+ * button, a body and an optional footer. Escape and the backdrop close it; Tab stays inside; focus returns on close.
+ */
+export function Drawer({
+  title,
+  onClose,
+  children,
+  footer,
+  testId,
+}: {
+  title: ReactNode;
+  onClose(): void;
+  children: ReactNode;
+  footer?: ReactNode;
+  testId?: string;
+}) {
+  const panel = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    panel.current?.querySelector<HTMLElement>('.fw-drawer__close')?.focus();
+    return () => before?.focus?.();
+  }, []);
+  const keys = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      onClose();
+      return;
+    }
+    if (e.key !== 'Tab' || !panel.current) return;
+    const items = [
+      ...panel.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (!first || !last) return;
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+  return createPortal(
+    <div className="fw-drawer-layer">
+      <div className="fw-drawer__scrim" aria-hidden="true" onClick={onClose} />
+      <div
+        ref={panel}
+        className="fw-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        data-testid={testId}
+        onKeyDown={keys}
+      >
+        <div className="fw-drawer__head">
+          <h2 id={titleId} className="fw-drawer__title">
+            {title}
+          </h2>
+          <button
+            type="button"
+            className="og-iconbutton fw-drawer__close"
+            aria-label={t('app.common.close')}
+            onClick={onClose}
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+        <div className="fw-drawer__body">{children}</div>
+        {footer && <div className="fw-drawer__foot">{footer}</div>}
+      </div>
+    </div>,
+    document.body,
+  );
+}

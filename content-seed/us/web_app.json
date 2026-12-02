@@ -4494,6 +4494,204 @@
       "ar": "المستفيدون"
     },
     {
+      "key": "app.recipients.subtitle",
+      "format": "text",
+      "description": "Recipients page subtitle",
+      "placeholders": [],
+      "meta": {},
+      "en": "People and companies you pay. Saved details make the next payment two clicks.",
+      "ar": "الأشخاص والشركات الذين تدفع لهم. التفاصيل المحفوظة تجعل الدفعة التالية بنقرتين."
+    },
+    {
+      "key": "app.recipients.hero_label",
+      "format": "text",
+      "description": "Recipients hero label",
+      "placeholders": [],
+      "meta": {},
+      "en": "Saved recipients",
+      "ar": "المستلمون المحفوظون"
+    },
+    {
+      "key": "app.recipients.hero_meta",
+      "format": "text",
+      "description": "Recipients hero: screening counts",
+      "placeholders": ["clear", "checking"],
+      "meta": {},
+      "en": "{clear} cleared by the bank · {checking} being checked",
+      "ar": "{clear} وافق عليهم البنك · {checking} قيد التحقق"
+    },
+    {
+      "key": "app.recipients.frequent",
+      "format": "text",
+      "description": "Recipients: name of the row of most paid recipients",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paid most often",
+      "ar": "الأكثر دفعا لهم"
+    },
+    {
+      "key": "app.recipients.last_paid",
+      "format": "text",
+      "description": "Recipient card: date of the last payment",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "last paid {date}",
+      "ar": "آخر دفعة {date}"
+    },
+    {
+      "key": "app.recipients.not_paid",
+      "format": "text",
+      "description": "Recipient card: no payment yet",
+      "placeholders": [],
+      "meta": {},
+      "en": "not paid yet",
+      "ar": "لم يدفع له بعد"
+    },
+    {
+      "key": "app.recipients.send_to",
+      "format": "text",
+      "description": "Accessible name of the send button on a recipient",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "Send money to {name}",
+      "ar": "أرسل أموالا إلى {name}"
+    },
+    {
+      "key": "app.recipients.send",
+      "format": "text",
+      "description": "Recipient details: send button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Send money",
+      "ar": "أرسل أموالا"
+    },
+    {
+      "key": "app.recipients.search",
+      "format": "text",
+      "description": "Recipients search field label",
+      "placeholders": [],
+      "meta": {},
+      "en": "Search recipients",
+      "ar": "ابحث في المستلمين"
+    },
+    {
+      "key": "app.recipients.no_match",
+      "format": "text",
+      "description": "Recipients search: no result",
+      "placeholders": ["query"],
+      "meta": {},
+      "en": "No recipients match {query}.",
+      "ar": "لا يوجد مستلمون يطابقون {query}."
+    },
+    {
+      "key": "app.recipients.col_name",
+      "format": "text",
+      "description": "Recipients table column",
+      "placeholders": [],
+      "meta": {},
+      "en": "Name",
+      "ar": "الاسم"
+    },
+    {
+      "key": "app.recipients.col_account",
+      "format": "text",
+      "description": "Recipients table column",
+      "placeholders": [],
+      "meta": {},
+      "en": "Account",
+      "ar": "الحساب"
+    },
+    {
+      "key": "app.recipients.col_screening",
+      "format": "text",
+      "description": "Recipients table column",
+      "placeholders": [],
+      "meta": {},
+      "en": "Screening",
+      "ar": "التحقق"
+    },
+    {
+      "key": "app.recipients.col_last_paid",
+      "format": "text",
+      "description": "Recipients table column",
+      "placeholders": [],
+      "meta": {},
+      "en": "Last paid",
+      "ar": "آخر دفعة"
+    },
+    {
+      "key": "app.recipients.col_actions",
+      "format": "text",
+      "description": "Recipients table column, read by screen readers",
+      "placeholders": [],
+      "meta": {},
+      "en": "Actions",
+      "ar": "الإجراءات"
+    },
+    {
+      "key": "app.recipients.detail_title",
+      "format": "text",
+      "description": "Recipient drawer title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Recipient",
+      "ar": "المستلم"
+    },
+    {
+      "key": "app.recipients.open_named",
+      "format": "text",
+      "description": "Accessible name of a recipient row button",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "Open {name}",
+      "ar": "افتح {name}"
+    },
+    {
+      "key": "app.recipients.stat_payments",
+      "format": "text",
+      "description": "Recipient drawer stat",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments",
+      "ar": "الدفعات"
+    },
+    {
+      "key": "app.recipients.stat_delivered",
+      "format": "text",
+      "description": "Recipient drawer stat",
+      "placeholders": [],
+      "meta": {},
+      "en": "Delivered",
+      "ar": "وصلت"
+    },
+    {
+      "key": "app.recipients.none_yet",
+      "format": "text",
+      "description": "Recipient drawer stat with no value",
+      "placeholders": [],
+      "meta": {},
+      "en": "None yet",
+      "ar": "لا شيء بعد"
+    },
+    {
+      "key": "app.recipients.payments_title",
+      "format": "text",
+      "description": "Recipient drawer: list heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments",
+      "ar": "الدفعات"
+    },
+    {
+      "key": "app.recipients.no_payments",
+      "format": "text",
+      "description": "Recipient drawer: empty list",
+      "placeholders": [],
+      "meta": {},
+      "en": "No payments yet.",
+      "ar": "لا دفعات بعد."
+    },
+    {
       "key": "app.region.amount_label",
       "format": "text",
       "description": "Amount field label on payment forms",
@@ -11779,6 +11977,24 @@
       "ar": "سبب الرفض"
     },
     {
+      "key": "app.payments.detail.progress",
+      "format": "text",
+      "description": "Payment details: timeline heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Progress",
+      "ar": "التقدم"
+    },
+    {
+      "key": "app.payments.detail.details",
+      "format": "text",
+      "description": "Payment details: facts heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Details",
+      "ar": "التفاصيل"
+    },
+    {
       "key": "app.payments.decline_reason.label",
       "format": "text",
       "description": "Decline dialog field label (FA-037)",
@@ -12658,6 +12874,294 @@
       "meta": {},
       "en": "International",
       "ar": "دولية"
+    },
+    {
+      "key": "app.payments.subtitle",
+      "format": "text",
+      "description": "Payments page subtitle",
+      "placeholders": [],
+      "meta": {},
+      "en": "Send, schedule and track money going out.",
+      "ar": "أرسل الدفعات وجدولها وتابع الأموال الخارجة."
+    },
+    {
+      "key": "app.payments.hub.on_the_way",
+      "format": "text",
+      "description": "Payments hero: label above the amount still moving",
+      "placeholders": [],
+      "meta": {},
+      "en": "On the way right now",
+      "ar": "في الطريق الآن"
+    },
+    {
+      "key": "app.payments.hub.in_flight",
+      "format": "text",
+      "description": "Payments hero: how many payments are moving and how much was delivered",
+      "placeholders": ["count", "delivered"],
+      "meta": {},
+      "en": "{count} in flight · {delivered} delivered recently",
+      "ar": "{count} قيد التنفيذ · {delivered} وصلت مؤخرا"
+    },
+    {
+      "key": "app.payments.hub.chip_need",
+      "format": "text",
+      "description": "Payments hero chip after a count",
+      "placeholders": [],
+      "meta": {},
+      "en": "need you",
+      "ar": "تحتاجك"
+    },
+    {
+      "key": "app.payments.hub.chip_progress",
+      "format": "text",
+      "description": "Payments hero chip after a count",
+      "placeholders": [],
+      "meta": {},
+      "en": "in progress",
+      "ar": "قيد التنفيذ"
+    },
+    {
+      "key": "app.payments.hub.chip_scheduled",
+      "format": "text",
+      "description": "Payments hero chip after a count",
+      "placeholders": [],
+      "meta": {},
+      "en": "scheduled",
+      "ar": "مجدولة"
+    },
+    {
+      "key": "app.payments.hub.flow_label",
+      "format": "text",
+      "description": "Payments hero: name of the four stage tiles",
+      "placeholders": [],
+      "meta": {},
+      "en": "Where your payments are",
+      "ar": "أين دفعاتك"
+    },
+    {
+      "key": "app.payments.hub.stage.approval",
+      "format": "text",
+      "description": "Payments stage: waiting for a second person",
+      "placeholders": [],
+      "meta": {},
+      "en": "Approval",
+      "ar": "الموافقة"
+    },
+    {
+      "key": "app.payments.hub.stage.checks",
+      "format": "text",
+      "description": "Payments stage: being checked before the bank",
+      "placeholders": [],
+      "meta": {},
+      "en": "Checks",
+      "ar": "التحقق"
+    },
+    {
+      "key": "app.payments.hub.stage.bank",
+      "format": "text",
+      "description": "Payments stage: sent to the bank",
+      "placeholders": [],
+      "meta": {},
+      "en": "With the bank",
+      "ar": "لدى البنك"
+    },
+    {
+      "key": "app.payments.hub.stage.delivered",
+      "format": "text",
+      "description": "Payments stage: settled",
+      "placeholders": [],
+      "meta": {},
+      "en": "Delivered",
+      "ar": "وصلت"
+    },
+    {
+      "key": "app.payments.hub.needs_you",
+      "format": "text",
+      "description": "Payments panel title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Needs you",
+      "ar": "تحتاجك"
+    },
+    {
+      "key": "app.payments.hub.needs_none",
+      "format": "text",
+      "description": "Payments panel empty text",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing needs you.",
+      "ar": "لا شيء يحتاجك."
+    },
+    {
+      "key": "app.payments.hub.on_the_way_title",
+      "format": "text",
+      "description": "Payments panel title",
+      "placeholders": [],
+      "meta": {},
+      "en": "On the way",
+      "ar": "في الطريق"
+    },
+    {
+      "key": "app.payments.hub.none_in_progress",
+      "format": "text",
+      "description": "Payments panel empty text",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing in progress.",
+      "ar": "لا شيء قيد التنفيذ."
+    },
+    {
+      "key": "app.payments.hub.scheduled",
+      "format": "text",
+      "description": "Payments panel title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Scheduled",
+      "ar": "المجدولة"
+    },
+    {
+      "key": "app.payments.hub.schedule_one",
+      "format": "text",
+      "description": "Payments scheduled panel link",
+      "placeholders": [],
+      "meta": {},
+      "en": "Schedule one",
+      "ar": "جدول دفعة"
+    },
+    {
+      "key": "app.payments.hub.schedule_add",
+      "format": "text",
+      "description": "Payments scheduled panel: add card title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Schedule a payment",
+      "ar": "جدولة دفعة"
+    },
+    {
+      "key": "app.payments.hub.schedule_add_text",
+      "format": "text",
+      "description": "Payments scheduled panel: add card text",
+      "placeholders": [],
+      "meta": {},
+      "en": "Rent, payroll, retainers. Set it once.",
+      "ar": "الإيجار والرواتب والاشتراكات. اضبطها مرة واحدة."
+    },
+    {
+      "key": "app.payments.hub.all",
+      "format": "text",
+      "description": "Payments panel title: the paged list",
+      "placeholders": [],
+      "meta": {},
+      "en": "All payments",
+      "ar": "كل الدفعات"
+    },
+    {
+      "key": "app.payments.hub.count",
+      "format": "text",
+      "description": "Screen reader text for the count next to a panel title",
+      "placeholders": ["count"],
+      "meta": {},
+      "en": "{count} items",
+      "ar": "{count} عناصر"
+    },
+    {
+      "key": "app.payments.hub.returned",
+      "format": "text",
+      "description": "Needs you card: bold lead for a returned payment",
+      "placeholders": [],
+      "meta": {},
+      "en": "Returned.",
+      "ar": "أعيدت."
+    },
+    {
+      "key": "app.payments.hub.returned_text",
+      "format": "text",
+      "description": "Needs you card: returned payment text when the bank gave no reason",
+      "placeholders": [],
+      "meta": {},
+      "en": "The money came back to the account it left from. Check the recipient and send again.",
+      "ar": "عادت الأموال إلى الحساب الذي خرجت منه. راجع المستلم وأرسلها مرة أخرى."
+    },
+    {
+      "key": "app.payments.hub.failed",
+      "format": "text",
+      "description": "Needs you card: bold lead for a failed payment",
+      "placeholders": [],
+      "meta": {},
+      "en": "Failed.",
+      "ar": "تعذر الإرسال."
+    },
+    {
+      "key": "app.payments.hub.failed_text",
+      "format": "text",
+      "description": "Needs you card: failed payment text",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing left your account. You can send it again.",
+      "ar": "لم يخرج شيء من حسابك. يمكنك إرسالها مرة أخرى."
+    },
+    {
+      "key": "app.payments.hub.approval",
+      "format": "text",
+      "description": "Needs you card: bold lead for a payment to approve",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for your approval.",
+      "ar": "بانتظار موافقتك."
+    },
+    {
+      "key": "app.payments.hub.approval_by",
+      "format": "text",
+      "description": "Needs you card: who asked for the payment",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "{name} asked for it. Nothing moves until a second person approves.",
+      "ar": "طلبها {name}. لا يتحرك شيء حتى يوافق شخص ثان."
+    },
+    {
+      "key": "app.payments.hub.approval_text",
+      "format": "text",
+      "description": "Needs you card: payment to approve, no name known",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing moves until a second person approves.",
+      "ar": "لا يتحرك شيء حتى يوافق شخص ثان."
+    },
+    {
+      "key": "app.payments.hub.details",
+      "format": "text",
+      "description": "Button opening a payment's details",
+      "placeholders": [],
+      "meta": {},
+      "en": "Details",
+      "ar": "التفاصيل"
+    },
+    {
+      "key": "app.payments.hub.details_named",
+      "format": "text",
+      "description": "Accessible name of the Details button",
+      "placeholders": ["payee"],
+      "meta": {},
+      "en": "Details of the payment to {payee}",
+      "ar": "تفاصيل الدفعة إلى {payee}"
+    },
+    {
+      "key": "app.payments.hub.send_again",
+      "format": "text",
+      "description": "Needs you card: send a returned or failed payment again",
+      "placeholders": [],
+      "meta": {},
+      "en": "Send again",
+      "ar": "أرسلها مرة أخرى"
+    },
+    {
+      "key": "app.payments.hub.next",
+      "format": "text",
+      "description": "Scheduled card: next payment date",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "Next {date}",
+      "ar": "التالية {date}"
     },
     {
       "key": "app.nav.title.convert",
@@ -15368,6 +15872,51 @@
       "meta": {},
       "en": "Phone alerts go to the {brand} app on your phones. This browser does not get them.",
       "ar": "تصل تنبيهات الهاتف إلى تطبيق {brand} على هواتفك. لا يتلقاها هذا المتصفح."
+    },
+    {
+      "key": "app.notifications.subtitle",
+      "format": "text",
+      "description": "Notifications page subtitle",
+      "placeholders": ["company"],
+      "meta": {},
+      "en": "Everything that happened on {company}, newest first.",
+      "ar": "كل ما حدث في {company}، الأحدث أولا."
+    },
+    {
+      "key": "app.notifications.unread_label",
+      "format": "text",
+      "description": "Notifications hero label",
+      "placeholders": [],
+      "meta": {},
+      "en": "Unread",
+      "ar": "غير مقروءة"
+    },
+    {
+      "key": "app.notifications.today",
+      "format": "text",
+      "description": "Notifications day heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Today",
+      "ar": "اليوم"
+    },
+    {
+      "key": "app.notifications.yesterday",
+      "format": "text",
+      "description": "Notifications day heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Yesterday",
+      "ar": "أمس"
+    },
+    {
+      "key": "app.notifications.filter_count",
+      "format": "text",
+      "description": "Accessible name of a category chip with its count",
+      "placeholders": ["label", "count"],
+      "meta": {},
+      "en": "{label}, {count}",
+      "ar": "{label}، {count}"
     },
     {
       "key": "app.demo.notice_kind.money_in",
@@ -18414,6 +18963,33 @@
       "meta": {},
       "en": "Employee",
       "ar": "موظف"
+    },
+    {
+      "key": "app.state.word.business",
+      "format": "text",
+      "description": "Recipient kind",
+      "placeholders": [],
+      "meta": {},
+      "en": "Business",
+      "ar": "شركة"
+    },
+    {
+      "key": "app.state.word.individual",
+      "format": "text",
+      "description": "Recipient kind",
+      "placeholders": [],
+      "meta": {},
+      "en": "Individual",
+      "ar": "فرد"
+    },
+    {
+      "key": "app.state.word.current",
+      "format": "text",
+      "description": "Account type: current account",
+      "placeholders": [],
+      "meta": {},
+      "en": "Current",
+      "ar": "جاري"
     },
     {
       "key": "app.session.reverify.action.spend_card_issue",

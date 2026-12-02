@@ -1,12 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import './payments.css';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Permission } from '../api/client';
 import { errorText } from '../api/errors';
 import type { Account, Payment, Recipient } from '../api/types';
 import {
+  Avatar,
   Button,
   Card,
   EmptyState,
+  Icon,
   Field,
   Input,
   KeyValue,
@@ -24,10 +27,20 @@ import { useDrafts } from '../assistant/drafts';
 import { t } from '../i18n';
 import { REGION_CONFIG } from '../region';
 import { useSession } from '../session';
-import { AcctLast4, Amt, currencyPrefix, FilterChips, Load, PrefixedInput, stateStatus } from './common';
+import {
+  AcctLast4,
+  Amt,
+  currencyPrefix,
+  Drawer,
+  FilterChips,
+  Load,
+  PrefixedInput,
+  stateStatus,
+} from './common';
+import { formatDay, frequencyText } from '../lib/schedule';
+import { dateLocale } from '../i18n';
 import { Schedules } from './Schedules';
 import { TopUp } from './TopUp';
-import { SplitHint } from './SplitHint';
 import { RecipientsScreen } from './Recipients';
 import { useFxFeatures } from './fxCommon';
 import { featureOn, movementsOn, useFeatures } from '../lib/features';
@@ -85,7 +98,21 @@ export function paymentStatusLine(
 }
 
 /** Approve or decline a payment waiting for a second person (G-40 top-ups, wires); the maker is refused by the API. */
-function Approval({ id, onDone }: { id: string; onDone(): void }) {
+function Approval({
+  id,
+  onDone,
+  extra,
+  size,
+  testPrefix = '',
+}: {
+  id: string;
+  onDone(): void;
+  /** Shown first in the button row (the hub's Details). */
+  extra?: ReactNode;
+  size?: 'sm' | 'md';
+  /** Prefix of the buttons' test ids, so the hub's buttons differ from the details'. */
+  testPrefix?: string;
+}) {
   const { api } = useSession();
   const [busy, setBusy] = useState(false);
   const [declining, setDeclining] = useState(false);
@@ -123,7 +150,7 @@ function Approval({ id, onDone }: { id: string; onDone(): void }) {
             </Button>
             <Button
               variant="danger"
-              data-testid="payment-reject-confirm"
+              data-testid={`${testPrefix}payment-reject-confirm`}
               disabled={reasonTooLong}
               onClick={() => {
                 setDeclining(false);
@@ -152,16 +179,19 @@ function Approval({ id, onDone }: { id: string; onDone(): void }) {
         </Field>
       </Modal>
       <div className="fw-actions fw-approval__actions">
+        {extra}
         <Button
           variant="secondary"
-          data-testid="payment-reject"
+          size={size}
+          data-testid={`${testPrefix}payment-reject`}
           disabled={busy}
           onClick={() => setDeclining(true)}
         >
           {t('app.payments.decline')}
         </Button>
         <Button
-          data-testid="payment-approve"
+          size={size}
+          data-testid={`${testPrefix}payment-approve`}
           disabled={busy}
           onClick={() => void act(() => api.approvePayment(id))}
         >
@@ -271,7 +301,21 @@ export function paymentTitle(p: Payment, payee: string): string {
       : t('app.payments.detail.title_payment', { payee });
 }
 
-export function PaymentDetail({ id, justSent = false }: { id: string; justSent?: boolean }) {
+/**
+ * A payment's details in the side sheet over the Payments hub (design v7): who, the amount and where it is, the approval
+ * or receipt, the progress and the facts. `onChanged` tells the hub that an approval changed the payment.
+ */
+export function PaymentDetail({
+  id,
+  justSent = false,
+  onClose,
+  onChanged,
+}: {
+  id: string;
+  justSent?: boolean;
+  onClose(): void;
+  onChanged?(): void;
+}) {
   const { api, can } = useSession();
   const navigate = useNavigate();
   const [n, setN] = useState(0);
@@ -294,161 +338,183 @@ export function PaymentDetail({ id, justSent = false }: { id: string; justSent?:
     if (title) document.title = t('app.nav.document_title', { page: title });
   }, [title]);
   return (
-    <Load state={payment} label={t('app.payments.loading.payment')}>
-      {(p) => {
-        const payee = payeeName(p, accs, recs);
-        const from = accs.find((a) => a.id === (p.fundingSourceId ? undefined : p.fromAccountId));
-        const steps = timelineSteps(p.timeline);
-        return (
-          <>
-            {justSent && (
-              // FA-034: a confirmation after sending: what left, to whom, from where and when it arrives.
-              <section className="fw-sent" data-testid="payment-sent" aria-labelledby="payment-sent-title">
-                <span className="fw-sent__mark" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="28"
-                    height="28"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12.5l4.5 4.5L19 7.5" />
-                  </svg>
-                </span>
-                <h2 id="payment-sent-title" className="fw-sent__title">
-                  {p.state === 'PENDING_APPROVAL'
-                    ? t('app.payments.sent.waiting_title')
-                    : t('app.payments.sent.title')}
-                </h2>
-                <p className="og-money og-money--xl fw-sent__amount" data-mask="">
-                  {formatMinor(p.amount)}
-                </p>
-                <p className="fw-sent__to">{t('app.payments.sent.to', { payee })}</p>
-                <div className="fw-actions fw-sent__actions">
-                  <Button data-testid="payment-send-another" onClick={() => navigate('/payments/new')}>
-                    {t('app.payments.sent.another')}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    data-testid="payment-print"
-                    onClick={() => typeof window.print === 'function' && window.print()}
-                  >
-                    {t('app.payments.sent.print')}
-                  </Button>
-                  {RECEIPT_STATES.has(p.state) && <ReceiptButton id={p.id} />}
-                </div>
-              </section>
-            )}
-            <Card
-              title={
-                <>
-                  <span data-testid="payment-kind">{titleOf(p)}</span>
-                </>
-              }
-              data-testid="payment-detail"
-            >
-              <p className="og-money og-money--xl fw-detail__amount" data-mask="">
-                {formatMinor(p.amount)}
-              </p>
-              <p role="status" data-testid="payment-status-line">
-                {paymentStatusLine(p.state, p.providerReference, p.approvalBy)}
-              </p>
-              {p.state === 'REJECTED' && p.declinedBy && (
-                <p data-testid="payment-declined-by">
-                  {t('app.payments.detail.declined_by', { name: p.declinedBy })}
-                </p>
+    <Drawer
+      title={title ? <span data-testid="payment-kind">{title}</span> : t('app.payments.detail.details')}
+      onClose={onClose}
+      testId="payment-drawer"
+    >
+      <Load state={payment} label={t('app.payments.loading.payment')}>
+        {(p) => {
+          const payee = payeeName(p, accs, recs);
+          const from = accs.find((a) => a.id === (p.fundingSourceId ? undefined : p.fromAccountId));
+          const steps = timelineSteps(p.timeline);
+          return (
+            <>
+              {justSent && (
+                // FA-034: a confirmation after sending: what left, to whom, from where and when it arrives.
+                <section className="fw-sent" data-testid="payment-sent" aria-labelledby="payment-sent-title">
+                  <span className="fw-sent__mark" aria-hidden="true">
+                    <Icon name="check" size="lg" />
+                  </span>
+                  <h3 id="payment-sent-title" className="fw-sent__title">
+                    {p.state === 'PENDING_APPROVAL'
+                      ? t('app.payments.sent.waiting_title')
+                      : t('app.payments.sent.title')}
+                  </h3>
+                  <p className="og-money fw-sent__amount" data-mask="">
+                    {formatMinor(p.amount)}
+                  </p>
+                  <p className="fw-sent__to">{t('app.payments.sent.to', { payee })}</p>
+                  <div className="fw-actions fw-sent__actions">
+                    <Button data-testid="payment-send-another" onClick={() => navigate('/payments/new')}>
+                      {t('app.payments.sent.another')}
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      data-testid="payment-print"
+                      onClick={() => typeof window.print === 'function' && window.print()}
+                    >
+                      {t('app.payments.sent.print')}
+                    </Button>
+                    {RECEIPT_STATES.has(p.state) && <ReceiptButton id={p.id} />}
+                  </div>
+                </section>
               )}
-              <KeyValue
-                items={[
-                  {
-                    label: t('app.payments.detail.status'),
-                    value: <StatusChip status={stateStatus(p.state)}>{paymentLabel(p.state)}</StatusChip>,
-                  },
-                  {
-                    label: t('app.payments.review.to'),
-                    value: <span data-testid="payment-to">{payee}</span>,
-                  },
-                  ...(from
-                    ? [
-                        {
-                          label: t('app.payments.review.from'),
-                          value: (
-                            <span data-testid="payment-from-account">
-                              {from.name} <AcctLast4 value={from.last4} />
-                            </span>
-                          ),
-                        },
-                      ]
-                    : []),
-                  {
-                    label: t('app.payments.detail.method'),
-                    value: <span data-testid="payment-method">{paymentMethod(p)}</span>,
-                  },
-                  {
-                    label: t('app.payments.detail.reference'),
-                    value: p.reference ?? t('app.payments.detail.none'),
-                  },
-                  ...(p.requestedBy
-                    ? [
-                        {
-                          label: t('app.payments.detail.requested_by'),
-                          value: <span data-testid="payment-requested-by">{p.requestedBy}</span>,
-                        },
-                      ]
-                    : []),
-                  ...(p.state === 'REJECTED' && p.declineReason
-                    ? [
-                        {
-                          label: t('app.payments.detail.decline_reason'),
-                          value: <span data-testid="payment-decline-reason">{p.declineReason}</span>,
-                        },
-                      ]
-                    : []),
-                  ...(p.state === 'RETURNED'
-                    ? [
-                        {
-                          label: t('app.payments.detail.returned'),
-                          value: (
-                            <span data-testid="return-code">
-                              {`${p.returnCode ?? ''} ${p.returnReason ?? ''}`.trim()}
-                            </span>
-                          ),
-                        },
-                      ]
-                    : []),
-                ]}
-              />
-              {p.state === 'PENDING_APPROVAL' &&
-                p.approvalBy !== 'ONGEM' &&
-                can(Permission.PAYMENT_APPROVE) && <Approval id={p.id} onDone={() => setN((x) => x + 1)} />}
-              {!justSent && RECEIPT_STATES.has(p.state) && (
-                <div className="fw-actions">
-                  <ReceiptButton id={p.id} />
+              <div className="fw-pd" data-testid="payment-detail">
+                <div className="fw-pd__who">
+                  <PayTile p={p} />
+                  <div className="fw-ncard__text">
+                    <span className="fw-ncard__name">{payee}</span>
+                    <span className="fw-ncard__sub">
+                      {paymentMethod(p)}
+                      {p.createdAt ? ` · ${formatDate(p.createdAt)}` : ''}
+                    </span>
+                  </div>
                 </div>
-              )}
-              <ol
-                className="fw-timeline"
-                aria-label={t('app.payments.detail.timeline')}
-                data-testid="payment-timeline"
-              >
-                {steps.map((step, i) => (
-                  <li
-                    key={i}
-                    className={i === steps.length - 1 ? 'fw-timeline__step is-current' : 'fw-timeline__step'}
+                <div className="fw-pd__status">
+                  <p className="fw-pd__amount og-money" data-mask="">
+                    {formatMinor(p.amount)}
+                  </p>
+                  <StatusChip status={stateStatus(p.state)}>{paymentLabel(p.state)}</StatusChip>
+                  <p role="status" data-testid="payment-status-line">
+                    {paymentStatusLine(p.state, p.providerReference, p.approvalBy)}
+                  </p>
+                  {p.state === 'REJECTED' && p.declinedBy && (
+                    <p data-testid="payment-declined-by">
+                      {t('app.payments.detail.declined_by', { name: p.declinedBy })}
+                    </p>
+                  )}
+                </div>
+                {p.state === 'PENDING_APPROVAL' &&
+                  p.approvalBy !== 'ONGEM' &&
+                  can(Permission.PAYMENT_APPROVE) && (
+                    <Approval
+                      id={p.id}
+                      onDone={() => {
+                        setN((x) => x + 1);
+                        onChanged?.();
+                      }}
+                    />
+                  )}
+                {!justSent && RECEIPT_STATES.has(p.state) && (
+                  <div className="fw-actions">
+                    <ReceiptButton id={p.id} />
+                  </div>
+                )}
+                <section aria-labelledby={`pd-progress-${p.id}`}>
+                  <h3 id={`pd-progress-${p.id}`} className="fw-pd__eyebrow">
+                    {t('app.payments.detail.progress')}
+                  </h3>
+                  <ol
+                    className="fw-tl"
+                    aria-label={t('app.payments.detail.timeline')}
+                    data-testid="payment-timeline"
                   >
-                    <span className="fw-timeline__label">{step.label}</span>
-                    <span className="fw-timeline__date">{formatDate(step.at, { time: true })}</span>
-                  </li>
-                ))}
-              </ol>
-            </Card>
-          </>
-        );
-      }}
-    </Load>
+                    {steps.map((step, i) => (
+                      <li
+                        key={i}
+                        className={i === steps.length - 1 ? 'fw-tl__item is-current' : 'fw-tl__item'}
+                      >
+                        <span className="fw-tl__dot" aria-hidden="true" />
+                        <span>
+                          <span className="fw-tl__label">{step.label}</span>
+                          <span className="fw-tl__date">{formatDate(step.at, { time: true })}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+                <section aria-labelledby={`pd-facts-${p.id}`}>
+                  <h3 id={`pd-facts-${p.id}`} className="fw-pd__eyebrow">
+                    {t('app.payments.detail.details')}
+                  </h3>
+                  <KeyValue
+                    items={[
+                      {
+                        label: t('app.payments.detail.status'),
+                        value: paymentLabel(p.state),
+                      },
+                      {
+                        label: t('app.payments.review.to'),
+                        value: <span data-testid="payment-to">{payee}</span>,
+                      },
+                      ...(from
+                        ? [
+                            {
+                              label: t('app.payments.review.from'),
+                              value: (
+                                <span data-testid="payment-from-account">
+                                  {from.name} <AcctLast4 value={from.last4} />
+                                </span>
+                              ),
+                            },
+                          ]
+                        : []),
+                      {
+                        label: t('app.payments.detail.method'),
+                        value: <span data-testid="payment-method">{paymentMethod(p)}</span>,
+                      },
+                      {
+                        label: t('app.payments.detail.reference'),
+                        value: p.reference ?? t('app.payments.detail.none'),
+                      },
+                      ...(p.requestedBy
+                        ? [
+                            {
+                              label: t('app.payments.detail.requested_by'),
+                              value: <span data-testid="payment-requested-by">{p.requestedBy}</span>,
+                            },
+                          ]
+                        : []),
+                      ...(p.state === 'REJECTED' && p.declineReason
+                        ? [
+                            {
+                              label: t('app.payments.detail.decline_reason'),
+                              value: <span data-testid="payment-decline-reason">{p.declineReason}</span>,
+                            },
+                          ]
+                        : []),
+                      ...(p.state === 'RETURNED'
+                        ? [
+                            {
+                              label: t('app.payments.detail.returned'),
+                              value: (
+                                <span data-testid="return-code">
+                                  {`${p.returnCode ?? ''} ${p.returnReason ?? ''}`.trim()}
+                                </span>
+                              ),
+                            },
+                          ]
+                        : []),
+                    ]}
+                  />
+                </section>
+              </div>
+            </>
+          );
+        }}
+      </Load>
+    </Drawer>
   );
 }
 
@@ -987,20 +1053,21 @@ export function Approvals() {
             (p) => p.state === 'PENDING_APPROVAL' && p.approvalBy !== 'ONGEM',
           );
           return waiting.length ? (
-            <ul className="fw-list" data-testid="approvals-list">
+            <ul className="fw-cards fw-cards--page" data-testid="approvals-list">
               {waiting.map((p) => (
-                <li key={p.id} className="fw-approval" data-testid={`approval-${p.id}`}>
-                  <button className="fw-row" onClick={() => navigate(`/payments/${p.id}`)}>
-                    <span className="fw-row__main">
-                      <strong>{payeeName(p, accs, recs)}</strong>
-                      <span className="fw-row__sub">{p.reference ?? paymentKind(p)}</span>
+                <li key={p.id} className="fw-ncard fw-approval" data-testid={`approval-${p.id}`}>
+                  <button className="fw-ncard__open" onClick={() => navigate(`/payments/${p.id}`)}>
+                    <Avatar name={payeeName(p, accs, recs)} tone="soft" />
+                    <span className="fw-ncard__text">
+                      <span className="fw-ncard__name">{payeeName(p, accs, recs)}</span>
+                      <span className="fw-ncard__sub">{p.reference ?? paymentKind(p)}</span>
                       {/* FA-037: from which account and when it was asked for. */}
                       {p.requestedBy && (
-                        <span className="fw-row__sub" data-testid={`approval-requested-by-${p.id}`}>
+                        <span className="fw-ncard__sub" data-testid={`approval-requested-by-${p.id}`}>
                           {t('app.payments.requested_by', { name: p.requestedBy })}
                         </span>
                       )}
-                      <span className="fw-row__sub" data-testid={`approval-from-${p.id}`}>
+                      <span className="fw-ncard__sub" data-testid={`approval-from-${p.id}`}>
                         {t('app.payments.approvals.from_on', {
                           account:
                             accs.find((a) => a.id === p.fromAccountId)?.name ??
@@ -1009,9 +1076,11 @@ export function Approvals() {
                         })}
                       </span>
                     </span>
-                    <Amt value={p.amount} />
+                    <span className="fw-ncard__amount">
+                      <Amt value={p.amount} />
+                    </span>
                   </button>
-                  <Approval id={p.id} onDone={() => setN((x) => x + 1)} />
+                  <Approval id={p.id} size="sm" onDone={() => setN((x) => x + 1)} />
                 </li>
               ))}
             </ul>
@@ -1046,6 +1115,8 @@ export function PaymentsScreen() {
   useEffect(() => {
     if (tab !== 'all') setCursors([null]);
   }, [tab]);
+  // A change made in the details (an approval) reads the hub again.
+  const [changed, setChanged] = useState(0);
   const accounts = useAsync(() => api.accounts(), [api]);
   const recipients = useAsync(() => api.recipients(), [api]);
   const accs = accounts.status === 'success' ? accounts.data : [];
@@ -1053,24 +1124,38 @@ export function PaymentsScreen() {
   const approver = can(Permission.PAYMENT_APPROVE);
   const pending = useAsync(
     () => (approver ? api.payments(null, 100) : Promise.resolve(null)),
-    [api, tab, id, approver],
+    [api, tab, id, approver, changed],
   );
   const waiting =
     pending.status === 'success' && pending.data
       ? pending.data.items.filter((p) => p.state === 'PENDING_APPROVAL' && p.approvalBy !== 'ONGEM').length
       : 0;
   const [search] = useSearchParams();
+  const tabs = (
+    <PaymentsTabs
+      current={intl ? 'international' : tab}
+      waiting={waiting}
+      international={(fxOn || intl) && movementsOn(flags)}
+    />
+  );
+  // Design v7: Recipients is a page of its own, with its own title, under the same tabs.
+  if (!intl && tab === 'recipients')
+    return (
+      <div className="fw-tab-panel" data-testid="payments-panel-recipients">
+        <RecipientsScreen tabs={tabs} />
+        {fx.status === 'success' && fx.data.abroad && (
+          <InternationalRecipients corridors={fx.data.corridors} />
+        )}
+      </div>
+    );
   return (
     <>
       <PageHeader
         title={t('app.payments.title')}
+        subtitle={tab === 'all' && !intl ? t('app.payments.subtitle') : undefined}
         actions={<PaymentsActions current={intl ? 'international' : tab} />}
       />
-      <PaymentsTabs
-        current={intl ? 'international' : tab}
-        waiting={waiting}
-        international={(fxOn || intl) && movementsOn(flags)}
-      />
+      {tabs}
       {intl ? (
         <div className="fw-tab-panel" data-testid="payments-panel-international">
           {location.pathname.startsWith('/payments/movements/') && movementId ? (
@@ -1100,30 +1185,40 @@ export function PaymentsScreen() {
           )}
         </div>
       ) : tab === 'all' ? (
-        <PaymentsList
-          id={id}
-          cursors={cursors}
-          setCursors={setCursors}
-          cursor={cursor ?? null}
-          accs={accs}
-          recs={recs}
-          onOpen={(pid) => navigate(`/payments/${pid}`)}
-          onBack={() => navigate('/payments')}
-          justSent={search.get('sent') === '1'}
-        />
+        <>
+          <PaymentsHub
+            changed={changed}
+            accs={accs}
+            recs={recs}
+            onChanged={() => setChanged((x) => x + 1)}
+            list={
+              <PaymentsList
+                id={id}
+                cursors={cursors}
+                setCursors={setCursors}
+                cursor={cursor ?? null}
+                changed={changed}
+                accs={accs}
+                recs={recs}
+                onOpen={(pid) => navigate(`/payments/${pid}`)}
+              />
+            }
+          />
+          {id && (
+            <PaymentDetail
+              id={id}
+              justSent={search.get('sent') === '1'}
+              onClose={() => navigate('/payments')}
+              onChanged={() => setChanged((x) => x + 1)}
+            />
+          )}
+        </>
       ) : (
         <div className="fw-tab-panel" data-testid={`payments-panel-${tab}`}>
           {tab === 'scheduled' ? (
             <Schedules />
           ) : tab === 'add_money' ? (
             <TopUp />
-          ) : tab === 'recipients' ? (
-            <>
-              <RecipientsScreen embedded />
-              {fx.status === 'success' && fx.data.abroad && (
-                <InternationalRecipients corridors={fx.data.corridors} />
-              )}
-            </>
           ) : tab === 'approvals' ? (
             can(Permission.PAYMENT_APPROVE) ? (
               <Approvals />
@@ -1143,136 +1238,517 @@ export function PaymentsScreen() {
   );
 }
 
+/** The states a payment is still moving in (design v7 "on the way"). */
+const IN_FLIGHT = ['PENDING_APPROVAL', 'DRAFT', 'PRECHECKED', 'SUBMITTED', 'SENT', 'BANK_REVIEW'];
+/** The four stages of the hero, in order, and the states each holds. */
+const STAGES = [
+  { id: 'approval', icon: 'team', states: ['PENDING_APPROVAL'] },
+  { id: 'checks', icon: 'lock', states: ['DRAFT', 'PRECHECKED'] },
+  { id: 'bank', icon: 'bank', states: ['SUBMITTED', 'SENT', 'BANK_REVIEW'] },
+  { id: 'delivered', icon: 'check', states: ['SETTLED'] },
+] as const;
+
+/** The sum of the payments in the region's currency (others are left out of a total). */
+function totalOf(list: Payment[]) {
+  const currency = REGION_CONFIG.currency;
+  return formatMinor({
+    amountMinor: list
+      .filter((p) => p.amount.currency === currency)
+      .reduce((s, p) => s + p.amount.amountMinor, 0),
+    currency,
+  });
+}
+
+/** A money text with its cents apart, so the hero can draw them lighter. */
+export function splitCents(text: string): [string, string] {
+  const m = /^(.*\d)([.,]\d+)(\D*)$/.exec(text);
+  return m ? [m[1]!, m[2]! + m[3]!] : [text, ''];
+}
+
+/** The round mark before a payment: money out in violet, money in (a top-up) in mint. */
+function PayTile({ p }: { p: Pick<Payment, 'fundingSourceId'> }) {
+  return (
+    <span className={`fw-tile${p.fundingSourceId ? ' fw-tile--in' : ''}`} aria-hidden="true">
+      <Icon name={p.fundingSourceId ? 'arrowDownLeft' : 'arrowUpRight'} />
+    </span>
+  );
+}
+
+/** A panel with a title, its count and an optional link (prototype panel-h). */
+function HubPanel({
+  title,
+  count,
+  end,
+  children,
+  testId,
+}: {
+  title: string;
+  count?: number;
+  end?: ReactNode;
+  children: ReactNode;
+  testId?: string;
+}) {
+  const hid = useId();
+  return (
+    <section className="fw-pp" aria-labelledby={hid} data-testid={testId}>
+      <div className="fw-pp__head">
+        <h2 className="fw-pp__title" id={hid}>
+          {title}
+          {count !== undefined && (
+            <span className="fw-pp__count">
+              <span aria-hidden="true">{count}</span>
+              <span className="og-visually-hidden">{t('app.payments.hub.count', { count })}</span>
+            </span>
+          )}
+        </h2>
+        {end}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** Where a payment is, as a track: the steps it has passed, the one it is on and the ones still ahead. */
+function PaymentTrack({ p }: { p: Payment }) {
+  const steps = timelineSteps(p.timeline);
+  const s = p.state.toUpperCase();
+  const ahead = [
+    ...(['PENDING_APPROVAL', 'DRAFT', 'PRECHECKED'].includes(s) ? [paymentLabel('SENT')] : []),
+    paymentLabel('SETTLED'),
+  ].filter((l) => !steps.some((x) => x.label === l));
+  const pendingTone = stateStatus(p.state) === 'pending';
+  return (
+    <ol className="fw-track" aria-label={t('app.payments.detail.timeline')}>
+      {steps.map((step, i) => {
+        const current = i === steps.length - 1;
+        return (
+          <li
+            key={`d${i}`}
+            className={`fw-track__step ${current ? `is-current${pendingTone ? ' is-pending' : ''}` : 'is-done'}`}
+            aria-current={current ? 'step' : undefined}
+          >
+            <span className="fw-track__dot" aria-hidden="true" />
+            <span className="fw-track__label">{step.label}</span>
+            <span className="fw-track__time">{formatDate(step.at, { time: true })}</span>
+          </li>
+        );
+      })}
+      {ahead.map((label) => (
+        <li key={label} className="fw-track__step">
+          <span className="fw-track__dot" aria-hidden="true" />
+          <span className="fw-track__label">{label}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A schedule's next date as a calendar tile: the month in the reader's language, the day in Latin digits. */
+function CalTile({ day }: { day?: string | null }) {
+  if (!day) return null;
+  const d = new Date(`${day}T12:00:00Z`);
+  return (
+    <span className="fw-cal" aria-hidden="true">
+      <span className="fw-cal__month">
+        {d.toLocaleDateString(dateLocale(), { month: 'short', timeZone: 'UTC' })}
+      </span>
+      <span className="fw-cal__day">{String(d.getUTCDate())}</span>
+    </span>
+  );
+}
+
+/**
+ * The Payments hub (design v7, the prototype's Payments): what is on the way as a navy hero with the four stages, the
+ * payments that need this person, those on the way with their track, the schedules, and every payment page by page.
+ */
+function PaymentsHub({
+  changed,
+  accs,
+  recs,
+  list,
+  onChanged,
+}: {
+  changed: number;
+  accs: Account[];
+  recs: Recipient[];
+  list: ReactNode;
+  onChanged(): void;
+}) {
+  const { api, can } = useSession();
+  const recent = useAsync(() => api.payments(null, 100), [api, changed]);
+  const schedulesOn = featureOn('scheduled_payments') && can(Permission.PAYMENT_VIEW);
+  const schedules = useAsync(
+    () => (schedulesOn ? api.schedules().catch(() => []) : Promise.resolve([])),
+    [api, schedulesOn, changed],
+  );
+  const items = recent.status === 'success' ? recent.data.items : [];
+  const approver = can(Permission.PAYMENT_APPROVE);
+  const sender = can(Permission.PAYMENT_CREATE);
+  const toApprove = (p: Payment) => approver && p.state === 'PENDING_APPROVAL' && p.approvalBy !== 'ONGEM';
+  const needs = items.filter((p) => toApprove(p) || ['RETURNED', 'FAILED'].includes(p.state));
+  const moving = items.filter((p) => IN_FLIGHT.includes(p.state) && !toApprove(p));
+  const inFlight = items.filter((p) => IN_FLIGHT.includes(p.state));
+  const delivered = items.filter((p) => p.state === 'SETTLED');
+  const active = (schedules.status === 'success' ? schedules.data : []).filter((s) => s.state === 'ACTIVE');
+  const [big, cents] = splitCents(totalOf(inFlight));
+  const payee = (p: Payment) => payeeName(p, accs, recs);
+  const sub = (p: Payment) =>
+    [paymentMethod(p), p.reference, p.createdAt ? formatDate(p.createdAt) : null].filter(Boolean).join(' · ');
+
+  const needCard = (p: Payment) => {
+    const approval = toApprove(p);
+    const tone = approval ? 'pending' : 'failure';
+    const lead = approval
+      ? t('app.payments.hub.approval')
+      : p.state === 'FAILED'
+        ? t('app.payments.hub.failed')
+        : t('app.payments.hub.returned');
+    const why = approval
+      ? p.requestedBy
+        ? t('app.payments.hub.approval_by', { name: p.requestedBy })
+        : t('app.payments.hub.approval_text')
+      : p.state === 'FAILED'
+        ? t('app.payments.hub.failed_text')
+        : p.returnReason || t('app.payments.hub.returned_text');
+    const again = new URLSearchParams({
+      ...(p.recipientId ? { recipient: p.recipientId } : {}),
+      amount: String(p.amount.amountMinor),
+      ...(p.reference ? { ref: p.reference } : {}),
+    });
+    return (
+      <li key={p.id} className="fw-ncard" data-testid={`hub-need-${p.id}`}>
+        <div className="fw-ncard__top">
+          <Avatar name={payee(p)} tone="soft" />
+          <div className="fw-ncard__text">
+            <span className="fw-ncard__name">{payee(p)}</span>
+            <span className="fw-ncard__sub">{sub(p)}</span>
+          </div>
+          <span className="fw-ncard__amount" data-mask="">
+            {formatMinor(p.amount)}
+          </span>
+        </div>
+        <p className={`fw-ncard__why fw-ncard__why--${tone}`}>
+          <span className="fw-ncard__ico" aria-hidden="true">
+            <Icon name={approval ? 'team' : 'info'} />
+          </span>
+          <span>
+            <b>{lead}</b> {why}
+          </span>
+        </p>
+        {approval ? (
+          <Approval
+            id={p.id}
+            onDone={onChanged}
+            size="sm"
+            testPrefix="hub-"
+            extra={
+              <Link
+                to={`/payments/${p.id}`}
+                className="og-btn og-btn--sm og-btn--secondary"
+                aria-label={t('app.payments.hub.details_named', { payee: payee(p) })}
+              >
+                {t('app.payments.hub.details')}
+              </Link>
+            }
+          />
+        ) : (
+          <div className="fw-ncard__actions">
+            <Link
+              to={`/payments/${p.id}`}
+              className="og-btn og-btn--sm og-btn--secondary"
+              aria-label={t('app.payments.hub.details_named', { payee: payee(p) })}
+            >
+              {t('app.payments.hub.details')}
+            </Link>
+            {sender && p.recipientId && (
+              <Link to={`/payments/new?${again.toString()}`} className="og-btn og-btn--sm og-btn--primary">
+                {t('app.payments.hub.send_again')}
+              </Link>
+            )}
+          </div>
+        )}
+      </li>
+    );
+  };
+
+  return (
+    <div className="fw-ph" data-testid="payments-hub">
+      <section className="fw-hero" aria-labelledby="ph-hero-label" data-testid="payments-hero">
+        <div className="fw-hero__in">
+          <div>
+            <h2 id="ph-hero-label" className="fw-hero__label">
+              {t('app.payments.hub.on_the_way')}
+            </h2>
+            <p className="fw-hero__big" data-mask="" data-testid="payments-on-the-way">
+              {big}
+              <span className="fw-hero__cents">{cents}</span>
+            </p>
+            <p className="fw-hero__meta">
+              {t('app.payments.hub.in_flight', { count: inFlight.length, delivered: totalOf(delivered) })}
+            </p>
+            <div className="fw-hero__chips">
+              <span className="fw-hero__chip">
+                <i className="fw-hero__dot fw-hero__dot--failure" aria-hidden="true" />
+                <b>{needs.length}</b> {t('app.payments.hub.chip_need')}
+              </span>
+              <span className="fw-hero__chip">
+                <i className="fw-hero__dot fw-hero__dot--info" aria-hidden="true" />
+                <b>{moving.length}</b> {t('app.payments.hub.chip_progress')}
+              </span>
+              {schedulesOn && (
+                <span className="fw-hero__chip">
+                  <i className="fw-hero__dot fw-hero__dot--violet" aria-hidden="true" />
+                  <b>{active.length}</b> {t('app.payments.hub.chip_scheduled')}
+                </span>
+              )}
+            </div>
+          </div>
+          <ol className="fw-flow" aria-label={t('app.payments.hub.flow_label')}>
+            {STAGES.map((g) => {
+              const l = items.filter((p) => (g.states as readonly string[]).includes(p.state));
+              return (
+                <li key={g.id} className={`fw-flow__step${l.length ? ' is-on' : ''}`}>
+                  <span className="fw-flow__icon" aria-hidden="true">
+                    <Icon name={g.icon} />
+                  </span>
+                  <span className="fw-flow__count">{l.length}</span>
+                  <span className="fw-flow__label">{t(`app.payments.hub.stage.${g.id}`)}</span>
+                  <span className="fw-flow__amount" data-mask="">
+                    {totalOf(l)}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+      <div className="fw-ph__grid">
+        <div className="fw-ph__stack">
+          <HubPanel title={t('app.payments.hub.needs_you')} count={needs.length} testId="hub-needs">
+            <Load state={recent} label={t('app.payments.loading.payments')}>
+              {() =>
+                needs.length ? (
+                  <ul className="fw-cards">{needs.map(needCard)}</ul>
+                ) : (
+                  <p className="fw-pp__empty">{t('app.payments.hub.needs_none')}</p>
+                )
+              }
+            </Load>
+          </HubPanel>
+          <HubPanel title={t('app.payments.hub.on_the_way_title')} count={moving.length} testId="hub-moving">
+            <Load state={recent} label={t('app.payments.loading.payments')}>
+              {() =>
+                moving.length ? (
+                  <ul className="fw-cards">
+                    {moving.map((p) => (
+                      <li key={p.id}>
+                        <Link
+                          to={`/payments/${p.id}`}
+                          className="fw-ncard"
+                          data-testid={`hub-moving-${p.id}`}
+                        >
+                          <span className="fw-ncard__top">
+                            <Avatar name={payee(p)} tone="soft" />
+                            <span className="fw-ncard__text">
+                              <span className="fw-ncard__name">{payee(p)}</span>
+                              <span className="fw-ncard__sub">{sub(p)}</span>
+                            </span>
+                            <span className="fw-ncard__end">
+                              <StatusChip status={stateStatus(p.state)}>{paymentLabel(p.state)}</StatusChip>
+                              <span className="fw-ncard__amount" data-mask="">
+                                {formatMinor(p.amount)}
+                              </span>
+                            </span>
+                          </span>
+                          <PaymentTrack p={p} />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="fw-pp__empty">{t('app.payments.hub.none_in_progress')}</p>
+                )
+              }
+            </Load>
+          </HubPanel>
+        </div>
+        <div className="fw-ph__stack">
+          {schedulesOn && (
+            <HubPanel
+              title={t('app.payments.hub.scheduled')}
+              count={active.length}
+              testId="hub-scheduled"
+              end={
+                <Link to="/payments/schedules" className="fw-pp__link">
+                  {t('app.payments.hub.schedule_one')}
+                </Link>
+              }
+            >
+              <ul className="fw-cards">
+                {active.map((s) => (
+                  <li key={s.id}>
+                    <Link to="/payments/schedules" className="fw-ncard fw-scard">
+                      <CalTile day={s.nextRunOn} />
+                      <span className="fw-ncard__text">
+                        <span className="fw-ncard__name">
+                          {recs.find((r) => r.id === s.recipientId)?.name ?? t('app.payments.to.recipient')}
+                        </span>
+                        <span className="fw-ncard__sub">
+                          {[
+                            frequencyText(s.frequency, s.interval),
+                            s.nextRunOn ? t('app.payments.hub.next', { date: formatDay(s.nextRunOn) }) : null,
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </span>
+                      </span>
+                      <span className="fw-ncard__amount" data-mask="">
+                        {formatMinor(s.amount)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+                {sender && (
+                  <li>
+                    <Link to="/payments/schedules" className="fw-ncard fw-scard fw-scard--add">
+                      <span className="fw-cal" aria-hidden="true">
+                        <Icon name="send" />
+                      </span>
+                      <span className="fw-ncard__text">
+                        <span className="fw-ncard__name">{t('app.payments.hub.schedule_add')}</span>
+                        <span className="fw-ncard__sub">{t('app.payments.hub.schedule_add_text')}</span>
+                      </span>
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            </HubPanel>
+          )}
+          <HubPanel title={t('app.payments.hub.all')} testId="hub-all">
+            {list}
+          </HubPanel>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function PaymentsList({
   id,
   cursors,
   setCursors,
   cursor,
+  changed,
   accs,
   recs,
   onOpen,
-  onBack,
-  justSent,
 }: {
   id?: string;
   cursors: (string | null)[];
   setCursors: (f: (x: (string | null)[]) => (string | null)[]) => void;
   cursor: string | null;
+  changed: number;
   accs: Account[];
   recs: Recipient[];
   onOpen(id: string): void;
-  onBack(): void;
-  justSent: boolean;
 }) {
   const { api } = useSession();
-  const navigate = useNavigate();
-  const list = useAsync(() => api.payments(cursor, PAYMENTS_PAGE), [api, cursor]);
+  const list = useAsync(() => api.payments(cursor, PAYMENTS_PAGE), [api, cursor, changed]);
   // OG-040: a status filter over the page shown; a new page starts unfiltered.
   const [status, setStatus] = useState('all');
   useEffect(() => setStatus('all'), [cursor]);
-  // FA-018: on a wide screen the newest payment opens at once instead of an empty detail column.
-  const first = list.status === 'success' ? list.data.items[0]?.id : undefined;
-  useEffect(() => {
-    if (id || !first || typeof window.matchMedia !== 'function') return;
-    if (window.matchMedia('(min-width: 901px)').matches) navigate(`/payments/${first}`, { replace: true });
-  }, [id, first, navigate]);
   return (
-    <div className={`fw-split${id ? ' has-detail' : ''}`}>
-      <div className="fw-split__list">
-        <Load state={list} label={t('app.payments.loading.payments')}>
-          {(page) =>
-            page.items.length ? (
-              <>
-                <FilterChips
-                  label={t('app.payments.filter.label')}
-                  testId="payments-filter"
-                  value={status}
-                  onChange={setStatus}
-                  options={[
-                    { id: 'all', label: t('app.payments.filter.all') },
-                    ...[...new Set(page.items.map((p) => p.state))].map((st) => ({
-                      id: st,
-                      label: paymentLabel(st),
-                    })),
-                  ]}
-                />
-                <ul className="fw-list" data-testid="payments-list">
-                  {page.items
-                    .filter((p) => status === 'all' || p.state === status)
-                    .map((p) => (
-                      <li key={p.id}>
-                        <button
-                          className={`fw-row${p.id === id ? ' is-active' : ''}`}
-                          data-testid={`payment-${p.id}`}
-                          onClick={() => onOpen(p.id)}
-                        >
-                          <span className="fw-row__main">
-                            <strong>{payeeName(p, accs, recs)}</strong>
-                            <span className="fw-row__sub">
-                              {p.fundingSourceId
-                                ? t('app.payments.kind.topup')
-                                : p.toCompanyId
-                                  ? t('app.payments.detail.company_transfer')
-                                  : p.toAccountId
-                                    ? t('app.payments.detail.internal_transfer')
-                                    : REGION_CONFIG.paymentRail(p.rail)}{' '}
-                              {p.createdAt ? `· ${formatDate(p.createdAt)}` : ''}
-                            </span>
+    <Load state={list} label={t('app.payments.loading.payments')}>
+      {(page) =>
+        page.items.length ? (
+          <>
+            <div className="fw-ph__filters">
+              <FilterChips
+                label={t('app.payments.filter.label')}
+                testId="payments-filter"
+                value={status}
+                onChange={setStatus}
+                options={[
+                  { id: 'all', label: t('app.payments.filter.all') },
+                  ...[...new Set(page.items.map((p) => p.state))].map((st) => ({
+                    id: st,
+                    label: paymentLabel(st),
+                  })),
+                ]}
+              />
+            </div>
+            <ul className="fw-arows" data-testid="payments-list">
+              {page.items
+                .filter((p) => status === 'all' || p.state === status)
+                .map((p) => {
+                  const done = p.state === 'SETTLED';
+                  const voided = ['FAILED', 'REJECTED', 'CANCELLED'].includes(p.state);
+                  return (
+                    <li key={p.id}>
+                      <button
+                        className={`fw-arow${p.id === id ? ' is-active' : ''}`}
+                        data-testid={`payment-${p.id}`}
+                        onClick={() => onOpen(p.id)}
+                      >
+                        <PayTile p={p} />
+                        <span className="fw-arow__text">
+                          <span className="fw-arow__name">{payeeName(p, accs, recs)}</span>
+                          <span className="fw-arow__sub">
+                            {p.createdAt ? `${formatDate(p.createdAt)} · ` : ''}
+                            {p.fundingSourceId
+                              ? t('app.payments.kind.topup')
+                              : p.toCompanyId
+                                ? t('app.payments.detail.company_transfer')
+                                : p.toAccountId
+                                  ? t('app.payments.detail.internal_transfer')
+                                  : REGION_CONFIG.paymentRail(p.rail)}
                           </span>
-                          <span className="fw-row__main">
-                            <Amt value={p.amount} />
+                        </span>
+                        <span className={`fw-arow__end${voided ? ' is-void' : ''}`}>
+                          <Amt value={p.amount} />
+                          {done ? (
+                            <span className="og-visually-hidden">{paymentLabel(p.state)}</span>
+                          ) : (
                             <StatusChip status={stateStatus(p.state)}>{paymentLabel(p.state)}</StatusChip>
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                </ul>
-                {(page.next || cursors.length > 1) && (
-                  <nav
-                    className="fw-pager"
-                    aria-label={t('app.payments.pager.label')}
-                    data-testid="payments-pager"
-                  >
-                    <Button
-                      variant="secondary"
-                      data-testid="payments-newer"
-                      disabled={cursors.length === 1}
-                      onClick={() => setCursors((x) => x.slice(0, -1))}
-                    >
-                      {t('app.payments.pager.newer')}
-                    </Button>
-                    <span className="fw-pager__label" aria-live="polite">
-                      {t('app.payments.pager.page', { page: cursors.length })}
-                    </span>
-                    <Button
-                      variant="secondary"
-                      data-testid="payments-older"
-                      disabled={!page.next}
-                      onClick={() => setCursors((x) => [...x, page.next as string])}
-                    >
-                      {t('app.payments.pager.older')}
-                    </Button>
-                  </nav>
-                )}
-              </>
-            ) : (
-              <EmptyState title={t('app.payments.empty.title')}>{t('app.payments.empty.text')}</EmptyState>
-            )
-          }
-        </Load>
-      </div>
-      <div>
-        {id && (
-          <Button variant="ghost" className="fw-split__back" onClick={onBack}>
-            {t('app.payments.back')}
-          </Button>
-        )}
-        {id ? (
-          <PaymentDetail id={id} justSent={justSent} />
+                          )}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+            </ul>
+            {(page.next || cursors.length > 1) && (
+              <nav
+                className="fw-pager"
+                aria-label={t('app.payments.pager.label')}
+                data-testid="payments-pager"
+              >
+                <Button
+                  variant="secondary"
+                  data-testid="payments-newer"
+                  disabled={cursors.length === 1}
+                  onClick={() => setCursors((x) => x.slice(0, -1))}
+                >
+                  {t('app.payments.pager.newer')}
+                </Button>
+                <span className="fw-pager__label" aria-live="polite">
+                  {t('app.payments.pager.page', { page: cursors.length })}
+                </span>
+                <Button
+                  variant="secondary"
+                  data-testid="payments-older"
+                  disabled={!page.next}
+                  onClick={() => setCursors((x) => [...x, page.next as string])}
+                >
+                  {t('app.payments.pager.older')}
+                </Button>
+              </nav>
+            )}
+          </>
         ) : (
-          <SplitHint title={t('app.payments.hint.title')}>{t('app.payments.hint.text')}</SplitHint>
-        )}
-      </div>
-    </div>
+          <EmptyState title={t('app.payments.empty.title')}>{t('app.payments.empty.text')}</EmptyState>
+        )
+      }
+    </Load>
   );
 }

@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { Permission } from '../api/client';
 import { errorText } from '../api/errors';
 import type { Corridor, InternationalRecipient } from '../api/types';
-import { Button, Card, EmptyState, Field, Input, Notice, StatusChip, useToast } from '@ongem/design-system';
+import { Avatar, Button, EmptyState, Field, Input, Notice, StatusChip, useToast } from '@ongem/design-system';
 import { Select } from '../lib/Select';
 import {
   recipientFormErrors,
@@ -14,6 +14,7 @@ import {
 } from '../lib/bankDetails';
 import { corridorLabel, countryName } from '../lib/fx';
 import { useAsync } from '../lib/useAsync';
+import './payments.css';
 import { t } from '../i18n';
 import { useSession } from '../session';
 import { Last4, Load, human, stateStatus } from './common';
@@ -247,64 +248,69 @@ export function InternationalRecipients({ corridors }: { corridors: Corridor[] }
       .finally(() => setArchiving(null));
   };
   return (
-    <Card
-      title={t('app.fx.recipient.title')}
-      data-testid="intl-recipients"
-      actions={
-        manage && corridors.length > 0 ? (
+    <section className="fw-pp fw-intl" aria-labelledby="intl-recipients-title" data-testid="intl-recipients">
+      <div className="fw-pp__head">
+        <div>
+          <h2 className="fw-pp__title" id="intl-recipients-title">
+            {t('app.fx.recipient.title')}
+          </h2>
+          <p className="fw-row__sub">{t('app.fx.recipient.subtitle')}</p>
+        </div>
+        {manage && corridors.length > 0 && (
           <Button size="sm" variant="secondary" data-testid="intl-add" onClick={() => setAdding((x) => !x)}>
             {t('app.fx.recipient.add')}
           </Button>
-        ) : undefined
-      }
-    >
-      <p className="fw-row__sub">{t('app.fx.recipient.subtitle')}</p>
-      {adding && manage && (
-        <AddInternationalRecipient
-          corridors={corridors}
-          onCancel={() => setAdding(false)}
-          onAdded={() => {
-            setAdding(false);
-            setN((x) => x + 1);
-          }}
-        />
-      )}
-      {failure && <Notice status="failure">{failure}</Notice>}
-      <Load state={list} label="recipients">
-        {(rows) =>
-          rows.length ? (
-            <ul className="fw-list" data-testid="intl-recipients-list">
-              {rows.map((r) => (
-                <li key={r.id} className="fw-row" data-testid={`intl-recipient-${r.id}`}>
-                  <span className="fw-row__main">
-                    <strong>{r.name}</strong>
-                    <span className="fw-row__sub">{recipientLine(r)}</span>
-                  </span>
-                  <span className="fw-actions">
-                    <StatusChip status={stateStatus(r.screening)}>{human(r.screening)}</StatusChip>
-                    {manage && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label={t('app.recipients.archive_named', { name: r.name })}
-                        data-testid={`intl-archive-${r.id}`}
-                        disabled={archiving !== null}
-                        onClick={() => archive(r.id)}
-                      >
-                        {t('app.recipients.archive')}
-                      </Button>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <EmptyState title={t('app.fx.recipient.empty_title')}>
-              {t('app.fx.recipient.empty_text')}
-            </EmptyState>
-          )
-        }
-      </Load>
-    </Card>
+        )}
+      </div>
+      <div className="fw-intl__body">
+        {adding && manage && (
+          <AddInternationalRecipient
+            corridors={corridors}
+            onCancel={() => setAdding(false)}
+            onAdded={() => {
+              setAdding(false);
+              setN((x) => x + 1);
+            }}
+          />
+        )}
+        {failure && <Notice status="failure">{failure}</Notice>}
+        <Load state={list} label="recipients">
+          {(rows) =>
+            rows.length ? (
+              <ul className="fw-arows" data-testid="intl-recipients-list">
+                {rows.map((r) => (
+                  <li key={r.id} className="fw-intl__row" data-testid={`intl-recipient-${r.id}`}>
+                    <Avatar name={r.name} size="sm" tone="soft" />
+                    <span className="fw-arow__text">
+                      <strong className="fw-arow__name">{r.name}</strong>
+                      <span className="fw-arow__sub">{recipientLine(r)}</span>
+                    </span>
+                    <span className="fw-actions">
+                      <StatusChip status={stateStatus(r.screening)}>{human(r.screening)}</StatusChip>
+                      {manage && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={t('app.recipients.archive_named', { name: r.name })}
+                          data-testid={`intl-archive-${r.id}`}
+                          disabled={archiving !== null}
+                          onClick={() => archive(r.id)}
+                        >
+                          {t('app.recipients.archive')}
+                        </Button>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyState title={t('app.fx.recipient.empty_title')}>
+                {t('app.fx.recipient.empty_text')}
+              </EmptyState>
+            )
+          }
+        </Load>
+      </div>
+    </section>
   );
 }

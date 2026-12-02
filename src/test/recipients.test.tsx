@@ -24,7 +24,8 @@ describe('recipients (OG-030 R3)', () => {
     const api = new DemoOnGemApi({ stepUp: () => Promise.resolve(true) });
     renderApp('/recipients', { api });
     await fill('021000021');
-    const row = (await screen.findByText('Globex LLC', { selector: 'strong' })).closest('li')!;
+    // Design v7: recipients are a table; the row is the recipient's table row.
+    const row = (await screen.findByText('Globex LLC', { selector: '.fw-rname__n' })).closest('tr')!;
     expect(within(row).getByText('Globex LLC')).toBeInTheDocument();
     expect(within(row).getByText('•••• 6789')).toBeInTheDocument();
     expect(within(row).getByText('Pending')).toBeInTheDocument();

@@ -297,9 +297,11 @@ describe('founder web review 2026-11-12, payments', () => {
 
     renderApp('/payments');
     const list = await screen.findByTestId('payments-list');
-    const amounts = list.querySelectorAll('.fw-row .og-money');
+    // Design v7: the amount sits at the row's end, never cut (payments.css has no overflow rule on it).
+    const amounts = list.querySelectorAll('.fw-arow .og-money');
     expect(amounts.length).toBeGreaterThan(0);
-    for (const a of Array.from(amounts)) expect(a.parentElement).toHaveClass('fw-row__main');
+    for (const a of Array.from(amounts)) expect(a.parentElement).toHaveClass('fw-arow__end');
+    expect(css('screens/payments.css')).not.toMatch(/fw-arow__end[^{]*\{[^}]*(text-overflow|overflow)/);
 
     cleanup();
     renderApp('/accounts/acc_demo_ops');
@@ -332,7 +334,7 @@ describe('founder web review 2026-11-12, payments', () => {
     expect(screen.getByTestId('payment-method')).toHaveTextContent('Standard ACH, 1 to 2 business days');
     expect(detail).not.toHaveTextContent(/Rail|ach_demo|Bank reference/);
     const labels = Array.from(
-      screen.getByTestId('payment-timeline').querySelectorAll('.fw-timeline__label'),
+      screen.getByTestId('payment-timeline').querySelectorAll('.fw-tl__label'),
     ).map((x) => x.textContent);
     expect(labels.length).toBe(new Set(labels).size);
     await waitFor(() => expect(document.title).toMatch(/^Payment to Acme Supplies LLC/));
@@ -378,23 +380,18 @@ describe('founder web review 2026-11-12, payments', () => {
     expect(api.calls).not.toContain('rejectPayment');
   });
 
-  it('FA_018 a wide Payments opens the newest payment; Back links hide from 901px', async () => {
-    const original = window.matchMedia;
-    window.matchMedia = ((q: string) => ({
-      matches: q.includes('min-width'),
-      media: q,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    })) as unknown as typeof window.matchMedia;
-    try {
-      renderApp('/payments');
-      expect(await screen.findByTestId('payment-detail')).toBeInTheDocument();
-    } finally {
-      window.matchMedia = original;
-    }
-    expect(css('app-shell.css')).toMatch(
-      /@media \(min-width: 901px\) \{\s*\.fw-split__back \{\s*display: none;/,
-    );
+  it('FA_018 design v7: a payment opens in a side sheet over the Payments hub, and closes back to it', async () => {
+    renderApp('/payments');
+    expect(await screen.findByTestId('payments-hero')).toBeInTheDocument();
+    expect(screen.queryByTestId('payment-drawer')).toBeNull();
+    await userEvent.click(await screen.findByTestId('payment-pay_demo_1'));
+    const sheet = await screen.findByTestId('payment-drawer');
+    expect(sheet).toHaveAttribute('role', 'dialog');
+    expect(sheet).toHaveAttribute('aria-modal', 'true');
+    expect(await within(sheet).findByTestId('payment-detail')).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByTestId('payment-drawer')).toBeNull());
+    expect(screen.getByTestId('payments-hero')).toBeInTheDocument();
   });
 
   it('FA_025 FA_026 notices open their payment, match its amount, and are not listed twice beside an approval', async () => {
