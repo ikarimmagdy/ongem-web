@@ -1,0 +1,189 @@
+/* Team as the prototype (OG-035 v2, 3 Dec 2026): the hero with the count and the avatars, a card per person, the
+   invitations and the roles. */
+.fw-team__stack {
+  display: flex;
+  padding-inline-start: 14px;
+}
+.fw-team__stack > * {
+  margin-inline-start: -14px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-deep) 80%, transparent);
+  border-radius: var(--radius-pill);
+}
+.fw-team__stack .og-avatar {
+  width: 52px;
+  height: 52px;
+}
+.fw-team__more {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  position: relative;
+  border-radius: var(--radius-pill);
+  background: var(--hero-glass);
+  color: var(--hero-ink);
+}
+.fw-team__cards {
+  list-style: none;
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+.fw-team__card,
+.fw-team__add {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.fw-team__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.fw-team__who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fw-team__name {
+  color: var(--color-text-heading);
+  font-weight: var(--font-body-strong-weight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fw-team__sub {
+  font-size: calc(var(--font-size-xs) + 0.5px);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fw-team__role {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.fw-team__rolename {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-heading);
+}
+.fw-team__rolename .fw-tile {
+  width: 28px;
+  height: 28px;
+}
+.fw-team__rolename .fw-lineicon {
+  width: 14px;
+  height: 14px;
+}
+.fw-team__foot {
+  margin: auto 0 0;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--color-border-subtle);
+  font-size: calc(var(--font-size-xs) + 0.5px);
+  color: var(--color-text-muted);
+}
+.fw-team__add {
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.fw-team__add:hover {
+  border-color: var(--color-action-primary-bg);
+}
+.fw-team__add:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+.fw-team__add strong {
+  color: var(--color-text-heading);
+}
+.fw-team__add span:last-child {
+  font-size: calc(var(--font-size-xs) + 0.5px);
+}
+.fw-team__plus {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+}
+.fw-team__note {
+  margin: 0 0 var(--space-md);
+  font-size: calc(var(--font-size-xs) + 0.5px);
+  color: var(--color-text-muted);
+}
+.fw-team > .og-panel {
+  margin-block-end: var(--space-md);
+}
+.fw-team__access {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-status-neutral-bg);
+  color: var(--color-status-neutral-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-body-strong-weight);
+  white-space: nowrap;
+}
+.fw-invites {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.fw-invites__text {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+.fw-invites__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+}
+.fw-invites__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fw-invites__list .fw-setrow__name,
+.fw-invites__list .fw-setrow__sub {
+  display: block;
+}
+@media (max-width: 760px) {
+  .fw-invites__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .fw-team__hero .fw-heroband__aside {
+    display: none;
+  }
+}
+.fw-invites .og-empty {
+  padding: var(--space-md);
+}

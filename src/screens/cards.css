@@ -1,0 +1,149 @@
+/* Cards as the prototype (OG-035 v2, 3 Dec 2026): the hero with the count and a fan of faces, a row of small faces to
+   choose from, then the chosen card beside what it is and where it spends from. */
+@media (min-width: 901px) {
+  .fw-cards__hero {
+    min-height: calc(var(--space-3xl) * 3.6);
+  }
+}
+.fw-cards__hero .fw-heroband__aside {
+  width: min(320px, 32vw);
+}
+.fw-cards__fan {
+  position: relative;
+  height: 200px;
+}
+.fw-cards__fancard {
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 50%;
+  width: 200px;
+  filter: drop-shadow(0 18px 22px color-mix(in srgb, var(--color-brand-deep) 55%, transparent));
+}
+[dir='rtl'] .fw-cards__fancard {
+  inset-inline-start: auto;
+  left: 50%;
+}
+.fw-cards .fw-cards__thumbs {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 6px 4px 12px;
+  margin: 0 -4px var(--space-md);
+  scrollbar-width: thin;
+}
+.fw-cards .fw-cards__thumbs > li {
+  flex: none;
+  width: 172px;
+  max-width: none;
+}
+.fw-cards .fw-cards__thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  text-align: start;
+  color: inherit;
+  font: inherit;
+  border-radius: var(--radius-lg);
+}
+.fw-cards .fw-cards__thumb .og-cardface {
+  transition: transform 0.2s ease;
+}
+.fw-cards .fw-cards__thumb:hover .og-cardface {
+  transform: translateY(-3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-cards .fw-cards__thumb .og-cardface,
+  .fw-cards .fw-cards__thumb:hover .og-cardface {
+    transition: none;
+    transform: none;
+  }
+}
+.fw-cards__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0 2px;
+  font-size: calc(var(--font-size-xs) + 0.5px);
+}
+.fw-cards__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-body-weight);
+}
+.fw-cards__thumb[aria-current='true'] .fw-cards__name {
+  color: var(--color-text-heading);
+  font-weight: var(--font-body-strong-weight);
+}
+.fw-cards__digits {
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.fw-cards__selbody {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: calc(var(--space-lg) - 2px);
+  align-items: center;
+}
+.fw-cards__state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+.fw-cards__holder {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: var(--font-size-xl);
+  letter-spacing: -0.02em;
+  color: var(--color-text-heading);
+}
+.fw-cards__last4 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.fw-cards__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.fw-cards__actions[hidden] {
+  display: none;
+}
+.fw-cards__actions .og-btn {
+  gap: 7px;
+}
+.fw-cards__tip .fw-setrow {
+  padding: 0;
+  border: 0;
+  align-items: flex-start;
+}
+.fw-cards__tip .fw-setrow__start {
+  align-items: flex-start;
+}
+.fw-cards__tip .fw-setrow__sub {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-block-start: 3px;
+}
+@media (max-width: 900px) {
+  .fw-cards__hero .fw-heroband__aside {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .fw-cards__selbody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fw-cards .fw-cards__thumbs > li {
+    width: 148px;
+  }
+}

@@ -1,14 +1,17 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { errorText } from '../api/errors';
 import type { DeviceView } from '../api/types';
-import { Button, Card, KeyValue, Notice, PageHeader, StatusChip } from '@ongem/design-system';
+import { Button, KeyValue, Notice, PageHeader, Panel, StatusChip, StatusPill } from '@ongem/design-system';
+import { useAuthSession } from '../auth';
 import { useAsync } from '../lib/useAsync';
 import { useAppearance, useBrandThemeIds, type Appearance } from '../lib/appearance';
 import { formatDate } from '../lib/format';
 import { LanguageSwitch, t } from '../i18n';
 import { privacyLine, useRecordingSettings } from '../recording/privacy';
 import { useSession } from '../session';
-import { Load, human, stateStatus } from './common';
+import { HeroBand, HeroStat, LineIcon, Load, Ring, SetRow, human, stateStatus } from './common';
+import './settings.css';
 import { lastSignInText, signInDevice, signInLine } from '../lib/signins';
 
 /** FA-055: the sign-in before this session, beside the bank disclosure; nothing while it loads or when it fails. */
@@ -66,41 +69,62 @@ function SignInsSummary() {
     <Load state={summary} label="sign-ins">
       {(s) => (
         <>
-          <KeyValue
-            items={[
-              {
-                label: t('app.settings.security.authenticator'),
-                value: (
-                  <span data-testid="security-authenticator">
-                    {s.authenticator.status === 'ON'
-                      ? t('app.settings.security.authenticator_on')
-                      : s.authenticator.status === 'OFF'
-                        ? t('app.settings.security.authenticator_off')
-                        : t('app.settings.security.authenticator_unknown')}
-                  </span>
-                ),
-              },
-            ]}
+          <SetRow
+            icon="lock"
+            title={t('app.settings.security.authenticator')}
+            sub={
+              <span data-testid="security-authenticator">
+                {s.authenticator.status === 'ON'
+                  ? t('app.settings.security.authenticator_on')
+                  : s.authenticator.status === 'OFF'
+                    ? t('app.settings.security.authenticator_off')
+                    : t('app.settings.security.authenticator_unknown')}
+              </span>
+            }
+            end={
+              <StatusPill
+                tone={
+                  s.authenticator.status === 'ON'
+                    ? 'success'
+                    : s.authenticator.status === 'OFF'
+                      ? 'warning'
+                      : 'neutral'
+                }
+              >
+                {s.authenticator.status === 'ON'
+                  ? t('app.settings.security.on')
+                  : s.authenticator.status === 'OFF'
+                    ? t('app.settings.security.off')
+                    : t('app.settings.security.unknown')}
+              </StatusPill>
+            }
           />
-          <h3 className="fw-subhead">{t('app.settings.security.sign_ins')}</h3>
+          <h3 className="fw-settings__subhead">{t('app.settings.security.sign_ins')}</h3>
           {s.recentSignIns.length ? (
-            <ul className="fw-divided" data-testid="sign-in-list">
+            <ul className="fw-settings__rows" data-testid="sign-in-list">
               {s.recentSignIns.map((x, i) => (
-                <li key={`${x.at}-${i}`} className="fw-divided__row" data-testid={`sign-in-${i}`}>
-                  <span className="fw-row__main">
-                    <strong>{signInDevice(x)}</strong>
-                    <span className="fw-row__sub">{signInLine(x)}</span>
+                <li key={`${x.at}-${i}`} className="fw-setrow" data-testid={`sign-in-${i}`}>
+                  <span className="fw-setrow__start">
+                    <span className="fw-tile fw-tile--blue" aria-hidden="true">
+                      <LineIcon name="device" />
+                    </span>
+                    <span className="fw-setrow__text">
+                      <span className="fw-setrow__name">{signInDevice(x)}</span>
+                      <span className="fw-setrow__sub">{signInLine(x)}</span>
+                    </span>
                   </span>
                   {x.current && (
-                    <StatusChip status="info">{t('app.settings.security.sign_in_current')}</StatusChip>
+                    <span className="fw-setrow__end">
+                      <StatusPill tone="info">{t('app.settings.security.sign_in_current')}</StatusPill>
+                    </span>
                   )}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="fw-row__sub">{t('app.settings.security.sign_ins_empty')}</p>
+            <p className="fw-settings__note">{t('app.settings.security.sign_ins_empty')}</p>
           )}
-          <p className="fw-row__sub" data-testid="security-not-you">
+          <p className="fw-settings__note" data-testid="security-not-you">
             {t('app.settings.security.not_you')}
           </p>
         </>
@@ -129,51 +153,131 @@ function SecuritySection() {
     }
   };
   return (
-    <Card title={t('app.settings.security.title')} data-testid="settings-security">
+    <Panel
+      title={t('app.settings.security.title')}
+      data-testid="settings-security"
+      padding="flush"
+      className="fw-xpanel"
+    >
       <SignInsSummary />
-      <h3 className="fw-subhead">{t('app.settings.security.devices')}</h3>
-      <p className="fw-row__sub">{t('app.settings.security.intro')}</p>
-      {error && <Notice status="failure">{error}</Notice>}
+      <h3 className="fw-settings__subhead">{t('app.settings.security.devices')}</h3>
+      <p className="fw-settings__note">{t('app.settings.security.intro')}</p>
+      {error && (
+        <div className="fw-xpanel__body">
+          <Notice status="failure">{error}</Notice>
+        </div>
+      )}
       <Load state={devices} label="devices">
         {(list) =>
           list.length ? (
-            <ul className="fw-divided" data-testid="device-list">
+            <ul className="fw-settings__rows" data-testid="device-list">
               {list.map((d) => (
-                <li key={d.id} className="fw-divided__row" data-testid={`device-${d.id}`}>
-                  <span className="fw-row__main">
-                    <strong>{d.name ?? d.model ?? human(d.platform)}</strong>
-                    <span className="fw-row__sub">
-                      {d.revokedAt
-                        ? t('app.settings.security.revoked_on', { date: formatDate(d.revokedAt) })
-                        : d.current
-                          ? t('app.settings.security.this_device')
-                          : d.lastSeenAt
-                            ? t('app.settings.security.last_used', { date: formatDate(d.lastSeenAt) })
-                            : t('app.settings.security.added_on', { date: formatDate(d.createdAt) })}
+                <li key={d.id} className="fw-setrow" data-testid={`device-${d.id}`}>
+                  <span className="fw-setrow__start">
+                    <span className="fw-tile fw-tile--violet" aria-hidden="true">
+                      <LineIcon name="shield" />
+                    </span>
+                    <span className="fw-setrow__text">
+                      <span className="fw-setrow__name">{d.name ?? d.model ?? human(d.platform)}</span>
+                      <span className="fw-setrow__sub">
+                        {d.revokedAt
+                          ? t('app.settings.security.revoked_on', { date: formatDate(d.revokedAt) })
+                          : d.current
+                            ? t('app.settings.security.this_device')
+                            : d.lastSeenAt
+                              ? t('app.settings.security.last_used', { date: formatDate(d.lastSeenAt) })
+                              : t('app.settings.security.added_on', { date: formatDate(d.createdAt) })}
+                      </span>
                     </span>
                   </span>
                   {!d.current && !d.revokedAt && (
-                    <Button
-                      variant="secondary"
-                      data-testid={`device-revoke-${d.id}`}
-                      disabled={busy !== null}
-                      onClick={() => void revoke(d)}
-                    >
-                      {t('app.settings.security.sign_out_device')}
-                    </Button>
+                    <span className="fw-setrow__end">
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        data-testid={`device-revoke-${d.id}`}
+                        disabled={busy !== null}
+                        onClick={() => void revoke(d)}
+                      >
+                        {t('app.settings.security.sign_out_device')}
+                      </Button>
+                    </span>
                   )}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="fw-row__sub">{t('app.settings.security.empty')}</p>
+            <p className="fw-settings__note">{t('app.settings.security.empty')}</p>
           )
         }
       </Load>
-    </Card>
+    </Panel>
   );
 }
 import { NotificationChoices } from './NotificationChoices';
+
+/** The prototype's security hero: what is done of two-step sign-in and the bank confirming who you are, as a ring. */
+function SecurityHero({ bankState }: { bankState: string | null }) {
+  const { api } = useSession();
+  const auth = useAuthSession();
+  const summary = useAsync(() => api.securitySummary(), [api]);
+  const devices = useAsync(() => api.devices(), [api]);
+  const twoStep = summary.status === 'success' ? summary.data.authenticator.status : null;
+  const identity = bankState ? stateStatus(bankState) === 'success' : false;
+  const total = 2;
+  const done = (twoStep === 'ON' ? 1 : 0) + (identity ? 1 : 0);
+  const active = devices.status === 'success' ? devices.data.filter((d) => !d.revokedAt).length : null;
+  const headline =
+    done === total
+      ? t('app.settings.hero.done')
+      : total - done === 1
+        ? t('app.settings.hero.one_left')
+        : t('app.settings.hero.many_left', { count: String(total - done) });
+  const meta =
+    done === total
+      ? t('app.settings.hero.done_text')
+      : twoStep !== 'ON'
+        ? t('app.settings.hero.two_step_text')
+        : t('app.settings.hero.identity_text');
+  return (
+    <HeroBand
+      className="fw-settings__hero"
+      testId="settings-hero"
+      label={t('app.settings.hero.label')}
+      lead={
+        <Ring value={done / total} size={112}>
+          <b data-testid="settings-steps">
+            {t('app.settings.hero.steps', { done: String(done), total: String(total) })}
+          </b>
+          <span>{t('app.settings.hero.steps_done')}</span>
+        </Ring>
+      }
+      figure={<span className="fw-heroband__figure--text">{headline}</span>}
+      meta={meta}
+      stats={
+        <>
+          {twoStep && (
+            <HeroStat tone={twoStep === 'ON' ? 'success' : 'pending'}>
+              {twoStep === 'ON' ? t('app.settings.hero.two_step_on') : t('app.settings.hero.two_step_off')}
+            </HeroStat>
+          )}
+          {active !== null && (
+            <HeroStat tone="success">{t('app.settings.hero.devices', { count: String(active) })}</HeroStat>
+          )}
+          {bankState && <HeroStat tone={identity ? 'success' : 'pending'}>{human(bankState)}</HeroStat>}
+        </>
+      }
+      aside={
+        twoStep === 'OFF' && auth.setUpTwoStep ? (
+          <Button variant="secondary" data-testid="settings-two-step" onClick={auth.setUpTwoStep}>
+            <LineIcon name="key" size={16} />
+            {t('app.settings.hero.two_step_action')}
+          </Button>
+        ) : undefined
+      }
+    />
+  );
+}
 
 export function SettingsScreen() {
   const { api, mode, role, leave } = useSession();
@@ -182,56 +286,97 @@ export function SettingsScreen() {
   const bankState = me.status === 'success' ? (me.data.providerState ?? 'NOT_SUBMITTED') : null;
   const recordingSettings = useRecordingSettings();
   return (
-    <>
-      <PageHeader title={t('app.settings.title')} />
-      {/* OG-040: settings read as one column at a form's width, not stretched across a wide screen. */}
-      <div className="fw-settings">
-        <Card title={t('app.settings.language.title')} data-testid="settings-language">
-          <LanguageSwitch variant="choice" onChange={(l) => void api.setLocale(l).catch(() => undefined)} />
-        </Card>
-        <Card title={t('app.settings.appearance')}>
-          <AppearanceChoice />
-        </Card>
-        <NotificationChoices />
-        <SecuritySection />
-        <Card title={t('app.settings.privacy')}>
-          <p className="fw-privacy" data-testid="privacy-line">
-            {privacyLine(recordingSettings)}
-          </p>
-        </Card>
-        <Card title={t('app.settings.session')}>
-          <KeyValue
-            items={[
-              {
-                label: t('app.settings.mode'),
-                value: mode === 'demo' ? t('app.settings.mode_demo') : t('app.settings.mode_live'),
-              },
-              { label: t('app.settings.role'), value: role ? human(role) : t('app.settings.role_none') },
-              ...(bankState
-                ? [
-                    {
-                      label: t('app.home.identity_at_bank'),
-                      value: (
-                        <StatusChip status={stateStatus(bankState)}>
-                          <span data-testid="home-verification">{human(bankState)}</span>
-                        </StatusChip>
-                      ),
-                    },
-                  ]
-                : []),
-            ]}
-          />
-          <div className="fw-actions">
-            <Button variant="secondary" data-testid="sign-out" onClick={leave}>
-              {mode === 'demo' ? t('app.settings.leave_demo') : t('app.common.sign_out')}
-            </Button>
+    <div className="fw-settings-page">
+      <PageHeader title={t('app.settings.title')} subtitle={t('app.settings.subtitle')} />
+      <SecurityHero bankState={bankState} />
+      <div className="fw-grid2">
+        <div className="fw-stack">
+          <SecuritySection />
+          <NotificationChoices />
+        </div>
+        <div className="fw-stack">
+          <Panel title={t('app.settings.preferences')} padding="flush" className="fw-xpanel">
+            <div className="fw-setrows">
+              <SetRow icon="globe" tone="mint" title={t('app.settings.language.title')}>
+                <div className="fw-settings__control" data-testid="settings-language">
+                  <LanguageSwitch
+                    variant="choice"
+                    onChange={(l) => void api.setLocale(l).catch(() => undefined)}
+                  />
+                </div>
+              </SetRow>
+              <SetRow icon="sliders" tone="blue" title={t('app.settings.appearance')}>
+                <div className="fw-settings__control">
+                  <AppearanceChoice />
+                </div>
+              </SetRow>
+            </div>
+          </Panel>
+          <Panel title={t('app.settings.exports_title')} padding="flush" className="fw-xpanel">
+            <div className="fw-setrows">
+              <SetRow
+                icon="doc"
+                tone="mint"
+                title={t('app.settings.statements_row')}
+                sub={t('app.settings.statements_row_text')}
+                end={
+                  <Link className="og-btn og-btn--secondary og-btn--sm" to="/documents">
+                    {t('app.settings.open')}
+                  </Link>
+                }
+              />
+            </div>
+          </Panel>
+          <Panel title={t('app.settings.session')} padding="flush" className="fw-xpanel">
+            <div className="fw-xpanel__body">
+              <KeyValue
+                items={[
+                  {
+                    label: t('app.settings.mode'),
+                    value: mode === 'demo' ? t('app.settings.mode_demo') : t('app.settings.mode_live'),
+                  },
+                  { label: t('app.settings.role'), value: role ? human(role) : t('app.settings.role_none') },
+                  ...(bankState
+                    ? [
+                        {
+                          label: t('app.home.identity_at_bank'),
+                          value: (
+                            <StatusChip status={stateStatus(bankState)}>
+                              <span data-testid="home-verification">{human(bankState)}</span>
+                            </StatusChip>
+                          ),
+                        },
+                      ]
+                    : []),
+                ]}
+              />
+              <div className="fw-actions">
+                <Button variant="secondary" data-testid="sign-out" onClick={leave}>
+                  {mode === 'demo' ? t('app.settings.leave_demo') : t('app.common.sign_out')}
+                </Button>
+              </div>
+            </div>
+          </Panel>
+          <Panel className="fw-settings__help">
+            <SetRow icon="help" title={t('app.settings.help_title')} sub={t('app.settings.help_text')}>
+              <Link className="fw-settings__link" to="/support">
+                {t('app.settings.help_link')}
+              </Link>
+            </SetRow>
+          </Panel>
+          <Panel title={t('app.settings.privacy')} padding="flush" className="fw-xpanel">
+            <div className="fw-xpanel__body">
+              <p className="fw-privacy" data-testid="privacy-line">
+                {privacyLine(recordingSettings)}
+              </p>
+            </div>
+          </Panel>
+          <div className="fw-settings__bank">
+            <p data-testid="settings-disclosure">{t('app.shell.disclosure')}</p>
+            <LastSignIn testId="settings-last-sign-in" />
           </div>
-        </Card>
-        <Card title={t('app.settings.bank.title')}>
-          <p data-testid="settings-disclosure">{t('app.shell.disclosure')}</p>
-          <LastSignIn testId="settings-last-sign-in" />
-        </Card>
+        </div>
       </div>
-    </>
+    </div>
   );
 }

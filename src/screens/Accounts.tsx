@@ -2,7 +2,16 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import type { Account, Statement, Transaction } from '../api/types';
 import { errorText } from '../api/errors';
-import { Button, Card, EmptyState, KeyValue, Notice, PageHeader, StatusChip } from '@ongem/design-system';
+import {
+  Button,
+  EmptyState,
+  KeyValue,
+  Notice,
+  PageHeader,
+  Panel,
+  StatusChip,
+  StatusPill,
+} from '@ongem/design-system';
 import { Modal, Table } from '../lib/ui';
 import { formatBankDate, formatDate, formatMinor, formatPeriod } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
@@ -10,9 +19,20 @@ import { featureOn, useFeatures } from '../lib/features';
 import { useSession } from '../session';
 import { T, t } from '../i18n';
 import { REGION_CONFIG } from '../region';
-import { AcctLast4, Amt, FilterChips, Load, human, stateStatus } from './common';
+import {
+  AcctLast4,
+  Amt,
+  FilterChips,
+  HeroBand,
+  HeroStat,
+  LineIcon,
+  Load,
+  SetRow,
+  human,
+  stateStatus,
+} from './common';
 import { ExportActivity } from './ExportActivity';
-import { SplitHint } from './SplitHint';
+import './accounts.css';
 import { institutionLabel, pairRate } from '../lib/fx';
 import { OpenCurrencyAccount, ReceivingDetailsCard } from './CurrencyAccounts';
 import { useFxFeatures } from './fxCommon';
@@ -166,152 +186,193 @@ function AccountDetail({ id }: { id: string }) {
   return (
     <Load state={account} label="account">
       {(a) => (
-        <div className="fw-thread" data-testid="account-detail">
-          <Card
+        <div className="fw-acct" data-testid="account-detail">
+          <HeroBand
+            className="fw-acct__hero"
+            testId="account-hero"
             title={
               <>
                 {a.name} <AccountNumber a={a} />
               </>
             }
-          >
-            <KeyValue
-              items={[
-                ...(institutionLabel(a)
-                  ? [
-                      {
-                        label: t('app.fx.account.held_at'),
-                        value: <span data-testid="account-institution">{institutionLabel(a)}</span>,
-                      },
-                    ]
-                  : []),
-                { label: t('app.fx.account.currency'), value: a.currency },
-                {
-                  label: t('app.accounts.available'),
-                  value: a.balance ? <Amt value={a.balance.available} /> : t('app.accounts.not_known'),
-                },
-                {
-                  label: t('app.accounts.posted'),
-                  value: a.balance ? <Amt value={a.balance.posted} /> : t('app.accounts.not_known'),
-                },
-                {
-                  label: t('app.accounts.status'),
-                  value: <StatusChip status={stateStatus(a.status)}>{human(a.status)}</StatusChip>,
-                },
-              ]}
-            />
-            {a.balance?.stale && <p className="fw-stale">{t('app.accounts.stale_balance')}</p>}
-          </Card>
-          {a.receiving && <ReceivingDetailsCard account={a} />}
-          <Card
-            title={t('app.accounts.transactions')}
-            actions={
-              <FilterChips
-                label={t('app.accounts.filter_label')}
-                testId="txn-filter"
-                value={direction}
-                onChange={setDirection}
-                options={[
-                  { id: 'all', label: t('app.payments.filter.all') },
-                  { id: 'CREDIT', label: t('app.mobile.filter.in') },
-                  { id: 'DEBIT', label: t('app.mobile.filter.out') },
-                ]}
-              />
+            label={t('app.accounts.available')}
+            figure={
+              a.balance ? (
+                <span className="og-money" data-mask="">
+                  {formatMinor(a.balance.available)}
+                </span>
+              ) : (
+                t('app.accounts.not_known')
+              )
             }
-          >
-            <Load state={txns} label="transactions">
-              {(rows) => (
-                <>
-                  <Table
-                    hideCaption
-                    stack
-                    caption={t('app.accounts.transactions_caption')}
-                    rows={direction === 'all' ? rows : rows.filter((tx) => tx.direction === direction)}
-                    rowKey={(tx) => tx.id}
-                    empty={t('app.accounts.no_transactions')}
-                    columns={[
-                      {
-                        key: 'date',
-                        header: t('app.accounts.col_date'),
-                        render: (tx) => (tx.effectiveDate ? formatBankDate(tx.effectiveDate) : ''),
-                      },
-                      {
-                        key: 'what',
-                        header: t('app.accounts.col_description'),
-                        // FA-011: who first (as the bank names them), how as secondary text; how alone without a name.
-                        render: (tx) => (
-                          <>
-                            {tx.counterparty ? (
-                              <span className="fw-txn" data-testid={`txn-counterparty-${tx.id}`}>
-                                <span className="fw-txn__who" data-mask="">
-                                  {tx.counterparty}
-                                </span>
-                                <span className="fw-row__sub">{describeTransaction(tx)}</span>
-                              </span>
-                            ) : (
-                              describeTransaction(tx)
-                            )}
-                            {tx.fx && <TxnFx tx={tx} />}
-                          </>
-                        ),
-                      },
-                      {
-                        key: 'stage',
-                        header: t('app.accounts.status'),
-                        // FA-011: only a transaction not yet posted carries a chip; a posted one needs no word.
-                        render: (tx) =>
-                          tx.stage === 'POSTED' ? null : (
-                            <StatusChip status={stateStatus(tx.stage)}>{human(tx.stage)}</StatusChip>
-                          ),
-                      },
-                      {
-                        key: 'amount',
-                        header: t('app.accounts.col_amount'),
-                        align: 'end',
-                        // FA-011, FA-048: the sign sits against the amount (U+2212 minus) and the pair reads left to right.
-                        render: (tx) => <SignedAmt credit={tx.direction === 'CREDIT'} value={tx.amount} />,
-                      },
+            meta={
+              institutionLabel(a) ? (
+                <span data-testid="account-institution">{institutionLabel(a)}</span>
+              ) : undefined
+            }
+            stats={
+              <>
+                {a.balance && (
+                  <HeroStat tone="neutral" count={<Amt value={a.balance.posted} />}>
+                    {t('app.accounts.posted')}
+                  </HeroStat>
+                )}
+                <HeroStat tone={stateStatus(a.status) === 'success' ? 'success' : 'pending'}>
+                  {human(a.status)}
+                </HeroStat>
+                <HeroStat tone="info">{a.currency}</HeroStat>
+              </>
+            }
+          />
+          {a.balance?.stale && <p className="fw-stale">{t('app.accounts.stale_balance')}</p>}
+          <div className="fw-grid2">
+            <div className="fw-stack">
+              <Panel
+                title={t('app.accounts.transactions')}
+                className="fw-acct__txns"
+                headerEnd={
+                  <FilterChips
+                    label={t('app.accounts.filter_label')}
+                    testId="txn-filter"
+                    value={direction}
+                    onChange={setDirection}
+                    options={[
+                      { id: 'all', label: t('app.payments.filter.all') },
+                      { id: 'CREDIT', label: t('app.mobile.filter.in') },
+                      { id: 'DEBIT', label: t('app.mobile.filter.out') },
                     ]}
                   />
-                  {rows.length >= limit && limit < 100 && (
-                    <Button
-                      variant="secondary"
-                      data-testid="show-more"
-                      onClick={() => setLimit(Math.min(100, limit + PAGE))}
-                    >
-                      {t('app.accounts.show_more')}
-                    </Button>
-                  )}
-                </>
-              )}
-            </Load>
-          </Card>
-          {statementsOn && (
-            <Card title={t('app.accounts.statements')}>
-              <Load state={statements} label="statements">
-                {(list) =>
-                  list.length ? (
-                    <ul className="fw-list">
-                      {list.map((s) => (
-                        <li key={s.period}>
-                          <button
-                            className="fw-row"
-                            data-testid={`statement-${s.period}`}
-                            onClick={() => openStatement(s.period)}
-                          >
-                            {t('app.accounts.statement_period', { period: formatPeriod(s.period) })}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p>{t('app.accounts.no_statements')}</p>
-                  )
                 }
-              </Load>
-              {statementError && <Notice status="failure">{statementError}</Notice>}
-            </Card>
-          )}
-          {featureOn('exports', flags) && <ExportActivity accountId={a.id} />}
+              >
+                <Load state={txns} label="transactions">
+                  {(rows) => (
+                    <>
+                      <Table
+                        hideCaption
+                        stack
+                        caption={t('app.accounts.transactions_caption')}
+                        rows={direction === 'all' ? rows : rows.filter((tx) => tx.direction === direction)}
+                        rowKey={(tx) => tx.id}
+                        empty={t('app.accounts.no_transactions')}
+                        columns={[
+                          {
+                            key: 'date',
+                            header: t('app.accounts.col_date'),
+                            render: (tx) => (tx.effectiveDate ? formatBankDate(tx.effectiveDate) : ''),
+                          },
+                          {
+                            key: 'what',
+                            header: t('app.accounts.col_description'),
+                            // FA-011: who first (as the bank names them), how as secondary text; how alone without a name.
+                            render: (tx) => (
+                              <>
+                                {tx.counterparty ? (
+                                  <span className="fw-txn" data-testid={`txn-counterparty-${tx.id}`}>
+                                    <span className="fw-txn__who" data-mask="">
+                                      {tx.counterparty}
+                                    </span>
+                                    <span className="fw-row__sub">{describeTransaction(tx)}</span>
+                                  </span>
+                                ) : (
+                                  describeTransaction(tx)
+                                )}
+                                {tx.fx && <TxnFx tx={tx} />}
+                              </>
+                            ),
+                          },
+                          {
+                            key: 'stage',
+                            header: t('app.accounts.status'),
+                            // FA-011: only a transaction not yet posted carries a chip; a posted one needs no word.
+                            render: (tx) =>
+                              tx.stage === 'POSTED' ? null : (
+                                <StatusChip status={stateStatus(tx.stage)}>{human(tx.stage)}</StatusChip>
+                              ),
+                          },
+                          {
+                            key: 'amount',
+                            header: t('app.accounts.col_amount'),
+                            align: 'end',
+                            // FA-011, FA-048: the sign sits against the amount (U+2212 minus) and the pair reads left to right.
+                            render: (tx) => (
+                              <SignedAmt credit={tx.direction === 'CREDIT'} value={tx.amount} />
+                            ),
+                          },
+                        ]}
+                      />
+                      {rows.length >= limit && limit < 100 && (
+                        <Button
+                          variant="secondary"
+                          data-testid="show-more"
+                          onClick={() => setLimit(Math.min(100, limit + PAGE))}
+                        >
+                          {t('app.accounts.show_more')}
+                        </Button>
+                      )}
+                    </>
+                  )}
+                </Load>
+              </Panel>
+            </div>
+            <div className="fw-stack">
+              <Panel title={t('app.accounts.details')} padding="flush" className="fw-xpanel">
+                <div className="fw-setrows">
+                  {institutionLabel(a) && (
+                    <SetRow
+                      icon="bank"
+                      tone="mint"
+                      title={t('app.fx.account.held_at')}
+                      sub={institutionLabel(a)}
+                    />
+                  )}
+                  <SetRow icon="globe" tone="blue" title={t('app.fx.account.currency')} end={a.currency} />
+                  <SetRow
+                    icon="shield"
+                    title={t('app.accounts.status')}
+                    end={<StatusPill tone={stateStatus(a.status)}>{human(a.status)}</StatusPill>}
+                  />
+                </div>
+              </Panel>
+              {a.receiving && <ReceivingDetailsCard account={a} />}
+              {statementsOn && (
+                <Panel title={t('app.accounts.statements')} padding="flush" className="fw-xpanel">
+                  <Load state={statements} label="statements">
+                    {(list) =>
+                      list.length ? (
+                        <ul className="fw-acct__stmts">
+                          {list.map((s) => (
+                            <li key={s.period}>
+                              <button
+                                className="fw-acct__stmt"
+                                data-testid={`statement-${s.period}`}
+                                onClick={() => openStatement(s.period)}
+                              >
+                                <span className="fw-tile fw-tile--neutral" aria-hidden="true">
+                                  <LineIcon name="doc" />
+                                </span>
+                                <span className="fw-acct__stmtname">
+                                  {t('app.accounts.statement_period', { period: formatPeriod(s.period) })}
+                                </span>
+                                <LineIcon name="arrow" size={16} />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="fw-xpanel__body">{t('app.accounts.no_statements')}</p>
+                      )
+                    }
+                  </Load>
+                  {statementError && (
+                    <div className="fw-xpanel__body">
+                      <Notice status="failure">{statementError}</Notice>
+                    </div>
+                  )}
+                </Panel>
+              )}
+              {featureOn('exports', flags) && <ExportActivity accountId={a.id} />}
+            </div>
+          </div>
           <StatementModal statement={statement} onClose={() => setStatement(null)} />
         </div>
       )}
@@ -338,16 +399,13 @@ export function AccountsScreen() {
     }
   }, [opening, opened]);
   const features = fx.status === 'success' ? fx.data : null;
-  // FA-018: on a wide screen the first account opens at once instead of an empty detail column.
-  const first = list.status === 'success' ? list.data[0]?.id : undefined;
-  useEffect(() => {
-    if (id || !first || typeof window.matchMedia !== 'function') return;
-    if (window.matchMedia('(min-width: 901px)').matches) navigate(`/accounts/${first}`, { replace: true });
-  }, [id, first, navigate]);
+  // The prototype shows the chosen account under the list at every width; the first one until another is picked.
+  const selected = id ?? (list.status === 'success' ? list.data[0]?.id : undefined);
   return (
     <>
       <PageHeader
         title={t('app.accounts.title')}
+        subtitle={t('app.accounts.subtitle')}
         actions={
           features && (features.open || features.convert) ? (
             <>
@@ -381,52 +439,48 @@ export function AccountsScreen() {
           onOpened={() => setOpened(true)}
         />
       )}
-      <div className={`fw-split${id ? ' has-detail' : ''}`}>
-        <div className="fw-split__list">
-          <Load state={list} label="accounts">
-            {(accounts) =>
-              accounts.length ? (
-                <ul className="fw-list" data-testid="accounts-list">
+      <Load state={list} label="accounts">
+        {(accounts) =>
+          accounts.length ? (
+            <>
+              {
+                <ul
+                  className="fw-acct__tiles"
+                  data-testid="accounts-list"
+                  aria-label={t('app.accounts.choose')}
+                >
                   {accounts.map((a) => (
                     <li key={a.id}>
                       <button
-                        className={`fw-row${a.id === id ? ' is-active' : ''}`}
+                        className={`fw-acct__tile${a.id === selected ? ' is-active' : ''}`}
                         data-testid={`account-${a.id}`}
+                        aria-current={a.id === selected ? 'true' : undefined}
                         onClick={() => navigate(`/accounts/${a.id}`)}
                       >
-                        <span className="fw-row__main">
+                        <span className="fw-acct__tilehead">
                           <strong>{a.name}</strong>
-                          <span className="fw-row__sub">
-                            <AccountNumber a={a} /> {human(a.status)}
+                          <span className="fw-acct__tilenum">
+                            <AccountNumber a={a} />
                           </span>
-                          {institutionLabel(a) && (
-                            <span className="fw-row__sub" data-testid={`account-institution-${a.id}`}>
-                              {institutionLabel(a)}
-                            </span>
-                          )}
                         </span>
                         <Balance a={a} />
+                        {institutionLabel(a) && (
+                          <span className="fw-row__sub" data-testid={`account-institution-${a.id}`}>
+                            {institutionLabel(a)}
+                          </span>
+                        )}
                       </button>
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <EmptyState title={t('app.accounts.empty_title')}>{t('app.accounts.empty_text')}</EmptyState>
-              )
-            }
-          </Load>
-        </div>
-        {id ? (
-          <div>
-            <Button variant="ghost" className="fw-back fw-split__back" onClick={() => navigate('/accounts')}>
-              {t('app.accounts.back')}
-            </Button>
-            <AccountDetail id={id} />
-          </div>
-        ) : (
-          <SplitHint title={t('app.accounts.hint_title')}>{t('app.accounts.hint_text')}</SplitHint>
-        )}
-      </div>
+              }
+              {selected && <AccountDetail id={selected} />}
+            </>
+          ) : (
+            <EmptyState title={t('app.accounts.empty_title')}>{t('app.accounts.empty_text')}</EmptyState>
+          )
+        }
+      </Load>
     </>
   );
 }

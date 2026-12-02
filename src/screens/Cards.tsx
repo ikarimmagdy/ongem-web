@@ -3,24 +3,24 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { errorText } from '../api/errors';
 import {
   Button,
-  Card,
   CardFace,
   EmptyState,
-  KeyValue,
   Notice,
   PageHeader,
-  StatusChip,
+  Panel,
+  StatusPill,
   type CardFaceProps,
 } from '@ongem/design-system';
-import type { Card as CardModel } from '../api/types';
+import type { Card as CardModel, CardPage } from '../api/types';
 import { t } from '../i18n';
 import { useAsync } from '../lib/useAsync';
 import { useDrafts } from '../assistant/drafts';
 import { useSession } from '../session';
 import type { CardWidgetKind, CardWidgetSession } from '../api/types';
 import { CardWidget } from './CardWidget';
-import { Last4, Load, human, stateStatus } from './common';
-import { SplitHint } from './SplitHint';
+import { HeroBand, HeroStat, LineIcon, Load, SetRow, human, stateStatus } from './common';
+import './cards.css';
+import { FAN } from './cardFan';
 
 const WIDGET_LABELS: Record<CardWidgetKind, string> = {
   REVEAL: 'app.cards.widget_reveal',
@@ -91,82 +91,121 @@ function CardDetail({ id, onListChanged }: { id: string; onListChanged?(): void 
       setBusy(false);
     }
   };
+  const account = useAsync(() => api.accounts(), [api]);
   return (
     <Load state={card} label="card">
-      {(c) => (
-        <Card
-          title={
-            <>
-              {t('app.cards.card')} <Last4 value={c.last4} />
-            </>
-          }
-          data-testid="card-detail"
-        >
-          <div className="fw-card-detail__face">
-            <CardFace {...faceOf(c)} size="lg" />
+      {(c) => {
+        const from =
+          account.status === 'success' ? account.data.find((a) => a.id === c.fundingAccountId) : undefined;
+        return (
+          <div className="fw-grid2 fw-cards__detail">
+            <div className="fw-stack">
+              <Panel className="fw-cards__sel" data-testid="card-detail" aria-label={t('app.cards.card')}>
+                <div className="fw-cards__selbody">
+                  <div className="fw-cards__face">
+                    <CardFace {...faceOf(c)} size="lg" />
+                  </div>
+                  <div className="fw-cards__state">
+                    <StatusPill tone={stateStatus(c.state)}>
+                      <span data-testid="card-state">{human(c.state)}</span>
+                    </StatusPill>
+                    <p className="fw-cards__holder">{c.holderName}</p>
+                    <p className="fw-cards__last4" data-mask="">
+                      {t('app.cards.ending', { last4: c.last4 })}
+                    </p>
+                  </div>
+                </div>
+                {error && <Notice status="failure">{error}</Notice>}
+                {widget && (
+                  <CardWidget
+                    key={`${widget.kind}-${widget.expiresAt}`}
+                    session={widget}
+                    onClose={() => setWidget(null)}
+                  />
+                )}
+                <div className="fw-cards__actions" data-testid="card-widget-actions" hidden={Boolean(widget)}>
+                  {(c.state === 'ACTIVE' || c.state === 'FROZEN'
+                    ? (['REVEAL', 'GET_PIN', 'SET_PIN'] as const)
+                    : c.state === 'PENDING'
+                      ? (['ACTIVATE'] as const)
+                      : []
+                  ).map((k) => (
+                    <Button
+                      key={k}
+                      variant={k === 'ACTIVATE' ? 'primary' : 'secondary'}
+                      data-testid={`card-widget-${k.toLowerCase()}`}
+                      disabled={opening !== null}
+                      onClick={() => void openWidget(k)}
+                    >
+                      {k === 'REVEAL' && <LineIcon name="eye" size={16} />}
+                      {k !== 'REVEAL' && k !== 'ACTIVATE' && <LineIcon name="key" size={16} />}
+                      {t(WIDGET_LABELS[k])}
+                    </Button>
+                  ))}
+                </div>
+                <div className="fw-cards__actions">
+                  {c.state === 'ACTIVE' && (
+                    <Button
+                      variant="secondary"
+                      data-testid="card-freeze"
+                      disabled={busy}
+                      onClick={() => void toggle(true)}
+                    >
+                      <LineIcon name="snow" size={16} />
+                      {t('app.cards.freeze')}
+                    </Button>
+                  )}
+                  {c.state === 'FROZEN' && (
+                    <Button data-testid="card-unfreeze" disabled={busy} onClick={() => void toggle(false)}>
+                      <LineIcon name="snow" size={16} />
+                      {t('app.cards.unfreeze')}
+                    </Button>
+                  )}
+                  <Button
+                    variant="ghost"
+                    data-testid="card-dispute"
+                    onClick={() => navigate(`/support/new?category=DISPUTE&card=${encodeURIComponent(c.id)}`)}
+                  >
+                    {t('app.cards.dispute')}
+                  </Button>
+                </div>
+              </Panel>
+            </div>
+            <div className="fw-stack">
+              <Panel title={t('app.cards.about')} padding="flush" className="fw-xpanel">
+                <div className="fw-setrows">
+                  <SetRow icon="user" title={t('app.cards.cardholder')} end={c.holderName} />
+                  <SetRow icon="card" tone="blue" title={t('app.cards.type')} end={human(c.form)} />
+                  <SetRow
+                    icon="bank"
+                    tone="mint"
+                    title={t('app.cards.paid_from')}
+                    end={
+                      from ? (
+                        <span data-mask="">
+                          {from.name}
+                          {from.last4 ? ` •• ${from.last4}` : ''}
+                        </span>
+                      ) : (
+                        '…'
+                      )
+                    }
+                  />
+                  <SetRow
+                    icon="lock"
+                    tone="neutral"
+                    title={t('app.cards.secure_view')}
+                    sub={t('app.cards.secure_view_note')}
+                  />
+                </div>
+              </Panel>
+              <Panel className="fw-cards__tip">
+                <SetRow icon="shield" title={t('app.cards.tip_title')} sub={t('app.cards.tip_text')} />
+              </Panel>
+            </div>
           </div>
-          <KeyValue
-            items={[
-              { label: t('app.cards.cardholder'), value: c.holderName },
-              { label: t('app.cards.type'), value: human(c.form) },
-              {
-                label: t('app.cards.status'),
-                value: (
-                  <StatusChip status={stateStatus(c.state)}>
-                    <span data-testid="card-state">{human(c.state)}</span>
-                  </StatusChip>
-                ),
-              },
-            ]}
-          />
-          <p>{t('app.cards.secure_view_note')}</p>
-          {error && <Notice status="failure">{error}</Notice>}
-          {widget && (
-            <CardWidget
-              key={`${widget.kind}-${widget.expiresAt}`}
-              session={widget}
-              onClose={() => setWidget(null)}
-            />
-          )}
-          <div className="fw-actions" data-testid="card-widget-actions" hidden={Boolean(widget)}>
-            {(c.state === 'ACTIVE' || c.state === 'FROZEN'
-              ? (['REVEAL', 'GET_PIN', 'SET_PIN'] as const)
-              : c.state === 'PENDING'
-                ? (['ACTIVATE'] as const)
-                : []
-            ).map((k) => (
-              <Button
-                key={k}
-                variant="secondary"
-                data-testid={`card-widget-${k.toLowerCase()}`}
-                disabled={opening !== null}
-                onClick={() => void openWidget(k)}
-              >
-                {t(WIDGET_LABELS[k])}
-              </Button>
-            ))}
-          </div>
-          <div className="fw-actions">
-            {c.state === 'ACTIVE' && (
-              <Button data-testid="card-freeze" disabled={busy} onClick={() => void toggle(true)}>
-                {t('app.cards.freeze')}
-              </Button>
-            )}
-            {c.state === 'FROZEN' && (
-              <Button data-testid="card-unfreeze" disabled={busy} onClick={() => void toggle(false)}>
-                {t('app.cards.unfreeze')}
-              </Button>
-            )}
-            <Button
-              variant="secondary"
-              data-testid="card-dispute"
-              onClick={() => navigate(`/support/new?category=DISPUTE&card=${encodeURIComponent(c.id)}`)}
-            >
-              {t('app.cards.dispute')}
-            </Button>
-          </div>
-        </Card>
-      )}
+        );
+      }}
     </Load>
   );
 }
@@ -176,53 +215,92 @@ export function CardsScreen() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [version, setVersion] = useState(0);
-  const list = useAsync(() => api.cards(), [api, id, version]);
-  // On a wide screen the first card opens at once instead of an empty detail column (R-UX-9).
-  const first = list.status === 'success' ? list.data.items[0]?.id : undefined;
-  useEffect(() => {
-    if (id || !first || typeof window.matchMedia !== 'function') return;
-    if (window.matchMedia('(min-width: 901px)').matches) navigate(`/cards/${first}`, { replace: true });
-  }, [id, first, navigate]);
+  const list = useAsync(() => api.cards(), [api, version]);
+  // After a freeze the list is read again; the last one stays on screen meanwhile, so the opened card is not redrawn.
+  const last = useRef<CardPage | null>(null);
+  if (list.status === 'success') last.current = list.data;
+  const shown: typeof list =
+    list.status !== 'success' && last.current
+      ? { status: 'success', data: last.current, reload: list.reload }
+      : list;
+  // The prototype shows the chosen card under the list at every width; the first card is chosen until one is picked.
+  const items = shown.status === 'success' ? shown.data.items : [];
+  const selected = id ?? items[0]?.id;
+  const count = (state: string) => items.filter((c) => c.state === state).length;
   return (
-    <>
+    <div className="fw-cards">
       <PageHeader title={t('app.cards.title')} subtitle={t('app.cards.subtitle')} />
-      <div className={`fw-split${id ? ' has-detail' : ''}`}>
-        <div className="fw-split__list">
-          <Load state={list} label="cards">
-            {(page) =>
-              page.items.length ? (
-                <ul className="fw-card-tiles" data-testid="cards-list">
-                  {page.items.map((c) => (
-                    <li key={c.id}>
-                      <button
-                        className="fw-card-tile"
-                        data-testid={`card-${c.id}`}
-                        aria-current={c.id === id ? 'true' : undefined}
-                        onClick={() => navigate(`/cards/${c.id}`)}
-                      >
-                        <CardFace {...faceOf(c)} selected={c.id === id} />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <EmptyState title={t('app.cards.empty_title')}>{t('app.cards.empty_text')}</EmptyState>
-              )
-            }
-          </Load>
-        </div>
-        <div>
-          {id && (
+      <Load state={shown} label="cards">
+        {(page) =>
+          page.items.length ? (
             <>
-              <Button variant="ghost" className="fw-split__back" onClick={() => navigate('/cards')}>
-                {t('app.cards.back')}
-              </Button>
-              <CardDetail id={id} onListChanged={() => setVersion((x) => x + 1)} />
+              <HeroBand
+                className="fw-cards__hero"
+                testId="cards-hero"
+                label={t('app.cards.hero_label')}
+                figure={<span data-testid="cards-count">{page.items.length}</span>}
+                meta={t('app.cards.hero_meta')}
+                stats={
+                  <>
+                    <HeroStat tone="success" count={count('ACTIVE')}>
+                      {human('ACTIVE')}
+                    </HeroStat>
+                    <HeroStat tone="info" count={count('FROZEN')}>
+                      {human('FROZEN')}
+                    </HeroStat>
+                    <HeroStat tone="pending" count={count('PENDING')}>
+                      {t('app.cards.not_activated')}
+                    </HeroStat>
+                  </>
+                }
+                aside={
+                  <div className="fw-cards__fan" aria-hidden="true">
+                    {page.items.slice(0, 3).map((c, i, all) => (
+                      <div
+                        key={c.id}
+                        className="fw-cards__fancard"
+                        style={{
+                          transform: all.length === 1 ? FAN[1] : FAN[all.length === 2 ? i * 2 : i],
+                          zIndex: i + 1,
+                        }}
+                      >
+                        <CardFace {...faceOf(c)} size="sm" />
+                      </div>
+                    ))}
+                  </div>
+                }
+              />
+              <ul
+                className="fw-card-tiles fw-cards__thumbs"
+                data-testid="cards-list"
+                aria-label={t('app.cards.choose')}
+              >
+                {page.items.map((c) => (
+                  <li key={c.id}>
+                    <button
+                      className="fw-card-tile fw-cards__thumb"
+                      data-testid={`card-${c.id}`}
+                      aria-current={c.id === selected ? 'true' : undefined}
+                      onClick={() => navigate(`/cards/${c.id}`)}
+                    >
+                      <CardFace {...faceOf(c)} size="sm" selected={c.id === selected} />
+                      <span className="fw-cards__meta">
+                        <span className="fw-cards__name">{c.holderName}</span>
+                        <span className="fw-cards__digits" data-mask="">
+                          •• {c.last4}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {selected && <CardDetail id={selected} onListChanged={() => setVersion((x) => x + 1)} />}
             </>
-          )}
-          {!id && <SplitHint title={t('app.cards.hint_title')}>{t('app.cards.hint_text')}</SplitHint>}
-        </div>
-      </div>
-    </>
+          ) : (
+            <EmptyState title={t('app.cards.empty_title')}>{t('app.cards.empty_text')}</EmptyState>
+          )
+        }
+      </Load>
+    </div>
   );
 }

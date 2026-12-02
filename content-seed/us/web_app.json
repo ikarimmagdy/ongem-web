@@ -10746,6 +10746,173 @@
       "ar": "الدعوات"
     },
     {
+      "key": "app.team.subtitle",
+      "format": "text",
+      "description": "Team page: line under the title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Who can see and move money in this company.",
+      "ar": "من يمكنه رؤية الأموال وتحريكها في هذه الشركة."
+    },
+    {
+      "key": "app.team.invite",
+      "format": "text",
+      "description": "Team page: header button that moves to the invitation form",
+      "placeholders": [],
+      "meta": {},
+      "en": "Invite",
+      "ar": "دعوة"
+    },
+    {
+      "key": "app.team.hero_label",
+      "format": "text",
+      "description": "Team hero: label above the number of people",
+      "placeholders": [],
+      "meta": {},
+      "en": "Team members",
+      "ar": "أعضاء الفريق"
+    },
+    {
+      "key": "app.team.hero_meta",
+      "format": "text",
+      "description": "Team hero: people with access and invitations waiting",
+      "placeholders": [
+        "active",
+        "pending"
+      ],
+      "meta": {},
+      "en": "{active} with access, {pending} invitations waiting",
+      "ar": "{active} لديهم صلاحية، {pending} دعوات بانتظار القبول"
+    },
+    {
+      "key": "app.team.invited_on",
+      "format": "text",
+      "description": "Team member card: when the person was invited",
+      "placeholders": [
+        "date"
+      ],
+      "meta": {},
+      "en": "Invited {date}",
+      "ar": "دُعي في {date}"
+    },
+    {
+      "key": "app.team.add_title",
+      "format": "text",
+      "description": "Team: card that moves to the invitation form",
+      "placeholders": [],
+      "meta": {},
+      "en": "Invite a teammate",
+      "ar": "ادعُ زميلًا"
+    },
+    {
+      "key": "app.team.add_text",
+      "format": "text",
+      "description": "Team: text of the invite card",
+      "placeholders": [],
+      "meta": {},
+      "en": "An accountant, a co-founder or someone who pays bills.",
+      "ar": "محاسب أو شريك مؤسس أو من يدفع الفواتير."
+    },
+    {
+      "key": "app.team.roles",
+      "format": "text",
+      "description": "Team: panel title listing the roles",
+      "placeholders": [],
+      "meta": {},
+      "en": "Roles",
+      "ar": "الأدوار"
+    },
+    {
+      "key": "app.team.role_text.owner",
+      "format": "text",
+      "description": "Team roles: what an owner can do",
+      "placeholders": [],
+      "meta": {},
+      "en": "Everything, including the team, exports and new accounts",
+      "ar": "كل شيء، بما في ذلك الفريق والتصدير والحسابات الجديدة"
+    },
+    {
+      "key": "app.team.role_text.admin",
+      "format": "text",
+      "description": "Team roles: what an admin can do",
+      "placeholders": [],
+      "meta": {},
+      "en": "Send payments, manage recipients and cards, invite people",
+      "ar": "إرسال المدفوعات وإدارة المستفيدين والبطاقات ودعوة الأشخاص"
+    },
+    {
+      "key": "app.team.role_text.approver",
+      "format": "text",
+      "description": "Team roles: what an approver can do",
+      "placeholders": [],
+      "meta": {},
+      "en": "Approve or decline payments that wait for a second person",
+      "ar": "الموافقة على المدفوعات التي تنتظر شخصاً ثانياً أو رفضها"
+    },
+    {
+      "key": "app.team.role_text.member",
+      "format": "text",
+      "description": "Team roles: what a member can do",
+      "placeholders": [],
+      "meta": {},
+      "en": "Create payments and manage recipients",
+      "ar": "إنشاء المدفوعات وإدارة المستفيدين"
+    },
+    {
+      "key": "app.team.role_text.viewer",
+      "format": "text",
+      "description": "Team roles: what a viewer can do",
+      "placeholders": [],
+      "meta": {},
+      "en": "See accounts and payments, nothing else",
+      "ar": "رؤية الحسابات والمدفوعات فقط"
+    },
+    {
+      "key": "app.team.role_access.owner",
+      "format": "text",
+      "description": "Team roles: short access tag for an owner",
+      "placeholders": [],
+      "meta": {},
+      "en": "Full access",
+      "ar": "صلاحية كاملة"
+    },
+    {
+      "key": "app.team.role_access.admin",
+      "format": "text",
+      "description": "Team roles: short access tag for an admin",
+      "placeholders": [],
+      "meta": {},
+      "en": "Pay and manage",
+      "ar": "دفع وإدارة"
+    },
+    {
+      "key": "app.team.role_access.approver",
+      "format": "text",
+      "description": "Team roles: short access tag for an approver",
+      "placeholders": [],
+      "meta": {},
+      "en": "Approves",
+      "ar": "يوافق"
+    },
+    {
+      "key": "app.team.role_access.member",
+      "format": "text",
+      "description": "Team roles: short access tag for a member",
+      "placeholders": [],
+      "meta": {},
+      "en": "Pays",
+      "ar": "يدفع"
+    },
+    {
+      "key": "app.team.role_access.viewer",
+      "format": "text",
+      "description": "Team roles: short access tag for a viewer",
+      "placeholders": [],
+      "meta": {},
+      "en": "View only",
+      "ar": "عرض فقط"
+    },
+    {
       "key": "app.common.loading.team",
       "format": "text",
       "description": "Loading label: team members",
@@ -12332,6 +12499,238 @@
       "ar": "الأجهزة"
     },
     {
+      "key": "app.settings.security.on",
+      "format": "text",
+      "description": "Settings security: two-step state pill, on",
+      "placeholders": [],
+      "meta": {},
+      "en": "On",
+      "ar": "مفعّل"
+    },
+    {
+      "key": "app.settings.security.off",
+      "format": "text",
+      "description": "Settings security: two-step state pill, off",
+      "placeholders": [],
+      "meta": {},
+      "en": "Off",
+      "ar": "غير مفعّل"
+    },
+    {
+      "key": "app.settings.security.unknown",
+      "format": "text",
+      "description": "Settings security: two-step state pill, not known",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not known",
+      "ar": "غير معروف"
+    },
+    {
+      "key": "app.settings.subtitle",
+      "format": "text",
+      "description": "Settings page: line under the title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Security, notifications and how the app looks for you.",
+      "ar": "الأمان والإشعارات وشكل التطبيق لديك."
+    },
+    {
+      "key": "app.settings.hero.label",
+      "format": "text",
+      "description": "Settings hero: label",
+      "placeholders": [],
+      "meta": {},
+      "en": "Account security",
+      "ar": "أمان الحساب"
+    },
+    {
+      "key": "app.settings.hero.done",
+      "format": "text",
+      "description": "Settings hero: headline when every security step is done",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your account is protected.",
+      "ar": "حسابك محمي."
+    },
+    {
+      "key": "app.settings.hero.one_left",
+      "format": "text",
+      "description": "Settings hero: headline when one security step is left",
+      "placeholders": [],
+      "meta": {},
+      "en": "Good. One step left.",
+      "ar": "جيد. بقيت خطوة واحدة."
+    },
+    {
+      "key": "app.settings.hero.many_left",
+      "format": "text",
+      "description": "Settings hero: headline when several security steps are left",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} steps left.",
+      "ar": "بقيت {count} خطوات."
+    },
+    {
+      "key": "app.settings.hero.done_text",
+      "format": "text",
+      "description": "Settings hero: line when every step is done",
+      "placeholders": [],
+      "meta": {},
+      "en": "Two-step sign-in is on and the bank has confirmed who you are.",
+      "ar": "التحقق بخطوتين مفعّل وأكّد البنك هويتك."
+    },
+    {
+      "key": "app.settings.hero.two_step_text",
+      "format": "text",
+      "description": "Settings hero: line when two-step sign-in is off",
+      "placeholders": [],
+      "meta": {},
+      "en": "Turn on two-step sign-in so money moves only after a code from your authenticator.",
+      "ar": "فعّل التحقق بخطوتين كي لا تتحرك الأموال إلا بعد رمز من تطبيق المصادقة."
+    },
+    {
+      "key": "app.settings.hero.identity_text",
+      "format": "text",
+      "description": "Settings hero: line while the bank confirms the person's identity",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is still confirming who you are. We tell you when it is done.",
+      "ar": "ما زال البنك يتحقق من هويتك. سنخبرك عند الانتهاء."
+    },
+    {
+      "key": "app.settings.hero.steps",
+      "format": "text",
+      "description": "Settings hero ring: steps done of all steps",
+      "placeholders": [
+        "done",
+        "total"
+      ],
+      "meta": {},
+      "en": "{done} of {total}",
+      "ar": "{done} من {total}"
+    },
+    {
+      "key": "app.settings.hero.steps_done",
+      "format": "text",
+      "description": "Settings hero ring: words under the count",
+      "placeholders": [],
+      "meta": {},
+      "en": "steps done",
+      "ar": "خطوات مكتملة"
+    },
+    {
+      "key": "app.settings.hero.two_step_on",
+      "format": "text",
+      "description": "Settings hero: two-step sign-in is on",
+      "placeholders": [],
+      "meta": {},
+      "en": "Two-step on",
+      "ar": "التحقق بخطوتين مفعّل"
+    },
+    {
+      "key": "app.settings.hero.two_step_off",
+      "format": "text",
+      "description": "Settings hero: two-step sign-in is off",
+      "placeholders": [],
+      "meta": {},
+      "en": "Two-step off",
+      "ar": "التحقق بخطوتين غير مفعّل"
+    },
+    {
+      "key": "app.settings.hero.devices",
+      "format": "text",
+      "description": "Settings hero: number of devices signed in",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} devices signed in",
+      "ar": "{count} أجهزة مسجّل دخولها"
+    },
+    {
+      "key": "app.settings.hero.two_step_action",
+      "format": "text",
+      "description": "Settings hero: button to set up two-step sign-in",
+      "placeholders": [],
+      "meta": {},
+      "en": "Turn on two-step",
+      "ar": "فعّل التحقق بخطوتين"
+    },
+    {
+      "key": "app.settings.preferences",
+      "format": "text",
+      "description": "Settings: panel title for language and appearance",
+      "placeholders": [],
+      "meta": {},
+      "en": "Preferences",
+      "ar": "التفضيلات"
+    },
+    {
+      "key": "app.settings.exports_title",
+      "format": "text",
+      "description": "Settings: panel title for statements and exports",
+      "placeholders": [],
+      "meta": {},
+      "en": "Statements and exports",
+      "ar": "الكشوف والتصدير"
+    },
+    {
+      "key": "app.settings.statements_row",
+      "format": "text",
+      "description": "Settings: row about statements and activity files",
+      "placeholders": [],
+      "meta": {},
+      "en": "Monthly statements and activity files",
+      "ar": "الكشوف الشهرية وملفات الحركة"
+    },
+    {
+      "key": "app.settings.statements_row_text",
+      "format": "text",
+      "description": "Settings: line under the statements row",
+      "placeholders": [],
+      "meta": {},
+      "en": "A PDF per account each month, and files for your accountant.",
+      "ar": "ملف PDF لكل حساب كل شهر، وملفات لمحاسبك."
+    },
+    {
+      "key": "app.settings.open",
+      "format": "text",
+      "description": "Settings: button that opens a page",
+      "placeholders": [],
+      "meta": {},
+      "en": "View",
+      "ar": "عرض"
+    },
+    {
+      "key": "app.settings.help_title",
+      "format": "text",
+      "description": "Settings: help card title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Questions about a payment?",
+      "ar": "أسئلة عن دفعة؟"
+    },
+    {
+      "key": "app.settings.help_text",
+      "format": "text",
+      "description": "Settings: help card text",
+      "placeholders": [],
+      "meta": {},
+      "en": "Open Help and tell us which payment. The team sees the payment and its history, so you do not need to explain twice.",
+      "ar": "افتح المساعدة وأخبرنا عن الدفعة. يرى الفريق الدفعة وسجلها، فلا حاجة لأن تشرح مرتين."
+    },
+    {
+      "key": "app.settings.help_link",
+      "format": "text",
+      "description": "Settings: help card link",
+      "placeholders": [],
+      "meta": {},
+      "en": "Open Help",
+      "ar": "افتح المساعدة"
+    },
+    {
       "key": "app.payments.receipt.download",
       "format": "text",
       "description": "Payment confirmation and detail: download the PDF receipt (FA-034)",
@@ -12420,6 +12819,98 @@
       "meta": {},
       "en": "Copied",
       "ar": "تم النسخ"
+    },
+    {
+      "key": "app.cards.hero_label",
+      "format": "text",
+      "description": "Cards hero: label above the number of cards",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your cards",
+      "ar": "بطاقاتك"
+    },
+    {
+      "key": "app.cards.hero_meta",
+      "format": "text",
+      "description": "Cards hero: line under the number of cards",
+      "placeholders": [],
+      "meta": {},
+      "en": "Each card has its own number, so you can freeze one and keep the rest working.",
+      "ar": "لكل بطاقة رقمها الخاص، فيمكنك تجميد واحدة وتبقى البقية تعمل."
+    },
+    {
+      "key": "app.cards.not_activated",
+      "format": "text",
+      "description": "Cards hero: count of cards not activated yet",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not activated",
+      "ar": "غير مفعّلة"
+    },
+    {
+      "key": "app.cards.choose",
+      "format": "text",
+      "description": "Accessible name of the row of cards to choose from",
+      "placeholders": [],
+      "meta": {},
+      "en": "Choose a card",
+      "ar": "اختر بطاقة"
+    },
+    {
+      "key": "app.cards.ending",
+      "format": "text",
+      "description": "Card detail: the card's last four digits",
+      "placeholders": [
+        "last4"
+      ],
+      "meta": {},
+      "en": "Ending {last4}",
+      "ar": "تنتهي بـ {last4}"
+    },
+    {
+      "key": "app.cards.about",
+      "format": "text",
+      "description": "Card detail: panel title",
+      "placeholders": [],
+      "meta": {},
+      "en": "About this card",
+      "ar": "عن هذه البطاقة"
+    },
+    {
+      "key": "app.cards.paid_from",
+      "format": "text",
+      "description": "Card detail: the account a card spends from",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paid from",
+      "ar": "تُدفع من"
+    },
+    {
+      "key": "app.cards.secure_view",
+      "format": "text",
+      "description": "Card detail: row about where the card number and PIN are shown",
+      "placeholders": [],
+      "meta": {},
+      "en": "Card number and PIN",
+      "ar": "رقم البطاقة والرقم السري"
+    },
+    {
+      "key": "app.cards.tip_title",
+      "format": "text",
+      "description": "Cards: tip title",
+      "placeholders": [],
+      "meta": {},
+      "en": "One card per vendor",
+      "ar": "بطاقة لكل مورّد"
+    },
+    {
+      "key": "app.cards.tip_text",
+      "format": "text",
+      "description": "Cards: tip text",
+      "placeholders": [],
+      "meta": {},
+      "en": "Give each subscription its own virtual card. If a vendor is breached, freeze that one card and nothing else stops.",
+      "ar": "خصّص لكل اشتراك بطاقة افتراضية خاصة به. إذا تعرّض مورّد لاختراق، جمّد تلك البطاقة وحدها ولا يتوقف شيء آخر."
     },
     {
       "key": "app.nav.get_paid",
@@ -12935,6 +13426,33 @@
       "meta": {},
       "en": "Show transactions",
       "ar": "عرض المعاملات"
+    },
+    {
+      "key": "app.accounts.subtitle",
+      "format": "text",
+      "description": "Accounts page: line under the title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Balances, activity and the details people need to pay you.",
+      "ar": "الأرصدة والحركة والتفاصيل التي يحتاجها الآخرون للدفع لك."
+    },
+    {
+      "key": "app.accounts.choose",
+      "format": "text",
+      "description": "Accessible name of the row of accounts to choose from",
+      "placeholders": [],
+      "meta": {},
+      "en": "Choose an account",
+      "ar": "اختر حساباً"
+    },
+    {
+      "key": "app.accounts.details",
+      "format": "text",
+      "description": "Account detail: panel title for the account's facts",
+      "placeholders": [],
+      "meta": {},
+      "en": "Account details",
+      "ar": "تفاصيل الحساب"
     },
     {
       "key": "app.idle.stay",

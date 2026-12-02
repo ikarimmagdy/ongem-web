@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { invitableRoles, Permission } from '../api/client';
 import { errorText } from '../api/errors';
 import type { InviteView } from '../api/types';
-import { Button, Card, EmptyState, Field, Input, Notice, StatusChip } from '@ongem/design-system';
+import { Avatar, Button, EmptyState, Field, Input, Notice, Panel, StatusPill } from '@ongem/design-system';
 import { Select } from '../lib/Select';
 import { Skeleton } from '../lib/ui';
 import { formatDate } from '../lib/format';
@@ -61,84 +61,100 @@ export function TeamInvites() {
       setEmail('');
     });
   return (
-    <Card title={t('app.team.invitations')} data-testid="settings-team">
-      <p>{t('app.team.text')}</p>
-      <form
-        className="fw-form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (emailOk && pickedRole) void invite();
-        }}
-      >
-        <Field label={t('app.team.email')} error={email && !emailOk ? t('app.team.email_error') : undefined}>
-          <Input
-            data-testid="invite-email"
-            type="email"
-            autoComplete="off"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </Field>
-        <Field label={t('app.team.role')}>
-          <Select
-            data-testid="invite-role"
-            value={pickedRole}
-            onChange={setInviteRole}
-            options={roles.map((r) => ({ value: r, label: human(r) }))}
-          />
-        </Field>
-        <div className="fw-actions">
-          <Button type="submit" data-testid="invite-send" disabled={busy || !emailOk || !companyId}>
-            {t('app.team.send')}
-          </Button>
-        </div>
-      </form>
-      {sent && (
-        <Notice status="success">
-          <span data-testid="invite-sent">{t('app.team.sent', sent)}</span>
-        </Notice>
-      )}
-      {error && (
-        <Notice status="failure">
-          <span data-testid="invite-form-error">{error}</span>
-        </Notice>
-      )}
-      {invites.status === 'loading' || company.status === 'loading' ? (
-        <Skeleton label={t('app.team.loading')} />
-      ) : invites.status === 'error' ? (
-        <Notice status="failure">{errorText(invites.error)}</Notice>
-      ) : !invites.data.length ? (
-        <EmptyState title={t('app.team.empty')} />
-      ) : (
-        <ul className="fw-list" data-testid="invite-list">
+    <Panel
+      title={t('app.team.invitations')}
+      data-testid="settings-team"
+      padding="flush"
+      className="fw-xpanel"
+    >
+      <div className="fw-xpanel__body fw-invites">
+        <p className="fw-invites__text">{t('app.team.text')}</p>
+        <form
+          className="fw-invites__form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (emailOk && pickedRole) void invite();
+          }}
+        >
+          <Field
+            label={t('app.team.email')}
+            error={email && !emailOk ? t('app.team.email_error') : undefined}
+          >
+            <Input
+              data-testid="invite-email"
+              type="email"
+              autoComplete="off"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </Field>
+          <Field label={t('app.team.role')}>
+            <Select
+              data-testid="invite-role"
+              value={pickedRole}
+              onChange={setInviteRole}
+              options={roles.map((r) => ({ value: r, label: human(r) }))}
+            />
+          </Field>
+          <div className="fw-invites__send">
+            <Button type="submit" data-testid="invite-send" disabled={busy || !emailOk || !companyId}>
+              {t('app.team.send')}
+            </Button>
+          </div>
+        </form>
+        {sent && (
+          <Notice status="success">
+            <span data-testid="invite-sent">{t('app.team.sent', sent)}</span>
+          </Notice>
+        )}
+        {error && (
+          <Notice status="failure">
+            <span data-testid="invite-form-error">{error}</span>
+          </Notice>
+        )}
+        {invites.status === 'loading' || company.status === 'loading' ? (
+          <Skeleton label={t('app.team.loading')} />
+        ) : invites.status === 'error' ? (
+          <Notice status="failure">{errorText(invites.error)}</Notice>
+        ) : !invites.data.length ? (
+          <EmptyState title={t('app.team.empty')} />
+        ) : null}
+      </div>
+      {invites.status === 'success' && invites.data.length > 0 && (
+        <ul className="fw-invites__list" data-testid="invite-list">
           {invites.data.map((i) => (
-            <li key={i.id} className="fw-row" data-testid={`invite-${i.id}`}>
-              <span className="fw-row__main">
-                <span>{i.email}</span>
-                <span className="fw-row__sub">
-                  {human(i.role)}
-                  {i.state === 'PENDING'
-                    ? ` · ${t('app.team.expires', { date: formatDate(i.expiresAt) })}`
-                    : ''}
+            <li key={i.id} className="fw-setrow" data-testid={`invite-${i.id}`}>
+              <span className="fw-setrow__start">
+                <Avatar name={i.email} tone="soft" />
+                <span className="fw-setrow__text">
+                  <span className="fw-setrow__name">{i.email}</span>
+                  <span className="fw-setrow__sub">
+                    {human(i.role)}
+                    {i.state === 'PENDING'
+                      ? ` · ${t('app.team.expires', { date: formatDate(i.expiresAt) })}`
+                      : ''}
+                  </span>
                 </span>
               </span>
-              <StatusChip status={STATE_STATUS[i.state]}>
-                {t(`app.team.state.${i.state.toLowerCase()}`)}
-              </StatusChip>
-              {i.state === 'PENDING' && (
-                <Button
-                  variant="secondary"
-                  data-testid={`invite-revoke-${i.id}`}
-                  disabled={busy}
-                  onClick={() => void run(() => api.revokeInvite(companyId ?? '', i.id))}
-                >
-                  {t('app.team.revoke')}
-                </Button>
-              )}
+              <span className="fw-setrow__end">
+                <StatusPill tone={STATE_STATUS[i.state]}>
+                  {t(`app.team.state.${i.state.toLowerCase()}`)}
+                </StatusPill>
+                {i.state === 'PENDING' && (
+                  <Button
+                    variant="secondary"
+                    data-testid={`invite-revoke-${i.id}`}
+                    disabled={busy}
+                    onClick={() => void run(() => api.revokeInvite(companyId ?? '', i.id))}
+                  >
+                    {t('app.team.revoke')}
+                  </Button>
+                )}
+              </span>
             </li>
           ))}
         </ul>
       )}
-    </Card>
+    </Panel>
   );
 }

@@ -1,0 +1,86 @@
+/* Settings as the prototype (OG-035 v2, 3 Dec 2026): a security hero with a ring, then security and notifications
+   beside preferences, statements, the session and help. */
+.fw-settings__hero .fw-ring__center b {
+  font-size: var(--font-size-lg);
+  white-space: nowrap;
+}
+.fw-settings__hero .fw-heroband__aside {
+  align-self: center;
+}
+.fw-settings__subhead {
+  margin: 0;
+  padding: 14px 20px 4px;
+  border-block-start: 1px solid var(--color-border-subtle);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-muted);
+}
+.fw-settings__note {
+  margin: 0;
+  padding: 4px 20px 14px;
+  font-size: calc(var(--font-size-xs) + 0.5px);
+  color: var(--color-text-muted);
+}
+.fw-settings__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fw-settings__rows .fw-setrow__name,
+.fw-settings__rows .fw-setrow__sub {
+  display: block;
+}
+.fw-settings__control {
+  margin-block-start: var(--space-sm);
+}
+.fw-settings-page .og-card {
+  margin: 0;
+}
+.fw-settings__help .fw-setrow {
+  padding: 0;
+  border: 0;
+  align-items: flex-start;
+}
+.fw-settings__help .fw-setrow__start {
+  align-items: flex-start;
+}
+.fw-settings__help .fw-setrow__sub {
+  margin-block: 3px var(--space-sm);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+.fw-settings__link {
+  color: var(--color-text-link);
+  font-weight: var(--font-body-strong-weight);
+}
+.fw-settings__bank {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+.fw-settings__bank p {
+  margin: 0 0 var(--space-xs);
+}
+@media (max-width: 560px) {
+  .fw-settings__subhead,
+  .fw-settings__note {
+    padding-inline: var(--space-md);
+  }
+}
+/* Two columns down to a tablet; on a phone the long notification table comes after the short panels. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .fw-settings-page .fw-grid2 {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .fw-settings-page .fw-grid2 > .fw-stack {
+    display: contents;
+  }
+  .fw-settings-page [data-testid='notice-choices'] {
+    order: 1;
+  }
+  .fw-settings-page .fw-settings__bank {
+    order: 2;
+  }
+}

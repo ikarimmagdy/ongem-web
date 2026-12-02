@@ -1,7 +1,7 @@
 import { Fragment, useRef, useState } from 'react';
 import { errorText } from '../api/errors';
 import type { KindPreference, NotificationPreferences, PreferenceChange, SmsConsentText } from '../api/types';
-import { Button, Card, Field, Input, Notice } from '@ongem/design-system';
+import { Button, Field, Input, Notice, Panel } from '@ongem/design-system';
 import { useAsync } from '../lib/useAsync';
 import { useSession } from '../session';
 import { FilterChips, Load } from './common';
@@ -134,7 +134,7 @@ export function NotificationChoices() {
       scope === 'company' ? api.setCompanyNotificationPreferences([c]) : api.setNotificationPreferences([c]),
     );
   return (
-    <Card title={t('app.notifications.title')} data-testid="notice-choices">
+    <Panel title={t('app.notifications.title')} data-testid="notice-choices">
       <p className="fw-row__sub">{t('app.notifications.choices.intro_channels')}</p>
       <FilterChips
         label={t('app.notifications.choices.scope')}
@@ -319,6 +319,6 @@ export function NotificationChoices() {
           );
         }}
       </Load>
-    </Card>
+    </Panel>
   );
 }

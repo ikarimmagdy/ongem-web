@@ -110,10 +110,20 @@ describe('UX review 2026-11-07', () => {
   });
 
   it('UX_17 a list screen explains its detail column before anything is picked, and Home uses both columns', async () => {
-    // Design v7: Payments is a hub whose payments open in a side sheet, so it has no detail column to explain.
-    for (const path of ['/accounts', '/cards', '/support']) {
+    // Design v7: Payments, Accounts and Cards open their first item or a side sheet, so they have no detail column to explain.
+    for (const path of ['/support']) {
       const { unmount } = renderApp(path);
       expect(await screen.findByTestId('split-hint')).toBeInTheDocument();
+      unmount();
+    }
+    // Prototype v2 (OG-035, 3 Dec 2026): Accounts and Cards show the first account or card at once, at every width.
+    for (const [path, detail] of [
+      ['/accounts', 'account-detail'],
+      ['/cards', 'card-detail'],
+    ] as const) {
+      const { unmount } = renderApp(path);
+      expect(await screen.findByTestId(detail)).toBeInTheDocument();
+      expect(screen.queryByTestId('split-hint')).toBeNull();
       unmount();
     }
     renderApp('/');

@@ -1,0 +1,306 @@
+/* Prototype v2 (OG-035, 3 Dec 2026): the hero band, tiles, settings rows, toggles and the ring that the inner screens
+   share. Tokens only; the band's words use the primary action's text colour, which is white in both themes. */
+.fw-heroband {
+  --hero-ink: var(--color-action-primary-text);
+  --hero-soft: color-mix(in srgb, var(--hero-ink) 70%, transparent);
+  --hero-glass: color-mix(in srgb, var(--hero-ink) 8%, transparent);
+  --hero-line: color-mix(in srgb, var(--hero-ink) 13%, transparent);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: center;
+  padding: calc(var(--space-lg) + 2px) calc(var(--space-lg) + 4px);
+  border-radius: var(--radius-panel);
+  color: var(--hero-ink);
+  background:
+    radial-gradient(
+      70% 90% at 100% 0%,
+      color-mix(in srgb, var(--color-brand-signature-soft) 42%, transparent),
+      transparent 60%
+    ),
+    var(--gradient-brand);
+  box-shadow: var(--shadow-card);
+  margin-block-end: var(--space-md);
+}
+[dir='rtl'] .fw-heroband {
+  background:
+    radial-gradient(
+      70% 90% at 0% 0%,
+      color-mix(in srgb, var(--color-brand-signature-soft) 42%, transparent),
+      transparent 60%
+    ),
+    var(--gradient-brand);
+}
+.fw-heroband:has(.fw-heroband__lead) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.fw-heroband__copy {
+  min-width: 0;
+}
+.fw-heroband__title {
+  margin-block-end: var(--space-md);
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: var(--font-size-xl);
+  letter-spacing: -0.02em;
+  color: var(--hero-ink);
+}
+.fw-heroband__label {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-body-strong-weight);
+  color: var(--hero-soft);
+}
+.fw-heroband__figure {
+  margin-block-start: var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: clamp(var(--font-size-3xl), 4.4vw, calc(var(--font-size-4xl) + 2px));
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hero-ink);
+}
+.fw-heroband__figure--text {
+  font-size: clamp(var(--font-size-xl), 2.6vw, calc(var(--font-size-2xl) + 2px));
+  letter-spacing: -0.02em;
+}
+.fw-heroband__meta {
+  margin: var(--space-xs) 0 0;
+  font-size: calc(var(--font-size-sm) - 1px);
+  color: var(--hero-soft);
+}
+.fw-heroband__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-md);
+}
+.fw-heroband__aside {
+  min-width: 0;
+}
+.fw-heroband .og-btn--secondary,
+.fw-heroband .og-btn--ghost {
+  background: var(--hero-glass);
+  color: var(--hero-ink);
+  border-color: var(--hero-line);
+}
+.fw-heroband .og-btn--secondary:hover,
+.fw-heroband .og-btn--ghost:hover {
+  background: color-mix(in srgb, var(--hero-ink) 14%, transparent);
+}
+.fw-herostat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-block: 6px;
+  padding-inline: 9px 12px;
+  border: 1px solid var(--hero-line);
+  border-radius: var(--radius-pill);
+  background: var(--hero-glass);
+  font-size: calc(var(--font-size-xs) + 0.5px);
+  color: color-mix(in srgb, var(--hero-ink) 80%, transparent);
+}
+.fw-herostat b {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: var(--font-size-sm);
+  color: var(--hero-ink);
+}
+.fw-herostat .fw-lineicon {
+  color: var(--color-brand-signature-soft);
+}
+.fw-herostat__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--hero-soft);
+}
+.fw-herostat__dot.is-success {
+  background: color-mix(in srgb, var(--color-chart-series2) 70%, var(--hero-ink));
+}
+.fw-herostat__dot.is-info {
+  background: color-mix(in srgb, var(--color-status-info) 45%, var(--hero-ink));
+}
+.fw-herostat__dot.is-pending {
+  background: var(--color-brand-gold);
+}
+@media (max-width: 700px) {
+  .fw-heroband,
+  .fw-heroband:has(.fw-heroband__lead) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-lg) var(--space-md);
+    gap: var(--space-md);
+  }
+}
+
+/* Tiles: a round mark at the start of a row, in the theme's category colours. */
+.fw-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+}
+.fw-tile--violet {
+  background: var(--color-category-cards-bg);
+  color: var(--color-category-cards);
+}
+.fw-tile--mint {
+  background: var(--color-category-global-bg);
+  color: var(--color-category-global);
+}
+.fw-tile--blue {
+  background: var(--color-category-compliance-bg);
+  color: var(--color-category-compliance);
+}
+.fw-tile--amber {
+  background: var(--color-category-treasury-bg);
+  color: var(--color-category-treasury);
+}
+.fw-tile--neutral {
+  background: var(--color-status-neutral-bg);
+  color: var(--color-status-neutral-text);
+}
+
+/* Settings-style rows inside a flush panel. */
+.fw-setrows {
+  display: flex;
+  flex-direction: column;
+}
+.fw-setrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 14px 20px;
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+.fw-setrows > .fw-setrow:first-child {
+  border-block-start: 0;
+}
+.fw-setrow__start {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.fw-setrow__text {
+  min-width: 0;
+}
+.fw-setrow__name {
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-heading);
+}
+.fw-setrow__sub {
+  font-size: calc(var(--font-size-xs) + 0.5px);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+.fw-setrow__end {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-heading);
+}
+@media (max-width: 560px) {
+  .fw-setrow {
+    flex-wrap: wrap;
+    padding-inline: var(--space-md);
+  }
+  .fw-setrow__end {
+    margin-inline-start: 50px;
+  }
+}
+
+/* The progress ring. */
+.fw-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.fw-ring svg {
+  position: absolute;
+  inset: 0;
+}
+.fw-ring__track {
+  stroke: var(--color-border-subtle);
+}
+.fw-ring__value {
+  stroke: var(--color-action-primary-bg);
+}
+.fw-heroband .fw-ring__track {
+  stroke: var(--hero-line);
+}
+.fw-heroband .fw-ring__value {
+  stroke: var(--color-brand-signature-soft);
+}
+.fw-ring__center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  text-align: center;
+}
+.fw-ring__center b {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: var(--font-size-xl);
+}
+.fw-ring__center span {
+  font-size: calc(var(--font-size-xs) - 0.5px);
+  opacity: 0.8;
+}
+
+/* Two columns as the prototype's grid-2 (1.55 to 1), one column below 1100 px. */
+.fw-grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+}
+.fw-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .fw-grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A flush panel whose header has the prototype's padding and a hairline under it, rows running to the edges. */
+.fw-xpanel.og-panel--flush {
+  gap: 0;
+}
+.fw-xpanel.og-panel--flush > .og-panel__header {
+  padding: 14px 20px;
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+.fw-xpanel__body {
+  padding: var(--space-md) 20px;
+}
+.fw-xpanel__note {
+  font-size: calc(var(--font-size-xs) + 0.5px);
+  color: var(--color-text-muted);
+  font-weight: var(--font-body-weight);
+}
+@media (max-width: 560px) {
+  .fw-xpanel.og-panel--flush > .og-panel__header,
+  .fw-xpanel__body {
+    padding-inline: var(--space-md);
+  }
+}
+.fw-heroband__figure .og-money {
+  font: inherit;
+  color: var(--hero-ink);
+}
