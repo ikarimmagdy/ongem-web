@@ -421,6 +421,13 @@ function PreviewBody({
   cancel?: boolean;
 }) {
   const date = preview.effectiveAt ? formatDate(preview.effectiveAt) : '';
+  // A refund on cancel is a negative line; an answer without creditMinor still says what is paid back.
+  const back =
+    preview.creditMinor > 0
+      ? preview.creditMinor
+      : cancel
+        ? -preview.lines.reduce((n, l) => n + Math.min(0, l.amountMinor), 0)
+        : 0;
   return (
     <div data-testid="plan-preview">
       <p data-testid="plan-preview-effect">
@@ -437,8 +444,8 @@ function PreviewBody({
         <p data-testid="plan-preview-charge">
           {preview.chargeNowMinor > 0
             ? t('app.plan.preview.charge_now', { amount: money(preview.chargeNowMinor, currency) })
-            : preview.creditMinor > 0
-              ? t('app.plan.preview.credit', { amount: money(preview.creditMinor, currency) })
+            : back > 0
+              ? t('app.plan.preview.credit', { amount: money(back, currency) })
               : cancel || preview.effect === 'AT_TERM_END'
                 ? t('app.plan.preview.no_refund')
                 : t('app.plan.preview.no_charge')}
@@ -481,7 +488,10 @@ function ChangeDialog({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refused, setRefused] = useState<FitRefusal[]>([]);
-  const preview = useAsync(() => plansOf(api).preview(request), [api, request.planKey, request.termMonths]);
+  const preview = useAsync(
+    () => plansOf(api).preview(request),
+    [api, request.planKey, request.termMonths, request.cancel],
+  );
   const ready = preview.status === 'success' ? preview.data : null;
   const blocked = !ready || ready.effect === 'NONE' || ready.refusals.length > 0 || refused.length > 0;
   const confirm = async () => {
@@ -894,10 +904,13 @@ export function PlanScreen() {
   };
   const planName = (key: string) =>
     (catalogue.status === 'success' ? catalogue.data.plans.find((p) => p.key === key)?.name : null) ?? key;
-  /** The plan a cancel moves to: the contract names no preview of a cancel, so the lowest plan that costs nothing. */
+  /** The plan a cancel moves to: the catalogue's `fallbackPlan`, else (an older core) the lowest plan that costs nothing. */
   const fallback =
     catalogue.status === 'success'
-      ? [...catalogue.data.plans].sort((a, b) => a.rank - b.rank).find((p) => p.monthlyPriceMinor === 0)
+      ? ((catalogue.data.fallbackPlan
+          ? catalogue.data.plans.find((p) => p.key === catalogue.data.fallbackPlan)
+          : undefined) ??
+        [...catalogue.data.plans].sort((a, b) => a.rank - b.rank).find((p) => p.monthlyPriceMinor === 0))
       : undefined;
   return (
     <>
@@ -913,7 +926,11 @@ export function PlanScreen() {
                 onKeep={async () => apply(await plansOf(api).keepPlan(), t('app.plan.pending.kept'))}
                 onCancel={
                   fallback
-                    ? () => setChange({ request: { planKey: fallback.key, termMonths: 1 }, cancel: true })
+                    ? () =>
+                        setChange({
+                          request: { planKey: fallback.key, termMonths: 1, cancel: true },
+                          cancel: true,
+                        })
                     : undefined
                 }
               />
@@ -955,7 +972,7 @@ export function PlanScreen() {
                   onDone={(next) =>
                     apply(
                       next,
-                      change.cancel
+                      change.cancel && next.pendingChange
                         ? t('app.plan.cancel.done')
                         : next.pendingChange
                           ? t('app.plan.preview.done_later')

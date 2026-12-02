@@ -431,6 +431,69 @@ describe('OG-106 R12: Plan and billing', () => {
     );
   });
 
+  it('AC-R12.8 a cancel is previewed as a cancel and names the plan the catalogue falls back to', async () => {
+    const api = demo();
+    const realCatalogue = api.plans.catalogue;
+    // A free plan ranked below Free: a guess from the plans alone would name it, the catalogue names Free.
+    api.plans.catalogue = async () => {
+      const c = await realCatalogue();
+      const free = c.plans.find((p) => p.key === 'free')!;
+      return { ...c, plans: [{ ...free, key: 'starter', name: 'Starter', rank: -1 }, ...c.plans] };
+    };
+    const asked: ChangeRequest[] = [];
+    const realPreview = api.plans.preview;
+    api.plans.preview = (r) => {
+      asked.push(r);
+      return realPreview(r);
+    };
+    renderApp('/settings/plan', { api });
+    await page();
+    await screen.findByTestId('plan-option-starter');
+    await userEvent.click(screen.getByTestId('plan-cancel'));
+    expect(await screen.findByTestId('plan-preview-effect')).toHaveTextContent(
+      'On that date your company moves to Free.',
+    );
+    expect(asked).toEqual([{ planKey: 'free', termMonths: 1, cancel: true }]);
+  });
+
+  it('AC-R12.8 an older core without fallbackPlan still cancels to the lowest plan that costs nothing', async () => {
+    const api = demo();
+    const realCatalogue = api.plans.catalogue;
+    api.plans.catalogue = async () => {
+      const c = await realCatalogue();
+      delete c.fallbackPlan;
+      return c;
+    };
+    renderApp('/settings/plan', { api });
+    await page();
+    await userEvent.click(await screen.findByTestId('plan-cancel'));
+    expect(await screen.findByTestId('plan-preview-effect')).toHaveTextContent(
+      'On that date your company moves to Free.',
+    );
+  });
+
+  it('AC-R12.8 with refund on cancel the cancel is at once and shows the refund line and the amount paid back', async () => {
+    const api = demo();
+    api.plans.refundOnCancel = true;
+    renderApp('/settings/plan', { api });
+    await page();
+    await userEvent.click(await screen.findByTestId('plan-cancel'));
+    expect(await screen.findByTestId('plan-preview-effect')).toHaveTextContent(
+      'You move to Free, Monthly, as soon as you confirm.',
+    );
+    const lines = within(screen.getByTestId('plan-preview')).getByTestId('plan-lines');
+    expect(lines).toHaveTextContent('Credit: Refund of the unused part of Ultra');
+    // Ultra US$99.00 for 19 of the 31 days left.
+    expect(lines).toHaveTextContent('-US$60.68');
+    expect(screen.getByTestId('plan-preview-charge')).toHaveTextContent(
+      'US$60.68 for the unused time is paid back to your account.',
+    );
+    await userEvent.click(screen.getByTestId('plan-change-confirm'));
+    await waitFor(() => expect(screen.getByTestId('plan-name')).toHaveTextContent('Free'));
+    expect(screen.queryByTestId('plan-pending')).toBeNull();
+    expect(api.calls).toContain('planCancel');
+  });
+
   it('AC-R12.9 plans_not_offered: no page, no menu entry, nothing gated and no error', async () => {
     const api = demo();
     api.plans.offered = false;

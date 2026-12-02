@@ -160,7 +160,7 @@ const ADD_ONS: AddOnDoc[] = [
 ];
 
 const TERMS = [1, 12];
-const SETTINGS = { fallbackPlan: 'free', graceDays: 7, refundOnCancel: false };
+const SETTINGS = { fallbackPlan: 'free', graceDays: 7 };
 const DAY = 86_400_000;
 
 const halfUp = (n: number) => Math.floor(n + 0.5);
@@ -209,6 +209,8 @@ export class DemoPlans implements PlansBackend {
   offered = true;
   /** The next charge cannot be taken (409 `collection_failed`), as when the account is short. */
   failCollection = false;
+  /** The catalogue's refund on cancel: a cancel is at once and the unused part is paid back. */
+  refundOnCancel = false;
   private planKey = 'ultra';
   private grant: Grant = 'PAID';
   private termMonths = 1;
@@ -423,6 +425,7 @@ export class DemoPlans implements PlansBackend {
       terms: TERMS.map((months) => ({ months })),
       plans: PLANS.map((p) => this.cataloguePlan(p)),
       addOns: ADD_ONS.map((a) => this.addOnView(a, this.addOnAvailable(a))),
+      fallbackPlan: SETTINGS.fallbackPlan,
       featureCatalogue: FEATURES.map(([key, title, description]) => ({ key, title, description })),
       allowanceCatalogue: ALLOWANCES.map(([key, title, description, unit, period]) => ({
         key,
@@ -545,7 +548,42 @@ export class DemoPlans implements PlansBackend {
     );
   }
 
+  /** What a cancel does: the fallback plan at the term end, or at once with the unused part paid back. */
+  private cancelPreview(): ChangePreview {
+    const fallback = PLANS.find((p) => p.key === SETTINGS.fallbackPlan)!;
+    const refusals = this.refusalsFor(fallback, this.keptOn(fallback));
+    if (this.refundOnCancel && this.charged) {
+      const { left, total } = this.remaining();
+      const back = halfUp((termPrice(this.plan, this.termMonths).priceMinor * left) / total);
+      return {
+        kind: 'CANCEL',
+        effect: 'NOW',
+        effectiveAt: this.d.now(),
+        chargeNowMinor: 0,
+        creditMinor: back,
+        lines: [
+          { kind: 'CREDIT', label: `Refund of the unused part of ${this.plan.name}`, amountMinor: -back },
+        ],
+        nextTermPriceMinor: 0,
+        nextChargeAt: null,
+        refusals,
+      };
+    }
+    return {
+      kind: 'CANCEL',
+      effect: 'AT_TERM_END',
+      effectiveAt: this.termEnd,
+      chargeNowMinor: 0,
+      creditMinor: 0,
+      lines: [],
+      nextTermPriceMinor: 0,
+      nextChargeAt: null,
+      refusals,
+    };
+  }
+
   private previewOf(r: ChangeRequest): ChangePreview {
+    if (r.cancel) return this.cancelPreview();
     const target = PLANS.find((p) => p.key === r.planKey);
     if (!target) throw new ApiError(404, 'plan_not_found');
     if (!TERMS.includes(r.termMonths)) throw new ApiError(422, 'term_not_offered');
@@ -721,6 +759,22 @@ export class DemoPlans implements PlansBackend {
   cancel = async (): Promise<ChangeResult> => {
     this.requireManage();
     const fallback = PLANS.find((p) => p.key === SETTINGS.fallbackPlan)!;
+    const p = this.cancelPreview();
+    if (p.refusals.length)
+      throw new ApiError(409, 'plan_does_not_fit', undefined, undefined, undefined, undefined, {
+        refusals: p.refusals,
+      });
+    if (p.effect === 'NOW') {
+      const now = this.d.now();
+      const invoiceId = this.issue('REFUND', p.lines, now, [now, this.termEnd]).id;
+      this.held = this.keptOn(fallback);
+      this.planKey = fallback.key;
+      this.grant = 'PAID';
+      this.termStart = now;
+      this.termMonths = 1;
+      this.pending = null;
+      return this.d.log('planCancel', { subscription: this.view(), invoiceId });
+    }
     this.pending = {
       kind: 'CANCEL',
       planKey: fallback.key,

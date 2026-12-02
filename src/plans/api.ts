@@ -119,6 +119,8 @@ export interface Catalogue {
   terms: { months: number }[];
   plans: CataloguePlan[];
   addOns: CatalogueAddOn[];
+  /** The plan a cancel and an unpaid grace period move to; absent from an older core. */
+  fallbackPlan?: string | null;
   featureCatalogue: { key: string; title: string; description: string }[];
   allowanceCatalogue: {
     key: string;
@@ -132,6 +134,8 @@ export interface Catalogue {
 export interface ChangeRequest {
   planKey: string;
   termMonths: number;
+  /** Preview only: what `POST /v1/subscription/cancel` would do (kind CANCEL). */
+  cancel?: boolean;
 }
 
 /** Why a lower plan does not fit what the company uses now. */
@@ -243,8 +247,13 @@ export class LivePlans implements PlansBackend {
     } as Subscription;
   };
   catalogue = () => this.get<Catalogue>(planPaths.catalogue);
-  preview = (request: ChangeRequest) => this.post<ChangePreview>(planPaths.preview, request);
-  change = (request: ChangeRequest, key?: string) => this.post<ChangeResult>(planPaths.change, request, key);
+  preview = ({ planKey, termMonths, cancel }: ChangeRequest) =>
+    this.post<ChangePreview>(
+      planPaths.preview,
+      cancel ? { planKey, termMonths, cancel } : { planKey, termMonths },
+    );
+  change = ({ planKey, termMonths }: ChangeRequest, key?: string) =>
+    this.post<ChangeResult>(planPaths.change, { planKey, termMonths }, key);
   keepPlan = () => this.api.call<Subscription>('DELETE', planPaths.pendingChange);
   cancel = (key?: string) => this.post<ChangeResult>(planPaths.cancel, undefined, key);
   addAddOn = (addOnKey: string, key?: string) =>
@@ -306,6 +315,7 @@ export async function loadPublicCatalogue(
       terms: body.terms,
       plans: body.plans,
       addOns: body.addOns ?? [],
+      fallbackPlan: body.fallbackPlan ?? null,
       featureCatalogue: body.featureCatalogue ?? [],
       allowanceCatalogue: body.allowanceCatalogue ?? [],
     };

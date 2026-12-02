@@ -78,6 +78,21 @@ describe('OG-106 subscription calls on the live client', () => {
     expect(JSON.parse(seen[6]!.body as string)).toEqual({ key: 'cards_pack_5' });
   });
 
+  it('AC-R12.8 a cancel is previewed with cancel true; a plan change is previewed without it; fallbackPlan is read', async () => {
+    const { plans, seen } = client((s) =>
+      s.url.endsWith('/plans')
+        ? new Response(JSON.stringify({ currency: 'USD', terms: [], plans: [], fallbackPlan: 'free' }), {
+            status: 200,
+          })
+        : new Response('{}', { status: 200 }),
+    );
+    await plans.preview({ planKey: 'free', termMonths: 1, cancel: true });
+    await plans.preview({ planKey: 'ultra', termMonths: 12 });
+    expect(JSON.parse(seen[0]!.body as string)).toEqual({ planKey: 'free', termMonths: 1, cancel: true });
+    expect(JSON.parse(seen[1]!.body as string)).toEqual({ planKey: 'ultra', termMonths: 12 });
+    expect((await plans.catalogue()).fallbackPlan).toBe('free');
+  });
+
   it('AC-R12.4 every write carries an Idempotency-Key, the caller’s own when it gives one; reads carry none', async () => {
     const { plans, seen } = client(() => new Response(JSON.stringify(subscription), { status: 200 }));
     await plans.subscription();
