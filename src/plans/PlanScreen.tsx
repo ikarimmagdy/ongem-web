@@ -65,6 +65,9 @@ function planErrorText(e: unknown): string {
       .join(' ');
   }
   if (e instanceof ApiError && e.code && CODES.has(e.code)) return t(`app.plan.error.${e.code}`);
+  // Another change of the plan is still being made: the same words as a request the API is still working on.
+  if (e instanceof ApiError && e.code === 'change_in_progress')
+    return errorText(new ApiError(e.status, 'idempotency_in_progress'));
   return errorText(e);
 }
 

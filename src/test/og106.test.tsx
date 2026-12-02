@@ -2,7 +2,7 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { DemoOnGemApi } from '../api/demo';
 import { ApiError, errorText, planRefused } from '../api/errors';
-import { plansNotOffered, type Catalogue } from '../plans/api';
+import { plansNotOffered, type Catalogue, type ChangeRequest, type PlansBackend } from '../plans/api';
 import { resetPlan } from '../plans/state';
 import { spendOf } from '../spend/api';
 import { asPhone, renderApp, navLink, findNav } from './render';
@@ -247,6 +247,60 @@ describe('OG-106 R12: Plan and billing', () => {
       'You have 7 cards. Ultra includes 2. Cancel 5 cards first.',
     );
     expect(screen.getByTestId('plan-change-confirm')).toBeDisabled();
+  });
+
+  it('AC-R12.4 409 change_in_progress says the change is still being made, in plain words, not the API detail', async () => {
+    const api = demo();
+    api.plans.hold('pro');
+    api.plans.change = () =>
+      Promise.reject(new ApiError(409, 'change_in_progress', 'Another change is being made.'));
+    renderApp('/settings/plan', { api });
+    await page();
+    await userEvent.click(await screen.findByTestId('plan-choose-ultra'));
+    await screen.findByTestId('plan-preview');
+    await userEvent.click(screen.getByTestId('plan-change-confirm'));
+    expect(await screen.findByTestId('plan-change-error')).toHaveTextContent(
+      'is still working on this request. Wait a moment and check before trying again; it will not run twice.',
+    );
+    expect(screen.getByTestId('plan-change-error')).not.toHaveTextContent('Another change is being made.');
+    expect(screen.getByTestId('plan-name')).toHaveTextContent('Pro');
+  });
+
+  it('AC-R12.4 trying a refused confirm again sends the same Idempotency-Key; the next change sends a new one', async () => {
+    const api = demo();
+    api.plans.hold('pro');
+    const real = api.plans.change;
+    const keys: (string | undefined)[] = [];
+    let refuse = true;
+    (api.plans as PlansBackend).change = (request: ChangeRequest, key?: string) => {
+      keys.push(key);
+      if (refuse) {
+        refuse = false;
+        return Promise.reject(
+          new ApiError(409, 'collection_failed', undefined, undefined, undefined, undefined, {
+            reason: 'insufficient_funds',
+          }),
+        );
+      }
+      return real(request);
+    };
+    renderApp('/settings/plan', { api });
+    await page();
+    await userEvent.click(await screen.findByTestId('plan-choose-ultra'));
+    await screen.findByTestId('plan-preview');
+    await userEvent.click(screen.getByTestId('plan-change-confirm'));
+    await screen.findByTestId('plan-change-error');
+    await userEvent.click(screen.getByTestId('plan-change-confirm'));
+    await waitFor(() => expect(screen.getByTestId('plan-name')).toHaveTextContent('Ultra'));
+    expect(keys).toHaveLength(2);
+    expect(keys[0]).toBeTruthy();
+    expect(keys[1]).toBe(keys[0]);
+    await userEvent.click(await screen.findByTestId('plan-choose-pro'));
+    await screen.findByTestId('plan-preview');
+    await userEvent.click(screen.getByTestId('plan-change-confirm'));
+    await waitFor(() => expect(keys).toHaveLength(3));
+    expect(keys[2]).toBeTruthy();
+    expect(keys[2]).not.toBe(keys[0]);
   });
 
   it('AC-R12.5 adding an add-on says it is charged now for the rest of the term; removing one keeps it until the term ends', async () => {
