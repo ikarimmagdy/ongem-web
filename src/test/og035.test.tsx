@@ -214,7 +214,7 @@ describe('OG-035 R3: Needs you', () => {
     expect(needs.closest('.fw-ov__side')).not.toBeNull();
     const css = readFileSync('src/app-shell.css', 'utf8');
     expect(css).toMatch(
-      /\.fw-ov__two \{\s*display: grid;\s*grid-template-columns: minmax\(0, 1\.65fr\) minmax\(0, 1fr\);/,
+      /\.fw-ov__two \{\s*display: grid;\s*grid-template-columns: minmax\(0, 1\.55fr\) minmax\(0, 1fr\);/,
     );
   });
 });

@@ -38,7 +38,7 @@ async function caption(page, text) {
         borderRadius: '12px',
         background: 'rgba(11, 16, 53, 0.92)',
         color: '#ffffff',
-        font: '600 18px/1.4 Inter, system-ui, sans-serif',
+        font: '600 18px/1.4 Geist, system-ui, sans-serif',
         textAlign: 'center',
         boxShadow: '0 8px 24px rgba(11, 16, 53, 0.35)',
         zIndex: '2147483647',

@@ -1918,11 +1918,15 @@
 }
 .fw-ov__hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.3fr);
 }
+/* Design v7: the balance 26 px by 30 px, the chart 20 px by 26 px. */
 .fw-ov__hero > * {
-  padding: var(--space-xl);
+  padding: calc(var(--space-lg) + 2px) calc(var(--space-xl) - 2px) var(--space-lg);
   min-width: 0;
+}
+.fw-ov__hero > * + * {
+  padding: calc(var(--space-md) + var(--space-xs)) calc(var(--space-lg) + 2px) var(--space-md);
 }
 .fw-ov__hero > * + * {
   border-inline-start: 1px solid var(--color-border-default);
@@ -1957,10 +1961,15 @@
 }
 .fw-ov__split {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-3xl) * 2.75), 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   row-gap: var(--space-md);
+  margin-top: auto;
   border-top: 1px solid var(--color-border-default);
-  padding-top: var(--space-lg);
+  padding-top: calc(var(--space-md) + 2px);
+}
+.fw-ov__split .og-money {
+  font-size: clamp(var(--font-size-lg), 1.65vw, calc(var(--font-size-xl) + 2px));
+  letter-spacing: -0.02em;
 }
 .fw-ov__split > * + * {
   border-inline-start: 1px solid var(--color-border-default);
@@ -1987,19 +1996,19 @@
 }
 .fw-ov__three {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: var(--space-md);
 }
 .fw-ov__two {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-md);
   align-items: start;
 }
 .fw-ov__side {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   min-width: 0;
 }
 .fw-ov__cardslot {
@@ -2009,13 +2018,20 @@
 }
 .fw-ov__flow {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-3xl) * 3), 1fr));
-  gap: var(--space-md);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--space-sm) + var(--space-xs));
+}
+.fw-ov__flow .og-money {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-money-weight);
+  letter-spacing: normal;
 }
 .fw-ov__flowtotal {
   font-family: var(--font-figure);
   font-weight: var(--font-figure-weight);
-  font-size: var(--font-size-2xl);
+  font-size: calc(var(--font-size-2xl) + 2px);
+  letter-spacing: -0.02em;
+  color: var(--color-text-heading);
   font-variant-numeric: tabular-nums;
 }
 .fw-ov__flowtotal .og-money {
@@ -2082,5 +2098,64 @@
   .fw-ov .fw-home-actions .og-btn {
     padding-inline: var(--space-xs);
     white-space: normal;
+  }
+}
+
+/* Design v7 (OnGem Web App Prototype, 2 Dec 2026): the phone tab bar and the phone overview. */
+@media (max-width: 900px) {
+  .fw-bottom .og-nav__link.fw-tab {
+    font-weight: var(--font-label-weight);
+    font-size: calc(var(--font-size-xs) - 1.5px);
+    color: var(--color-text-muted);
+  }
+  .fw-bottom .og-nav__link.fw-tab.is-active {
+    background: transparent;
+    color: var(--color-brand-signature);
+  }
+  .fw-bottom .og-nav__link.fw-tab--pay {
+    color: var(--color-text-heading);
+  }
+  .fw-bottom .og-nav__link.fw-tab--pay .fw-tab__icon {
+    width: calc(var(--space-2xl) - var(--space-xs));
+    height: calc(var(--space-2xl) - var(--space-xs));
+    padding: calc(var(--space-sm) + var(--space-xs));
+    margin-block-start: calc(var(--space-md) * -1 + 2px);
+    border-radius: calc(var(--radius-lg) + 2px);
+    box-shadow: var(--shadow-primary);
+  }
+}
+@media (max-width: 760px) {
+  .fw-ov .og-page-header__title {
+    font-size: calc(var(--font-size-xl) + 2px);
+  }
+  .fw-ov .og-page-header__subtitle {
+    font-size: var(--font-size-sm);
+  }
+  .fw-ov .fw-home-actions {
+    width: 100%;
+    gap: var(--space-sm);
+  }
+  .fw-ov .fw-home-actions .og-btn {
+    min-height: calc(var(--space-2xl) - var(--space-sm) + 2px);
+    font-size: calc(var(--font-size-sm) - 0.5px);
+    gap: calc(var(--space-xs) * 1.5);
+    justify-content: center;
+  }
+  .fw-ov__split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .fw-ov__split > * + * {
+    border-inline-start: 1px solid var(--color-border-default);
+    padding-inline-start: calc(var(--space-sm) + var(--space-xs) + 2px);
+  }
+  .fw-ov__split .og-money {
+    font-size: calc(var(--font-size-lg) + 1px);
+  }
+  .fw-ov__figures .og-stat-block--xl .og-money {
+    font-size: calc(var(--font-size-3xl) - 2px);
+  }
+  .fw-ov__hero > *,
+  .fw-ov__hero > * + * {
+    padding: calc(var(--space-md) + var(--space-xs)) calc(var(--space-md) + 2px);
   }
 }
