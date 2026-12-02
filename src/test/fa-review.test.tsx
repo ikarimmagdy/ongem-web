@@ -49,7 +49,8 @@ describe('founder web review 2026-11-12, P1', () => {
   });
 
   it('FA_047 the dialog body leaves room for a field focus ring', () => {
-    expect(prop(SIGNED_IN_SHEETS, '.og-modal__body', 'padding')).toBe('var(--space-xs)');
+    // The design system gives the dialog body the room since 1.0.1.
+    expect(prop([DS_SHEET], '.og-modal__body', 'padding')).toBe('var(--space-xs)');
   });
 
   it('FA_032 the step-up dialog names the amount and the payee it confirms', async () => {
@@ -187,9 +188,9 @@ describe('founder web review 2026-11-12, shell and brand', () => {
   it('FA_051 the search key caps stay left to right in Arabic', async () => {
     renderApp('/');
     const open = await findSearch();
-    expect(open.querySelector('kbd')).not.toBeNull();
-    // The design system's key cap has no direction of its own; the app keeps it left to right.
-    expect(prop(SIGNED_IN_SHEETS, '.og-search__kbd', 'direction')).toBe('ltr');
+    // The design system's key cap is left to right since 1.0.1.
+    expect(open.querySelector('kbd')).toHaveAttribute('dir', 'ltr');
+    expect(prop([DS_SHEET], '.og-search__kbd', 'direction')).toBe('ltr');
   });
 
   it('FA_055 the bank disclosure is in the side bar and in Settings', async () => {
@@ -229,7 +230,7 @@ describe('founder web review 2026-11-12, settings and lists', () => {
     const signed = table.querySelectorAll('bdi[dir="ltr"]');
     expect(signed.length).toBeGreaterThan(0);
     for (const b of Array.from(signed)) expect(b.textContent).toMatch(/^[+\u2212]US\$/);
-    expect(table.closest('.fw-table')).toHaveClass('fw-table--nocap');
+    expect(table.querySelector('caption')).toHaveClass('og-visually-hidden');
   });
 
   it('FA_045 a scrolling table is a named region a keyboard reaches', async () => {

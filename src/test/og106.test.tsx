@@ -474,6 +474,10 @@ describe('OG-106 R13: the upgrade prompt', () => {
     renderApp('/cards', { api });
     expect(await screen.findByTestId('upgrade-panel')).toHaveTextContent('Cards is not part of your plan.');
     expect(navLink('cards')!).toHaveTextContent('Upgrade');
+    // The mark is the menu entry's own content (design system 1.0.1), named with the entry.
+    expect(navLink('cards')!.querySelector('.og-nav__extra .og-chip')).toHaveTextContent('Upgrade');
+    expect(navLink('cards')!.querySelector('.og-nav__label')).toHaveTextContent(/^Cards$/);
+    expect(navLink('cards')!).toHaveAccessibleName('Cards, Upgrade');
     expect(screen.queryByTestId('cards-list')).toBeNull();
   });
 

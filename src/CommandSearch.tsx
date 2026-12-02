@@ -27,46 +27,18 @@ const KEY_ARROWS = '↑ ↓'; // content-check: ignore (key cap)
 const KEY_ENTER = 'Enter'; // content-check: ignore (key cap)
 const KEY_ESC = 'Esc'; // content-check: ignore (key cap)
 
-/** True for Cmd K on a Mac and Ctrl K elsewhere (either is accepted everywhere). */
-export const isSearchShortcut = (e: { key: string; metaKey: boolean; ctrlKey: boolean }) =>
-  (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
-
 /**
  * The command search (OG-035 R9): the top bar's search field and Cmd K or Ctrl K. It finds screens, accounts and
- * recipients by name, and with a query offers "Ask the assistant", which opens the assistant and sends the query.
+ * recipients by name, and with a query offers "Ask the assistant", which opens the assistant and sends the query. The
+ * shell opens it (AppShell `onSearch`).
  */
-export function CommandSearch() {
+export function CommandSearch({ open, onClose }: { open: boolean; onClose(): void }) {
   const { api, can, companyState } = useSession();
   const assistant = useAssistantControl();
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const base = useId();
-  useEffect(() => {
-    // The shell's search field (design system AppShell) opens this search, not the shell's own quick jump: the press is
-    // taken before it reaches the field, and the shortcut before it reaches the document.
-    const onClick = (e: MouseEvent) => {
-      if (!(e.target instanceof Element) || !e.target.closest('.og-topbar .og-search')) return;
-      e.preventDefault();
-      e.stopPropagation();
-      setOpen(true);
-    };
-    const onKey = (e: globalThis.KeyboardEvent) => {
-      if (!isSearchShortcut(e)) return;
-      e.preventDefault();
-      e.stopPropagation();
-      // FA-033: never over another dialog (a step-up confirmation): the open dialog keeps the keyboard.
-      if (document.querySelector('[aria-modal="true"]')) return;
-      setOpen(true);
-    };
-    document.addEventListener('click', onClick, true);
-    window.addEventListener('keydown', onKey, true);
-    return () => {
-      document.removeEventListener('click', onClick, true);
-      window.removeEventListener('keydown', onKey, true);
-    };
-  }, []);
   useEffect(() => {
     if (!open) setQuery('');
   }, [open]);
@@ -205,7 +177,7 @@ export function CommandSearch() {
   useEffect(() => setActive(0), [query]);
   const choose = (o: Option | undefined) => {
     if (!o) return;
-    setOpen(false);
+    onClose();
     if (o.group === 'ask') assistant.ask(query.trim());
     else if (o.id === 'screen-assistant') assistant.setOpen(true);
     else if (o.to) navigate(o.to);
@@ -229,7 +201,7 @@ export function CommandSearch() {
   const current = options[active];
   return (
     <>
-      <Modal open={open} title={t('app.search.title')} onClose={() => setOpen(false)} hideTitle>
+      <Modal open={open} title={t('app.search.title')} onClose={onClose} hideTitle>
         <div className="fw-palette" data-testid="command-search">
           <input
             className="og-input fw-palette__input"

@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState, type FocusEvent, type RefObject } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Logo, logoImage, useTheme } from '@ongem/design-system';
-import { useDismiss } from '../lib/useDismiss';
+import { Logo, logoImage, useDismiss, useTheme } from '@ongem/design-system';
 import { getLocale, LanguageSwitch, t, tList, useContent } from '../i18n';
 import { groupOf, legalSlugs, legalTitle, navGroups, navLinks, type NavGroup } from './content';
 import { BLANK_IMAGE, useFirstPaint } from './first-paint';

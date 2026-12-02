@@ -14,6 +14,7 @@ import {
   ListRow,
   PageHeader,
   Panel,
+  PanelLink,
   SegmentedControl,
   StatBlock,
   StatusPill,
@@ -24,7 +25,7 @@ import { Permission } from '../api/client';
 import type { Account, AccountsTotal, Amount, Payment, ReceivingDetails } from '../api/types';
 import { ApiError, errorText } from '../api/errors';
 import { ACCEPTANCE_ENABLED } from '../acceptance/api';
-import { formatDate, formatMinor, minorToDecimal } from '../lib/format';
+import { currencyExponent, formatDate, formatMinor, minorToDecimal } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
 import { featureOn, useFeatures } from '../lib/features';
 import { needsItems } from '../lib/needs';
@@ -83,8 +84,12 @@ const TONE: Record<string, PillTone> = {
 };
 const pillTone = (state: string): PillTone => TONE[stateStatus(state)] ?? 'neutral';
 
-/** The design system's money figure takes a decimal amount. */
-const decimal = (a: Amount) => ({ amount: minorToDecimal(a), currency: a.currency });
+/** The design system's money figure takes a decimal amount, with the currency's minor units from the API's table. */
+const decimal = (a: Amount) => ({
+  amount: minorToDecimal(a),
+  currency: a.currency,
+  exponent: currencyExponent(a.currency),
+});
 
 /** An amount in the app's own format (the currency's minor units), masked in recordings and by the eye toggle. */
 function Figure({
@@ -112,16 +117,6 @@ function Figure({
     <span className={`og-money${plus && inTone ? ' og-money--in' : ''}`} data-mask="">
       <bdi dir="ltr">{plus ? `+${text}` : text}</bdi>
     </span>
-  );
-}
-
-/** The panel header's link (View all, Manage) as a route, so the page is not loaded again. */
-function PanelRoute({ label, to }: { label: string; to: string }) {
-  return (
-    <Link className="og-panel__link" to={to}>
-      {label}
-      <Icon name="arrowRight" size="sm" />
-    </Link>
   );
 }
 
@@ -601,7 +596,7 @@ function AccountsPanel({
   return (
     <Panel
       title={t('app.accounts.title')}
-      headerEnd={<PanelRoute label={t('app.home.view_all')} to="/accounts" />}
+      headerEnd={<PanelLink label={t('app.home.view_all')} to="/accounts" />}
     >
       <Load state={accounts} label="accounts">
         {(list) => {
@@ -757,7 +752,7 @@ function CardsPanel({
   return (
     <Panel
       title={t('app.cards.title')}
-      headerEnd={<PanelRoute label={t('app.home.manage')} to="/cards" />}
+      headerEnd={<PanelLink label={t('app.home.manage')} to="/cards" />}
       data-testid="home-cards"
     >
       {!cards ? (
@@ -977,7 +972,7 @@ function ActivityPanel({
         label={t('app.home.activity')}
         value={tab}
         onChange={setTab}
-        end={<PanelRoute label={t('app.home.view_all')} to="/payments" />}
+        end={<PanelLink label={t('app.home.view_all')} to="/payments" />}
         items={[
           {
             id: 'recent',
@@ -1060,7 +1055,7 @@ function TeamPanel({
   return (
     <Panel
       title={t('app.team.title')}
-      headerEnd={<PanelRoute label={t('app.home.manage')} to="/team" />}
+      headerEnd={<PanelLink label={t('app.home.manage')} to="/team" />}
       data-testid="home-team"
     >
       {!name ? (

@@ -1,5 +1,4 @@
 import { render, waitFor } from '@testing-library/react';
-import { NAV } from '../nav';
 import { MemoryRouter } from 'react-router-dom';
 import { Routed } from '../App';
 import type { OnGemApi } from '../api/client';
@@ -89,14 +88,10 @@ export async function chooseDate(trigger: HTMLElement, day: string): Promise<voi
   throw new Error(`day ${day} not reached`);
 }
 
-/**
- * A side menu entry by its `NAV` id (the design system's menu carries no test ids): the link to the entry's screen in
- * the side menu, or for Support the side menu's help card.
- */
+/** A side menu entry by its `NAV` id (`nav-<id>` on the link), or for Support the side menu's help card. */
 export function navLink(id: string): HTMLElement | null {
   if (id === 'support') return document.querySelector<HTMLElement>('[data-testid="side-help"]');
-  const to = NAV.find((n) => n.id === id)?.to;
-  return to ? document.querySelector<HTMLElement>(`.og-side__nav a[href="${to}"]`) : null;
+  return document.querySelector<HTMLElement>(`.og-side__nav [data-testid="nav-${id}"]`);
 }
 
 /** Waits for the side menu entry [id] (see `navLink`). */

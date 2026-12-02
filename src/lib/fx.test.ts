@@ -3,7 +3,8 @@ import type { Account, MovementLeg } from '../api/types';
 import { viaFor } from '../screens/Convert';
 import { withinCorridor } from '../screens/SendAbroad';
 import { setCurrencies } from './currencies';
-import { decimalToMinor, formatMinor, formatMoney } from './format';
+import { formatMoney } from '@ongem/design-system';
+import { decimalToMinor, formatMinor } from './format';
 import { institutionLabel, legStateLabel, movementLabel, secondsLeft } from './fx';
 
 const leg = (l: Partial<MovementLeg>): MovementLeg => ({

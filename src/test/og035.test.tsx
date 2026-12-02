@@ -420,6 +420,22 @@ describe('OG-035 R8: phone tabs and More', () => {
     // Support is the help card at the foot of the side menu.
     expect(screen.getByTestId('side-help')).toHaveTextContent('Need help?');
   });
+
+  it('AC_R8_3 the help card counts the open support requests in its badge, said in words (design system 1.0.1)', async () => {
+    renderApp('/');
+    await screen.findByTestId('home-total');
+    const help = screen.getByTestId('side-help');
+    const badge = await waitFor(() => {
+      const el = help.querySelector('.og-nav__count');
+      if (!el) throw new Error('no count yet');
+      return el;
+    });
+    const open = Number(badge.textContent);
+    expect(open).toBeGreaterThan(0);
+    expect(within(help).getByRole('button')).toHaveAccessibleName(
+      new RegExp(`Need help\\?.*${open} open requests?$`),
+    );
+  });
 });
 
 describe('OG-035 R9: assistant and command search', () => {

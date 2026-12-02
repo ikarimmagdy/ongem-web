@@ -1889,20 +1889,6 @@
     min-width: 0;
     flex: 0 1 auto;
   }
-  .fw-app .fw-bottom__list {
-    margin: 0;
-  }
-  /* The search field shrinks to its icon on a phone; its words stay for screen readers (the design system hides them
-     from everyone, which leaves the button without a name). */
-  .fw-app .og-topbar .og-search__placeholder {
-    display: inline;
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 }
 
 /* The overview (founder overview design, design system gallery `?view=overview`). */
@@ -2097,9 +2083,4 @@
     padding-inline: var(--space-xs);
     white-space: normal;
   }
-}
-/* FA-051: the search key cap reads left to right in Arabic too. */
-.og-search__kbd {
-  direction: ltr;
-  unicode-bidi: isolate;
 }

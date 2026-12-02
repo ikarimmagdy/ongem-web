@@ -272,7 +272,8 @@ export default defineConfig(({ isSsrBuild }) => ({
           output: { codeSplitting: { includeDependenciesRecursively: false, groups: CHUNK_GROUPS } },
         },
       },
-  // The design system's ES modules import directories and CSS, which Node cannot load: the prerender bundles it.
+  // Node can load the design system (1.0.1), but the prerender bundles it so its brand images (the logo) get their built
+  // URLs in the static HTML; Node would give file URLs.
   ssr: { noExternal: ['@ongem/design-system'] },
   server: { port: 5190, strictPort: true, proxy: devApi },
   preview: { port: 5190, strictPort: true, proxy: devApi, headers: securityHeaders() },

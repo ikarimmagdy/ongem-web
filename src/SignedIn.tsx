@@ -1,7 +1,15 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { InviteScreen } from './screens/Invite';
-import { AppShell, AvatarMenu, Button, HelpCard, Notice, type NavGroup } from '@ongem/design-system';
+import {
+  AppShell,
+  AvatarMenu,
+  Button,
+  HelpCard,
+  Notice,
+  StatusPill,
+  type NavGroup,
+} from '@ongem/design-system';
 import { Skeleton } from './lib/ui';
 import { setCurrencies } from './lib/currencies';
 import { useAsync } from './lib/useAsync';
@@ -266,6 +274,13 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
     />
   );
   const ready = me.status === 'success';
+  // OG-035 R9: the top bar's search field and Cmd K (Ctrl K) open the command search once the person is known, never
+  // over another dialog (FA-033: a step-up confirmation keeps the keyboard).
+  const [search, setSearch] = useState(false);
+  const openSearch = useCallback(() => {
+    if (!document.querySelector('[aria-modal="true"]')) setSearch(true);
+  }, []);
+  const closeSearch = useCallback(() => setSearch(false), []);
   // OG-054: Currency exchange is an entry only while the company holds more than one currency; asked once the role is
   // known, so an employee's shell reads no accounts (OG-087).
   const fx = useFxFeatures(
@@ -314,10 +329,15 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
         to: n.to,
         end: n.end,
         icon: NAV_ICON[n.id],
+        label: n.label,
+        testId: `nav-${n.id}`,
         // OG-106: an entry outside the plan stays, marked Upgrade.
-        label: navNeedsUpgrade(n.id, subscription)
-          ? t('app.nav.with_upgrade', { label: n.label, upgrade: t('app.plan.nav_upgrade') })
-          : n.label,
+        ...(navNeedsUpgrade(n.id, subscription)
+          ? {
+              extra: <StatusPill tone="info">{t('app.plan.nav_upgrade')}</StatusPill>,
+              extraLabel: t('app.plan.nav_upgrade'),
+            }
+          : {}),
         ...(n.id === 'payments' && waiting > 0 ? { count: waiting } : {}),
       })),
   })).filter((g) => g.items.length > 0);
@@ -325,11 +345,9 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
     <div data-testid="side-help">
       <HelpCard
         title={t('app.shell.help_title')}
-        detail={
-          openRequests > 0
-            ? tn('app.shell.help_open', openRequests, { count: openRequests })
-            : t('app.shell.help_text')
-        }
+        detail={t('app.shell.help_text')}
+        count={openRequests}
+        countLabel={tn('app.shell.help_open', openRequests, { count: openRequests })}
         onClick={() => navigate('/support')}
       />
     </div>
@@ -342,6 +360,7 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
         nav={groups}
         icons={APP_ICONS}
         searchPlaceholder={t('app.search.open')}
+        onSearch={ready ? openSearch : undefined}
         sidebarHeader={
           wide ? (
             <div className="fw-side__company" data-testid="side-company">
@@ -448,7 +467,7 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
           </ul>
         </nav>
       </AppShell>
-      {ready && <CommandSearch />}
+      {ready && <CommandSearch open={search} onClose={closeSearch} />}
       {ready && featureOn('assistant', flags) && (
         <AssistantWidget fab={!wide && !formRoute} recordingSessionId={recording} />
       )}

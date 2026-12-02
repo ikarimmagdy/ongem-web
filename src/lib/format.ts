@@ -3,23 +3,8 @@ import { dateLocale, t } from '../i18n/store';
 import { IS_AE, REGION_CONFIG } from '../region';
 import { apiMinorUnits } from './currencies';
 
-export interface MoneyValue {
-  amount: string | number;
-  currency: string;
-}
-
 /** Money keeps Latin digits and the en-US grouping in every language (OG-033 R10). US$ in the US build; every currency by its code in the AE build (AED 1,250.00). */
 const currencyPrefix = (currency: string) => (!IS_AE && currency === 'USD' ? 'US$' : `${currency} `);
-
-/** A decimal amount with the currency's own number of decimals (OG-054: never a fixed 2). */
-export function formatMoney({ amount, currency }: MoneyValue): string {
-  const n = typeof amount === 'number' ? amount : Number(amount);
-  if (!Number.isFinite(n)) return '';
-  const exp = currencyExponent(currency);
-  const digits = new Intl.NumberFormat('en-US', { minimumFractionDigits: exp, maximumFractionDigits: exp });
-  const prefix = currencyPrefix(currency);
-  return `${n < 0 ? '-' : ''}${prefix}${digits.format(Math.abs(n))}`;
-}
 
 /** Bank time for this build's region: New York (ET) or Dubai (GST). */
 const ET = REGION_CONFIG.timeZone;

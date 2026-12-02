@@ -30,9 +30,10 @@ describe('OG-051 web register follow-up', () => {
   it('W_12_a_select_placeholder_is_muted_and_a_choice_is_not', () => {
     render(<Chooser />);
     const value = screen.getByTestId('pick').querySelector('.og-select__value')!;
-    expect(value).toHaveClass('og-select__value--placeholder');
-    expect(read('src/web.css')).toMatch(
-      /\.og-select__value--placeholder \{\s*color: var\(--color-text-muted\);/,
+    // The design system's placeholder option (1.0.1) replaces the app's own og-select__value--placeholder.
+    expect(value).toHaveClass('og-select__value--empty');
+    expect(read('node_modules/@ongem/design-system/dist/styles.css')).toMatch(
+      /\.og-select__value--empty \{\s*color: var\(--color-text-muted\);/,
     );
   });
 

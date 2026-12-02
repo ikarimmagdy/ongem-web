@@ -1,4 +1,8 @@
-import { decimalToMinor, formatDate, formatMinor, formatMoney, minorToDecimal } from './format';
+import { configureFormat, formatMoney } from '@ongem/design-system';
+import { decimalToMinor, formatDate, formatMinor, minorToDecimal } from './format';
+
+// The design system's formatMoney in the US build's money style (App.tsx configures it at start).
+configureFormat({ timeZone: 'America/New_York', timeZoneLabel: 'ET', currencySymbols: { USD: 'US$' } });
 
 describe('format', () => {
   it('formats US dollars as US$1,250.00', () => {

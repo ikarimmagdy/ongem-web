@@ -83,8 +83,8 @@ describe('recording (OG-031 R5, R6, R8)', () => {
       expect.arrayContaining(['/', '/accounts', '/accounts/acc_demo_ops', '/settings']),
     );
     const actions = api.recorded.filter((e) => e.type === 'ACTION').map((e) => e.name);
-    // The design system's side menu links carry no test id, so their action is named by their text.
-    expect(actions).toEqual(expect.arrayContaining(['Accounts', 'account-acc_demo_ops', 'sign-out']));
+    // The side menu links carry their test id (design system 1.0.1), which names their action like any other.
+    expect(actions).toEqual(expect.arrayContaining(['nav-accounts', 'account-acc_demo_ops', 'sign-out']));
     expect(api.calls).toContain('startRecording');
   });
 
