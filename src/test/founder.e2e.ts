@@ -412,18 +412,14 @@ test('UX_17 wide screens: content keeps a readable width and list screens fill t
   await noSideScroll(page);
   const width = await page.locator('.og-shell__content').evaluate((e) => e.getBoundingClientRect().width);
   const hint = page.getByTestId('split-hint');
-  if (info.project.name === 'desktop') {
-    expect(width).toBeLessThanOrEqual(1280);
-    // FA-018: a wide screen fills the detail column with the newest payment instead of the hint.
-    await expect(page.getByTestId('payment-detail')).toBeVisible();
-    await expect(hint).toBeHidden();
-    // Support opens nothing on its own, so its detail column still carries the hint (UX-17).
-    await nav(page, 'support');
-    await expect(hint).toBeVisible();
-    await nav(page, 'payments');
-  } else {
-    await expect(hint).toBeHidden();
-  }
+  if (info.project.name === 'desktop') expect(width).toBeLessThanOrEqual(1280);
+  // Design v7: Payments is a hub whose payments open in a side sheet, and Support opens on the help centre, so no list
+  // screen is left with an empty detail column.
+  await expect(hint).toBeHidden();
+  await nav(page, 'support');
+  await expect(page.getByTestId('help-questions')).toBeVisible();
+  await expect(hint).toBeHidden();
+  await nav(page, 'payments');
   await expect(page.getByTestId('payments-pager')).toBeVisible();
 });
 
