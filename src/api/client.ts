@@ -27,6 +27,7 @@ import type {
   DisclosureText,
   Me,
   OpenTicket,
+  SupportOptions,
   Owner,
   OwnerIdentity,
   OwnerThreshold,
@@ -212,6 +213,7 @@ export interface OnGemApi {
   tickets(): Promise<TicketSummary[]>;
   ticket(id: string): Promise<TicketDetail>;
   openTicket(request: OpenTicket): Promise<TicketDetail>;
+  supportOptions(): Promise<SupportOptions>;
   replyToTicket(id: string, body: string): Promise<TicketDetail>;
   attachToTicket(id: string, file: File): Promise<TicketDetail>;
   // OG-014: the person's notices and notification choices; nothing here moves money, so no step-up.

@@ -34,6 +34,7 @@ import { DemoFx } from './demoFx';
 import { DemoSpend } from '../spend/demo';
 import { DemoPlans } from '../plans/demo';
 import { ApiError } from './errors';
+import { DEFAULT_SUPPORT_OPTIONS } from './supportOptions';
 import { t } from '../i18n/store';
 import { normaliseIban, uaeIbanValid } from '../lib/iban';
 import { nthRun } from '../lib/schedule';
@@ -1563,6 +1564,8 @@ export class DemoOnGemApi implements OnGemApi {
     this.ticketsState = [created, ...this.ticketsState];
     return this.log('openTicket', created);
   };
+
+  supportOptions = async () => this.log('supportOptions', structuredClone(DEFAULT_SUPPORT_OPTIONS));
 
   replyToTicket = async (id: string, body: string) =>
     this.log(

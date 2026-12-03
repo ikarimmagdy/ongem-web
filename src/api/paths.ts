@@ -61,6 +61,7 @@ export const paths = {
   disclosureVersion: (id: string) => `/v1/disclosures/versions/${q(id)}`,
   disclosureEvents: '/v1/disclosures/events',
   tickets: '/v1/support/tickets',
+  supportOptions: '/v1/support/options',
   ticket: (id: string) => `/v1/support/tickets/${q(id)}`,
   ticketMessages: (id: string) => `/v1/support/tickets/${q(id)}/messages`,
   ticketAttachments: (id: string) => `/v1/support/tickets/${q(id)}/attachments`,

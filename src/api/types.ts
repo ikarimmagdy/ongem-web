@@ -544,6 +544,19 @@ export interface OpenTicket {
   subject: string;
   category: string;
   body: string;
+  /** OG-114: the founder journey it is about, one of `SupportOptions.journeys`. */
+  journey?: string;
+  /** FORM, or ASSISTANT when the founder sends a ticket the assistant drafted. */
+  source?: 'FORM' | 'ASSISTANT';
+  /** The company's payment or account it is about; the API checks it is the company's. */
+  paymentId?: string;
+  accountId?: string;
+}
+
+/** OG-114: what a request can be about, from the support policy in force. */
+export interface SupportOptions {
+  categories: string[];
+  journeys: string[];
 }
 
 /** OG-031: the assistant's answer for one message. It never ran a write; a draft waits for the founder. */

@@ -446,6 +446,7 @@ export class LiveOnGemApi implements OnGemApi {
   tickets: OnGemApi['tickets'] = () => this.call('GET', paths.tickets);
   ticket: OnGemApi['ticket'] = (id: string) => this.call('GET', paths.ticket(id));
   openTicket: OnGemApi['openTicket'] = (t: OpenTicket) => this.call('POST', paths.tickets, { json: t });
+  supportOptions: OnGemApi['supportOptions'] = () => this.call('GET', paths.supportOptions);
   replyToTicket: OnGemApi['replyToTicket'] = (id: string, body: string) =>
     this.call('POST', paths.ticketMessages(id), { json: { body } });
   attachToTicket: OnGemApi['attachToTicket'] = (id: string, file: File) => {

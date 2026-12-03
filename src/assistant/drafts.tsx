@@ -9,6 +9,7 @@ import { useSession } from '../session';
 
 /** An id the API issued (acc_..., rcp_..., crd_..., tkt_...); anything else from a draft is dropped, never routed to. */
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
+const JOURNEY = /^[a-z][a-z0-9_]{1,39}$/;
 const id = (v: unknown) => (typeof v === 'string' && ID.test(v) ? v : undefined);
 const minor = (v: unknown) => (typeof v === 'number' && Number.isSafeInteger(v) && v > 0 ? v : undefined);
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : undefined);
@@ -30,6 +31,9 @@ export function routeFor(d: AssistantDraft): string {
     subject: text(r.subject, 200),
     category: id(r.category),
     body: text(r.body, 2000),
+    journey: typeof r.journey === 'string' && JOURNEY.test(r.journey) ? r.journey : undefined,
+    paymentId: id(r.paymentId),
+    accountId: id(r.accountId),
   };
   const q = (o: Record<string, string | number | undefined | null>) =>
     new URLSearchParams(
@@ -52,7 +56,14 @@ export function routeFor(d: AssistantDraft): string {
     case 'TICKET_REPLY':
       return p.ticketId ? `/support/${encodeURIComponent(p.ticketId)}?${q({ reply: p.body })}` : '/support';
     default:
-      return `/support/new?${q({ subject: p.subject, category: p.category, body: p.body })}`;
+      return `/support/new?${q({
+        subject: p.subject,
+        category: p.category,
+        body: p.body,
+        journey: p.journey,
+        payment: p.paymentId,
+        account: p.accountId,
+      })}`;
   }
 }
 

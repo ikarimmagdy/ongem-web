@@ -1269,6 +1269,9 @@
   "/v1/subscription/plans": [
     "get"
   ],
+  "/v1/support/options": [
+    "get"
+  ],
   "/v1/support/tickets": [
     "get",
     "post"

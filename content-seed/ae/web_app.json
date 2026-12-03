@@ -6522,6 +6522,231 @@
       "ar": "لا تكتب أبداً رقم بطاقة أو حساب كاملاً."
     },
     {
+      "key": "app.support.journey",
+      "format": "text",
+      "description": "Support form: which part of the service the request is about",
+      "placeholders": [],
+      "meta": {},
+      "en": "Part of the service",
+      "ar": "الجزء المعني من الخدمة"
+    },
+    {
+      "key": "app.support.journey_hint",
+      "format": "text",
+      "description": "Support form: journey hint",
+      "placeholders": [],
+      "meta": {},
+      "en": "Choose where it happened, if you know.",
+      "ar": "اختر أين حدث ذلك إن كنت تعرف."
+    },
+    {
+      "key": "app.support.journey_unset",
+      "format": "text",
+      "description": "Support form: no journey chosen",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not sure",
+      "ar": "لست متأكداً"
+    },
+    {
+      "key": "app.support.journey.sign_in",
+      "format": "text",
+      "description": "Support journey label: sign_in",
+      "placeholders": [],
+      "meta": {},
+      "en": "Signing in",
+      "ar": "تسجيل الدخول"
+    },
+    {
+      "key": "app.support.journey.onboarding_application",
+      "format": "text",
+      "description": "Support journey label: onboarding_application",
+      "placeholders": [],
+      "meta": {},
+      "en": "Opening an account",
+      "ar": "فتح حساب"
+    },
+    {
+      "key": "app.support.journey.onboarding_documents",
+      "format": "text",
+      "description": "Support journey label: onboarding_documents",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sending documents",
+      "ar": "إرسال المستندات"
+    },
+    {
+      "key": "app.support.journey.account_balance",
+      "format": "text",
+      "description": "Support journey label: account_balance",
+      "placeholders": [],
+      "meta": {},
+      "en": "Account balance",
+      "ar": "رصيد الحساب"
+    },
+    {
+      "key": "app.support.journey.account_statements",
+      "format": "text",
+      "description": "Support journey label: account_statements",
+      "placeholders": [],
+      "meta": {},
+      "en": "Statements",
+      "ar": "كشوف الحساب"
+    },
+    {
+      "key": "app.support.journey.payment_send",
+      "format": "text",
+      "description": "Support journey label: payment_send",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sending a payment",
+      "ar": "إرسال دفعة"
+    },
+    {
+      "key": "app.support.journey.payment_receive",
+      "format": "text",
+      "description": "Support journey label: payment_receive",
+      "placeholders": [],
+      "meta": {},
+      "en": "Receiving a payment",
+      "ar": "استلام دفعة"
+    },
+    {
+      "key": "app.support.journey.internal_transfer",
+      "format": "text",
+      "description": "Support journey label: internal_transfer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Moving money between accounts",
+      "ar": "تحويل الأموال بين الحسابات"
+    },
+    {
+      "key": "app.support.journey.recipients",
+      "format": "text",
+      "description": "Support journey label: recipients",
+      "placeholders": [],
+      "meta": {},
+      "en": "Recipients",
+      "ar": "المستفيدون"
+    },
+    {
+      "key": "app.support.journey.card_issue",
+      "format": "text",
+      "description": "Support journey label: card_issue",
+      "placeholders": [],
+      "meta": {},
+      "en": "Getting a card",
+      "ar": "الحصول على بطاقة"
+    },
+    {
+      "key": "app.support.journey.card_spend",
+      "format": "text",
+      "description": "Support journey label: card_spend",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paying with a card",
+      "ar": "الدفع بالبطاقة"
+    },
+    {
+      "key": "app.support.journey.card_controls",
+      "format": "text",
+      "description": "Support journey label: card_controls",
+      "placeholders": [],
+      "meta": {},
+      "en": "Card controls",
+      "ar": "إعدادات البطاقة"
+    },
+    {
+      "key": "app.support.journey.disputes",
+      "format": "text",
+      "description": "Support journey label: disputes",
+      "placeholders": [],
+      "meta": {},
+      "en": "Disputing a charge",
+      "ar": "الاعتراض على عملية"
+    },
+    {
+      "key": "app.support.journey.team_access",
+      "format": "text",
+      "description": "Support journey label: team_access",
+      "placeholders": [],
+      "meta": {},
+      "en": "Team access",
+      "ar": "صلاحيات الفريق"
+    },
+    {
+      "key": "app.support.journey.billing",
+      "format": "text",
+      "description": "Support journey label: billing",
+      "placeholders": [],
+      "meta": {},
+      "en": "Plans and fees",
+      "ar": "الباقات والرسوم"
+    },
+    {
+      "key": "app.support.journey.notifications",
+      "format": "text",
+      "description": "Support journey label: notifications",
+      "placeholders": [],
+      "meta": {},
+      "en": "Notifications",
+      "ar": "الإشعارات"
+    },
+    {
+      "key": "app.support.journey.assistant",
+      "format": "text",
+      "description": "Support journey label: assistant",
+      "placeholders": [],
+      "meta": {},
+      "en": "The assistant",
+      "ar": "المساعد"
+    },
+    {
+      "key": "app.support.journey.other",
+      "format": "text",
+      "description": "Support journey label: other",
+      "placeholders": [],
+      "meta": {},
+      "en": "Something else",
+      "ar": "أمر آخر"
+    },
+    {
+      "key": "app.support.reference_payment",
+      "format": "text",
+      "description": "Support form: the payment the request is about",
+      "placeholders": ["id"],
+      "meta": {},
+      "en": "About payment {id}",
+      "ar": "بخصوص الدفعة {id}"
+    },
+    {
+      "key": "app.support.reference_account",
+      "format": "text",
+      "description": "Support form: the account the request is about",
+      "placeholders": ["id"],
+      "meta": {},
+      "en": "About account {id}",
+      "ar": "بخصوص الحساب {id}"
+    },
+    {
+      "key": "app.support.remove_reference",
+      "format": "text",
+      "description": "Support form: remove a reference",
+      "placeholders": [],
+      "meta": {},
+      "en": "Remove",
+      "ar": "إزالة"
+    },
+    {
+      "key": "app.support.from_assistant",
+      "format": "text",
+      "description": "Support form: the assistant drafted this request",
+      "placeholders": [],
+      "meta": {},
+      "en": "The assistant filled this in from your conversation. Check it, change anything, then send.",
+      "ar": "ملأ المساعد هذا الطلب من محادثتك. راجعه وعدّل ما تريد ثم أرسله."
+    },
+    {
       "key": "app.support.new_request",
       "format": "text",
       "description": "Button and form title for a new support request",

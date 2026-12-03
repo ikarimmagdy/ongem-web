@@ -29,17 +29,32 @@ import './support.css';
 
 const CATEGORIES = ['PAYMENT', 'CARD', 'ACCOUNT', 'ONBOARDING', 'DISPUTE', 'OTHER'];
 
+const REF = /^[A-Za-z0-9_-]{1,64}$/;
+const ref = (v: string | null) => (v && REF.test(v) ? v : '');
+
+/** The words for a journey id; an id this build has no words for is shown as it is. */
+export const journeyLabel = (id: string) =>
+  has(`app.support.journey.${id}`) ? t(`app.support.journey.${id}`) : id;
+
 function NewTicket() {
   const { api } = useSession();
   const drafts = useDrafts();
   const navigate = useNavigate();
   const [q] = useSearchParams();
+  const options = useAsync(() => api.supportOptions(), [api]);
   const [subject, setSubject] = useState(q.get('subject') ?? '');
   const [category, setCategory] = useState(q.get('category') ?? 'OTHER');
+  const [journey, setJourney] = useState(q.get('journey') ?? '');
   const [body, setBody] = useState(q.get('body') ?? '');
+  // OG-114: the payment or account the assistant found the problem on; the founder can remove it before sending.
+  const [payment, setPayment] = useState(ref(q.get('payment')));
+  const [account, setAccount] = useState(ref(q.get('account')));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const inFlight = useRef(false);
+  const fromAssistant = drafts.pending?.kind === 'SUPPORT_TICKET';
+  const categories = options.status === 'success' ? options.data.categories : CATEGORIES;
+  const journeys = options.status === 'success' ? options.data.journeys : [];
   // FA-039: a card dispute is its own form, starting from the charge.
   if (category === 'DISPUTE') return <DisputeForm />;
   const open = async () => {
@@ -48,7 +63,15 @@ function NewTicket() {
     setBusy(true);
     setError(null);
     try {
-      const opened = await api.openTicket({ subject: subject.trim(), category, body: body.trim() });
+      const opened = await api.openTicket({
+        subject: subject.trim(),
+        category,
+        body: body.trim(),
+        ...(journey ? { journey } : {}),
+        ...(payment ? { paymentId: payment } : {}),
+        ...(account ? { accountId: account } : {}),
+        source: fromAssistant ? 'ASSISTANT' : 'FORM',
+      });
       await drafts.done(['SUPPORT_TICKET'], opened.ticket.id);
       navigate(`/support/${opened.ticket.id}`);
     } catch (e) {
@@ -61,6 +84,7 @@ function NewTicket() {
   return (
     <Panel title={t('app.support.new_request')} data-testid="ticket-form">
       <div className="fw-form">
+        {fromAssistant && <Notice status="info">{t('app.support.from_assistant')}</Notice>}
         <Field label={t('app.support.subject')}>
           <Input
             data-testid="ticket-subject"
@@ -73,9 +97,22 @@ function NewTicket() {
           <Select
             value={category}
             onChange={setCategory}
-            options={CATEGORIES.map((c) => ({ value: c, label: human(c) }))}
+            options={categories.map((c) => ({ value: c, label: human(c) }))}
           />
         </Field>
+        {journeys.length > 0 && (
+          <Field label={t('app.support.journey')} hint={t('app.support.journey_hint')}>
+            <Select
+              data-testid="ticket-journey"
+              value={journey}
+              onChange={setJourney}
+              options={[
+                { value: '', label: t('app.support.journey_unset') },
+                ...journeys.map((j) => ({ value: j, label: journeyLabel(j) })),
+              ]}
+            />
+          </Field>
+        )}
         <Field label={t('app.support.message')} hint={t('app.support.message_hint')}>
           <TextArea
             data-testid="ticket-body"
@@ -84,6 +121,26 @@ function NewTicket() {
             onChange={(e) => setBody(e.target.value)}
           />
         </Field>
+        {(payment || account) && (
+          <ul className="fw-support-refs" data-testid="ticket-refs">
+            {payment && (
+              <li>
+                <span data-mask>{t('app.support.reference_payment', { id: payment })}</span>{' '}
+                <Button variant="secondary" size="sm" onClick={() => setPayment('')}>
+                  {t('app.support.remove_reference')}
+                </Button>
+              </li>
+            )}
+            {account && (
+              <li>
+                <span data-mask>{t('app.support.reference_account', { id: account })}</span>{' '}
+                <Button variant="secondary" size="sm" onClick={() => setAccount('')}>
+                  {t('app.support.remove_reference')}
+                </Button>
+              </li>
+            )}
+          </ul>
+        )}
         {error && <Notice status="failure">{error}</Notice>}
         <Button
           data-testid="ticket-send"

@@ -95,6 +95,7 @@ async function record() {
     api.tickets(),
     api.ticket('t'),
     api.openTicket({ subject: 's', category: 'OTHER', body: 'b' }),
+    api.supportOptions(),
     api.replyToTicket('t', 'b'),
     api.attachToTicket('t', file),
     api.startConversation('WEB'),
@@ -164,7 +165,7 @@ function served(call: { method: string; path: string }) {
 describe('every live call is an ongem-core endpoint (OG-030 R8)', () => {
   it('every_live_call_is_in_the_openapi_AC_R8_1', async () => {
     const calls = await record();
-    expect(calls).toHaveLength(93);
+    expect(calls).toHaveLength(94);
     expect(calls.filter((c) => !served(c))).toEqual([]);
   });
 });
