@@ -9,7 +9,7 @@ import { useSession } from '../session';
 
 /** An id the API issued (acc_..., rcp_..., crd_..., tkt_...); anything else from a draft is dropped, never routed to. */
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
-const JOURNEY = /^[a-z][a-z0-9_]{1,39}$/;
+const JOURNEY = /^[a-z][a-z0-9-]{1,39}$/;
 const id = (v: unknown) => (typeof v === 'string' && ID.test(v) ? v : undefined);
 const minor = (v: unknown) => (typeof v === 'number' && Number.isSafeInteger(v) && v > 0 ? v : undefined);
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : undefined);

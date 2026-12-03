@@ -6549,162 +6549,117 @@
       "ar": "لست متأكداً"
     },
     {
-      "key": "app.support.journey.sign_in",
+      "key": "app.support.journey.founder-signup",
       "format": "text",
-      "description": "Support journey label: sign_in",
+      "description": "Support journey label: founder-signup (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
-      "en": "Signing in",
-      "ar": "تسجيل الدخول"
+      "en": "Signing in and your team",
+      "ar": "تسجيل الدخول وفريقك"
     },
     {
-      "key": "app.support.journey.onboarding_application",
+      "key": "app.support.journey.founder-onboarding",
       "format": "text",
-      "description": "Support journey label: onboarding_application",
+      "description": "Support journey label: founder-onboarding (OG-115 journey id)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your application and documents",
+      "ar": "طلبك والمستندات"
+    },
+    {
+      "key": "app.support.journey.founder-account-opening",
+      "format": "text",
+      "description": "Support journey label: founder-account-opening (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
       "en": "Opening an account",
       "ar": "فتح حساب"
     },
     {
-      "key": "app.support.journey.onboarding_documents",
+      "key": "app.support.journey.founder-funding",
       "format": "text",
-      "description": "Support journey label: onboarding_documents",
+      "description": "Support journey label: founder-funding (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
-      "en": "Sending documents",
-      "ar": "إرسال المستندات"
+      "en": "Money coming in",
+      "ar": "الأموال الواردة"
     },
     {
-      "key": "app.support.journey.account_balance",
+      "key": "app.support.journey.founder-payments-out",
       "format": "text",
-      "description": "Support journey label: account_balance",
-      "placeholders": [],
-      "meta": {},
-      "en": "Account balance",
-      "ar": "رصيد الحساب"
-    },
-    {
-      "key": "app.support.journey.account_statements",
-      "format": "text",
-      "description": "Support journey label: account_statements",
-      "placeholders": [],
-      "meta": {},
-      "en": "Statements",
-      "ar": "كشوف الحساب"
-    },
-    {
-      "key": "app.support.journey.payment_send",
-      "format": "text",
-      "description": "Support journey label: payment_send",
+      "description": "Support journey label: founder-payments-out (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
       "en": "Sending a payment",
       "ar": "إرسال دفعة"
     },
     {
-      "key": "app.support.journey.payment_receive",
+      "key": "app.support.journey.founder-recipients",
       "format": "text",
-      "description": "Support journey label: payment_receive",
-      "placeholders": [],
-      "meta": {},
-      "en": "Receiving a payment",
-      "ar": "استلام دفعة"
-    },
-    {
-      "key": "app.support.journey.internal_transfer",
-      "format": "text",
-      "description": "Support journey label: internal_transfer",
-      "placeholders": [],
-      "meta": {},
-      "en": "Moving money between accounts",
-      "ar": "تحويل الأموال بين الحسابات"
-    },
-    {
-      "key": "app.support.journey.recipients",
-      "format": "text",
-      "description": "Support journey label: recipients",
+      "description": "Support journey label: founder-recipients (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
       "en": "Recipients",
       "ar": "المستفيدون"
     },
     {
-      "key": "app.support.journey.card_issue",
+      "key": "app.support.journey.founder-cards",
       "format": "text",
-      "description": "Support journey label: card_issue",
+      "description": "Support journey label: founder-cards (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
-      "en": "Getting a card",
-      "ar": "الحصول على بطاقة"
+      "en": "Cards",
+      "ar": "البطاقات"
     },
     {
-      "key": "app.support.journey.card_spend",
+      "key": "app.support.journey.founder-statements",
       "format": "text",
-      "description": "Support journey label: card_spend",
+      "description": "Support journey label: founder-statements (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
-      "en": "Paying with a card",
-      "ar": "الدفع بالبطاقة"
+      "en": "Balances and statements",
+      "ar": "الأرصدة وكشوف الحساب"
     },
     {
-      "key": "app.support.journey.card_controls",
+      "key": "app.support.journey.founder-subscription",
       "format": "text",
-      "description": "Support journey label: card_controls",
-      "placeholders": [],
-      "meta": {},
-      "en": "Card controls",
-      "ar": "إعدادات البطاقة"
-    },
-    {
-      "key": "app.support.journey.disputes",
-      "format": "text",
-      "description": "Support journey label: disputes",
-      "placeholders": [],
-      "meta": {},
-      "en": "Disputing a charge",
-      "ar": "الاعتراض على عملية"
-    },
-    {
-      "key": "app.support.journey.team_access",
-      "format": "text",
-      "description": "Support journey label: team_access",
-      "placeholders": [],
-      "meta": {},
-      "en": "Team access",
-      "ar": "صلاحيات الفريق"
-    },
-    {
-      "key": "app.support.journey.billing",
-      "format": "text",
-      "description": "Support journey label: billing",
+      "description": "Support journey label: founder-subscription (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
       "en": "Plans and fees",
       "ar": "الباقات والرسوم"
     },
     {
-      "key": "app.support.journey.notifications",
+      "key": "app.support.journey.founder-support",
       "format": "text",
-      "description": "Support journey label: notifications",
+      "description": "Support journey label: founder-support (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
-      "en": "Notifications",
-      "ar": "الإشعارات"
+      "en": "Disputes and support",
+      "ar": "الاعتراضات والدعم"
     },
     {
-      "key": "app.support.journey.assistant",
+      "key": "app.support.journey.founder-assistant",
       "format": "text",
-      "description": "Support journey label: assistant",
+      "description": "Support journey label: founder-assistant (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
       "en": "The assistant",
       "ar": "المساعد"
     },
     {
+      "key": "app.support.journey.founder-notifications",
+      "format": "text",
+      "description": "Support journey label: founder-notifications (OG-115 journey id)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Notifications",
+      "ar": "الإشعارات"
+    },
+    {
       "key": "app.support.journey.other",
       "format": "text",
-      "description": "Support journey label: other",
+      "description": "Support journey label: other (OG-115 journey id)",
       "placeholders": [],
       "meta": {},
       "en": "Something else",

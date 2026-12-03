@@ -31,7 +31,7 @@ describe('founder ticket triage (OG-114)', () => {
     const api = new DemoOnGemApi();
     const open = vi.spyOn(api, 'openTicket');
     renderApp(
-      '/support/new?subject=Payment%20failed&category=PAYMENT&journey=payment_send&body=It%20failed&payment=pay_123&account=acc_9',
+      '/support/new?subject=Payment%20failed&category=PAYMENT&journey=founder-payments-out&body=It%20failed&payment=pay_123&account=acc_9',
       { api },
     );
     expect(await screen.findByTestId('ticket-subject')).toHaveValue('Payment failed');
@@ -46,7 +46,7 @@ describe('founder ticket triage (OG-114)', () => {
       subject: 'Payment failed',
       category: 'PAYMENT',
       body: 'It failed',
-      journey: 'payment_send',
+      journey: 'founder-payments-out',
       paymentId: 'pay_123',
       source: 'FORM',
     });
@@ -58,12 +58,12 @@ describe('founder ticket triage (OG-114)', () => {
     renderApp('/support/new?payment=pay%3B%20drop', { api });
     await userEvent.type(await screen.findByTestId('ticket-subject'), 'Card declined');
     await userEvent.type(screen.getByTestId('ticket-body'), 'At the shop.');
-    await chooseOption(await screen.findByTestId('ticket-journey'), 'card_spend');
+    await chooseOption(await screen.findByTestId('ticket-journey'), 'founder-cards');
     expect(screen.queryByTestId('ticket-refs')).not.toBeInTheDocument();
     await userEvent.click(screen.getByTestId('ticket-send'));
     await screen.findByTestId('ticket-thread');
     const sent = open.mock.calls[0]?.[0];
-    expect(sent).toMatchObject({ journey: 'card_spend', source: 'FORM' });
+    expect(sent).toMatchObject({ journey: 'founder-cards', source: 'FORM' });
     expect(sent).not.toHaveProperty('paymentId');
   });
 });
