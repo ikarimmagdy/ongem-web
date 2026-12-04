@@ -90,7 +90,14 @@ describe('public site review fixes (US)', () => {
     act(() =>
       setChannel('en', 'web_public', {
         ...web,
-        meta: { ...web.meta, 'web.disclosures': { approved: 'true' } },
+        meta: {
+          ...web.meta,
+          ...Object.fromEntries(
+            Object.keys(web.entries)
+              .filter((k) => k.startsWith('web.disclosures.'))
+              .map((k) => [k, { approved: 'true' }]),
+          ),
+        },
       } as Parameters<typeof setChannel>[2]),
     );
     renderApp('/', { mode: 'none' });

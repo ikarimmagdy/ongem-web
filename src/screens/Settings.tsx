@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StatusBadge } from '../status/StatusBadge';
 import { Link, NavLink } from 'react-router-dom';
 import { errorText } from '../api/errors';
+import type { OnGemApi } from '../api/client';
 import type { DeviceView } from '../api/types';
 import { Button, KeyValue, Notice, PageHeader, Panel, StatusPill } from '@ongem/design-system';
 import { useAuthSession } from '../auth';
@@ -146,14 +147,41 @@ export function orderDevices(list: DeviceView[]): DeviceView[] {
   return [...list].sort((a, b) => rank(a) - rank(b) || seen(b).localeCompare(seen(a)));
 }
 
+/** The most devices Show all lists, in pages of the API's largest size. */
+const DEVICE_PAGE = 100;
+const DEVICES_MAX = 500;
+
+/**
+ * Web A-23: the first few of the default view (signed-out devices only while recent), and how many there are in all;
+ * with [showAll], every device page by page.
+ */
+async function loadDevices(api: OnGemApi, showAll: boolean): Promise<{ items: DeviceView[]; all: number }> {
+  if (!showAll) {
+    const [page, all] = await Promise.all([
+      api.devices({ state: 'DEFAULT', limit: DEVICES_SHOWN }),
+      api.devices({ state: 'ALL', limit: 1 }),
+    ]);
+    return { items: page.items, all: Math.max(all.total, page.items.length) };
+  }
+  const items: DeviceView[] = [];
+  let total = 0;
+  do {
+    const page = await api.devices({ state: 'ALL', offset: items.length, limit: DEVICE_PAGE });
+    items.push(...page.items);
+    total = page.total;
+    if (!page.items.length) break;
+  } while (items.length < total && items.length < DEVICES_MAX);
+  return { items, all: Math.max(total, items.length) };
+}
+
 /** FA-029: Security: the devices bound to this person (GET /v1/devices), when each was last used, and Sign out. */
 function SecuritySection() {
   const { api } = useSession();
   const [n, setN] = useState(0);
-  const devices = useAsync(() => api.devices(), [api, n]);
+  const [showAll, setShowAll] = useState(false);
+  const devices = useAsync(() => loadDevices(api, showAll), [api, n, showAll]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
-  const [showAll, setShowAll] = useState(false);
   const revoke = async (d: DeviceView) => {
     setBusy(d.id);
     setError(null);
@@ -182,10 +210,9 @@ function SecuritySection() {
         </div>
       )}
       <Load state={devices} label="devices">
-        {(all) => {
-          const list = orderDevices(all);
-          const shown = showAll ? list : list.slice(0, DEVICES_SHOWN);
-          return list.length ? (
+        {({ items, all }) => {
+          const shown = orderDevices(items);
+          return shown.length ? (
             <>
               <ul className="fw-settings__rows" id="device-list" data-testid="device-list">
                 {shown.map((d) => (
@@ -223,7 +250,7 @@ function SecuritySection() {
                   </li>
                 ))}
               </ul>
-              {list.length > DEVICES_SHOWN && (
+              {(showAll || all > shown.length) && (
                 <div className="fw-xpanel__body">
                   <Button
                     variant="secondary"
@@ -235,7 +262,7 @@ function SecuritySection() {
                   >
                     {showAll
                       ? t('app.settings.security.show_fewer')
-                      : t('app.settings.security.show_all', { count: String(list.length) })}
+                      : t('app.settings.security.show_all', { count: String(all) })}
                   </Button>
                 </div>
               )}
@@ -255,12 +282,12 @@ function SecurityHero({ bankState }: { bankState: string | null }) {
   const { api } = useSession();
   const auth = useAuthSession();
   const summary = useAsync(() => api.securitySummary(), [api]);
-  const devices = useAsync(() => api.devices(), [api]);
+  const devices = useAsync(() => api.devices({ state: 'ACTIVE', limit: 1 }), [api]);
   const twoStep = summary.status === 'success' ? summary.data.authenticator.status : null;
   const identity = bankState ? stateStatus(bankState) === 'success' : false;
   const total = 2;
   const done = (twoStep === 'ON' ? 1 : 0) + (identity ? 1 : 0);
-  const active = devices.status === 'success' ? devices.data.filter((d) => !d.revokedAt).length : null;
+  const active = devices.status === 'success' ? devices.data.total : null;
   const headline =
     done === total
       ? t('app.settings.hero.done')

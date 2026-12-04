@@ -19,11 +19,14 @@ function charges(rows: Transaction[]): Transaction[] {
   return rows.filter((tx) => tx.rail === 'CARD' && tx.direction === 'DEBIT');
 }
 
+/** The charge as the founder knows it: the merchant or the bank's description first, when the bank gives one (UX-C-08). */
 function txLine(tx: Transaction): string {
-  return t('app.dispute.charge', {
+  const vars = {
     amount: formatMinor(tx.amount),
     date: tx.effectiveDate ? formatBankDate(tx.effectiveDate) : '',
-  });
+  };
+  const name = tx.counterparty || tx.description;
+  return name ? t('app.dispute.charge_named', { ...vars, name }) : t('app.dispute.charge', vars);
 }
 
 /**

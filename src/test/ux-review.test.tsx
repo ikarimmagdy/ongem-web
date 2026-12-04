@@ -6,6 +6,7 @@ import { NO_AUTH } from '../auth';
 import { t } from '../i18n';
 import { privacyLine, privacyLineOff, recordingSettings } from '../recording/privacy';
 import { asPhone, renderApp } from './render';
+import { clearPendingConsent, savePendingConsent } from '../screens/SignUpConsent';
 
 /** UI and UX review of 2026-11-07 (ongem-engineering specs OG-030 and OG-032, outputs/review/ui-ux.md). */
 describe('UX review 2026-11-07', () => {
@@ -27,9 +28,12 @@ describe('UX review 2026-11-07', () => {
   });
 
   it('UX_06 Get started shows the sign-up form, not the sign-in form', () => {
+    // UX-A-03: once the terms and privacy notice are accepted (here, earlier in this tab).
+    savePendingConsent({ termsVersion: 't', privacyVersion: 'p', sessionRecording: false });
     renderApp('/sign-in?mode=sign-up', { mode: 'none', auth: clerk() });
     expect(screen.getByRole('heading', { level: 1, name: 'Create your OnGem account' })).toBeInTheDocument();
     expect(screen.getByTestId('auth-sign-up')).toHaveTextContent('sign-up form');
+    clearPendingConsent();
     expect(screen.queryByText('sign-in form')).not.toBeInTheDocument();
   });
 

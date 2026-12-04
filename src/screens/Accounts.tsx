@@ -256,13 +256,26 @@ function AccountDetail({ id }: { id: string }) {
                             key: 'what',
                             header: t('app.accounts.col_description'),
                             // FA-011: who first (as the bank names them), how as secondary text; how alone without a name.
+                            // UX-C-08: what it was for (the bank's memo) under the name, or in its place without one.
                             render: (tx) => (
                               <>
-                                {tx.counterparty ? (
-                                  <span className="fw-txn" data-testid={`txn-counterparty-${tx.id}`}>
+                                {tx.counterparty || tx.description ? (
+                                  <span
+                                    className="fw-txn"
+                                    data-testid={`txn-${tx.counterparty ? 'counterparty' : 'description'}-${tx.id}`}
+                                  >
                                     <span className="fw-txn__who" data-mask="">
-                                      {tx.counterparty}
+                                      {tx.counterparty || tx.description}
                                     </span>
+                                    {tx.counterparty && tx.description && (
+                                      <span
+                                        className="fw-row__sub"
+                                        data-mask=""
+                                        data-testid={`txn-description-${tx.id}`}
+                                      >
+                                        {tx.description}
+                                      </span>
+                                    )}
                                     <span className="fw-row__sub">{describeTransaction(tx)}</span>
                                   </span>
                                 ) : (

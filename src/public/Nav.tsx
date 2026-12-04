@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FocusEvent, type RefObject } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Logo, logoImage, useDismiss, useTheme } from '@ongem/design-system';
-import { getLocale, LanguageSwitch, metaOf, t, tList, useContent } from '../i18n';
+import { getLocale, keysUnder, LanguageSwitch, metaOf, t, tList, useContent } from '../i18n';
 import { groupOf, legalSlugs, legalTitle, navGroups, navLinks, type NavGroup } from './content';
 import { BLANK_IMAGE, useFirstPaint } from './first-paint';
 import { inBothBuilds } from './seo';
@@ -418,7 +418,12 @@ export function Footer({ path }: { path?: string }) {
   const groups = navGroups();
   // UX-A-01 (G-162): the draft note and the draft disclosures go only from a production build whose disclosures the
   // content API marks approved; the production build's legal gate stops before that is ever untrue.
-  const draft = !(isProduction() && String(metaOf('web.disclosures').approved) === 'true');
+  const lines = keysUnder('web.disclosures.').filter((k) => k !== 'web.disclosures.note');
+  const draft = !(
+    isProduction() &&
+    lines.length > 0 &&
+    lines.every((k) => String(metaOf(k).approved) === 'true')
+  );
   const company = [
     { to: '/contact', label: t('web.nav.contact') },
     { to: '/security', label: t('web.nav.security') },

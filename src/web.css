@@ -1165,3 +1165,37 @@ a.og-btn:hover {
   display: grid;
   place-items: center;
 }
+
+/* UX-A-03: the sign-up consent step, on the sign-up page and before the signed-in app when nothing was recorded. */
+.fw-signup-consent {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+.fw-signup-consent .fw-consent__accept {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.fw-signup-consent__doc summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.fw-signup-consent__doc .pub-prose {
+  max-block-size: 16rem;
+  overflow-y: auto;
+  padding-block: var(--space-sm);
+}
+.fw-signup-consent__required {
+  color: var(--color-text-danger);
+  margin: 0;
+}
+.fw-consent-gate {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}

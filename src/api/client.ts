@@ -45,10 +45,13 @@ import type {
   TicketDetail,
   TicketSummary,
   Transaction,
-  DeviceView,
+  DeviceFilter,
+  DevicePage,
   SecuritySummary,
   Inbox,
   InviteAccepted,
+  InviteStatus,
+  SignUpConsent,
   InviteCreated,
   InviteView,
   MyInvite,
@@ -96,6 +99,8 @@ export interface OnGemApi {
   /** A role no wider than the caller's; the token and link come back this once. 409 invite_exists. */
   createInvite(companyId: string, request: { email: string; role: string }): Promise<InviteCreated>;
   revokeInvite(companyId: string, inviteId: string): Promise<InviteView>;
+  /** UX-A-19: the invite link's state and company, asked without a token, cookies or a device. */
+  inviteStatus(token: string): Promise<InviteStatus>;
   /** OG-023 R7: 410 invite_not_valid, 403 invite_email_mismatch, 409 membership_limit. */
   acceptInvite(token: string): Promise<InviteAccepted>;
   /** OG-023 4.5: invitations waiting for the person's verified email in this region, oldest first (no company). */
@@ -113,8 +118,15 @@ export interface OnGemApi {
    */
   openHandover(ref: string): Promise<HandoverOpened>;
   me(): Promise<Me>;
-  /** FA-029: the person's bound devices (GET /v1/devices), newest first. */
-  devices(): Promise<DeviceView[]>;
+  /**
+   * FA-029, Web A-23: the person's bound devices (GET /v1/devices), newest first, one page. `state` DEFAULT (the
+   * default) hides devices signed out long ago; ALL lists every one. `total` is how many matched.
+   */
+  devices(query?: { state?: DeviceFilter; offset?: number; limit?: number }): Promise<DevicePage>;
+  /** UX-A-03: the latest acceptance recorded at sign-up; null when none was recorded (404 not_found). */
+  signUpConsent(): Promise<SignUpConsent | null>;
+  /** UX-A-03: records the terms and privacy versions accepted and the recording choice, right after sign-up. */
+  recordSignUpConsent(consent: Omit<SignUpConsent, 'acceptedAt'>): Promise<SignUpConsent>;
   /** FA-029: signs a device out for good (DELETE /v1/devices/{id}); its next call is refused. */
   revokeDevice(id: string): Promise<void>;
   /** FA-029, FA-055: the authenticator, the last sign-in and recent sign-ins of the person. */

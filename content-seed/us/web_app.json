@@ -30654,6 +30654,151 @@
       "meta": {},
       "en": "Show fewer",
       "ar": "عرض أقل"
+    },
+    {
+      "key": "app.common.loading.invite",
+      "format": "text",
+      "description": "Loading line while the invitation link is checked (UX-A-19)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Checking the invitation",
+      "ar": "جارٍ التحقق من الدعوة"
+    },
+    {
+      "key": "app.invite.valid",
+      "format": "text",
+      "description": "Invite page, a valid link: which company invites (UX-A-19)",
+      "placeholders": [
+        "company"
+      ],
+      "meta": {},
+      "en": "{company} invited you to join its team. Accept to add it to your companies. You keep the companies you have now.",
+      "ar": "دعتك {company} للانضمام إلى فريقها. اقبل الدعوة لإضافتها إلى شركاتك. تبقى لديك الشركات التي لديك الآن."
+    },
+    {
+      "key": "app.invite.expired",
+      "format": "text",
+      "description": "Invite page, the link has expired (UX-A-19)",
+      "placeholders": [
+        "company"
+      ],
+      "meta": {},
+      "en": "This invitation to {company} has expired. Ask the person who invited you to send a new one.",
+      "ar": "انتهت صلاحية هذه الدعوة للانضمام إلى {company}. اطلب من الشخص الذي دعاك أن يرسل دعوة جديدة."
+    },
+    {
+      "key": "app.invite.used",
+      "format": "text",
+      "description": "Invite page, the link was already accepted (UX-A-19)",
+      "placeholders": [
+        "company"
+      ],
+      "meta": {},
+      "en": "This invitation to {company} has already been accepted. If you accepted it, the company is in your company list.",
+      "ar": "تم قبول هذه الدعوة للانضمام إلى {company} من قبل. إذا كنت قد قبلتها، فالشركة موجودة في قائمة شركاتك."
+    },
+    {
+      "key": "app.invite.not_found",
+      "format": "text",
+      "description": "Invite page, an unknown or withdrawn link; names no company (UX-A-19)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This invitation link is not valid. It may have been withdrawn, or only part of the link was copied. Ask the person who invited you to send a new one.",
+      "ar": "رابط الدعوة هذا غير صالح. ربما سُحبت الدعوة، أو نُسخ جزء من الرابط فقط. اطلب من الشخص الذي دعاك أن يرسل دعوة جديدة."
+    },
+    {
+      "key": "app.invite.home",
+      "format": "text",
+      "description": "Invite page: link back to Home when the invitation cannot be accepted (UX-A-19)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Go to Home",
+      "ar": "الذهاب إلى الرئيسية"
+    },
+    {
+      "key": "app.common.loading.consent",
+      "format": "text",
+      "description": "Loading line while the sign-up acceptance is checked (UX-A-03)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Checking your account",
+      "ar": "جارٍ التحقق من حسابك"
+    },
+    {
+      "key": "app.consent.title",
+      "format": "text",
+      "description": "Sign-up consent step: heading (UX-A-03)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Before you continue",
+      "ar": "قبل أن تتابع"
+    },
+    {
+      "key": "app.consent.intro",
+      "format": "text",
+      "description": "Sign-up consent step: what to do (UX-A-03)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Read the terms of use and the privacy notice, then accept them to continue.",
+      "ar": "اقرأ شروط الاستخدام وإشعار الخصوصية، ثم اقبلها للمتابعة."
+    },
+    {
+      "key": "app.consent.accept",
+      "format": "text",
+      "description": "Sign-up consent step: the required box that accepts both documents (UX-A-03)",
+      "placeholders": [],
+      "meta": {},
+      "en": "I have read and accept the terms of use and the privacy notice",
+      "ar": "قرأت شروط الاستخدام وإشعار الخصوصية وأقبلها"
+    },
+    {
+      "key": "app.consent.required",
+      "format": "text",
+      "description": "Sign-up consent step: shown when Continue is pressed without accepting (UX-A-03)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Accept the terms of use and the privacy notice to continue.",
+      "ar": "اقبل شروط الاستخدام وإشعار الخصوصية للمتابعة."
+    },
+    {
+      "key": "app.consent.recording",
+      "format": "text",
+      "description": "Sign-up consent step: the founder's own choice about screen recording, off unless ticked (UX-A-03)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Allow screen recording while I use the app, to help find and fix problems. What I type is hidden in the recording.",
+      "ar": "السماح بتسجيل الشاشة أثناء استخدامي للتطبيق، للمساعدة في العثور على المشكلات وإصلاحها. ما أكتبه يكون مخفيًا في التسجيل."
+    },
+    {
+      "key": "app.consent.continue",
+      "format": "text",
+      "description": "Sign-up consent step: button (UX-A-03)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Continue",
+      "ar": "متابعة"
+    },
+    {
+      "key": "app.consent.not_ready",
+      "format": "text",
+      "description": "Sign-up consent step: the legal texts are not published or could not be loaded (UX-A-03)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The terms of use and the privacy notice could not be loaded, so they cannot be accepted yet. Try again in a moment.",
+      "ar": "تعذّر تحميل شروط الاستخدام وإشعار الخصوصية، لذا لا يمكن قبولها بعد. حاول مرة أخرى بعد قليل."
+    },
+    {
+      "key": "app.dispute.charge_named",
+      "format": "text",
+      "description": "Dispute: a card charge with the merchant or the bank's description (UX-C-08)",
+      "placeholders": [
+        "amount",
+        "date",
+        "name"
+      ],
+      "meta": {},
+      "en": "{name}: {amount} on {date}",
+      "ar": "{name}: {amount} في {date}"
     }
   ]
 }

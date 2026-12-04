@@ -27,6 +27,11 @@
   "/partner/v1/events": [
     "get"
   ],
+  "/partner/v1/mcp": [
+    "delete",
+    "get",
+    "post"
+  ],
   "/partner/v1/oauth/token": [
     "post"
   ],
@@ -53,6 +58,9 @@
     "post"
   ],
   "/partner/v1/webhooks/secret/rotate": [
+    "post"
+  ],
+  "/partner/v1/webhooks/test": [
     "post"
   ],
   "/v1/acceptance": [
@@ -265,7 +273,15 @@
     "delete",
     "get"
   ],
+  "/v1/invites/{token}": [
+    "get"
+  ],
   "/v1/invites/{token}/accept": [
+    "post"
+  ],
+  "/v1/mcp": [
+    "delete",
+    "get",
     "post"
   ],
   "/v1/me": [
@@ -282,6 +298,10 @@
   ],
   "/v1/me/security": [
     "get"
+  ],
+  "/v1/me/sign-up-consent": [
+    "get",
+    "post"
   ],
   "/v1/movements": [
     "get",
@@ -544,6 +564,9 @@
   "/v1/ops/companies/{companyId}/people/{personId}/push-devices": [
     "get"
   ],
+  "/v1/ops/companies/{companyId}/recipient-requests": [
+    "post"
+  ],
   "/v1/ops/companies/{companyId}/recipients": [
     "get",
     "post"
@@ -568,6 +591,9 @@
     "post"
   ],
   "/v1/ops/companies/{id}": [
+    "get"
+  ],
+  "/v1/ops/config": [
     "get"
   ],
   "/v1/ops/config/{key}": [
@@ -666,11 +692,20 @@
   "/v1/ops/inbound/catch-up": [
     "post"
   ],
+  "/v1/ops/inbound/endpoints": [
+    "get"
+  ],
+  "/v1/ops/inbound/endpoints/{source}/register": [
+    "post"
+  ],
   "/v1/ops/inbound/replay": [
     "post"
   ],
   "/v1/ops/inbound/resend": [
     "post"
+  ],
+  "/v1/ops/me": [
+    "get"
   ],
   "/v1/ops/movements": [
     "get"
@@ -782,6 +817,9 @@
   "/v1/ops/onboarding/applications/{id}/documents/{documentId}/content": [
     "get"
   ],
+  "/v1/ops/onboarding/applications/{id}/documents/{documentId}/view": [
+    "get"
+  ],
   "/v1/ops/onboarding/applications/{id}/docv": [
     "get"
   ],
@@ -890,6 +928,34 @@
   "/v1/ops/partners/{partnerId}/settings": [
     "put"
   ],
+  "/v1/ops/partners/{partnerId}/webhook": [
+    "get",
+    "put"
+  ],
+  "/v1/ops/partners/{partnerId}/webhook/changes/{changeId}/approve": [
+    "post"
+  ],
+  "/v1/ops/partners/{partnerId}/webhook/changes/{changeId}/reject": [
+    "post"
+  ],
+  "/v1/ops/partners/{partnerId}/webhook/deliveries": [
+    "get"
+  ],
+  "/v1/ops/partners/{partnerId}/webhook/deliveries/{deliveryId}/replay": [
+    "post"
+  ],
+  "/v1/ops/partners/{partnerId}/webhook/disable": [
+    "post"
+  ],
+  "/v1/ops/partners/{partnerId}/webhook/enable": [
+    "post"
+  ],
+  "/v1/ops/partners/{partnerId}/webhook/secret/rotate": [
+    "post"
+  ],
+  "/v1/ops/partners/{partnerId}/webhook/test": [
+    "post"
+  ],
   "/v1/ops/payment-requests": [
     "post"
   ],
@@ -930,6 +996,22 @@
   "/v1/ops/providers/config": [
     "get"
   ],
+  "/v1/ops/providers/connections": [
+    "get"
+  ],
+  "/v1/ops/providers/connections/{provider}": [
+    "get",
+    "put"
+  ],
+  "/v1/ops/providers/connections/{provider}/changes/{changeId}/approve": [
+    "post"
+  ],
+  "/v1/ops/providers/connections/{provider}/changes/{changeId}/reject": [
+    "post"
+  ],
+  "/v1/ops/providers/connections/{provider}/test": [
+    "post"
+  ],
   "/v1/ops/providers/routing": [
     "get",
     "put"
@@ -941,6 +1023,9 @@
     "post"
   ],
   "/v1/ops/providers/{instanceId}/webhook-secret/rotations": [
+    "get"
+  ],
+  "/v1/ops/queues": [
     "get"
   ],
   "/v1/ops/recipients/compare": [
@@ -1008,6 +1093,18 @@
   "/v1/ops/subscriptions/test/shift": [
     "post"
   ],
+  "/v1/ops/support/incident-signals": [
+    "get"
+  ],
+  "/v1/ops/support/incident-signals/link": [
+    "post"
+  ],
+  "/v1/ops/support/metrics": [
+    "get"
+  ],
+  "/v1/ops/support/options": [
+    "get"
+  ],
   "/v1/ops/support/tickets": [
     "get",
     "post"
@@ -1028,6 +1125,9 @@
   "/v1/ops/support/tickets/{id}/awaiting-case": [
     "post"
   ],
+  "/v1/ops/support/tickets/{id}/incident": [
+    "post"
+  ],
   "/v1/ops/support/tickets/{id}/links": [
     "post"
   ],
@@ -1037,10 +1137,16 @@
   "/v1/ops/support/tickets/{id}/status": [
     "post"
   ],
+  "/v1/ops/support/tickets/{id}/triage": [
+    "post"
+  ],
   "/v1/ops/workflows": [
     "get"
   ],
   "/v1/ops/workflows/summary": [
+    "get"
+  ],
+  "/v1/ops/workflows/types": [
     "get"
   ],
   "/v1/ops/workflows/{id}": [

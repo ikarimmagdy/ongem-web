@@ -74,9 +74,11 @@ describe('accepting an invitation (OG-023 R7, client)', () => {
   });
 
   it('an expired revoked or used invitation says so AC-R7.2', async () => {
+    // UX-A-19: the link's state is read first, so an unknown link offers no Accept; a refusal at accept still explains.
     renderApp('/invite/not_a_token');
-    await userEvent.click(await screen.findByTestId('invite-accept'));
-    expect(await screen.findByTestId('invite-error')).toHaveTextContent(
+    expect(await screen.findByTestId('invite-not_found')).toBeInTheDocument();
+    expect(screen.queryByTestId('invite-accept')).toBeNull();
+    expect(errorText(new ApiError(410, 'invite_not_valid'))).toContain(
       'This invitation has expired, was revoked or was already used.',
     );
   });

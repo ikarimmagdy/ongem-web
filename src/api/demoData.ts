@@ -132,6 +132,8 @@ export const demoTransactions: Record<string, Transaction[]> = IS_AE
                 : n % 5 === 0
                   ? ['Corner Bean Coffee', 'Skyline Air', 'Paper Corner'][n % 3]
                   : ['Acme Supplies LLC', 'Harbor Property Management', 'Brightline Payroll'][n % 3],
+          // UX-C-08: the bank's memo on some lines, none on the rest.
+          description: n % 4 === 0 ? `INV ${1000 + n}` : null,
         };
       }),
       [TAX]: [

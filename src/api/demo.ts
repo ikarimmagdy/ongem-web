@@ -78,6 +78,8 @@ import type {
   CreateQuote,
   CreateMovement,
   MyInvite,
+  InviteStatus,
+  SignUpConsent,
   HandoverState,
   ApplicationDocument,
   ApplicationDocuments,
@@ -151,6 +153,8 @@ export type DemoScenario =
   | 'plan_grace';
 
 const COMPANY_SUFFIX = /_(cmp_[A-Za-z0-9_]+)$/;
+/** Web A-23: ongem-core's `ongem.identity.devices.hide-signed-out-after` default, 30 days. */
+const DEVICE_SIGNED_OUT_SHOWN_MS = 30 * 24 * 60 * 60 * 1000;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 /** Submitted and not yet decided: the bank may still ask for an ID document (ongem-core FounderDocv.OPEN). */
@@ -495,9 +499,27 @@ export class DemoOnGemApi implements OnGemApi {
   };
 
   /** Any `demo_invite_` token joins the sample company once; anything else is an invitation no longer valid. */
+  /** UX-A-19: `demo_invite...` is valid until accepted; `demo_invite_expired` has expired; anything else is unknown. */
+  inviteStatus: OnGemApi['inviteStatus'] = async (token) => {
+    const { companyId, companyName } = demoInviteCompany;
+    if (!token.startsWith('demo_invite'))
+      return this.log<InviteStatus>('inviteStatus', { state: 'not_found', companyName: null });
+    const state =
+      token === 'demo_invite_expired'
+        ? 'expired'
+        : this.me_.memberships.some((m) => m.companyId === companyId)
+          ? 'used'
+          : 'valid';
+    return this.log<InviteStatus>('inviteStatus', { state, companyName });
+  };
+
   acceptInvite = async (token: string) => {
     const { companyId, companyName } = demoInviteCompany;
-    if (!token.startsWith('demo_invite') || this.me_.memberships.some((m) => m.companyId === companyId))
+    if (
+      !token.startsWith('demo_invite') ||
+      token === 'demo_invite_expired' ||
+      this.me_.memberships.some((m) => m.companyId === companyId)
+    )
       throw new DemoApiError(410, 'invite_not_valid');
     const membership = {
       id: this.next('mbr'),
@@ -562,7 +584,29 @@ export class DemoOnGemApi implements OnGemApi {
 
   /** FA-029: this browser and one phone; revoking marks the device, as ongem-core does (revoking twice is accepted). */
   private devicesState: DeviceView[] = demoDevices();
-  devices = async () => this.log('devices', this.devicesState);
+  /** Web A-23: as ongem-core filters and pages them; DEFAULT keeps devices signed out within the last 30 days. */
+  devices: OnGemApi['devices'] = async ({ state = 'DEFAULT', offset = 0, limit = 50 } = {}) => {
+    const cutoff = Date.parse(this.now()) - DEVICE_SIGNED_OUT_SHOWN_MS;
+    const matched = this.devicesState
+      .filter((d) =>
+        state === 'ALL'
+          ? true
+          : state === 'ACTIVE'
+            ? !d.revokedAt
+            : state === 'SIGNED_OUT'
+              ? !!d.revokedAt
+              : !d.revokedAt || Date.parse(d.revokedAt) >= cutoff,
+      )
+      .sort((a, b) => (b.lastSeenAt ?? b.createdAt).localeCompare(a.lastSeenAt ?? a.createdAt));
+    return this.log('devices', { items: matched.slice(offset, offset + limit), total: matched.length });
+  };
+  private consent: SignUpConsent | null = null;
+  signUpConsent: OnGemApi['signUpConsent'] = async () =>
+    this.log<SignUpConsent | null>('signUpConsent', this.consent);
+  recordSignUpConsent: OnGemApi['recordSignUpConsent'] = async (c) => {
+    this.consent = { ...c, acceptedAt: this.now() };
+    return this.log('recordSignUpConsent', this.consent);
+  };
   revokeDevice = async (id: string) => {
     const d = this.devicesState.find((x) => x.id === id) ?? this.notFound('device');
     if (d.current)

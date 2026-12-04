@@ -57,6 +57,22 @@ export interface InviteCreated {
   acceptUrl: string;
 }
 
+/** UX-A-19: what an invite link is, asked before accepting (`GET /v1/invites/{token}`, no token needed). */
+export interface InviteStatus {
+  state: 'valid' | 'expired' | 'used' | 'not_found';
+  /** The inviting company; null when not_found. */
+  companyName: string | null;
+}
+
+/** UX-A-03: what the founder accepted at sign-up, as ongem-core recorded it. */
+export interface SignUpConsent {
+  termsVersion: string;
+  privacyVersion: string;
+  channel: 'web' | 'app' | string;
+  sessionRecording: boolean;
+  acceptedAt?: string;
+}
+
 /** OG-023 R7: the membership an accepted invitation made. */
 export interface InviteAccepted {
   membershipId: string;
@@ -115,6 +131,8 @@ export interface Transaction {
   postedAt?: string | null;
   /** FA-011: who the money came from or went to, as the bank names them; null when the bank gives no name. */
   counterparty?: string | null;
+  /** UX-C-08: what the payment was for, as the bank gives it (the ledger entry's memo); null when it gives none. */
+  description?: string | null;
   /** OG-054: the movement this transaction is a leg of, and its FX; both null without a quote. */
   movementId?: string | null;
   fx?: TransactionFx | null;
@@ -747,6 +765,15 @@ export interface DeviceView {
   revokedAt: string | null;
   /** The device this request came from. */
   current: boolean;
+}
+
+/** Web A-23: which devices GET /v1/devices lists; DEFAULT hides the ones signed out long ago. */
+export type DeviceFilter = 'DEFAULT' | 'ACTIVE' | 'SIGNED_OUT' | 'ALL';
+
+/** Web A-23: one page of devices and how many matched (X-Total-Count). */
+export interface DevicePage {
+  items: DeviceView[];
+  total: number;
 }
 
 /** FA-029: one sign-in as GET /v1/me/security lists it. */

@@ -19,6 +19,9 @@ import type {
   Corridor,
   InternationalRecipient,
   PublicHandover,
+  DeviceView,
+  InviteStatus,
+  SignUpConsent,
 } from './types';
 
 export interface LiveOptions {
@@ -104,6 +107,54 @@ export async function readPublicHandover(
     emailHint: typeof body.emailHint === 'string' ? body.emailHint : '',
     state: body.state,
     partnerName: body.partnerName ?? null,
+  };
+}
+const INVITE_STATES = new Set(['valid', 'expired', 'used', 'not_found']);
+
+/**
+ * UX-A-19: an invite link's state, read like a handover link: no Authorization header, no cookies, no device. The token
+ * is only ever in the path.
+ */
+export async function readInviteStatus(
+  baseUrl: string,
+  token: string,
+  fetchImpl: typeof fetch = (i, init) => fetch(i, init),
+): Promise<InviteStatus> {
+  let res: Response;
+  try {
+    res = await fetchImpl(baseUrl.replace(/\/$/, '') + paths.inviteStatus(token), {
+      method: 'GET',
+      headers: { Accept: 'application/json, application/problem+json' }, // content-check: ignore (media types)
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
+  } catch {
+    throw new ApiError(0, 'network');
+  }
+  let data: unknown = null;
+  try {
+    data = await res.json();
+  } catch {
+    data = null;
+  }
+  if (!res.ok) {
+    const problem = (data ?? {}) as { code?: string; detail?: string; reference?: string };
+    throw new ApiError(
+      res.status,
+      problem.code ?? null,
+      problem.detail,
+      undefined,
+      undefined,
+      undefined,
+      problem,
+    );
+  }
+  const body = (data ?? {}) as { state?: unknown; companyName?: unknown };
+  if (typeof body.state !== 'string' || !INVITE_STATES.has(body.state))
+    throw new ApiError(502, 'invalid_answer');
+  return {
+    state: body.state as InviteStatus['state'],
+    companyName: body.state !== 'not_found' && typeof body.companyName === 'string' ? body.companyName : null,
   };
 }
 const DEVICE_PROOF = new Set(['device_proof_required', 'device_proof_invalid']);
@@ -266,7 +317,10 @@ export class LiveOnGemApi implements OnGemApi {
     // Binding the device itself never needs one, nor does whereami, which is asked before the person's region is known
     // and must leave nothing in a region that does not hold them (OG-022 R25); every other customer call carries it.
     let device =
-      path === DEVICES || path.startsWith(`${DEVICES}/`) || path === paths.whereami
+      path === DEVICES ||
+      path.startsWith(`${DEVICES}/`) ||
+      path.startsWith(`${DEVICES}?`) ||
+      path === paths.whereami
         ? null
         : await this.deviceId();
     let token = await this.opts.getToken();
@@ -352,7 +406,29 @@ export class LiveOnGemApi implements OnGemApi {
     readPublicHandover(this.opts.baseUrl, ref, this.fetchImpl);
   openHandover: OnGemApi['openHandover'] = (ref) => this.call('POST', paths.openHandover(ref));
   me: OnGemApi['me'] = () => this.call('GET', paths.me);
-  devices: OnGemApi['devices'] = () => this.call('GET', paths.devices);
+  devices: OnGemApi['devices'] = ({ state = 'DEFAULT', offset = 0, limit = 50 } = {}) =>
+    this.call(
+      'GET',
+      `${paths.devices}?state=${state}&offset=${offset}&limit=${limit}`,
+      undefined,
+      undefined,
+      undefined,
+      async (res) => {
+        const items = (await res.json()) as DeviceView[];
+        const total = Number(res.headers.get('X-Total-Count'));
+        return { items, total: Number.isFinite(total) && total >= items.length ? total : items.length };
+      },
+    );
+  signUpConsent: OnGemApi['signUpConsent'] = async () => {
+    try {
+      return await this.call<SignUpConsent>('GET', paths.signUpConsent);
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) return null;
+      throw e;
+    }
+  };
+  recordSignUpConsent: OnGemApi['recordSignUpConsent'] = (consent) =>
+    this.call('POST', paths.signUpConsent, { json: consent });
   revokeDevice: OnGemApi['revokeDevice'] = (id) => this.call('DELETE', paths.device(id));
   accounts: OnGemApi['accounts'] = () => this.call('GET', paths.accounts);
   accountsTotal: OnGemApi['accountsTotal'] = () => this.call('GET', paths.accountsTotal);
@@ -526,6 +602,8 @@ export class LiveOnGemApi implements OnGemApi {
   createInvite: OnGemApi['createInvite'] = (company, r) =>
     this.call('POST', paths.invites(company), { json: r });
   revokeInvite: OnGemApi['revokeInvite'] = (company, id) => this.call('DELETE', paths.invite(company, id));
+  inviteStatus: OnGemApi['inviteStatus'] = (token) =>
+    readInviteStatus(this.opts.baseUrl, token, this.fetchImpl);
   acceptInvite: OnGemApi['acceptInvite'] = (token) => this.call('POST', paths.acceptInvite(token));
   myInvites: OnGemApi['myInvites'] = async () =>
     (await this.call<{ items: MyInvite[] }>('GET', paths.myInvites)).items;

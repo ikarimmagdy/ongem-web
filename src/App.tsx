@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuthSession } from './auth';
 import { getLocale, Md, t, tList, useChannels, useContent } from './i18n';
@@ -28,6 +28,7 @@ import './web.css';
 import './motion.css';
 import { ErrorBoundary } from './lib/ErrorBoundary';
 import { signInDemoOn } from './public/site';
+import { ConsentForm, pendingConsent, savePendingConsent } from './screens/SignUpConsent';
 
 export { NAV } from './nav';
 
@@ -88,6 +89,7 @@ export function SignInScreen() {
     if (!auth.available) console.info('sign-in: this build has no VITE_CLERK_PUBLISHABLE_KEY; demo only');
   }, [auth.available]);
   const Form = signUp ? (auth.SignUp ?? auth.SignIn) : auth.SignIn;
+  const [consented, setConsented] = useState(() => pendingConsent() !== null);
   return (
     <div className="pub fw-auth">
       <Header />
@@ -131,6 +133,15 @@ export function SignInScreen() {
                 </Notice>
               ) : !auth.loaded || !Form ? (
                 <Skeleton label={t('web.auth.loading')} />
+              ) : signUp && !consented ? (
+                // UX-A-03: the terms, the privacy notice and the recording choice come first; the first signed-in call
+                // records them (screens/SignUpConsent.tsx).
+                <ConsentForm
+                  onAccept={(choice) => {
+                    savePendingConsent(choice);
+                    setConsented(true);
+                  }}
+                />
               ) : (
                 <div data-testid={signUp ? 'auth-sign-up' : 'auth-sign-in'}>
                   <Form />

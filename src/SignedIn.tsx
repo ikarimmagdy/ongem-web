@@ -48,6 +48,7 @@ import { TeamScreen } from './screens/Team';
 import { DocumentsScreen } from './screens/Documents';
 import { MoreScreen } from './screens/More';
 import { useRecordingSettings } from './recording/privacy';
+import { ConsentGate, useRecordingChoice } from './screens/SignUpConsent';
 import { EMPLOYEE_TABS, MORE, NAV, NAV_GROUPS, PHONE_TABS, pageTitle, type NavEntry } from './nav';
 import { useFxFeatures } from './screens/fxCommon';
 import { navShown, SpendAccessProvider, useSpendAccess } from './spend/access';
@@ -604,7 +605,11 @@ export default function SignedIn() {
   const { companyId } = useSession();
   const { search } = useLocation();
   if (new URLSearchParams(search).has('company')) return <LinkCompany />;
-  return <CompanyScope key={companyId ?? 'default'} />;
+  return (
+    <ConsentGate>
+      <CompanyScope key={companyId ?? 'default'} />
+    </ConsentGate>
+  );
 }
 
 /**
@@ -643,7 +648,10 @@ function LinkCompany() {
 /** Everything under one company (G-69): a switch remounts it, so no screen, draft or recording outlives the company. */
 function CompanyScope() {
   const [recording, setRecording] = useState<string | null>(null);
-  const { enabled: recordingOn } = useRecordingSettings();
+  const { enabled: recordingAllowed } = useRecordingSettings();
+  // UX-A-03: the server allows recording and this founder chose it at sign-up.
+  const recordingChosen = useRecordingChoice();
+  const recordingOn = recordingAllowed && recordingChosen;
   return (
     <DraftProvider>
       <AssistantProvider>
