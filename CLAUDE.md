@@ -375,3 +375,15 @@ Workspace rules live in the OnGem workspace `Career/Others/other-1/` (WS): `cons
   `app.shell.move_*`, `app.shell.profile_notifications`, `app.notifications.menu_*` and the screens' keys in both seeds
   (ongem-core's seed needs the `web_app` ones too). Tests `design-v7-menus.test.tsx`, `proto-flows.test.tsx`,
   `prototype-v2-cards.test.tsx`, `prototype-docs.test.tsx`.
+- 2026-12-04: production readiness UI fixes (WS `outputs/review/2026-12-04-readiness-ui-ux.md`, solutions
+  `2026-12-04-solutions-ui-ux.md`). Amounts: `lib/amount.ts` `parseAmount` reads the reader's decimal mark, refuses an
+  ambiguous one and echoes what is sent (UX-A-02). Statuses explain themselves: `status/StatusBadge.tsx` with the
+  catalog `status/catalog.json` (words `app.status.*` in both seeds; `npm run status:catalog` exports it for ongem-app).
+  Motion tokens in `src/motion.css` (120, 200, 320 ms, standard easing, all off with reduced motion). `lib/ErrorBoundary.tsx`
+  per screen and at the root (UX-A-21). An unknown error code shows one sentence with the request's reference, never
+  the server's text; the demo's refusals are `DemoApiError` (UX-A-11). A figure the API does not know reads Not known
+  (UX-A-04). The page owns its title (`lib/title.ts`, UX-A-06). On a phone the Assistant is a tab bar item and the top
+  bar never scrolls sideways (UX-A-22, UX-A-05). `scripts/legal-gate.mjs`: a production build stops while a legal page
+  is unpublished or `web.disclosures` lacks `meta.approved` (`VITE_LEGAL_GATE` strict or warn, UX-A-01).
+  `VITE_PUBLIC_PRICING` (off in production until fees are approved, UX-A-09) and `VITE_SIGN_IN_DEMO` (UX-A-32). Names
+  follow the founder app: Home, Documents, Send money, Add money (UX-A-16); the send form has no step track (UX-A-17).
