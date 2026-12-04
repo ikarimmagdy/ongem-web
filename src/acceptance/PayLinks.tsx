@@ -5,11 +5,16 @@ import { Select } from '../lib/Select';
 import { Modal, Skeleton, Table } from '../lib/ui';
 import { has, t } from '../i18n';
 import { durationMs } from '../lib/duration';
-import { formatDate, formatMinor } from '../lib/format';
+import { decimalToMinor, formatDate, formatMinor } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
-import { DateInput, FilterChips, PrefixedInput } from '../screens/common';
 import {
-  minorOf,
+  amountError as amountRefusal,
+  amountHint,
+  DateInput,
+  FilterChips,
+  PrefixedInput,
+} from '../screens/common';
+import {
   PAY_LINK_STATES,
   type AcceptanceApi,
   type NewPayLink,
@@ -136,7 +141,7 @@ function CreatePayLink({
   const [error, setError] = useState<string | null>(null);
   const [made, setMade] = useState<PayLink | null>(null);
 
-  const minor = minorOf(amount);
+  const minor = decimalToMinor(amount, currency) ?? 0;
   const money = (amountMinor: number) => formatMinor({ amountMinor, currency });
   const amountError =
     amount.trim() && (minor < settings.minAmountMinor || minor > settings.maxAmountMinor)
@@ -193,7 +198,11 @@ function CreatePayLink({
     <Card title={t('app.get_paid.pay_link.create_title')}>
       <div className="fw-thread" data-testid="pay-link-form">
         <p className="fw-hint">{t('app.get_paid.pay_link.intro')}</p>
-        <Field label={t('app.get_paid.amount')} error={amountError}>
+        <Field
+          label={t('app.get_paid.amount')}
+          hint={amountHint(amount, currency)}
+          error={amountRefusal(amount, currency, '') || amountError}
+        >
           <PrefixedInput
             prefix={money(0).replace(/[\d.,\s\u00a0]/g, '')}
             inputMode="decimal"

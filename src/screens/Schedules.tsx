@@ -19,7 +19,7 @@ import { formatDay, frequencyText, today } from '../lib/schedule';
 import { useAsync } from '../lib/useAsync';
 import { REGION_CONFIG } from '../region';
 import { useSession } from '../session';
-import { Amt, currencyPrefix, DateInput, Load, PrefixedInput } from './common';
+import { Amt, amountError, amountHint, currencyPrefix, DateInput, Load, PrefixedInput } from './common';
 import './flow.css';
 
 /** A schedule's state in words, the same as the app's (G-120). */
@@ -284,18 +284,22 @@ function NewSchedule({
         </Field>
         <Field
           label={REGION_CONFIG.amountLabel}
-          error={amount && !minor ? t('app.schedules.form.amount_error') : undefined}
+          hint={amountHint(amount, REGION_CONFIG.currency)}
+          error={
+            amount && !minor
+              ? amountError(amount, REGION_CONFIG.currency, t('app.schedules.form.amount_error'))
+              : undefined
+          }
         >
-          <span className="fw-amount-in">
-            <PrefixedInput
-              prefix={currencyPrefix()}
-              data-testid="schedule-amount"
-              data-mask=""
-              inputMode="decimal"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-            />
-          </span>
+          <PrefixedInput
+            large
+            prefix={currencyPrefix()}
+            data-testid="schedule-amount"
+            data-mask=""
+            inputMode="decimal"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
         </Field>
         <div className="fw-form-pair">
           <Field label={t('app.schedules.form.how_often')}>

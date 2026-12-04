@@ -21,7 +21,7 @@ import { useAsync } from '../lib/useAsync';
 import { normaliseIban, uaeIbanValid } from '../lib/iban';
 import { IS_AE, REGION_CONFIG } from '../region';
 import { useSession } from '../session';
-import { AcctLast4, currencyPrefix, Load, PrefixedInput } from './common';
+import { AcctLast4, amountError, amountHint, currencyPrefix, Load, PrefixedInput } from './common';
 import './flow.css';
 
 /** A funding source's state in words, the same as the app's (G-40). */
@@ -306,28 +306,36 @@ function TopUpForm({ sources, accounts }: { sources: FundingSource[]; accounts: 
         </Field>
         <Field
           label={REGION_CONFIG.amountLabel}
-          hint={t('app.topup.form.limits', {
-            per_topup: formatMinor({
-              amountMinor: REGION_CONFIG.topUpLimit,
-              currency: REGION_CONFIG.currency,
-            }),
-            per_day: formatMinor({
-              amountMinor: REGION_CONFIG.topUpDailyLimit,
-              currency: REGION_CONFIG.currency,
-            }),
-          })}
-          error={amount && !minor ? t('app.topup.form.amount_error') : undefined}
+          hint={
+            <>
+              {t('app.topup.form.limits', {
+                per_topup: formatMinor({
+                  amountMinor: REGION_CONFIG.topUpLimit,
+                  currency: REGION_CONFIG.currency,
+                }),
+                per_day: formatMinor({
+                  amountMinor: REGION_CONFIG.topUpDailyLimit,
+                  currency: REGION_CONFIG.currency,
+                }),
+              })}
+              {amountHint(amount, REGION_CONFIG.currency)}
+            </>
+          }
+          error={
+            amount && !minor
+              ? amountError(amount, REGION_CONFIG.currency, t('app.topup.form.amount_error'))
+              : undefined
+          }
         >
-          <span className="fw-amount-in">
-            <PrefixedInput
-              prefix={currencyPrefix()}
-              data-testid="topup-amount"
-              data-mask=""
-              inputMode="decimal"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-            />
-          </span>
+          <PrefixedInput
+            large
+            prefix={currencyPrefix()}
+            data-testid="topup-amount"
+            data-mask=""
+            inputMode="decimal"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
         </Field>
         <Field label={t('app.topup.form.reference')}>
           <Input

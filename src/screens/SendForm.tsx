@@ -11,7 +11,7 @@ import { useDrafts } from '../assistant/drafts';
 import { t } from '../i18n';
 import { REGION_CONFIG } from '../region';
 import { useSession } from '../session';
-import { AcctLast4, currencyPrefix, Load, PrefixedInput } from './common';
+import { AcctLast4, amountError, amountHint, currencyPrefix, Load, PrefixedInput } from './common';
 import './flow.css';
 
 /** New payment: an ACH to a recipient or a transfer between own accounts; review, then send with step-up (OG-030 R4). */
@@ -348,26 +348,26 @@ export function NewPayment() {
             </Field>
             <Field
               label={REGION_CONFIG.amountLabel}
+              hint={amountHint(amount, REGION_CONFIG.currency)}
               error={
                 amount && !minor
-                  ? t('app.payments.form.amount_error')
+                  ? amountError(amount, REGION_CONFIG.currency, t('app.payments.form.amount_error'))
                   : overBalance && fromAvailable
                     ? t('app.payments.form.over_balance', { amount: formatMinor(fromAvailable) })
                     : undefined
               }
             >
-              <span className="fw-amount-in">
-                <PrefixedInput
-                  prefix={currencyPrefix()}
-                  data-testid="payment-amount"
-                  data-mask=""
-                  inputMode="decimal"
-                  autoComplete="off"
-                  placeholder={t('app.payments.flow.amount_placeholder')}
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                />
-              </span>
+              <PrefixedInput
+                large
+                prefix={currencyPrefix()}
+                data-testid="payment-amount"
+                data-mask=""
+                inputMode="decimal"
+                autoComplete="off"
+                placeholder={t('app.payments.flow.amount_placeholder')}
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+              />
             </Field>
             <Field label={t('app.payments.form.reference')}>
               <Input

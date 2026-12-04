@@ -55,7 +55,10 @@ export function useFxFeatures(reload = 0, enabled = true) {
 }
 
 /** The amount field with the currency's own prefix (US$, EUR, JPY), never a fixed one. */
-export function MoneyInput({ currency, ...rest }: { currency: string } & ComponentProps<typeof Input>) {
+export function MoneyInput({
+  currency,
+  ...rest
+}: { currency: string; large?: boolean } & ComponentProps<typeof Input>) {
   const prefix =
     formatMinor({ amountMinor: 0, currency })
       .replace(/[\d.,\s\u00a0]/g, '')

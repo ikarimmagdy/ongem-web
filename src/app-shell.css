@@ -751,6 +751,14 @@
   border-end-start-radius: initial;
 }
 
+/* UX-A-02: the amount as it will be sent, on its own line under the field. */
+.fw-amount-echo {
+  display: block;
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
 /* FA-034: the confirmation after sending. */
 .fw-sent {
   display: flex;

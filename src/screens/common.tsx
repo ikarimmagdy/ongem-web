@@ -17,6 +17,7 @@ import {
 } from '@ongem/design-system';
 import { Skeleton } from '../lib/ui';
 import { formatMinor } from '../lib/format';
+import { parseAmount } from '../lib/amount';
 import { dateLocale, has, t } from '../i18n';
 import { IS_AE, REGION_CONFIG } from '../region';
 import { formatDay, today } from '../lib/schedule';
@@ -165,9 +166,16 @@ export function DateInput(
   );
 }
 
-/** The amount field with the currency in front of it (FA-036), forwarding the field's id and aria to the input. */
-export function PrefixedInput({ prefix, ...rest }: { prefix: string } & ComponentProps<typeof Input>) {
-  return (
+/**
+ * The amount field with the currency in front of it (FA-036), forwarding the field's id and aria to the input, so the
+ * Field's label names the input itself (UX-A-30). `large` is the flow screens' big amount.
+ */
+export function PrefixedInput({
+  prefix,
+  large,
+  ...rest
+}: { prefix: string; large?: boolean } & ComponentProps<typeof Input>) {
+  const field = (
     <span className="fw-prefixed">
       <span className="fw-prefixed__prefix" aria-hidden="true">
         {prefix}
@@ -175,6 +183,31 @@ export function PrefixedInput({ prefix, ...rest }: { prefix: string } & Componen
       <Input {...rest} />
     </span>
   );
+  return large ? <span className="fw-amount-in">{field}</span> : field;
+}
+
+/**
+ * UX-A-02: the amount as it will be sent, under every amount field, so a misread separator shows before Review
+ * ("Reads as US$12.50"). Nothing while the field is empty or refused.
+ */
+export function amountHint(text: string, currency: string): ReactNode {
+  const r = parseAmount(text, currency);
+  if (!r.ok) return undefined;
+  return (
+    <span className="fw-amount-echo" data-testid="amount-echo" aria-live="polite">
+      {t('app.amount.reads_as', { amount: formatMinor({ amountMinor: r.minor, currency }) })}
+    </span>
+  );
+}
+
+/** UX-A-02: why a typed amount is refused, in words; `fallback` is the screen's own sentence for anything else. */
+export function amountError(text: string, currency: string, fallback: string): string | undefined {
+  const r = parseAmount(text, currency);
+  if (r.ok !== false) return undefined;
+  if (r.reason === 'ambiguous') return t('app.amount.refused.ambiguous');
+  if (r.reason === 'too_many_decimals')
+    return fallback || t('app.amount.refused.too_many_decimals', { currency });
+  return fallback;
 }
 
 /** US$ or AED, as the amounts are written (from the money format, never typed in). */

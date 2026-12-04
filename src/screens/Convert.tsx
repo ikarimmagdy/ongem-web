@@ -9,7 +9,7 @@ import { bankOf, institutionLabel } from '../lib/fx';
 import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
 import { useSession } from '../session';
-import { Load } from './common';
+import { amountError, amountHint, Load } from './common';
 import { MoneyInput, QuoteLines, useCountdown } from './fxCommon';
 import './flow.css';
 
@@ -193,24 +193,28 @@ export function ConvertScreen() {
                     </Field>
                     <Field
                       label={t('app.fx.convert.amount', { currency: fromA?.currency ?? '' })}
+                      hint={fromA ? amountHint(amount, fromA.currency) : undefined}
                       error={
                         (amount || tried) && !minor
-                          ? t('app.fx.amount_error', { currency: fromA?.currency ?? '' })
+                          ? amountError(
+                              amount,
+                              fromA?.currency ?? '',
+                              t('app.fx.amount_error', { currency: fromA?.currency ?? '' }),
+                            )
                           : over && available
                             ? t('app.payments.form.over_balance', { amount: formatMinor(available) })
                             : undefined
                       }
                     >
-                      <span className="fw-amount-in">
-                        <MoneyInput
-                          currency={fromA?.currency ?? ''}
-                          data-testid="convert-amount"
-                          data-mask=""
-                          autoComplete="off"
-                          value={amount}
-                          onChange={(e) => setAmount(e.target.value)}
-                        />
-                      </span>
+                      <MoneyInput
+                        large
+                        currency={fromA?.currency ?? ''}
+                        data-testid="convert-amount"
+                        data-mask=""
+                        autoComplete="off"
+                        value={amount}
+                        onChange={(e) => setAmount(e.target.value)}
+                      />
                     </Field>
                   </div>
                   <div className="fw-fxswap">

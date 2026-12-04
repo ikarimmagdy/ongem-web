@@ -27333,6 +27333,37 @@
       "meta": {},
       "en": "Invited",
       "ar": "مدعو"
+    },
+    {
+      "key": "app.amount.reads_as",
+      "format": "text",
+      "description": "Under an amount field (UX-A-02): the amount exactly as it will be sent, so a misread separator shows at once",
+      "placeholders": [
+        "amount"
+      ],
+      "meta": {},
+      "en": "Reads as {amount}",
+      "ar": "يُقرأ المبلغ {amount}"
+    },
+    {
+      "key": "app.amount.refused.ambiguous",
+      "format": "text",
+      "description": "Amount field error (UX-A-02): the comma or dot could be read two ways",
+      "placeholders": [],
+      "meta": {},
+      "en": "We cannot tell which mark starts the decimals. Type the amount without thousands separators, for example 1250.50.",
+      "ar": "لا يمكننا معرفة أي علامة تبدأ بها الكسور. اكتب المبلغ دون فواصل الآلاف، مثل 1250.50."
+    },
+    {
+      "key": "app.amount.refused.too_many_decimals",
+      "format": "text",
+      "description": "Amount field error (UX-A-02): more decimal places than the currency has",
+      "placeholders": [
+        "currency"
+      ],
+      "meta": {},
+      "en": "Too many digits after the decimal point for {currency}.",
+      "ar": "عدد الأرقام بعد الفاصلة العشرية أكثر مما تقبله عملة {currency}."
     }
   ]
 }

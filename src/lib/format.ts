@@ -2,6 +2,7 @@ import { formatDay } from './schedule';
 import { dateLocale, t } from '../i18n/store';
 import { IS_AE, REGION_CONFIG } from '../region';
 import { apiMinorUnits } from './currencies';
+import { parseAmount } from './amount';
 
 /** Money keeps Latin digits and the en-US grouping in every language (OG-033 R10). US$ in the US build; every currency by its code in the AE build (AED 1,250.00). */
 const currencyPrefix = (currency: string) => (!IS_AE && currency === 'USD' ? 'US$' : `${currency} `);
@@ -90,15 +91,10 @@ export function minorToDecimal({ amountMinor, currency }: MinorValue): string {
   return `${neg ? '-' : ''}${whole}${frac}`;
 }
 
-/** A typed decimal amount to minor units, or null when it is not a valid amount for the currency. */
-export function decimalToMinor(text: string, currency: string): number | null {
-  const exp = currencyExponent(currency);
-  const t = text.trim().replace(/,/g, '');
-  const re = exp ? new RegExp(`^\\d+(\\.\\d{1,${exp}})?$`) : /^\d+$/;
-  if (!re.test(t)) return null;
-  const [whole, frac = ''] = t.split('.');
-  const n = Number(`${whole}${frac.padEnd(exp, '0')}`);
-  return Number.isSafeInteger(n) ? n : null;
+/** A typed decimal amount to minor units, or null when it is empty or refused (UX-A-02: `parseAmount` in `amount.ts`). */
+export function decimalToMinor(text: string, currency: string, decimalSeparator?: '.' | ','): number | null {
+  const r = parseAmount(text, currency, decimalSeparator);
+  return r.ok ? r.minor : null;
 }
 
 /** US$1,250.00 (AED 1,250.00 in the AE build) from minor units, with the currency's own exponent. */

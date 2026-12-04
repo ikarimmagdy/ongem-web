@@ -1,3 +1,4 @@
+import { parseAmount } from '../lib/amount';
 import type { OnGemApi } from '../api/client';
 import { ApiError } from '../api/errors';
 
@@ -366,10 +367,10 @@ export class AcceptanceApi {
       : this.live.call('POST', `${BASE}/pay-links/${encodeURIComponent(id)}/revoke`);
 }
 
-/** Dollars and cents typed by the founder, as minor units; 0 when it is not an amount. */
+/** Dollars and cents typed by the founder, as minor units; 0 when it is not an amount (UX-A-02: the shared reading). */
 export function minorOf(text: string): number {
-  const v = text.trim();
-  return /^\d{1,7}(\.\d{1,2})?$/.test(v) ? Math.round(Number(v) * 100) : 0;
+  const r = parseAmount(text, 'USD');
+  return r.ok && r.minor < 1_000_000_000 ? r.minor : 0;
 }
 
 /** Whole dollars and cents from the withdraw element's major-unit number, without float drift. */

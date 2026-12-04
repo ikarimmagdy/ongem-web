@@ -10,7 +10,7 @@ import { corridorLabel, countryName, railName, settlementLine } from '../lib/fx'
 import { useAsync } from '../lib/useAsync';
 import { t } from '../i18n';
 import { useSession } from '../session';
-import { AcctLast4, Last4, Load } from './common';
+import { AcctLast4, amountError, amountHint, Last4, Load } from './common';
 import { MoneyInput, QuoteLines, useCountdown } from './fxCommon';
 import { AddInternationalRecipient } from './InternationalRecipients';
 import './flow.css';
@@ -308,13 +308,22 @@ export function SendAbroadScreen() {
                   )}
                   <Field
                     label={t('app.fx.abroad.amount', { currency: corridor.destinationCurrency })}
-                    hint={t('app.fx.abroad.limits', {
-                      min: formatMinor(corridor.minAmount),
-                      max: formatMinor(corridor.maxAmount),
-                    })}
+                    hint={
+                      <>
+                        {t('app.fx.abroad.limits', {
+                          min: formatMinor(corridor.minAmount),
+                          max: formatMinor(corridor.maxAmount),
+                        })}
+                        {amountHint(amount, corridor.destinationCurrency)}
+                      </>
+                    }
                     error={
                       (amount || tried) && !minor
-                        ? t('app.fx.amount_error', { currency: corridor.destinationCurrency })
+                        ? amountError(
+                            amount,
+                            corridor.destinationCurrency,
+                            t('app.fx.amount_error', { currency: corridor.destinationCurrency }),
+                          )
                         : range === 'low'
                           ? t('app.fx.abroad.under_min', { min: formatMinor(corridor.minAmount) })
                           : range === 'high'
@@ -322,15 +331,14 @@ export function SendAbroadScreen() {
                             : undefined
                     }
                   >
-                    <span className="fw-amount-in">
-                      <MoneyInput
-                        currency={corridor.destinationCurrency}
-                        data-testid="abroad-amount"
-                        data-mask=""
-                        value={amount}
-                        onChange={(e) => setAmount(e.target.value)}
-                      />
-                    </span>
+                    <MoneyInput
+                      large
+                      currency={corridor.destinationCurrency}
+                      data-testid="abroad-amount"
+                      data-mask=""
+                      value={amount}
+                      onChange={(e) => setAmount(e.target.value)}
+                    />
                   </Field>
                   <Field label={t('app.payments.form.reference')}>
                     <Input
