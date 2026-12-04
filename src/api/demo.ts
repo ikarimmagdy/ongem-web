@@ -33,7 +33,7 @@ import { DemoAssistant } from '../assistant/demoAssistant';
 import { DemoFx } from './demoFx';
 import { DemoSpend } from '../spend/demo';
 import { DemoPlans } from '../plans/demo';
-import { ApiError } from './errors';
+import { DemoApiError } from './errors';
 import { DEFAULT_SUPPORT_OPTIONS } from './supportOptions';
 import { t } from '../i18n/store';
 import { normaliseIban, uaeIbanValid } from '../lib/iban';
@@ -357,14 +357,14 @@ export class DemoOnGemApi implements OnGemApi {
 
   private require(permission: string) {
     if (!permissionsOf(this.role).has(permission))
-      throw new ApiError(403, 'forbidden', t('app.demo.error.forbidden'));
+      throw new DemoApiError(403, 'forbidden', t('app.demo.error.forbidden'));
   }
 
   private async stepUp(purpose: string, detail?: StepUpDetail) {
     this.stepUps.push(purpose);
     if (!this.opts.stepUp) return;
     if (!(await this.opts.stepUp(purpose, detail))) {
-      throw new ApiError(403, REVERIFICATION_CANCELLED, t('app.demo.error.reverification_cancelled'));
+      throw new DemoApiError(403, REVERIFICATION_CANCELLED, t('app.demo.error.reverification_cancelled'));
     }
   }
 
@@ -376,14 +376,14 @@ export class DemoOnGemApi implements OnGemApi {
   }
 
   private notFound(what: string): never {
-    throw new ApiError(404, `${what}_not_found`);
+    throw new DemoApiError(404, `${what}_not_found`);
   }
 
   private log<T>(name: string, v: T): Promise<T> {
     this.calls.push(name);
     const scenario = this.opts.scenario;
     if (scenario === 'error' && name !== 'me')
-      return Promise.reject(new ApiError(503, 'provider_unavailable', t('app.demo.error.scenario')));
+      return Promise.reject(new DemoApiError(503, 'provider_unavailable', t('app.demo.error.scenario')));
     if (scenario === 'slow')
       return new Promise((resolve) => setTimeout(() => resolve(structuredClone(v)), 1500));
     return Promise.resolve(structuredClone(v));
@@ -409,8 +409,8 @@ export class DemoOnGemApi implements OnGemApi {
     if (!other) return null;
     if (other === 'down') {
       const down = new DemoOnGemApi({ ...this.opts, region, regions: {} });
-      down.me = () => Promise.reject(new ApiError(0, 'network'));
-      down.whereami = () => Promise.reject(new ApiError(0, 'network'));
+      down.me = () => Promise.reject(new DemoApiError(0, 'network'));
+      down.whereami = () => Promise.reject(new DemoApiError(0, 'network'));
       return down;
     }
     return new DemoOnGemApi({ ...this.opts, me: other, region, companyId: null, regions: {} });
@@ -430,10 +430,10 @@ export class DemoOnGemApi implements OnGemApi {
   createInvite = async (_company: string, r: { email: string; role: string }) => {
     this.require(Permission.MEMBER_INVITE);
     const email = r.email.trim();
-    if (!EMAIL.test(email)) throw new ApiError(422, 'validation_failed', t('app.team.email_error'));
-    if (!invitableRoles(this.role).includes(r.role.toUpperCase())) throw new ApiError(403, 'forbidden');
+    if (!EMAIL.test(email)) throw new DemoApiError(422, 'validation_failed', t('app.team.email_error'));
+    if (!invitableRoles(this.role).includes(r.role.toUpperCase())) throw new DemoApiError(403, 'forbidden');
     if (this.invitesState.some((i) => i.state === 'PENDING' && i.email.toLowerCase() === email.toLowerCase()))
-      throw new ApiError(409, 'invite_exists');
+      throw new DemoApiError(409, 'invite_exists');
     this.plans.enforce('team_members');
     const invite: InviteView = {
       id: this.next('inv'),
@@ -453,7 +453,7 @@ export class DemoOnGemApi implements OnGemApi {
   revokeInvite = async (_company: string, id: string) => {
     this.require(Permission.MEMBER_INVITE);
     const i = this.invitesState.find((x) => x.id === id) ?? this.notFound('invite');
-    if (i.state !== 'PENDING') throw new ApiError(409, 'invalid_transition');
+    if (i.state !== 'PENDING') throw new DemoApiError(409, 'invalid_transition');
     const revoked: InviteView = { ...i, state: 'REVOKED' };
     this.invitesState = this.invitesState.map((x) => (x.id === id ? revoked : x));
     return this.log('revokeInvite', revoked);
@@ -461,7 +461,7 @@ export class DemoOnGemApi implements OnGemApi {
 
   /** OG-108: the sample handover names the person's own company and masks their email as the API does. */
   private handover(ref: string) {
-    if (!ref.startsWith(demoHandover.ref)) throw new ApiError(404, 'not_found');
+    if (!ref.startsWith(demoHandover.ref)) throw new DemoApiError(404, 'not_found');
     const companyId = this.home ?? this.me_.memberships[0]?.companyId ?? '';
     const companyName = this.me_.memberships.find((m) => m.companyId === companyId)?.companyName ?? '';
     const [mailbox = '', domain = ''] = (this.me_.email ?? '').split('@');
@@ -485,8 +485,8 @@ export class DemoOnGemApi implements OnGemApi {
 
   openHandover = async (ref: string) => {
     const { companyId, state } = this.handover(ref);
-    if (state === 'ended') throw new ApiError(409, 'handover_ended');
-    if (ref.includes('mismatch')) throw new ApiError(409, 'handover_email_mismatch');
+    if (state === 'ended') throw new DemoApiError(409, 'handover_ended');
+    if (ref.includes('mismatch')) throw new DemoApiError(409, 'handover_email_mismatch');
     return this.log('openHandover', {
       companyId,
       applicationId: this.applicationState.id,
@@ -498,7 +498,7 @@ export class DemoOnGemApi implements OnGemApi {
   acceptInvite = async (token: string) => {
     const { companyId, companyName } = demoInviteCompany;
     if (!token.startsWith('demo_invite') || this.me_.memberships.some((m) => m.companyId === companyId))
-      throw new ApiError(410, 'invite_not_valid');
+      throw new DemoApiError(410, 'invite_not_valid');
     const membership = {
       id: this.next('mbr'),
       companyId,
@@ -538,7 +538,7 @@ export class DemoOnGemApi implements OnGemApi {
   acceptMyInvite = async (inviteId: string) => {
     const i = this.myInvitesState.find((x) => x.id === inviteId);
     if (!i || this.me_.memberships.some((m) => m.companyId === i.companyId))
-      throw new ApiError(410, 'invite_not_valid');
+      throw new DemoApiError(410, 'invite_not_valid');
     const membership = {
       id: this.next('mbr'),
       companyId: i.companyId,
@@ -566,7 +566,7 @@ export class DemoOnGemApi implements OnGemApi {
   revokeDevice = async (id: string) => {
     const d = this.devicesState.find((x) => x.id === id) ?? this.notFound('device');
     if (d.current)
-      throw new ApiError(409, 'device_current', t('app.settings.security.cannot_revoke_current'));
+      throw new DemoApiError(409, 'device_current', t('app.settings.security.cannot_revoke_current'));
     this.devicesState = this.devicesState.map((x) =>
       x.id === id ? { ...x, revokedAt: x.revokedAt ?? this.now() } : x,
     );
@@ -642,15 +642,15 @@ export class DemoOnGemApi implements OnGemApi {
     const from = r.month ? `${r.month}-01` : (r.from ?? '');
     const to = r.month ? demoMonthEnd(r.month) : (r.to ?? '');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to) || to < from || to > today)
-      throw new ApiError(422, 'period_invalid', t('app.exports.error.period_invalid'));
+      throw new DemoApiError(422, 'period_invalid', t('app.exports.error.period_invalid'));
     if (!['CSV', 'QUICKBOOKS', 'XERO'].includes(r.format))
-      throw new ApiError(422, 'format_unavailable', t('app.exports.error.format_unavailable'));
+      throw new DemoApiError(422, 'format_unavailable', t('app.exports.error.format_unavailable'));
     if (
       this.exportsState.some(
         (e) => e.accountId === accountId && (e.state === 'QUEUED' || e.state === 'RUNNING'),
       )
     )
-      throw new ApiError(429, 'rate_limited', t('app.errors.rate_limited'));
+      throw new DemoApiError(429, 'rate_limited', t('app.errors.rate_limited'));
     const run: ExportRun = {
       id: this.next('exp'),
       accountId,
@@ -705,7 +705,7 @@ export class DemoOnGemApi implements OnGemApi {
 
   exportLink = async (accountId: string, runId: string) => {
     const run = await this.exportRun(accountId, runId);
-    if (run.state !== 'DONE') throw new ApiError(409, 'export_not_ready');
+    if (run.state !== 'DONE') throw new DemoApiError(409, 'export_not_ready');
     return this.log('exportLink', this.demoLink(run));
   };
 
@@ -745,7 +745,7 @@ export class DemoOnGemApi implements OnGemApi {
   createRecipient = async (r: CreateRecipient) => {
     this.require(Permission.RECIPIENT_MANAGE);
     if (IS_AE && !uaeIbanValid(r.iban ?? ''))
-      throw new ApiError(422, 'iban_invalid', t('app.demo.error.iban_format'));
+      throw new DemoApiError(422, 'iban_invalid', t('app.demo.error.iban_format'));
     await this.stepUp('recipient', { action: 'recipient', payee: r.name.trim() });
     const created = {
       id: this.next('rcp'),
@@ -783,7 +783,7 @@ export class DemoOnGemApi implements OnGemApi {
   createPayment = async (r: CreatePayment) => {
     this.require(Permission.PAYMENT_CREATE);
     await this.account(r.fromAccountId);
-    if (r.amountMinor <= 0) throw new ApiError(422, 'validation_failed', t('app.demo.error.amount_zero'));
+    if (r.amountMinor <= 0) throw new DemoApiError(422, 'validation_failed', t('app.demo.error.amount_zero'));
     if (r.recipientId && !this.recipientsState.some((x) => x.id === r.recipientId))
       this.notFound('recipient');
     const toCompanyId = this.destination(r);
@@ -819,7 +819,7 @@ export class DemoOnGemApi implements OnGemApi {
     const member = this.me_.memberships.some(
       (m) => m.companyId === company && m.companyId !== here && m.state === 'ACTIVE',
     );
-    if (!member) throw new ApiError(409, 'destination_not_allowed');
+    if (!member) throw new DemoApiError(409, 'destination_not_allowed');
     return company;
   }
 
@@ -829,7 +829,7 @@ export class DemoOnGemApi implements OnGemApi {
     await this.stepUp('payment', { action: 'payment_send', amount: p.amount, payee: this.payeeOf(p) });
     const from = this.accountsState.find((a) => a.id === p.fromAccountId);
     if ((from?.balance?.available.amountMinor ?? 0) < p.amount.amountMinor) {
-      throw new ApiError(409, 'insufficient_funds', t('app.demo.error.insufficient_funds'));
+      throw new DemoApiError(409, 'insufficient_funds', t('app.demo.error.insufficient_funds'));
     }
     const internal = Boolean(p.toAccountId);
     const state = internal ? 'SETTLED' : 'SUBMITTED';
@@ -866,7 +866,7 @@ export class DemoOnGemApi implements OnGemApi {
     this.require(Permission.PAYMENT_APPROVE);
     const p = this.paymentsState.find((x) => x.id === id) ?? this.notFound('payment');
     if (p.state !== 'PENDING_APPROVAL')
-      throw new ApiError(409, 'payment_not_pending_approval', t('app.demo.error.not_pending_approval'));
+      throw new DemoApiError(409, 'payment_not_pending_approval', t('app.demo.error.not_pending_approval'));
     await this.stepUp('payment', { action: 'payment_approve', amount: p.amount, payee: this.payeeOf(p) });
     const sent: Payment = {
       ...p,
@@ -888,10 +888,10 @@ export class DemoOnGemApi implements OnGemApi {
     this.require(Permission.PAYMENT_APPROVE);
     const why = reason?.trim() || null;
     if (why && (why.length > 280 || [...why].some((c) => c < ' ' || c === '\u007f')))
-      throw new ApiError(422, 'validation_failed', t('app.payments.decline_reason.too_long'));
+      throw new DemoApiError(422, 'validation_failed', t('app.payments.decline_reason.too_long'));
     const p = this.paymentsState.find((x) => x.id === id) ?? this.notFound('payment');
     if (p.state !== 'PENDING_APPROVAL')
-      throw new ApiError(409, 'payment_not_pending_approval', t('app.demo.error.not_pending_approval'));
+      throw new DemoApiError(409, 'payment_not_pending_approval', t('app.demo.error.not_pending_approval'));
     const rejected: Payment = {
       ...p,
       state: 'REJECTED',
@@ -909,7 +909,7 @@ export class DemoOnGemApi implements OnGemApi {
     this.require(Permission.PAYMENT_VIEW);
     const p = this.paymentsState.find((x) => x.id === id) ?? this.notFound('payment');
     if (!['PRECHECKED', 'SUBMITTED', 'SENT', 'BANK_REVIEW', 'SETTLED', 'RETURNED'].includes(p.state))
-      throw new ApiError(409, 'receipt_unavailable', t('app.payments.receipt.error'));
+      throw new DemoApiError(409, 'receipt_unavailable', t('app.payments.receipt.error'));
     this.calls.push('paymentReceipt');
     return new Blob([samplePdf(`${formatMinor(p.amount)} ${p.id}`)], { type: 'application/pdf' });
   };
@@ -936,7 +936,7 @@ export class DemoOnGemApi implements OnGemApi {
     await this.account(r.accountId);
     const number = IS_AE ? normaliseIban(r.iban ?? '') : (r.accountNumber ?? '').replace(/\D/g, '');
     if (IS_AE && (!uaeIbanValid(number) || !r.ownerName.trim()))
-      throw new ApiError(422, 'iban_invalid', t('app.demo.error.iban_and_name'));
+      throw new DemoApiError(422, 'iban_invalid', t('app.demo.error.iban_and_name'));
     if (
       !IS_AE &&
       (!/^\d{9}$/.test(r.routingNumber ?? '') ||
@@ -944,7 +944,7 @@ export class DemoOnGemApi implements OnGemApi {
         number.length > 17 ||
         !r.ownerName.trim())
     )
-      throw new ApiError(422, 'validation_failed', t('app.demo.error.routing_account_name'));
+      throw new DemoApiError(422, 'validation_failed', t('app.demo.error.routing_account_name'));
     await this.stepUp('funding_source', { action: 'funding_link', last4: number.slice(-4) });
     const f: FundingSource = {
       id: this.next('fsrc'),
@@ -978,9 +978,10 @@ export class DemoOnGemApi implements OnGemApi {
     const f = this.fundingState.find((x) => x.id === r.fundingSourceId && x.state !== 'REMOVED');
     if (!f) this.notFound('funding_source');
     await this.account(r.toAccountId);
-    if (r.amountMinor <= 0) throw new ApiError(422, 'validation_failed', t('app.demo.error.amount_positive'));
-    if (f.state !== 'VERIFIED') throw new ApiError(409, 'funding_source_not_verified');
-    if (r.amountMinor > REGION_CONFIG.topUpLimit) throw new ApiError(409, 'limit_exceeded');
+    if (r.amountMinor <= 0)
+      throw new DemoApiError(422, 'validation_failed', t('app.demo.error.amount_positive'));
+    if (f.state !== 'VERIFIED') throw new DemoApiError(409, 'funding_source_not_verified');
+    if (r.amountMinor > REGION_CONFIG.topUpLimit) throw new DemoApiError(409, 'limit_exceeded');
     await this.stepUp('payment', {
       action: 'topup',
       amount: money(r.amountMinor),
@@ -1022,7 +1023,7 @@ export class DemoOnGemApi implements OnGemApi {
       PAUSED: ['ACTIVE', 'CANCELLED'],
     };
     if (!(moves[s.state] ?? []).includes(to))
-      throw new ApiError(
+      throw new DemoApiError(
         409,
         'invalid_transition',
         t('app.demo.error.schedule_state', { state: s.state.toLowerCase() }),
@@ -1048,9 +1049,9 @@ export class DemoOnGemApi implements OnGemApi {
   createSchedule = async (r: CreateSchedule) => {
     this.require(Permission.PAYMENT_CREATE);
     await this.account(r.fromAccountId);
-    if (r.rail !== REGION_CONFIG.scheduleRail) throw new ApiError(422, 'capability_unavailable');
+    if (r.rail !== REGION_CONFIG.scheduleRail) throw new DemoApiError(422, 'capability_unavailable');
     const recipient = this.recipientsState.find((x) => x.id === r.recipientId) ?? this.notFound('recipient');
-    if (recipient.screening === 'BLOCKED') throw new ApiError(409, 'recipient_blocked');
+    if (recipient.screening === 'BLOCKED') throw new DemoApiError(409, 'recipient_blocked');
     const today = this.now().slice(0, 10);
     if (
       r.amountMinor <= 0 ||
@@ -1058,7 +1059,7 @@ export class DemoOnGemApi implements OnGemApi {
       r.startDate < today ||
       (r.endDate && r.endDate <= r.startDate)
     )
-      throw new ApiError(422, 'validation_failed', t('app.demo.error.schedule_fields'));
+      throw new DemoApiError(422, 'validation_failed', t('app.demo.error.schedule_fields'));
     await this.stepUp('payment', { action: 'schedule', amount: money(r.amountMinor), payee: recipient.name });
     const s: PaymentSchedule = {
       id: this.next('psch'),
@@ -1132,9 +1133,9 @@ export class DemoOnGemApi implements OnGemApi {
     this.require(Permission.CARD_MANAGE);
     const c = this.cardsState.find((x) => x.id === id) ?? this.notFound('card');
     if (frozen && c.state !== 'ACTIVE')
-      throw new ApiError(409, 'card_not_active', t('app.demo.error.card_not_active'));
+      throw new DemoApiError(409, 'card_not_active', t('app.demo.error.card_not_active'));
     if (!frozen && c.state !== 'FROZEN')
-      throw new ApiError(409, 'card_not_frozen', t('app.demo.error.card_not_frozen'));
+      throw new DemoApiError(409, 'card_not_frozen', t('app.demo.error.card_not_frozen'));
     await this.stepUp('card', {
       action: frozen ? 'card_freeze' : 'card_unfreeze',
       last4: c.last4 ?? undefined,
@@ -1149,10 +1150,10 @@ export class DemoOnGemApi implements OnGemApi {
     this.require(Permission.CARD_MANAGE);
     const c = this.cardsState.find((x) => x.id === id) ?? this.notFound('card');
     const ok = kind === 'ACTIVATE' ? c.state === 'PENDING' : c.state === 'ACTIVE' || c.state === 'FROZEN';
-    if (!ok) throw new ApiError(409, 'card_not_active', t('app.demo.error.card_details_unavailable'));
+    if (!ok) throw new DemoApiError(409, 'card_not_active', t('app.demo.error.card_details_unavailable'));
     const until = this.opts.credentialWaitUntil;
     if (until && (kind === 'REVEAL' || kind === 'GET_PIN'))
-      throw new ApiError(409, 'credential_change_wait', undefined, undefined, until);
+      throw new DemoApiError(409, 'credential_change_wait', undefined, undefined, until);
     await this.stepUp('card_details', { action: 'card_details', last4: c.last4 ?? undefined });
     return this.log('cardWidget', {
       cardId: id,
@@ -1196,12 +1197,12 @@ export class DemoOnGemApi implements OnGemApi {
     const app = this.applicationState;
     if (app.id !== appId) this.notFound('application');
     if (!this.rules.identifiers.ownerIdTypes.includes(identity.idType))
-      throw new ApiError(409, 'owner_id_type_not_accepted', t('app.onboarding.id_types_unavailable'));
+      throw new DemoApiError(409, 'owner_id_type_not_accepted', t('app.onboarding.id_types_unavailable'));
     const kind = REGION_CONFIG.ownerIds.find((k) => k.idType === identity.idType);
     const digits =
       kind?.numeric === false ? identity.number.trim().toUpperCase() : identity.number.replace(/\D/g, '');
     if (!kind?.pattern.test(digits))
-      throw new ApiError(422, 'validation_failed', kind?.error ?? t('app.demo.error.id_number'));
+      throw new DemoApiError(422, 'validation_failed', kind?.error ?? t('app.demo.error.id_number'));
     const owner = app.owners.find((o) => o.id === ownerId) ?? this.notFound('owner');
     const updated = {
       ...owner,
@@ -1221,11 +1222,11 @@ export class DemoOnGemApi implements OnGemApi {
     const app = this.applicationState;
     if (id !== app.id) this.notFound('application');
     if (app.requirements.length)
-      throw new ApiError(409, 'requirements_incomplete', t('app.demo.error.owner_id_missing'));
-    if (app.state !== 'COLLECTING') throw new ApiError(409, 'invalid_state');
+      throw new DemoApiError(409, 'requirements_incomplete', t('app.demo.error.owner_id_missing'));
+    if (app.state !== 'COLLECTING') throw new DemoApiError(409, 'invalid_state');
     const max = this.rules.ownerLimits.maxOwners;
     if (max !== null && app.owners.length > max)
-      throw new ApiError(
+      throw new DemoApiError(
         409,
         'owner_limit_exceeded',
         t('app.onboarding.owner_limit', { max: String(max), count: String(app.owners.length) }),
@@ -1242,8 +1243,8 @@ export class DemoOnGemApi implements OnGemApi {
     const app = this.applicationState;
     if (id !== app.id) this.notFound('application');
     if (this.disclosuresState.some((d) => !d.acknowledged))
-      throw new ApiError(409, 'disclosure_not_accepted', t('app.demo.error.disclosures_first'));
-    if (app.state !== 'READY_FOR_DISCLOSURES') throw new ApiError(409, 'invalid_state');
+      throw new DemoApiError(409, 'disclosure_not_accepted', t('app.demo.error.disclosures_first'));
+    if (app.state !== 'READY_FOR_DISCLOSURES') throw new DemoApiError(409, 'invalid_state');
     this.applicationState = { ...app, state: 'SUBMITTED' };
     return this.log('submitApplication', this.applicationState);
   };
@@ -1313,7 +1314,7 @@ export class DemoOnGemApi implements OnGemApi {
     const app = this.applicationState;
     if (id !== app.id) this.notFound('application');
     if (!CAPTURE_OPEN.includes(app.state))
-      throw new ApiError(409, 'invalid_state', t('app.demo.error.capture_closed'));
+      throw new DemoApiError(409, 'invalid_state', t('app.demo.error.capture_closed'));
     const owner = app.owners.find((o) => o.founder) ?? this.notFound('owner');
     const at = this.now();
     const capture: IdCapture = {
@@ -1410,11 +1411,11 @@ export class DemoOnGemApi implements OnGemApi {
     for (const c of kinds) {
       const k = known.get(c.kind);
       if (!k)
-        throw new ApiError(422, 'validation_failed', t('app.demo.error.unknown_kind', { kind: c.kind }));
+        throw new DemoApiError(422, 'validation_failed', t('app.demo.error.unknown_kind', { kind: c.kind }));
       if (k.mandatory && (c.email === false || c.inApp === false))
-        throw new ApiError(422, 'mandatory_kind', t('app.demo.error.mandatory_kind'));
+        throw new DemoApiError(422, 'mandatory_kind', t('app.demo.error.mandatory_kind'));
       if (c.sms && !this.preferencesState.smsVerified)
-        throw new ApiError(422, 'validation_failed', t('app.demo.error.sms_verify_first'));
+        throw new DemoApiError(422, 'validation_failed', t('app.demo.error.sms_verify_first'));
     }
   }
 
@@ -1495,9 +1496,9 @@ export class DemoOnGemApi implements OnGemApi {
 
   setSmsNumber = async (number: string, consent?: SmsConsentAcceptance) => {
     if (consent?.key !== 'notice.sms_consent.text')
-      throw new ApiError(422, 'sms_consent_required', t('app.errors.sms_consent_required'));
+      throw new DemoApiError(422, 'sms_consent_required', t('app.errors.sms_consent_required'));
     if (!/^\+[1-9]\d{7,14}$/.test(number.trim()))
-      throw new ApiError(422, 'sms_number_invalid', t('app.demo.error.sms_number_format'));
+      throw new DemoApiError(422, 'sms_number_invalid', t('app.demo.error.sms_number_format'));
     this.smsPending = true;
     this.preferencesState = {
       ...this.preferencesState,
@@ -1510,7 +1511,7 @@ export class DemoOnGemApi implements OnGemApi {
 
   verifySmsNumber = async (code: string) => {
     if (!this.smsPending || !/^\d{6}$/.test(code) || code === '000000')
-      throw new ApiError(422, 'sms_code_invalid', t('app.demo.error.sms_code_invalid'));
+      throw new DemoApiError(422, 'sms_code_invalid', t('app.demo.error.sms_code_invalid'));
     this.smsPending = false;
     this.preferencesState = { ...this.preferencesState, smsVerified: true };
     return this.log('verifySmsNumber', this.preferencesState);
@@ -1539,7 +1540,7 @@ export class DemoOnGemApi implements OnGemApi {
 
   openTicket = async (r: OpenTicket) => {
     if (!r.subject.trim() || !r.body.trim())
-      throw new ApiError(422, 'validation_failed', t('app.demo.error.ticket_fields'));
+      throw new DemoApiError(422, 'validation_failed', t('app.demo.error.ticket_fields'));
     const created: TicketDetail = {
       ticket: {
         id: this.next('tkt'),
@@ -1588,7 +1589,7 @@ export class DemoOnGemApi implements OnGemApi {
 
   attachToTicket = async (id: string, file: File) => {
     if (file.size > 10 * 1024 * 1024)
-      throw new ApiError(422, 'file_too_large', t('app.demo.error.file_too_large'));
+      throw new DemoApiError(422, 'file_too_large', t('app.demo.error.file_too_large'));
     return this.log(
       'attachToTicket',
       this.update(id, (t) => ({

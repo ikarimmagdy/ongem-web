@@ -47,7 +47,9 @@ describe('OG-106 R12: Plan and billing', () => {
     legacy.plans.hold('pro', { grant: 'LEGACY' });
     const view = renderApp('/settings/plan', { api: legacy });
     await page();
-    expect(screen.getByTestId('plan-held')).toHaveTextContent('Kept at no charge');
+    expect(screen.getByTestId('plan-held')).toHaveTextContent(
+      'No charge, as a company that joined before plans',
+    );
     expect(screen.queryByTestId('plan-next-charge')).toBeNull();
     expect(screen.queryByTestId('plan-cancel')).toBeNull();
     view.unmount();

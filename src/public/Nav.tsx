@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FocusEvent, type RefObject } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Logo, logoImage, useDismiss, useTheme } from '@ongem/design-system';
-import { getLocale, LanguageSwitch, t, tList, useContent } from '../i18n';
+import { getLocale, LanguageSwitch, metaOf, t, tList, useContent } from '../i18n';
 import { groupOf, legalSlugs, legalTitle, navGroups, navLinks, type NavGroup } from './content';
 import { BLANK_IMAGE, useFirstPaint } from './first-paint';
 import { inBothBuilds } from './seo';
@@ -411,12 +411,14 @@ function FooterLogo() {
 
 /**
  * The site footer (OG-034 R5): five columns and the regulatory text; region and language live in the header (OG-040).
- * The page you are on is marked (PS-007). A production build leaves out the draft disclosures and their draft note (PS-002).
+ * The page you are on is marked (PS-007). A production build with approved disclosures leaves out the draft note (UX-A-01).
  */
 export function Footer({ path }: { path?: string }) {
   const legal = legalSlugs();
   const groups = navGroups();
-  const draft = !isProduction();
+  // UX-A-01 (G-162): the draft note and the draft disclosures go only from a production build whose disclosures the
+  // content API marks approved; the production build's legal gate stops before that is ever untrue.
+  const draft = !(isProduction() && String(metaOf('web.disclosures').approved) === 'true');
   const company = [
     { to: '/contact', label: t('web.nav.contact') },
     { to: '/security', label: t('web.nav.security') },

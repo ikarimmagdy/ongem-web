@@ -14,12 +14,12 @@ describe('shell and sign-in (OG-030 R1)', () => {
     const nav = screen.getAllByRole('navigation', { name: 'Main' })[0]!;
     // Design system 1.0.0: the side menu is a tree of links; Support is the help card at its foot.
     for (const label of [
-      'Overview',
+      'Home',
       'Accounts',
       /^Payments/,
       'Cards',
       'Team',
-      'Statements',
+      'Documents',
       'Recipients',
       'Settings',
     ]) {

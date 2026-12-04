@@ -405,13 +405,13 @@ describe('OG-035 R8: phone tabs and More', () => {
           .getAllByRole('treeitem')
           .map((a) => a.querySelector('.og-nav__label')?.textContent),
       ).toEqual([
-        'Overview',
+        'Home',
         'Accounts',
         'Payments',
         'Cards',
         'Spend',
         'Team',
-        'Statements',
+        'Documents',
         'Recipients',
         'Plan and billing',
         'Settings',
@@ -439,13 +439,13 @@ describe('OG-035 R8: phone tabs and More', () => {
 });
 
 describe('OG-035 R9: assistant and command search', () => {
-  it('AC_R9_1 on a phone a floating button outside the top bar and tab bar opens the assistant', async () => {
+  it('AC_R9_1 UX_A_22 on a phone the tab bar opens the assistant, so nothing floats over the page', async () => {
     const undo = asPhone();
     try {
       renderApp('/');
       const fab = await screen.findByTestId('assistant-open');
       expect(fab.closest('header')).toBeNull();
-      expect(fab.closest('[data-testid="bottom-nav"]')).toBeNull();
+      expect(fab.closest('[data-testid="bottom-nav"]')).not.toBeNull();
       expect(fab).toHaveAccessibleName('Open the assistant');
       await userEvent.click(fab);
       expect(await screen.findByTestId('assistant-panel')).toBeInTheDocument();

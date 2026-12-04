@@ -27,6 +27,7 @@ import { usePageHead } from './public/seo';
 import './web.css';
 import './motion.css';
 import { ErrorBoundary } from './lib/ErrorBoundary';
+import { signInDemoOn } from './public/site';
 
 export { NAV } from './nav';
 
@@ -135,16 +136,19 @@ export function SignInScreen() {
                   <Form />
                 </div>
               )}
-              <div className="fw-auth__demo">
-                <Button
-                  data-testid="explore-demo"
-                  variant={auth.available ? 'secondary' : 'primary'}
-                  onClick={enterDemo}
-                >
-                  {t('web.auth.demo')}
-                </Button>
-                <p className="fw-auth__hint">{t('web.auth.demo_hint')}</p>
-              </div>
+              {/* UX-A-32 (G-359): the demo on the sign-in screen is configuration (VITE_SIGN_IN_DEMO, default on). */}
+              {signInDemoOn() && (
+                <div className="fw-auth__demo">
+                  <Button
+                    data-testid="explore-demo"
+                    variant={auth.available ? 'secondary' : 'primary'}
+                    onClick={enterDemo}
+                  >
+                    {t('web.auth.demo')}
+                  </Button>
+                  <p className="fw-auth__hint">{t('web.auth.demo_hint')}</p>
+                </div>
+              )}
               <p className="fw-privacy" data-testid="privacy-line">
                 {privacyLine(recordingSettings)}
               </p>

@@ -52,7 +52,9 @@ describe('review fixes: sign-in, shell, widget and headers', () => {
     api.me = () =>
       fail ? Promise.reject(new ApiError(401, 'mfa_required', 'Set up two-step verification.')) : real();
     renderApp('/', { api });
-    expect(await screen.findByTestId('me-error')).toHaveTextContent('Set up two-step verification.');
+    // UX-A-11: an unknown code shows the general sentence, never the server's own words.
+    expect(await screen.findByTestId('me-error')).toHaveTextContent('Something went wrong. Try again.');
+    expect(screen.getByTestId('me-error')).not.toHaveTextContent('Set up two-step verification.');
     expect(screen.queryByTestId('home-total')).not.toBeInTheDocument();
     fail = false;
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
@@ -60,7 +62,7 @@ describe('review fixes: sign-in, shell, widget and headers', () => {
   });
 
   it('WEB-COR-05 a failed statement or dismiss shows an error instead of failing silently', async () => {
-    // OG-035 R9: the floating button is the phone's way to the assistant.
+    // OG-035 R9, UX-A-22: the tab bar's Assistant is the phone's way to the assistant.
     const undo = asPhone();
     try {
       const api = new DemoOnGemApi();
@@ -68,7 +70,8 @@ describe('review fixes: sign-in, shell, widget and headers', () => {
       api.abandonAssistantDraft = () => Promise.reject(new ApiError(0, 'network'));
       renderApp('/accounts/acc_demo_ops', { api });
       await userEvent.click(await screen.findByTestId('statement-2026-09'));
-      expect(await screen.findByText('The bank did not answer.')).toBeInTheDocument();
+      expect(await screen.findByText(/Something went wrong\. Try again\./)).toBeInTheDocument();
+      expect(screen.queryByText('The bank did not answer.')).toBeNull();
       await userEvent.click(screen.getByTestId('assistant-open'));
       await userEvent.type(screen.getByTestId('assistant-input'), 'Freeze my card');
       await userEvent.click(screen.getByTestId('assistant-send'));
@@ -83,7 +86,7 @@ describe('review fixes: sign-in, shell, widget and headers', () => {
   });
 
   it('WEB-A11Y-01 the widget takes focus when opened and Escape closes it back to its button', async () => {
-    // OG-035 R9: the floating button is the phone's way to the assistant.
+    // OG-035 R9, UX-A-22: the tab bar's Assistant is the phone's way to the assistant.
     const undo = asPhone();
     try {
       renderApp('/');

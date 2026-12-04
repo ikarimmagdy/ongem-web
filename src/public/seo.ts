@@ -4,6 +4,7 @@ import { getLocale, setLocale, t, useContent } from '../i18n';
 import { brand, isDefaultBrand, useBrandConfig } from '../lib/brand';
 import { isPagePath } from './content';
 import { HREFLANG, SITE, siteOf } from './site';
+import { setPageTitle } from '../lib/title';
 
 /**
  * The head of a public page (OG-034 R9): title, description, canonical, hreflang alternates for pages both builds
@@ -131,7 +132,7 @@ export function usePageHead(
   }, [search]);
   const faqKey = qa.map((x) => x.q).join('\n');
   useEffect(() => {
-    document.title = meta.title;
+    setPageTitle(meta.title);
     setMeta('description', meta.description);
     // Not-found, sign-in and the demo's opening page stay out of search (PS-008, PS-035).
     setMeta('robots', noindex ? 'noindex' : null);

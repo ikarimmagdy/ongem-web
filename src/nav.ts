@@ -24,7 +24,8 @@ const withLabel = (n: { to: string; id: string; end?: boolean; key?: string }): 
  * content key `app.nav.<id>` unless `key` says otherwise. Support is the side menu's help card, not an entry.
  */
 export const NAV: NavEntry[] = [
-  { to: '/', id: 'home', end: true, key: 'app.nav.overview' },
+  // UX-A-16 (G-264): one name per screen, the founder app's: Home and Documents.
+  { to: '/', id: 'home', end: true },
   { to: '/accounts', id: 'accounts' },
   { to: '/payments', id: 'payments' },
   // OG-039 Get paid: only in a build with payment acceptance on (VITE_ACCEPTANCE_ENABLED, never AE).
@@ -35,7 +36,7 @@ export const NAV: NavEntry[] = [
   // OG-087: shown only while the company's spend programme is ACTIVE (the shell asks GET /v1/spend/program).
   { to: '/spend', id: 'spend' },
   { to: '/team', id: 'team' },
-  { to: '/documents', id: 'documents', key: 'app.nav.statements' },
+  { to: '/documents', id: 'documents' },
   { to: '/payments/recipients', id: 'recipients' },
   // OG-106: shown only while the brand sells plans (the shell asks GET /v1/subscription).
   { to: '/settings/plan', id: 'plan' },

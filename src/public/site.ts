@@ -45,6 +45,18 @@ export const SITE = {
 export const isProduction = () => import.meta.env.VITE_ENVIRONMENT?.trim().toLowerCase() === 'production';
 
 /**
+ * UX-A-09 (G-195): the public price list from the plan catalogue. `VITE_PUBLIC_PRICING` is `true` or `false`; unset it
+ * is on in every build but production, where it stays off until the fees are approved for publication.
+ */
+/** UX-A-32 (G-359): "Explore the demo" on the sign-in screen; `VITE_SIGN_IN_DEMO=false` takes it off. */
+export const signInDemoOn = () => import.meta.env.VITE_SIGN_IN_DEMO?.trim().toLowerCase() !== 'false';
+
+export const publicPricingOn = () => {
+  const set = import.meta.env.VITE_PUBLIC_PRICING?.trim().toLowerCase();
+  return set === 'true' ? true : set === 'false' ? false : !isProduction();
+};
+
+/**
  * Demo mode for the legal pages (OG-079): a demo site (`VITE_DEMO_SITE=true`) or a tab in demo mode, under another
  * brand than the default. There the legal pages show sample texts that name the brand, never the operator's own legal
  * texts, which name the operator and are written by its legal team.

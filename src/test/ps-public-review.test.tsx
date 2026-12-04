@@ -2,7 +2,7 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { resetContent, setChannel, t } from '../i18n';
+import { channelContent, resetContent, setChannel, t } from '../i18n';
 import {
   APP_SEGMENTS,
   isAppPath,
@@ -76,17 +76,29 @@ describe('public site review fixes (US)', () => {
     }
   });
 
-  it('PS_002_draft_disclosures_shown_on_dev_and_hidden_on_production', () => {
+  it('PS_002_UX_A_01_draft_disclosures_go_only_on_production_with_approved_disclosures', () => {
     const dev = renderApp('/', { mode: 'none' });
     expect(screen.getByTestId('pub-draft-note')).toHaveTextContent('Draft for legal review');
     expect(screen.getByTestId('pub-draft-disclosures')).toBeInTheDocument();
     dev.unmount();
     vi.stubEnv('VITE_ENVIRONMENT', 'production');
+    // UX-A-01: production without the content API's approval still says draft; the build's legal gate stops it.
+    const unapproved = renderApp('/', { mode: 'none' });
+    expect(screen.getByTestId('pub-draft-note')).toBeInTheDocument();
+    unapproved.unmount();
+    const web = channelContent('web_public', 'en')!;
+    act(() =>
+      setChannel('en', 'web_public', {
+        ...web,
+        meta: { ...web.meta, 'web.disclosures': { approved: 'true' } },
+      } as Parameters<typeof setChannel>[2]),
+    );
     renderApp('/', { mode: 'none' });
     expect(screen.queryByTestId('pub-draft-note')).not.toBeInTheDocument();
     expect(screen.queryByTestId('pub-draft-disclosures')).not.toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/Draft for legal review/);
     expect(screen.getByTestId('pub-disclosures')).toHaveTextContent(t('web.bank_statement'));
+    resetContent();
   });
 
   it('PS_003_card_drawings_are_branded_virtual_cards_with_distinct_numbers', () => {

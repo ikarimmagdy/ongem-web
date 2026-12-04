@@ -1,6 +1,6 @@
 // content-check: data (sample people, merchants, amounts and ids, the same as ongem-core's SpendDemo seed)
 import { permissionsOf, Permission } from '../api/client';
-import { ApiError } from '../api/errors';
+import { DemoApiError } from '../api/errors';
 import type { Amount, CardWidgetKind, CardWidgetSession, Me } from '../api/types';
 import { samplePdf } from '../api/samplePdf';
 import type {
@@ -332,12 +332,12 @@ export class DemoSpend implements SpendBackend {
 
   private gate() {
     this.seed();
-    if (!this.d.active()) throw new ApiError(409, 'spend_not_enabled');
+    if (!this.d.active()) throw new DemoApiError(409, 'spend_not_enabled');
   }
 
   private require(p: string) {
     this.gate();
-    if (!permissionsOf(this.d.role()).has(p)) throw new ApiError(403, 'forbidden');
+    if (!permissionsOf(this.d.role()).has(p)) throw new DemoApiError(403, 'forbidden');
   }
 
   private inForce(): PolicyVersionView {
@@ -367,7 +367,7 @@ export class DemoSpend implements SpendBackend {
   }
 
   private missing(what: string): never {
-    throw new ApiError(404, `${what}_not_found`);
+    throw new DemoApiError(404, `${what}_not_found`);
   }
 
   private withCounts(t: TeamView): TeamView {
@@ -384,7 +384,7 @@ export class DemoSpend implements SpendBackend {
   private mine(): DemoEmployee {
     this.require(Permission.SPEND_OWN);
     const me = this.self();
-    if (!me) throw new ApiError(404, 'employee_not_found');
+    if (!me) throw new DemoApiError(404, 'employee_not_found');
     return me;
   }
 
@@ -418,9 +418,9 @@ export class DemoSpend implements SpendBackend {
   createTeam = async (name: string) => {
     this.require(Permission.SPEND_MANAGE);
     const n = name.trim();
-    if (!n || n.length > 80) throw new ApiError(422, 'validation_failed');
+    if (!n || n.length > 80) throw new DemoApiError(422, 'validation_failed');
     if (this.teamsState.some((t) => t.state === 'ACTIVE' && t.name.toLowerCase() === n.toLowerCase()))
-      throw new ApiError(409, 'team_exists');
+      throw new DemoApiError(409, 'team_exists');
     const t: TeamView = {
       id: this.next('spt'),
       name: n,
@@ -435,16 +435,16 @@ export class DemoSpend implements SpendBackend {
   updateTeam = async (id: string, patch: { name?: string; state?: 'ARCHIVED' }) => {
     this.require(Permission.SPEND_MANAGE);
     const t = this.teamsState.find((x) => x.id === id) ?? this.missing('team');
-    if (t.state === 'ARCHIVED') throw new ApiError(409, 'invalid_transition');
+    if (t.state === 'ARCHIVED') throw new DemoApiError(409, 'invalid_transition');
     if (patch.name !== undefined) {
       const n = patch.name.trim();
-      if (!n) throw new ApiError(422, 'validation_failed');
+      if (!n) throw new DemoApiError(422, 'validation_failed');
       if (
         this.teamsState.some(
           (x) => x.id !== id && x.state === 'ACTIVE' && x.name.toLowerCase() === n.toLowerCase(),
         )
       )
-        throw new ApiError(409, 'team_exists');
+        throw new DemoApiError(409, 'team_exists');
       t.name = n;
     }
     if (patch.state === 'ARCHIVED') t.state = 'ARCHIVED';
@@ -471,21 +471,21 @@ export class DemoSpend implements SpendBackend {
 
   createEmployee = async (body: { firstName: string; lastName: string; email: string; teamId?: string }) => {
     this.require(Permission.SPEND_MANAGE);
-    if (!permissionsOf(this.d.role()).has(Permission.MEMBER_INVITE)) throw new ApiError(403, 'forbidden');
+    if (!permissionsOf(this.d.role()).has(Permission.MEMBER_INVITE)) throw new DemoApiError(403, 'forbidden');
     const first = body.firstName.trim();
     const last = body.lastName.trim();
     const email = body.email.trim().toLowerCase();
     if (!first || !last || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
-      throw new ApiError(422, 'validation_failed');
+      throw new DemoApiError(422, 'validation_failed');
     if (body.teamId && !this.teamsState.some((t) => t.id === body.teamId && t.state === 'ACTIVE'))
-      throw new ApiError(404, 'team_not_found');
+      throw new DemoApiError(404, 'team_not_found');
     const hint = `${email[0]}***@${email.split('@')[1]}`;
     if (
       this.employeesState.some(
         (e) => e.emailHint === hint && e.firstName === first && e.state !== 'OFFBOARDED',
       )
     )
-      throw new ApiError(409, 'employee_exists');
+      throw new DemoApiError(409, 'employee_exists');
     const e: DemoEmployee = {
       id: this.next('emp'),
       firstName: first,
@@ -507,9 +507,9 @@ export class DemoSpend implements SpendBackend {
   moveEmployee = async (id: string, teamId: string) => {
     this.require(Permission.SPEND_MANAGE);
     const e = this.findEmployee(id);
-    if (e.state === 'OFFBOARDED') throw new ApiError(409, 'employee_not_active');
+    if (e.state === 'OFFBOARDED') throw new DemoApiError(409, 'employee_not_active');
     if (teamId && !this.teamsState.some((t) => t.id === teamId && t.state === 'ACTIVE'))
-      throw new ApiError(404, 'team_not_found');
+      throw new DemoApiError(404, 'team_not_found');
     e.teamId = teamId || null;
     return this.d.log('spendMoveEmployee', this.view(e));
   };
@@ -523,7 +523,7 @@ export class DemoSpend implements SpendBackend {
         : action === 'reactivate'
           ? e.state === 'SUSPENDED'
           : e.state !== 'OFFBOARDED';
-    if (!ok) throw new ApiError(409, 'invalid_transition');
+    if (!ok) throw new DemoApiError(409, 'invalid_transition');
     if (action === 'reactivate') e.state = e.linked ? 'ACTIVE' : 'INVITED';
     else {
       e.state = action === 'suspend' ? 'SUSPENDED' : 'OFFBOARDED';
@@ -535,11 +535,12 @@ export class DemoSpend implements SpendBackend {
   issueCard: SpendBackend['issueCard'] = async (id, body) => {
     this.require(Permission.SPEND_MANAGE);
     const e = this.findEmployee(id);
-    if (e.state === 'SUSPENDED' || e.state === 'OFFBOARDED') throw new ApiError(409, 'employee_not_active');
+    if (e.state === 'SUSPENDED' || e.state === 'OFFBOARDED')
+      throw new DemoApiError(409, 'employee_not_active');
     if (e.card && ['ACTIVE', 'FROZEN', 'PENDING'].includes(e.card.state))
-      throw new ApiError(409, 'card_exists');
+      throw new DemoApiError(409, 'card_exists');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(body.dateOfBirth) || !body.address.line1.trim())
-      throw new ApiError(422, 'validation_failed');
+      throw new DemoApiError(422, 'validation_failed');
     this.d.enforcePlan?.('cards');
     await this.d.stepUp('spend_card', { action: 'spend_card_issue', payee: `${e.firstName} ${e.lastName}` });
     // The date of birth and address go to the bank and are not kept, here as in the core.
@@ -556,9 +557,9 @@ export class DemoSpend implements SpendBackend {
   };
 
   private async freeze(c: CardSummary, frozen: boolean): Promise<CardSummary> {
-    if (frozen && c.state !== 'ACTIVE') throw new ApiError(409, 'card_not_active');
-    if (!frozen && c.state !== 'FROZEN') throw new ApiError(409, 'card_not_frozen');
-    if (!frozen && c.frozenBy && c.frozenBy !== 'CARD') throw new ApiError(409, 'frozen_by_other');
+    if (frozen && c.state !== 'ACTIVE') throw new DemoApiError(409, 'card_not_active');
+    if (!frozen && c.state !== 'FROZEN') throw new DemoApiError(409, 'card_not_frozen');
+    if (!frozen && c.frozenBy && c.frozenBy !== 'CARD') throw new DemoApiError(409, 'frozen_by_other');
     await this.d.stepUp('card', { action: frozen ? 'card_freeze' : 'card_unfreeze', last4: c.last4 });
     return { ...c, state: frozen ? 'FROZEN' : 'ACTIVE', frozenBy: frozen ? 'CARD' : null };
   }
@@ -575,7 +576,7 @@ export class DemoSpend implements SpendBackend {
 
   proposePolicy = async (policy: SpendPolicy, reason?: string) => {
     this.require(Permission.SPEND_MANAGE);
-    if (this.versions.some((v) => v.state === 'PROPOSED')) throw new ApiError(409, 'policy_pending');
+    if (this.versions.some((v) => v.state === 'PROPOSED')) throw new DemoApiError(409, 'policy_pending');
     const ceil = DEMO_SPEND_SETTINGS.ceilings;
     const limits = [
       { perTransactionMinor: policy.perTransactionLimitMinor, monthlyMinor: policy.monthlyLimitMinor },
@@ -600,7 +601,7 @@ export class DemoSpend implements SpendBackend {
         'unknown_employee',
     ].filter((c): c is string => !!c);
     if (problems.length)
-      throw new ApiError(
+      throw new DemoApiError(
         422,
         'policy_invalid',
         undefined,
@@ -627,8 +628,8 @@ export class DemoSpend implements SpendBackend {
   decidePolicy = async (version: number, approve: boolean) => {
     this.require(Permission.SPEND_APPROVE);
     const v = this.versions.find((x) => x.version === version) ?? this.missing('policy');
-    if (v.state !== 'PROPOSED') throw new ApiError(409, 'invalid_transition');
-    if (v.proposedBy === this.d.personId()) throw new ApiError(403, 'self_approval_forbidden');
+    if (v.state !== 'PROPOSED') throw new DemoApiError(409, 'invalid_transition');
+    if (v.proposedBy === this.d.personId()) throw new DemoApiError(403, 'self_approval_forbidden');
     await this.d.stepUp('spend_policy', { action: approve ? 'spend_policy_approve' : 'spend_policy_reject' });
     if (approve) {
       const old = this.inForce();
@@ -644,8 +645,8 @@ export class DemoSpend implements SpendBackend {
   withdrawPolicy = async (version: number) => {
     this.require(Permission.SPEND_MANAGE);
     const v = this.versions.find((x) => x.version === version) ?? this.missing('policy');
-    if (v.state !== 'PROPOSED') throw new ApiError(409, 'invalid_transition');
-    if (v.proposedBy !== this.d.personId()) throw new ApiError(403, 'forbidden');
+    if (v.state !== 'PROPOSED') throw new DemoApiError(409, 'invalid_transition');
+    if (v.proposedBy !== this.d.personId()) throw new DemoApiError(403, 'forbidden');
     v.state = 'WITHDRAWN';
     v.decidedBy = this.d.personId();
     v.decidedByName = this.d.personName?.() ?? null;
@@ -681,12 +682,12 @@ export class DemoSpend implements SpendBackend {
   private code(x: ExpenseView, c: CodingBody) {
     const p = this.inForce().policy;
     if (c.category != null && c.category !== '' && !p.categories.some((k) => k.key === c.category))
-      throw new ApiError(422, 'validation_failed');
+      throw new DemoApiError(422, 'validation_failed');
     if (c.taxCode != null && c.taxCode !== '' && !DEMO_SPEND_SETTINGS.taxCodes.includes(c.taxCode))
-      throw new ApiError(422, 'validation_failed');
+      throw new DemoApiError(422, 'validation_failed');
     if (c.vatMinor != null && (c.vatMinor < 0 || c.vatMinor > x.amount.amountMinor))
-      throw new ApiError(422, 'validation_failed');
-    if (c.note != null && c.note.length > 500) throw new ApiError(422, 'validation_failed');
+      throw new DemoApiError(422, 'validation_failed');
+    if (c.note != null && c.note.length > 500) throw new DemoApiError(422, 'validation_failed');
     if (c.category !== undefined) x.category = c.category || null;
     if (c.taxCode !== undefined) x.taxCode = c.taxCode || null;
     if (c.vatMinor !== undefined) x.vat = c.vatMinor == null ? null : usd(c.vatMinor);
@@ -696,7 +697,7 @@ export class DemoSpend implements SpendBackend {
   recode = async (id: string, coding: CodingBody) => {
     this.require(Permission.SPEND_MANAGE);
     const x = this.findExpense(id);
-    if (x.state === 'EXPORTED' || x.state === 'REJECTED') throw new ApiError(409, 'invalid_transition');
+    if (x.state === 'EXPORTED' || x.state === 'REJECTED') throw new DemoApiError(409, 'invalid_transition');
     this.code(x, coding);
     return this.d.log('spendRecode', x);
   };
@@ -704,13 +705,13 @@ export class DemoSpend implements SpendBackend {
   decideExpense = async (id: string, approve: boolean, note?: string) => {
     this.require(Permission.SPEND_APPROVE);
     const x = this.findExpense(id);
-    if (x.state !== 'PENDING_APPROVAL') throw new ApiError(409, 'invalid_transition');
-    if (!approve && !note?.trim()) throw new ApiError(422, 'reason_required');
+    if (x.state !== 'PENDING_APPROVAL') throw new DemoApiError(409, 'invalid_transition');
+    if (!approve && !note?.trim()) throw new DemoApiError(422, 'reason_required');
     const owner = this.employeesState.find((e) => e.id === x.employeeId);
     if (owner?.personId && owner.personId === this.d.personId()) {
       const p = this.inForce().policy;
       if (!approve || !p.selfApproval || x.amount.amountMinor > p.selfApprovalMaxMinor)
-        throw new ApiError(403, 'self_approval_forbidden');
+        throw new DemoApiError(403, 'self_approval_forbidden');
     }
     x.state = approve ? 'APPROVED' : 'REJECTED';
     x.decidedBy = this.d.personId();
@@ -729,8 +730,8 @@ export class DemoSpend implements SpendBackend {
   };
 
   private attach(r: ReceiptView, x: ExpenseView, rule: 'ATTACHED' | 'AMOUNT_DATE' | 'MANUAL') {
-    if (r.state === 'MATCHED') throw new ApiError(409, 'receipt_matched');
-    if (x.receiptId) throw new ApiError(409, 'expense_has_receipt');
+    if (r.state === 'MATCHED') throw new DemoApiError(409, 'receipt_matched');
+    if (x.receiptId) throw new DemoApiError(409, 'expense_has_receipt');
     Object.assign(r, { state: 'MATCHED', matchRule: rule, expenseId: x.id, candidates: [] });
     x.receiptId = r.id;
     x.receipt = 'ATTACHED';
@@ -740,7 +741,7 @@ export class DemoSpend implements SpendBackend {
     this.require(Permission.SPEND_MANAGE);
     const r = this.receiptsState.find((x) => x.id === id) ?? this.missing('receipt');
     const x = this.findExpense(expenseId);
-    if (x.employeeId !== r.employeeId) throw new ApiError(409, 'receipt_employee_mismatch');
+    if (x.employeeId !== r.employeeId) throw new DemoApiError(409, 'receipt_employee_mismatch');
     this.attach(r, x, 'MANUAL');
     return this.d.log('spendMatchReceipt', r);
   };
@@ -768,9 +769,9 @@ export class DemoSpend implements SpendBackend {
     this.require(Permission.SPEND_EXPORT);
     const span = days(body.from, body.to) + 1;
     if (!(body.from <= body.to) || span > 366 || body.to > this.d.now().slice(0, 10))
-      throw new ApiError(422, 'period_invalid');
+      throw new DemoApiError(422, 'period_invalid');
     if (!DEMO_SPEND_SETTINGS.exportFormats.includes(body.format))
-      throw new ApiError(422, 'format_unavailable');
+      throw new DemoApiError(422, 'format_unavailable');
     const inPeriod = this.expensesState.filter((x) => x.spentOn >= body.from && x.spentOn <= body.to);
     const lines = inPeriod.filter((x) => x.state === 'APPROVED');
     const left = (s: string) => inPeriod.filter((x) => x.state === s);
@@ -866,7 +867,7 @@ export class DemoSpend implements SpendBackend {
   myCardWidget = async (kind: CardWidgetKind): Promise<CardWidgetSession> => {
     const me = this.mine();
     const c = me.card ?? this.missing('card');
-    if (c.state !== 'ACTIVE' && c.state !== 'FROZEN') throw new ApiError(409, 'card_not_active');
+    if (c.state !== 'ACTIVE' && c.state !== 'FROZEN') throw new DemoApiError(409, 'card_not_active');
     return this.d.log('spendMyCardWidget', {
       cardId: c.id,
       kind,
@@ -895,7 +896,7 @@ export class DemoSpend implements SpendBackend {
 
   codeMyExpense = async (id: string, coding: CodingBody) => {
     const x = this.myOne(id);
-    if (x.state !== 'OPEN') throw new ApiError(409, 'invalid_transition');
+    if (x.state !== 'OPEN') throw new DemoApiError(409, 'invalid_transition');
     this.code(x, coding);
     return this.d.log('spendCodeMyExpense', x);
   };
@@ -903,12 +904,12 @@ export class DemoSpend implements SpendBackend {
   submitMyExpense = async (id: string) => {
     const x = this.myOne(id);
     const me = this.mine();
-    if (x.state !== 'OPEN') throw new ApiError(409, 'invalid_transition');
-    if (!x.category) throw new ApiError(409, 'category_required');
+    if (x.state !== 'OPEN') throw new DemoApiError(409, 'invalid_transition');
+    if (!x.category) throw new DemoApiError(409, 'category_required');
     const v = this.inForce();
     const p = v.policy;
     if (!x.receiptId && x.amount.amountMinor > p.receiptRequiredAboveMinor && x.source === 'CARD')
-      throw new ApiError(409, 'receipt_required');
+      throw new DemoApiError(409, 'receipt_required');
     const view = this.view(me);
     const month = x.spentOn.slice(0, 7);
     const before = this.expensesState
@@ -950,7 +951,7 @@ export class DemoSpend implements SpendBackend {
       !/^\d{4}-\d{2}-\d{2}$/.test(body.spentOn) ||
       body.spentOn > this.d.now().slice(0, 10)
     )
-      throw new ApiError(422, 'validation_failed');
+      throw new DemoApiError(422, 'validation_failed');
     const x = purchase(this.next('exp'), me, body.amountMinor, body.merchant.trim(), body.spentOn);
     Object.assign(x, {
       source: 'CLAIM',
@@ -977,11 +978,11 @@ export class DemoSpend implements SpendBackend {
 
   uploadReceipt = async (file: File, hints: ReceiptHints) => {
     const me = this.mine();
-    if (file.size > DEMO_SPEND_SETTINGS.receiptMaxBytes) throw new ApiError(413, 'receipt_too_large');
+    if (file.size > DEMO_SPEND_SETTINGS.receiptMaxBytes) throw new DemoApiError(413, 'receipt_too_large');
     if (!DEMO_SPEND_SETTINGS.receiptTypes.includes(file.type))
-      throw new ApiError(415, 'receipt_type_unsupported');
+      throw new DemoApiError(415, 'receipt_type_unsupported');
     const same = this.receiptsState.find((r) => r.fileName === file.name && r.sizeBytes === file.size);
-    if (same) throw new ApiError(409, 'duplicate_receipt');
+    if (same) throw new DemoApiError(409, 'duplicate_receipt');
     const r: ReceiptView = {
       id: `rct_mine_${this.next('r')}`,
       employeeId: me.id,
@@ -1006,7 +1007,7 @@ export class DemoSpend implements SpendBackend {
       if (!x) {
         const any = this.expensesState.find((e) => e.id === hints.expenseId && e.employeeId === me.id);
         if (!any) this.missing('expense');
-        throw new ApiError(409, any.receiptId ? 'expense_has_receipt' : 'invalid_transition');
+        throw new DemoApiError(409, any.receiptId ? 'expense_has_receipt' : 'invalid_transition');
       }
       this.receiptsState.unshift(r);
       this.attach(r, x, 'ATTACHED');
@@ -1027,7 +1028,7 @@ export class DemoSpend implements SpendBackend {
     this.mine();
     const r = this.receiptsState.find((x) => x.id === id) ?? this.missing('receipt');
     const x = this.myOne(expenseId);
-    if (x.state !== 'OPEN') throw new ApiError(409, 'invalid_transition');
+    if (x.state !== 'OPEN') throw new DemoApiError(409, 'invalid_transition');
     this.attach(r, x, 'MANUAL');
     return this.d.log('spendMatchMyReceipt', r);
   };

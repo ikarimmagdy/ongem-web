@@ -6,23 +6,12 @@ import { chooseOption, renderApp } from './render';
 
 /** Money flows in the OnGem Web App Prototype's layout (WS specs/OG-035-app-structure-home prototype match v2). */
 
-const steps = () =>
-  within(screen.getByTestId('payment-steps'))
-    .getAllByRole('listitem')
-    .map((li) =>
-      li.getAttribute('aria-current') === 'step'
-        ? 'current'
-        : li.className.includes('--done')
-          ? 'done'
-          : 'next',
-    );
-
 describe('prototype send flow', () => {
-  it('PM_send_1 the step track follows what is filled in: recipient, amount, delivery, then the review', async () => {
+  it('PM_send_1 UX_A_17 one page with its section headings and no step track: recipient, amount, delivery, then the review', async () => {
     renderApp('/payments/new');
     await screen.findByTestId('payment-form');
-    expect(screen.getByTestId('payment-steps')).toHaveAccessibleName('Steps of the payment');
-    expect(steps()).toEqual(['current', 'next', 'next', 'next']);
+    // UX-A-17 (G-265): every section is on one page, so no indicator promises steps that do not exist.
+    expect(screen.queryByTestId('payment-steps')).toBeNull();
     expect(screen.getByRole('heading', { name: 'Who are you paying?' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'How much?' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'How it arrives' })).toBeInTheDocument();
@@ -30,16 +19,13 @@ describe('prototype send flow', () => {
 
     await chooseOption(screen.getByTestId('payment-recipient'), 'rcp_demo_acme');
     expect(screen.getByTestId('payment-payee')).toHaveTextContent('Acme Supplies LLC');
-    expect(steps()).toEqual(['done', 'current', 'next', 'next']);
 
     await userEvent.type(screen.getByTestId('payment-amount'), '1250');
     await userEvent.type(screen.getByTestId('payment-reference'), 'Invoice 2291');
-    expect(steps()).toEqual(['done', 'done', 'current', 'next']);
     expect(screen.getByTestId('payment-summary')).toHaveTextContent('US$1,250.00');
 
     await userEvent.click(screen.getByTestId('payment-review-button'));
     const review = await screen.findByTestId('payment-review');
-    expect(steps()).toEqual(['done', 'done', 'done', 'current']);
     expect(review).toHaveTextContent('Invoice 2291');
     expect(screen.getByTestId('payment-send')).toHaveTextContent('Send US$1,250.00');
     await userEvent.click(within(review).getByRole('button', { name: 'Change' }));

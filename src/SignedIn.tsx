@@ -40,7 +40,7 @@ import { NoticeBell, NotificationsScreen } from './screens/Notifications';
 import { useSession } from './session';
 import { AssistantWidget } from './assistant/AssistantWidget';
 import { DraftProvider } from './assistant/drafts';
-import { AssistantProvider } from './assistant/control';
+import { AssistantProvider, useAssistantControl } from './assistant/control';
 import { CommandSearch } from './CommandSearch';
 import { useWide } from './lib/useWide';
 import { useAppearance } from './lib/appearance';
@@ -62,6 +62,7 @@ import { IdleLogout } from './auth/IdleLogout';
 import { useBrandConfig } from './lib/brand';
 import { featureOn, navOn, pathOn, useFeatures } from './lib/features';
 import './app-shell.css';
+import { setPageTitle } from './lib/title';
 
 /** Every route names its page in the browser tab (WCAG 2.4.2, UI review 2026-11-07). */
 function usePageTitle() {
@@ -69,7 +70,7 @@ function usePageTitle() {
   const locale = useContent();
   const { id: brandId } = useBrandConfig();
   useEffect(() => {
-    document.title = t('app.nav.document_title', { page: pageTitle(pathname) });
+    setPageTitle(t('app.nav.document_title', { page: pageTitle(pathname) }));
   }, [pathname, locale, brandId]);
 }
 
@@ -95,13 +96,6 @@ function Crumbs({ pathname }: { pathname: string }) {
     </nav>
   );
 }
-
-/** Screens that end in a form's primary action: no floating button over them on a phone (FA-016). */
-const FORM_ROUTES = [
-  /^\/payments\/(new|top-up|schedules|convert|abroad)/,
-  /^\/support\/new/,
-  /^\/onboarding/,
-];
 
 /** OG-055: the recorder and rrweb load only when screen recording is on; off, neither is fetched. */
 const Recorder = lazy(() => import('./recording/Recorder').then((m) => ({ default: m.Recorder })));
@@ -146,6 +140,7 @@ const TAB_ICON: Record<string, string> = {
   pay: 'M12 5v14M5 12h14', // content-check: ignore (SVG path)
   cards: 'M3 6h18v12H3zM3 10h18', // content-check: ignore (SVG path)
   more: 'M5 12h.01M12 12h.01M19 12h.01', // content-check: ignore (SVG path)
+  assistant: 'M4 5h16v11H9l-5 4zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01', // content-check: ignore (SVG path)
   my_card: 'M3 6h18v12H3zM3 10h18', // content-check: ignore (SVG path)
   my_expenses: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', // content-check: ignore (SVG path)
   my_receipts: 'M6 3h8l4 4v14H6zM14 3v4h4M9 13l2 2 4-4', // content-check: ignore (SVG path)
@@ -180,6 +175,7 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
   // OG-106: rendered again when the company's subscription arrives (the Plan and billing entry, the upgrade marks).
   const { subscription } = usePlan();
   const tabs = (spend.employeeOnly ? EMPLOYEE_TABS : PHONE_TABS).filter((n) => navOn(n.id, flags));
+  const assistant = useAssistantControl();
   usePageTitle();
   // FA-030: a System appearance follows the device on every screen.
   useAppearance();
@@ -282,6 +278,7 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
     />
   );
   const ready = me.status === 'success';
+  const assistantOn = ready && !wide && featureOn('assistant', flags) && !spend.employeeOnly;
   // OG-035 R9: the top bar's search field and Cmd K (Ctrl K) open the command search once the person is known, never
   // over another dialog (FA-033: a step-up confirmation keeps the keyboard).
   const [search, setSearch] = useState(false);
@@ -295,13 +292,13 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
     0,
     ready && role !== null && role === (membership?.role ?? null) && !spend.employeeOnly,
   );
-  const demoBadge = (
-    <span className={`og-env og-env--${mode === 'demo' ? 'mock' : 'live'}`} data-testid="env-badge">
-      {mode === 'demo' ? t('app.shell.env_demo') : t('app.shell.env_live')}
-    </span>
-  );
-  // FA-016: on a phone the floating assistant stays off screens whose primary action sits at the bottom of a form.
-  const formRoute = FORM_ROUTES.some((re) => re.test(pathname));
+  // UX-A-28 (G-276): the badge marks the demo only; a founder signed in for real sees no internal word such as "Live".
+  const demoBadge =
+    mode === 'demo' ? (
+      <span className="og-env og-env--mock" data-testid="env-badge">
+        {t('app.shell.env_demo')}
+      </span>
+    ) : null;
   // OG-040: a count on the entries that hold a queue: payments waiting for this person's approval, open support requests.
   const section = pathname.split('/')[1] ?? '';
   const approver = can(Permission.PAYMENT_APPROVE);
@@ -562,12 +559,42 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
                 </NavLink>
               </li>
             ))}
+            {assistantOn && (
+              // UX-A-22 (G-270): on a phone the assistant opens from the tab bar, so nothing floats over the page.
+              <li>
+                <button
+                  type="button"
+                  className={`og-nav__link fw-tab fw-tab--button${assistant.open ? ' is-active' : ''}`}
+                  data-testid="assistant-open"
+                  aria-label={t('app.assistant.fab_label')}
+                  aria-expanded={assistant.open}
+                  aria-controls="assistant-panel"
+                  onClick={() => assistant.setOpen((x) => !x)}
+                >
+                  <svg
+                    aria-hidden="true"
+                    className="fw-tab__icon"
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d={TAB_ICON.assistant} />
+                  </svg>
+                  <span className="fw-tab__label">{t('app.assistant.title')}</span>
+                </button>
+              </li>
+            )}
           </ul>
         </nav>
       </AppShell>
       {ready && <CommandSearch open={search} onClose={closeSearch} />}
       {ready && featureOn('assistant', flags) && (
-        <AssistantWidget fab={!wide && !formRoute} recordingSessionId={recording} />
+        <AssistantWidget fab={false} recordingSessionId={recording} />
       )}
     </div>
   );

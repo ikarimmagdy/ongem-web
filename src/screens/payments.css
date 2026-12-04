@@ -49,6 +49,24 @@
   font-variant-numeric: tabular-nums;
   color: var(--hero-ink);
 }
+.fw-hero__big--unknown {
+  font-size: var(--font-size-2xl);
+}
+.fw-hero__skeleton {
+  display: block;
+  inline-size: 60%;
+  block-size: 1em;
+  border-radius: var(--radius-sm);
+}
+.fw-hero__retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hero-ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .fw-hero__cents {
   color: color-mix(in srgb, var(--hero-ink) 58%, transparent);
   font-weight: var(--font-label-weight);

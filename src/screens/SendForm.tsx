@@ -154,13 +154,10 @@ export function NewPayment() {
         : chosen?.name;
   const how = kind === 'internal' || kind === 'company' ? t('app.payments.review.internal_now') : rail.how;
   const amountText = minor ? formatMinor({ amountMinor: minor, currency: REGION_CONFIG.currency }) : null;
-  // The prototype's four steps, read from what is filled in: who, how much, how it arrives, then the review.
-  const step = review && minor ? 3 : !target ? 0 : !minor || overBalance ? 1 : 2;
   if (review && minor) {
     return (
       <div className="fw-flow fw-send" data-testid="payment-review">
         <div className="fw-flow__main">
-          <FlowSteps current={3} />
           <h2 className="fw-flow__q">{t('app.payments.review.title')}</h2>
           <section className="fw-moneyflow" aria-label={t('app.payments.summary.title')}>
             <div className="fw-moneyflow__node">
@@ -228,7 +225,6 @@ export function NewPayment() {
   return (
     <div className="fw-flow fw-send">
       <div className="fw-flow__main" data-testid="payment-form">
-        <FlowSteps current={step} />
         <form
           className="fw-form fw-flow__form"
           noValidate
@@ -435,37 +431,5 @@ export function NewPayment() {
         />
       </aside>
     </div>
-  );
-}
-
-/** The four steps of a payment, as the prototype draws them: a numbered track, done steps ticked (OG-035 prototype). */
-export function FlowSteps({ current }: { current: number }) {
-  const steps = [
-    t('app.payments.flow.step.recipient'),
-    t('app.payments.flow.step.amount'),
-    t('app.payments.flow.step.delivery'),
-    t('app.payments.flow.step.review'),
-  ];
-  return (
-    <ol className="fw-steps" aria-label={t('app.payments.flow.steps')} data-testid="payment-steps">
-      {steps.map((label, i) => {
-        const state = i < current ? 'done' : i === current ? 'current' : 'next';
-        return (
-          <li
-            key={label}
-            className={`fw-steps__item fw-steps__item--${state}`}
-            aria-current={state === 'current' ? 'step' : undefined}
-          >
-            <span className="fw-steps__mark" aria-hidden="true">
-              {state === 'done' ? <Icon name="check" size="sm" /> : i + 1}
-            </span>
-            <span className="fw-steps__label">{label}</span>
-            {state === 'done' && (
-              <span className="og-visually-hidden">{t('app.payments.flow.step_done')}</span>
-            )}
-          </li>
-        );
-      })}
-    </ol>
   );
 }

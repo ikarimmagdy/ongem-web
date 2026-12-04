@@ -37,7 +37,7 @@ async function nav(page: Page, label: string) {
   await page.getByTestId(`more-${label}`).click();
 }
 
-/** OG-035 R9: the floating button on a phone; on a desktop the command search's Assistant entry. Toggles it. */
+/** OG-035 R9: the tab bar's Assistant on a phone (UX-A-22); on a desktop the command search's Assistant entry. Toggles it. */
 async function toggleAssistant(page: Page) {
   const fab = page.getByTestId('assistant-open');
   if (await fab.isVisible()) return fab.click();
@@ -429,13 +429,12 @@ test('AC_R18_2 the assistant never covers content, titles name the page, contras
 }) => {
   await demo(page);
   await expect(page).toHaveTitle('Home | OnGem');
-  // OG-035 R9 (supersedes the docked button): the desktop opens the assistant from the top bar search; a phone's
-  // floating button sits above the tab bar, clear of it.
+  // OG-035 R9, UX-A-22: the desktop opens the assistant from the top bar search; a phone from its tab bar.
   const fab = page.getByTestId('assistant-open');
   if (await fab.isVisible()) {
     const f = (await fab.boundingBox())!;
     const bar = (await page.getByTestId('bottom-nav').boundingBox())!;
-    expect(f.y + f.height).toBeLessThanOrEqual(bar.y);
+    expect(f.y).toBeGreaterThanOrEqual(bar.y);
   } else {
     const s = (await page.locator('.og-topbar .og-search').boundingBox())!;
     const h = (await page.locator('header.og-topbar').boundingBox())!;

@@ -971,7 +971,12 @@ a.og-btn:hover {
 }
 .fw-plan__features li.is-out {
   color: var(--color-text-secondary);
-  text-decoration: line-through;
+}
+.fw-plan__out {
+  margin-inline-start: var(--space-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-body-strong-weight);
+  color: var(--color-text-muted);
 }
 .fw-plan__features li.is-out::before {
   background: var(--color-border-strong);

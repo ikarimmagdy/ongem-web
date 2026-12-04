@@ -36,6 +36,7 @@ import { MovementDetail, MovementsList, movementKind } from './Movements';
 import { ConvertScreen } from './Convert';
 import { SendAbroadScreen } from './SendAbroad';
 import { NewPayment } from './SendForm';
+import { setPageTitle } from '../lib/title';
 
 /** Payments per page on the list (UX-16): the list stays short and the form beside it stays in view. */
 export const PAYMENTS_PAGE = 10;
@@ -323,7 +324,7 @@ export function PaymentDetail({
   const title = loaded ? titleOf(loaded) : null;
   // FA-035: the browser tab names the payment, not the list.
   useEffect(() => {
-    if (title) document.title = t('app.nav.document_title', { page: title });
+    if (title) setPageTitle(t('app.nav.document_title', { page: title }));
   }, [title]);
   return (
     <Drawer
@@ -1102,47 +1103,77 @@ function PaymentsHub({
             <h2 id="ph-hero-label" className="fw-hero__label">
               {t('app.payments.hub.on_the_way')}
             </h2>
-            <p className="fw-hero__big" data-mask="" data-testid="payments-on-the-way">
-              {big}
-              <span className="fw-hero__cents">{cents}</span>
-            </p>
-            <p className="fw-hero__meta">
-              {t('app.payments.hub.in_flight', { count: inFlight.length, delivered: totalOf(delivered) })}
-            </p>
-            <div className="fw-hero__chips">
-              <span className="fw-hero__chip">
-                <i className="fw-hero__dot fw-hero__dot--failure" aria-hidden="true" />
-                <b>{needs.length}</b> {t('app.payments.hub.chip_need')}
-              </span>
-              <span className="fw-hero__chip">
-                <i className="fw-hero__dot fw-hero__dot--info" aria-hidden="true" />
-                <b>{moving.length}</b> {t('app.payments.hub.chip_progress')}
-              </span>
-              {schedulesOn && (
+            {/* UX-A-04: while the payments load a skeleton, when they fail "Not known" and Try again, never a zero. */}
+            {recent.status === 'loading' ? (
+              <p className="fw-hero__big" data-testid="payments-on-the-way" aria-busy="true">
+                <span className="og-skeleton__line fw-hero__skeleton" />
+              </p>
+            ) : recent.status === 'error' ? (
+              <>
+                <p className="fw-hero__big fw-hero__big--unknown" data-testid="payments-on-the-way">
+                  {t('app.accounts.not_known')}
+                </p>
+                <p className="fw-hero__meta">
+                  {errorText(recent.error)}{' '}
+                  <button type="button" className="fw-hero__retry" onClick={recent.reload}>
+                    {t('app.common.try_again')}
+                  </button>
+                </p>
+              </>
+            ) : (
+              <>
+                <p
+                  className="fw-hero__big fw-figure"
+                  data-mask=""
+                  data-testid="payments-on-the-way"
+                  key={big + cents}
+                >
+                  {big}
+                  <span className="fw-hero__cents">{cents}</span>
+                </p>
+                <p className="fw-hero__meta">
+                  {t('app.payments.hub.in_flight', { count: inFlight.length, delivered: totalOf(delivered) })}
+                </p>
+              </>
+            )}
+            {recent.status === 'success' && (
+              <div className="fw-hero__chips">
                 <span className="fw-hero__chip">
-                  <i className="fw-hero__dot fw-hero__dot--violet" aria-hidden="true" />
-                  <b>{active.length}</b> {t('app.payments.hub.chip_scheduled')}
+                  <i className="fw-hero__dot fw-hero__dot--failure" aria-hidden="true" />
+                  <b>{needs.length}</b> {t('app.payments.hub.chip_need')}
                 </span>
-              )}
-            </div>
+                <span className="fw-hero__chip">
+                  <i className="fw-hero__dot fw-hero__dot--info" aria-hidden="true" />
+                  <b>{moving.length}</b> {t('app.payments.hub.chip_progress')}
+                </span>
+                {schedulesOn && (
+                  <span className="fw-hero__chip">
+                    <i className="fw-hero__dot fw-hero__dot--violet" aria-hidden="true" />
+                    <b>{active.length}</b> {t('app.payments.hub.chip_scheduled')}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
-          <ol className="fw-flow" aria-label={t('app.payments.hub.flow_label')}>
-            {STAGES.map((g) => {
-              const l = items.filter((p) => (g.states as readonly string[]).includes(p.state));
-              return (
-                <li key={g.id} className={`fw-flow__step${l.length ? ' is-on' : ''}`}>
-                  <span className="fw-flow__icon" aria-hidden="true">
-                    <Icon name={g.icon} />
-                  </span>
-                  <span className="fw-flow__count">{l.length}</span>
-                  <span className="fw-flow__label">{t(`app.payments.hub.stage.${g.id}`)}</span>
-                  <span className="fw-flow__amount" data-mask="">
-                    {totalOf(l)}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+          {recent.status === 'success' && (
+            <ol className="fw-flow" aria-label={t('app.payments.hub.flow_label')}>
+              {STAGES.map((g) => {
+                const l = items.filter((p) => (g.states as readonly string[]).includes(p.state));
+                return (
+                  <li key={g.id} className={`fw-flow__step${l.length ? ' is-on' : ''}`}>
+                    <span className="fw-flow__icon" aria-hidden="true">
+                      <Icon name={g.icon} />
+                    </span>
+                    <span className="fw-flow__count">{l.length}</span>
+                    <span className="fw-flow__label">{t(`app.payments.hub.stage.${g.id}`)}</span>
+                    <span className="fw-flow__amount" data-mask="">
+                      {totalOf(l)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
         </div>
       </section>
       <div className="fw-ph__grid">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { StatusBadge } from '../status/StatusBadge';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { errorText } from '../api/errors';
 import {
   Button,
@@ -14,6 +14,7 @@ import {
 import type { Card as CardModel, CardPage } from '../api/types';
 import { t } from '../i18n';
 import { useAsync } from '../lib/useAsync';
+import { featureOn } from '../lib/features';
 import { useDrafts } from '../assistant/drafts';
 import { useSession } from '../session';
 import type { CardWidgetKind, CardWidgetSession } from '../api/types';
@@ -299,7 +300,22 @@ export function CardsScreen() {
               {selected && <CardDetail id={selected} onListChanged={() => setVersion((x) => x + 1)} />}
             </>
           ) : (
-            <EmptyState title={t('app.cards.empty_title')}>{t('app.cards.empty_text')}</EmptyState>
+            <EmptyState
+              title={t('app.cards.empty_title')}
+              action={
+                featureOn('support') ? (
+                  <Link
+                    className="og-btn og-btn--secondary og-btn--md"
+                    to="/support/new"
+                    data-testid="cards-ask"
+                  >
+                    {t('app.cards.empty_ask')}
+                  </Link>
+                ) : undefined
+              }
+            >
+              {t('app.cards.empty_text')}
+            </EmptyState>
           )
         }
       </Load>

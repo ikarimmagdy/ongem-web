@@ -351,8 +351,8 @@
     font-size: var(--font-size-xl);
   }
   .fw-ob-steps li {
-    font-size: 10.5px;
-    gap: 6px;
+    font-size: var(--font-size-xs);
+    gap: calc(var(--space-xs) + 2px);
   }
   .fw-ob-steps i {
     inline-size: 26px;

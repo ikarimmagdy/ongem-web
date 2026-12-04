@@ -102,7 +102,11 @@ export function AssistantWidget({
   }, [turns, live]);
   useEffect(() => {
     if (open) input.current?.focus();
-    else if (opened.current) root.current?.querySelector<HTMLButtonElement>('.fw-assistant__fab')?.focus();
+    else if (opened.current)
+      (
+        root.current?.querySelector<HTMLButtonElement>('.fw-assistant__fab') ??
+        document.querySelector<HTMLButtonElement>('[data-testid="assistant-open"]')
+      )?.focus();
     opened.current = open;
   }, [open]);
 

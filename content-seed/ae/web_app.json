@@ -965,11 +965,19 @@
     {
       "key": "app.cards.empty_text",
       "format": "text",
-      "description": "Empty cards list text",
+      "description": "Empty cards list text: cards are issued to the company by our team (UX-A-28)",
       "placeholders": [],
       "meta": {},
-      "en": "Cards ops issues for your company show here.",
-      "ar": "تظهر هنا البطاقات التي يصدرها فريق العمليات لشركتك."
+      "en": "Our team issues cards for your company. To ask for one, send us a support request.",
+      "ar": "يصدر فريقنا البطاقات لشركتك. لطلب بطاقة، أرسل إلينا طلب دعم.",
+      "replaces": {
+        "en": [
+          "Cards ops issues for your company show here."
+        ],
+        "ar": [
+          "تظهر هنا البطاقات التي يصدرها فريق العمليات لشركتك."
+        ]
+      }
     },
     {
       "key": "app.cards.empty_title",
@@ -2213,13 +2221,21 @@
     {
       "key": "app.errors.daily_limit_exceeded",
       "format": "text",
-      "description": "Error shown for the API problem code daily_limit_exceeded",
+      "description": "Add money refused: over the daily limit (glossary: Add money, UX-A-16)",
       "placeholders": [
         "daily_limit"
       ],
       "meta": {},
-      "en": "This would go over the top-up limit of {daily_limit} a day.",
-      "ar": "ستتجاوز هذه العملية حد الإيداع اليومي البالغ {daily_limit}."
+      "en": "This would go over the limit for adding money of {daily_limit} a day.",
+      "ar": "ستتجاوز هذه العملية حد الإيداع اليومي البالغ {daily_limit}.",
+      "replaces": {
+        "en": [
+          "This would go over the top-up limit of {daily_limit} a day."
+        ],
+        "ar": [
+          "ستتجاوز هذه العملية حد الإيداع اليومي البالغ {daily_limit}."
+        ]
+      }
     },
     {
       "key": "app.errors.device_required",
@@ -2350,13 +2366,21 @@
     {
       "key": "app.errors.limit_exceeded",
       "format": "text",
-      "description": "Error shown for the API problem code limit_exceeded",
+      "description": "Add money refused: over the limit for one time (glossary: Add money, UX-A-16)",
       "placeholders": [
         "limit"
       ],
       "meta": {},
-      "en": "This top-up is over the limit of {limit} for one top-up.",
-      "ar": "تتجاوز عملية الإيداع هذه الحد الأقصى البالغ {limit} للعملية الواحدة."
+      "en": "This is over the limit of {limit} each time you add money.",
+      "ar": "تتجاوز عملية الإيداع هذه الحد الأقصى البالغ {limit} للعملية الواحدة.",
+      "replaces": {
+        "en": [
+          "This top-up is over the limit of {limit} for one top-up."
+        ],
+        "ar": [
+          "تتجاوز عملية الإيداع هذه الحد الأقصى البالغ {limit} للعملية الواحدة."
+        ]
+      }
     },
     {
       "key": "app.errors.network",
@@ -2718,11 +2742,19 @@
     {
       "key": "app.nav.title.new_payment",
       "format": "text",
-      "description": "Browser tab page name for the New payment page",
+      "description": "Browser tab title of the send form (glossary: Send money, UX-A-16)",
       "placeholders": [],
       "meta": {},
-      "en": "New payment",
-      "ar": "دفعة جديدة"
+      "en": "Send money",
+      "ar": "إرسال الأموال",
+      "replaces": {
+        "en": [
+          "New payment"
+        ],
+        "ar": [
+          "دفعة جديدة"
+        ]
+      }
     },
     {
       "key": "app.nav.title.new_request",
@@ -3983,11 +4015,19 @@
     {
       "key": "app.payments.form.title",
       "format": "text",
-      "description": "New payment card title and button",
+      "description": "Send form heading (glossary: Send money, UX-A-16)",
       "placeholders": [],
       "meta": {},
-      "en": "New payment",
-      "ar": "دفعة جديدة"
+      "en": "Send money",
+      "ar": "إرسال الأموال",
+      "replaces": {
+        "en": [
+          "New payment"
+        ],
+        "ar": [
+          "دفعة جديدة"
+        ]
+      }
     },
     {
       "key": "app.payments.form.to_account",
@@ -4037,11 +4077,19 @@
     {
       "key": "app.payments.kind.topup",
       "format": "text",
-      "description": "A payment that tops up an {brand} account from another bank; title, list row and kind",
+      "description": "Payment kind: money added from an account at another bank (glossary: Add money, UX-A-16)",
       "placeholders": [],
       "meta": {},
-      "en": "Top-up",
-      "ar": "إيداع"
+      "en": "Add money",
+      "ar": "إيداع",
+      "replaces": {
+        "en": [
+          "Top-up"
+        ],
+        "ar": [
+          "إيداع"
+        ]
+      }
     },
     {
       "key": "app.payments.kind.transfer",
@@ -4300,13 +4348,21 @@
     {
       "key": "app.payments.to.topup_to",
       "format": "text",
-      "description": "Payments list: who a top-up goes to; account is the {brand} account name",
+      "description": "Payment line: money added to an account (glossary: Add money, UX-A-16)",
       "placeholders": [
         "account"
       ],
       "meta": {},
-      "en": "Top-up to {account}",
-      "ar": "إيداع إلى {account}"
+      "en": "Money added to {account}",
+      "ar": "إيداع إلى {account}",
+      "replaces": {
+        "en": [
+          "Top-up to {account}"
+        ],
+        "ar": [
+          "إيداع إلى {account}"
+        ]
+      }
     },
     {
       "key": "app.payments.to.your_account",
@@ -7136,14 +7192,22 @@
     {
       "key": "app.topup.form.limits",
       "format": "text",
-      "description": "Amount hint with the limits",
+      "description": "Add money limits (glossary: Add money, UX-A-16)",
       "placeholders": [
         "per_day",
         "per_topup"
       ],
       "meta": {},
-      "en": "Up to {per_topup} a top-up and {per_day} a day.",
-      "ar": "حتى {per_topup} للإيداع الواحد و{per_day} في اليوم."
+      "en": "Up to {per_topup} each time and {per_day} a day.",
+      "ar": "حتى {per_topup} للإيداع الواحد و{per_day} في اليوم.",
+      "replaces": {
+        "en": [
+          "Up to {per_topup} a top-up and {per_day} a day."
+        ],
+        "ar": [
+          "حتى {per_topup} للإيداع الواحد و{per_day} في اليوم."
+        ]
+      }
     },
     {
       "key": "app.topup.form.reference",
@@ -7246,11 +7310,19 @@
     {
       "key": "app.topup.none_verified",
       "format": "text",
-      "description": "Top-up when no linked account is verified",
+      "description": "Add money needs a verified account (glossary: Add money, UX-A-16)",
       "placeholders": [],
       "meta": {},
-      "en": "Top-ups need an account the bank has verified. Link one, then check back once it shows Verified.",
-      "ar": "يتطلب الإيداع حسابًا تحقق منه البنك. اربط حسابًا، ثم عُد إلى هنا عندما تظهر حالته «تم التحقق»."
+      "en": "Adding money needs an account the bank has verified. Link one, then check back once it shows Verified.",
+      "ar": "يتطلب الإيداع حسابًا تحقق منه البنك. اربط حسابًا، ثم عُد إلى هنا عندما تظهر حالته «تم التحقق».",
+      "replaces": {
+        "en": [
+          "Top-ups need an account the bank has verified. Link one, then check back once it shows Verified."
+        ],
+        "ar": [
+          "يتطلب الإيداع حسابًا تحقق منه البنك. اربط حسابًا، ثم عُد إلى هنا عندما تظهر حالته «تم التحقق»."
+        ]
+      }
     },
     {
       "key": "app.topup.remove",
@@ -7309,11 +7381,19 @@
     {
       "key": "app.topup.review.title",
       "format": "text",
-      "description": "Review card title",
+      "description": "Add money review heading (glossary: Add money, UX-A-16)",
       "placeholders": [],
       "meta": {},
-      "en": "Review the top-up",
-      "ar": "مراجعة الإيداع"
+      "en": "Review adding money",
+      "ar": "مراجعة الإيداع",
+      "replaces": {
+        "en": [
+          "Review the top-up"
+        ],
+        "ar": [
+          "مراجعة الإيداع"
+        ]
+      }
     },
     {
       "key": "app.topup.review.to",
@@ -7363,11 +7443,19 @@
     {
       "key": "app.topup.top_up",
       "format": "text",
-      "description": "Top-up card title and send button",
+      "description": "Add money button (glossary: Add money, UX-A-16)",
       "placeholders": [],
       "meta": {},
-      "en": "Top up",
-      "ar": "إيداع"
+      "en": "Add money",
+      "ar": "إيداع",
+      "replaces": {
+        "en": [
+          "Top up"
+        ],
+        "ar": [
+          "إيداع"
+        ]
+      }
     },
     {
       "key": "app.topup.type.checking",
@@ -12260,13 +12348,21 @@
     {
       "key": "app.payments.detail.title_topup",
       "format": "text",
-      "description": "Payment detail title for a top-up into an account (FA-035)",
+      "description": "Payment detail title of money added (glossary: Add money, UX-A-16)",
       "placeholders": [
         "payee"
       ],
       "meta": {},
-      "en": "Top-up to {payee}",
-      "ar": "إيداع إلى {payee}"
+      "en": "Money added to {payee}",
+      "ar": "إيداع إلى {payee}",
+      "replaces": {
+        "en": [
+          "Top-up to {payee}"
+        ],
+        "ar": [
+          "إيداع إلى {payee}"
+        ]
+      }
     },
     {
       "key": "app.payments.detail.title_transfer",
@@ -21788,11 +21884,19 @@
     {
       "key": "app.plan.current.held",
       "format": "text",
-      "description": "Current plan: label for how it is held",
+      "description": "Plan and billing: label of how the plan is paid for (UX-A-28)",
       "placeholders": [],
       "meta": {},
-      "en": "How you hold it",
-      "ar": "طريقة الاشتراك"
+      "en": "Billing",
+      "ar": "الفوترة",
+      "replaces": {
+        "en": [
+          "How you hold it"
+        ],
+        "ar": [
+          "طريقة الاشتراك"
+        ]
+      }
     },
     {
       "key": "app.plan.current.term",
@@ -21869,11 +21973,19 @@
     {
       "key": "app.plan.held.legacy",
       "format": "text",
-      "description": "How the plan is held: an existing company kept on it at no charge",
+      "description": "How the plan is paid for: a company that was here before plans keeps it at no charge (UX-A-28)",
       "placeholders": [],
       "meta": {},
-      "en": "Kept at no charge",
-      "ar": "محتفظ بها بدون رسوم"
+      "en": "No charge, as a company that joined before plans",
+      "ar": "بدون رسوم، لأن شركتك انضمت قبل الخطط",
+      "replaces": {
+        "en": [
+          "Kept at no charge"
+        ],
+        "ar": [
+          "محتفظ بها بدون رسوم"
+        ]
+      }
     },
     {
       "key": "app.plan.held.complimentary",
@@ -27480,6 +27592,44 @@
       "meta": {},
       "en": "Nothing more is needed for it.",
       "ar": "لا يلزم أي شيء آخر لها."
+    },
+    {
+      "key": "app.errors.unknown_with_reference",
+      "format": "text",
+      "description": "Error the app has no words for; the reference is the request id the founder quotes to support (UX-A-11)",
+      "placeholders": [
+        "reference"
+      ],
+      "meta": {},
+      "en": "Something went wrong. Try again. If it keeps happening, contact support and quote reference {reference}.",
+      "ar": "حدث خطأ ما. حاول مجدداً. إذا تكرر ذلك، تواصل مع الدعم واذكر المرجع {reference}."
+    },
+    {
+      "key": "app.home.upcoming_error",
+      "format": "text",
+      "description": "Overview upcoming tab when a read behind it failed (UX-A-04)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Upcoming payments could not be loaded.",
+      "ar": "تعذر تحميل الدفعات القادمة."
+    },
+    {
+      "key": "app.cards.empty_ask",
+      "format": "text",
+      "description": "Empty cards list: button that opens a support request to ask for a card (UX-A-28)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Ask for a card",
+      "ar": "اطلب بطاقة"
+    },
+    {
+      "key": "app.plan.compare.not_included_mark",
+      "format": "text",
+      "description": "Visible word after a feature the plan does not include (UX-A-30)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not included",
+      "ar": "غير مشمولة"
     }
   ]
 }

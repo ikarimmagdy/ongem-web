@@ -17,7 +17,7 @@ import type {
   ReceivingDetails,
   Transaction,
 } from './types';
-import { ApiError } from './errors';
+import { DemoApiError } from './errors';
 import { bicValid, compact, ibanValid, sortCodeValid } from '../lib/bankDetails';
 import { abaValid } from '../lib/aba';
 import { currencyExponent, formatMinor } from '../lib/format';
@@ -307,7 +307,7 @@ function quoteFor(
   ttlMs = 60_000,
 ) {
   const rate = rateOf(sell, buy);
-  if (!rate) throw new ApiError(422, 'fx_pair_unavailable');
+  if (!rate) throw new DemoApiError(422, 'fx_pair_unavailable');
   const es = 10 ** currencyExponent(sell);
   const eb = 10 ** currencyExponent(buy);
   const sellMinor = side === 'SELL' ? amountMinor : Math.ceil(((amountMinor / eb) * es) / rate.n);
@@ -363,7 +363,7 @@ export class DemoFx {
 
   corridor(id: string): Corridor {
     const c = demoCorridors().find((x) => x.id === id);
-    if (!c) throw new ApiError(404, 'corridor_not_found');
+    if (!c) throw new DemoApiError(404, 'corridor_not_found');
     return c;
   }
 
@@ -378,12 +378,13 @@ export class DemoFx {
   async openCurrencyAccount(r: { currency: string; nickname?: string | null }): Promise<Account> {
     this.host.require('account:open');
     const currency = r.currency.toUpperCase();
-    if (!DEMO_CURRENCIES.some((c) => c.code === currency)) throw new ApiError(422, 'currency_unsupported');
+    if (!DEMO_CURRENCIES.some((c) => c.code === currency))
+      throw new DemoApiError(422, 'currency_unsupported');
     const option = this.options.find((o) => o.currency === currency);
-    if (!option) throw new ApiError(422, 'currency_account_unavailable');
-    if (option.open) throw new ApiError(409, 'currency_account_exists');
+    if (!option) throw new DemoApiError(422, 'currency_account_unavailable');
+    if (option.open) throw new DemoApiError(409, 'currency_account_exists');
     const nickname = (r.nickname ?? '').trim();
-    if (nickname.length > 40) throw new ApiError(422, 'validation_failed');
+    if (nickname.length > 40) throw new DemoApiError(422, 'validation_failed');
     this.host.enforcePlan?.('accounts');
     await this.host.stepUp('account_open', { action: 'account_open', payee: currency });
     const details = RECEIVING[currency]!;
@@ -413,9 +414,9 @@ export class DemoFx {
 
   receivingDetails(accountId: string): ReceivingDetails {
     const a = this.host.accounts().find((x) => x.id === accountId);
-    if (!a) throw new ApiError(404, 'account_not_found');
+    if (!a) throw new DemoApiError(404, 'account_not_found');
     const d = this.receiving.get(accountId);
-    if (!d) throw new ApiError(404, 'receiving_details_unavailable');
+    if (!d) throw new DemoApiError(404, 'receiving_details_unavailable');
     return d;
   }
 
@@ -423,7 +424,7 @@ export class DemoFx {
 
   internationalRecipient(id: string): InternationalRecipient {
     const r = this.recipients.find((x) => x.id === id);
-    if (!r) throw new ApiError(404, 'recipient_not_found');
+    if (!r) throw new DemoApiError(404, 'recipient_not_found');
     return r;
   }
 
@@ -431,45 +432,46 @@ export class DemoFx {
   async createInternationalRecipient(r: CreateInternationalRecipient): Promise<InternationalRecipient> {
     this.host.require('recipient:manage');
     const name = r.name.trim();
-    if (!name || name.length > 140) throw new ApiError(422, 'validation_failed');
-    if (!DEMO_CURRENCIES.some((c) => c.code === r.currency)) throw new ApiError(422, 'currency_unsupported');
+    if (!name || name.length > 140) throw new DemoApiError(422, 'validation_failed');
+    if (!DEMO_CURRENCIES.some((c) => c.code === r.currency))
+      throw new DemoApiError(422, 'currency_unsupported');
     const corridor = r.corridorId ? this.corridor(r.corridorId) : null;
     if (
       corridor &&
       (corridor.destinationCountry !== r.country || corridor.destinationCurrency !== r.currency)
     )
-      throw new ApiError(422, 'recipient_corridor_mismatch');
+      throw new DemoApiError(422, 'recipient_corridor_mismatch');
     const bic = compact(r.bic ?? '');
-    if (bic && !bicValid(bic)) throw new ApiError(422, 'bic_invalid');
+    if (bic && !bicValid(bic)) throw new DemoApiError(422, 'bic_invalid');
     const account = compact(r.accountNumber ?? '');
     const need = (v: string | undefined) => {
-      if (!v || !v.trim()) throw new ApiError(422, 'recipient_field_required');
+      if (!v || !v.trim()) throw new DemoApiError(422, 'recipient_field_required');
     };
     if (r.scheme === 'IBAN') {
       need(r.iban);
       const iban = compact(r.iban!);
-      if (!ibanValid(iban) || iban.slice(0, 2) !== r.country) throw new ApiError(422, 'iban_invalid');
+      if (!ibanValid(iban) || iban.slice(0, 2) !== r.country) throw new DemoApiError(422, 'iban_invalid');
     } else if (r.scheme === 'UK_SORT_CODE') {
       need(r.sortCode);
-      if (!sortCodeValid(r.sortCode!)) throw new ApiError(422, 'sort_code_invalid');
+      if (!sortCodeValid(r.sortCode!)) throw new DemoApiError(422, 'sort_code_invalid');
       need(r.accountNumber);
-      if (!/^\d{8}$/.test(account)) throw new ApiError(422, 'account_number_invalid');
+      if (!/^\d{8}$/.test(account)) throw new DemoApiError(422, 'account_number_invalid');
     } else if (r.scheme === 'US_ABA') {
       need(r.routingNumber);
-      if (!abaValid(compact(r.routingNumber!))) throw new ApiError(422, 'routing_number_invalid');
+      if (!abaValid(compact(r.routingNumber!))) throw new DemoApiError(422, 'routing_number_invalid');
       need(r.accountNumber);
-      if (!/^\d{4,17}$/.test(account)) throw new ApiError(422, 'account_number_invalid');
+      if (!/^\d{4,17}$/.test(account)) throw new DemoApiError(422, 'account_number_invalid');
     } else {
       need(r.localScheme);
       need(r.bankCode);
       need(r.accountNumber);
-      if (!/^[A-Z0-9]{4,34}$/.test(account)) throw new ApiError(422, 'account_number_invalid');
+      if (!/^[A-Z0-9]{4,34}$/.test(account)) throw new DemoApiError(422, 'account_number_invalid');
     }
     if (corridor) {
       const missing = corridor.requiredFields.some((f) =>
         f === 'BIC' ? !bic : f === 'ADDRESS' ? !r.address?.line1 : false,
       );
-      if (missing) throw new ApiError(422, 'recipient_field_required');
+      if (missing) throw new DemoApiError(422, 'recipient_field_required');
     }
     await this.host.stepUp('recipient', { action: 'recipient', payee: name });
     const created: InternationalRecipient = {
@@ -504,17 +506,17 @@ export class DemoFx {
 
   createQuote(r: CreateQuote): FxQuote {
     for (const c of [r.sellCurrency, r.buyCurrency])
-      if (!DEMO_CURRENCIES.some((x) => x.code === c)) throw new ApiError(422, 'currency_unsupported');
-    if (r.corridorId && r.toAccountId) throw new ApiError(422, 'validation_failed');
+      if (!DEMO_CURRENCIES.some((x) => x.code === c)) throw new DemoApiError(422, 'currency_unsupported');
+    if (r.corridorId && r.toAccountId) throw new DemoApiError(422, 'validation_failed');
     if (r.corridorId) {
       const c = this.corridor(r.corridorId);
       if (c.destinationCurrency !== r.buyCurrency || c.sourceCurrency !== r.sellCurrency)
-        throw new ApiError(422, 'validation_failed');
+        throw new DemoApiError(422, 'validation_failed');
     }
     if (r.toAccountId && !this.host.accounts().some((a) => a.id === r.toAccountId))
-      throw new ApiError(404, 'account_not_found');
+      throw new DemoApiError(404, 'account_not_found');
     if (!Number.isSafeInteger(r.amountMinor) || r.amountMinor <= 0)
-      throw new ApiError(422, 'validation_failed');
+      throw new DemoApiError(422, 'validation_failed');
     const q = quoteFor(
       this.host.next('fxq'),
       r.sellCurrency,
@@ -530,7 +532,7 @@ export class DemoFx {
 
   private quote(id: string): FxQuote {
     const q = this.quotes.find((x) => x.id === id);
-    if (!q) throw new ApiError(404, 'fx_quote_not_found');
+    if (!q) throw new DemoApiError(404, 'fx_quote_not_found');
     if (q.state === 'OPEN' && Date.parse(q.expiresAt) <= Date.now()) {
       q.state = 'EXPIRED';
       q.expired = true;
@@ -541,9 +543,9 @@ export class DemoFx {
   async acceptQuote(id: string): Promise<FxQuote> {
     this.host.require('payment:create');
     const q = this.quote(id);
-    if (q.expired) throw new ApiError(409, 'fx_quote_expired');
+    if (q.expired) throw new DemoApiError(409, 'fx_quote_expired');
     await this.host.stepUp('payment', { action: 'fx_accept', amount: q.totalDebit });
-    if (this.quote(id).expired) throw new ApiError(409, 'fx_quote_expired');
+    if (this.quote(id).expired) throw new DemoApiError(409, 'fx_quote_expired');
     q.state = 'ACCEPTED';
     q.acceptedAt = new Date().toISOString();
     return { ...q };
@@ -553,16 +555,16 @@ export class DemoFx {
 
   private find(id: string): Movement {
     const m = this.movementsState.find((x) => x.id === id);
-    if (!m) throw new ApiError(404, 'movement_not_found');
+    if (!m) throw new DemoApiError(404, 'movement_not_found');
     return m;
   }
 
   private usable(id: string | null | undefined): FxQuote {
-    if (!id) throw new ApiError(422, 'validation_failed');
+    if (!id) throw new DemoApiError(422, 'validation_failed');
     const q = this.quote(id);
-    if (q.expired) throw new ApiError(409, 'fx_quote_expired');
-    if (q.state === 'USED') throw new ApiError(409, 'fx_quote_in_use');
-    if (q.state !== 'ACCEPTED') throw new ApiError(409, 'fx_quote_not_accepted');
+    if (q.expired) throw new DemoApiError(409, 'fx_quote_expired');
+    if (q.state === 'USED') throw new DemoApiError(409, 'fx_quote_in_use');
+    if (q.state !== 'ACCEPTED') throw new DemoApiError(409, 'fx_quote_not_accepted');
     return q;
   }
 
@@ -570,9 +572,9 @@ export class DemoFx {
     this.host.require('payment:create');
     const accounts = this.host.accounts();
     const from = accounts.find((a) => a.id === r.fromAccountId);
-    if (!from) throw new ApiError(404, 'movement_account_not_found');
+    if (!from) throw new DemoApiError(404, 'movement_account_not_found');
     const q = this.usable(r.quoteId);
-    if (from.currency !== q.sell.currency) throw new ApiError(422, 'fx_quote_mismatch');
+    if (from.currency !== q.sell.currency) throw new DemoApiError(422, 'fx_quote_mismatch');
     const at = this.host.now();
     const id = this.host.next('mov');
     let legs: MovementLeg[];
@@ -581,26 +583,26 @@ export class DemoFx {
     if (r.intent === 'PAY_ABROAD') {
       const c = this.corridor(r.corridorId ?? '');
       const rec = this.recipients.find((x) => x.id === r.recipientId && x.status === 'ACTIVE');
-      if (!rec) throw new ApiError(404, 'recipient_not_found');
+      if (!rec) throw new DemoApiError(404, 'recipient_not_found');
       if (
         rec.country !== c.destinationCountry ||
         rec.currency !== c.destinationCurrency ||
         from.currency !== c.sourceCurrency
       )
-        throw new ApiError(422, 'recipient_corridor_mismatch');
+        throw new DemoApiError(422, 'recipient_corridor_mismatch');
       if (q.side !== 'BUY' || q.buy.currency !== c.destinationCurrency)
-        throw new ApiError(422, 'fx_quote_mismatch');
+        throw new DemoApiError(422, 'fx_quote_mismatch');
       if (q.buy.amountMinor < c.minAmount.amountMinor || q.buy.amountMinor > c.maxAmount.amountMinor)
-        throw new ApiError(422, 'corridor_amount_out_of_range');
+        throw new DemoApiError(422, 'corridor_amount_out_of_range');
       corridorId = c.id;
       country = c.destinationCountry;
       legs = [leg(`${id}_l1`, 1, 'REMITTANCE', 'PLANNED', q.sell)];
     } else if (r.intent === 'CONVERT') {
       const to = accounts.find((a) => a.id === r.toAccountId);
-      if (!to) throw new ApiError(404, 'movement_account_not_found');
-      if (to.currency !== q.buy.currency) throw new ApiError(422, 'fx_quote_mismatch');
+      if (!to) throw new DemoApiError(404, 'movement_account_not_found');
+      if (to.currency !== q.buy.currency) throw new DemoApiError(422, 'fx_quote_mismatch');
       const via = r.viaAccountId ? accounts.find((a) => a.id === r.viaAccountId) : null;
-      if (r.viaAccountId && !via) throw new ApiError(404, 'movement_account_not_found');
+      if (r.viaAccountId && !via) throw new DemoApiError(404, 'movement_account_not_found');
       const crossBank = this.institutionOf(from) !== this.institutionOf(to);
       if (crossBank) {
         if (
@@ -609,7 +611,7 @@ export class DemoFx {
           !via.receiving ||
           this.institutionOf(via) !== this.institutionOf(to)
         )
-          throw new ApiError(409, 'first_party_unavailable');
+          throw new DemoApiError(409, 'first_party_unavailable');
         legs = [
           leg(`${id}_l1`, 1, 'FIRST_PARTY', 'PLANNED', q.totalDebit),
           leg(`${id}_l2`, 2, 'FX', 'PLANNED', q.sell),
@@ -621,7 +623,7 @@ export class DemoFx {
         ];
       }
     } else {
-      throw new ApiError(422, 'validation_failed');
+      throw new DemoApiError(422, 'validation_failed');
     }
     if (q.margin.amountMinor > 0) legs.push(leg(`${id}_lm`, legs.length + 1, 'MARGIN', 'PLANNED', q.margin));
     legs = legs.map((l) => ({ ...l, quoteId: l.capability === 'FX' ? q.id : null }));
@@ -659,11 +661,11 @@ export class DemoFx {
   async submitMovement(id: string): Promise<Movement> {
     this.host.require('payment:create');
     const m = this.find(id);
-    if (m.state !== 'PLANNED') throw new ApiError(409, 'movement_wrong_state');
+    if (m.state !== 'PLANNED') throw new DemoApiError(409, 'movement_wrong_state');
     await this.host.stepUp('payment', { action: 'movement_submit', amount: m.debit, payee: this.payee(m) });
     const available = this.host.accounts().find((a) => a.id === m.fromAccountId)?.balance?.available;
     if (available && available.amountMinor < m.debit.amountMinor)
-      throw new ApiError(409, 'insufficient_funds');
+      throw new DemoApiError(409, 'insufficient_funds');
     if (m.debit.amountMinor > APPROVAL_OVER && m.debit.currency === HOME) m.state = 'PENDING_APPROVAL';
     else this.run(m);
     m.updatedAt = this.host.now();
@@ -736,8 +738,8 @@ export class DemoFx {
   async approveMovement(id: string): Promise<Movement> {
     this.host.require('payment:approve');
     const m = this.find(id);
-    if (m.state !== 'PENDING_APPROVAL') throw new ApiError(409, 'movement_not_pending_approval');
-    if (this.mine.has(id)) throw new ApiError(403, 'self_approval_forbidden');
+    if (m.state !== 'PENDING_APPROVAL') throw new DemoApiError(409, 'movement_not_pending_approval');
+    if (this.mine.has(id)) throw new DemoApiError(403, 'self_approval_forbidden');
     await this.host.stepUp('payment', { action: 'movement_approve', amount: m.debit, payee: this.payee(m) });
     this.run(m);
     return structuredClone(m);
@@ -746,7 +748,7 @@ export class DemoFx {
   rejectMovement(id: string): Movement {
     this.host.require('payment:approve');
     const m = this.find(id);
-    if (m.state !== 'PENDING_APPROVAL') throw new ApiError(409, 'movement_not_pending_approval');
+    if (m.state !== 'PENDING_APPROVAL') throw new DemoApiError(409, 'movement_not_pending_approval');
     m.state = 'REJECTED';
     m.legs = m.legs.map((l) => ({ ...l, state: 'VOID' }));
     return structuredClone(m);
@@ -756,7 +758,7 @@ export class DemoFx {
     this.host.require('payment:create');
     const m = this.find(id);
     if (!['PLANNED', 'PENDING_APPROVAL', 'AWAITING_QUOTE'].includes(m.state))
-      throw new ApiError(409, 'movement_wrong_state');
+      throw new DemoApiError(409, 'movement_wrong_state');
     await this.host.stepUp('payment', { action: 'movement_cancel', amount: m.debit, payee: this.payee(m) });
     m.state = 'CANCELLED';
     m.legs = m.legs.map((l) => (l.state === 'PLANNED' ? { ...l, state: 'VOID' } : l));
@@ -766,10 +768,10 @@ export class DemoFx {
   async requoteMovement(id: string, quoteId: string): Promise<Movement> {
     this.host.require('payment:create');
     const m = this.find(id);
-    if (m.state !== 'AWAITING_QUOTE') throw new ApiError(409, 'movement_wrong_state');
+    if (m.state !== 'AWAITING_QUOTE') throw new DemoApiError(409, 'movement_wrong_state');
     const q = this.usable(quoteId);
     if (q.sell.currency !== m.debit.currency || q.buy.currency !== m.deliver.currency)
-      throw new ApiError(422, 'fx_quote_mismatch');
+      throw new DemoApiError(422, 'fx_quote_mismatch');
     q.state = 'USED';
     m.quoteId = q.id;
     m.fx = fxOf(q);

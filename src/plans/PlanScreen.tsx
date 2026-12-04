@@ -381,6 +381,12 @@ function PlanColumn({
                 {included ? t('app.plan.compare.included') : t('app.plan.compare.not_included')}{' '}
               </span>
               {planWord('feature', f.key, f.title)}
+              {/* UX-A-30 (G-278): an excluded feature says so in words on screen too, not by strike-through. */}
+              {!included && (
+                <span className="fw-plan__out" aria-hidden="true">
+                  {t('app.plan.compare.not_included_mark')}
+                </span>
+              )}
             </li>
           );
         })}

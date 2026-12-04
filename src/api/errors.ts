@@ -32,10 +32,22 @@ export class ApiError extends Error {
     return this.code === PLAN_UPGRADE_REQUIRED ? parsePlanRefusal(this.body) : null;
   }
 
+  /** UX-A-11: the request's reference (`reference` in the problem, else `X-Correlation-Id`), for support. */
+  get reference(): string | null {
+    const r = this.body?.reference;
+    return typeof r === 'string' && r ? r : null;
+  }
+
   get forbidden(): boolean {
     return this.status === 403 && this.code !== 'reverification_cancelled';
   }
 }
+
+/**
+ * A refusal made by the demo client (UX-A-11): its detail is a content entry in the reader's language, never server
+ * prose, so a screen may show it.
+ */
+export class DemoApiError extends ApiError {}
 
 /** OG-106: the API refuses a feature the plan does not include, or an action over an allowance of the plan. */
 export const PLAN_UPGRADE_REQUIRED = 'plan_upgrade_required';
@@ -207,7 +219,7 @@ const KNOWN = new Set([
   ...OG054_CODES,
 ]);
 
-/** The line a screen shows for a failure; anything unknown falls back to the API's own detail. */
+/** The line a screen shows for a failure; never the API's own prose (UX-A-11): an unknown code is one general sentence with the request's reference. */
 export function errorText(e: unknown): string {
   if (e instanceof ApiError) {
     // OG-106: a plan refusal says what the plan does not include or which limit was reached, never a general refusal.
@@ -227,7 +239,10 @@ export function errorText(e: unknown): string {
       });
     if (e.status === 403) return t('app.errors.forbidden');
     if (e.status === 0) return t('app.errors.network');
-    return e.message;
+    if (e instanceof DemoApiError && e.message !== (e.code ?? `HTTP ${e.status}`)) return e.message;
+    return e.reference
+      ? t('app.errors.unknown_with_reference', { reference: e.reference })
+      : t('app.errors.unknown');
   }
   return t('app.errors.unknown');
 }

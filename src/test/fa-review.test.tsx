@@ -160,15 +160,16 @@ describe('founder web review 2026-11-12, shell and brand', () => {
     expect(prop(SIGNED_IN_SHEETS, '.fw-side__brand', 'padding-inline')).toMatch(/^var\(--space-/);
   });
 
-  it('FA_016 a phone form screen has no floating assistant; other screens leave room for it', async () => {
+  it('FA_016 UX_A_22 nothing floats over a phone screen: the assistant opens from the tab bar', async () => {
     const undo = asPhone();
     try {
       const { unmount } = renderApp('/payments/new');
       await screen.findByTestId('payment-form');
-      expect(screen.queryByTestId('assistant-open')).not.toBeInTheDocument();
+      expect(document.querySelector('.fw-assistant__fab')).toBeNull();
       unmount();
       renderApp('/');
-      expect(await screen.findByTestId('assistant-open')).toBeInTheDocument();
+      const open = await screen.findByTestId('assistant-open');
+      expect(open.closest('[data-testid="bottom-nav"]')).not.toBeNull();
     } finally {
       undo();
     }
@@ -333,9 +334,9 @@ describe('founder web review 2026-11-12, payments', () => {
     expect(await screen.findByTestId('payment-from-account')).toHaveTextContent('Operating');
     expect(screen.getByTestId('payment-method')).toHaveTextContent('Standard ACH, 1 to 2 business days');
     expect(detail).not.toHaveTextContent(/Rail|ach_demo|Bank reference/);
-    const labels = Array.from(
-      screen.getByTestId('payment-timeline').querySelectorAll('.fw-tl__label'),
-    ).map((x) => x.textContent);
+    const labels = Array.from(screen.getByTestId('payment-timeline').querySelectorAll('.fw-tl__label')).map(
+      (x) => x.textContent,
+    );
     expect(labels.length).toBe(new Set(labels).size);
     await waitFor(() => expect(document.title).toMatch(/^Payment to Acme Supplies LLC/));
   });

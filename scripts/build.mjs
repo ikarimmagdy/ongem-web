@@ -10,6 +10,7 @@ import { resolve } from 'node:path';
 import { build, loadEnv } from 'vite';
 import { DEFAULT_API, fetchSnapshot, LOCALES, PUBLIC_CHANNELS, regionOf } from './content.mjs';
 import { siteConfigErrors } from './site-check.mjs';
+import { legalGaps, legalGateMode } from './legal-gate.mjs';
 
 const arg = (name) => {
   const at = process.argv.indexOf(name);
@@ -66,6 +67,20 @@ if (file) {
   console.log(`content: snapshot pulled from ${api}`);
 }
 process.env.ONGEM_CONTENT_SNAPSHOT = file;
+
+// UX-A-01: a production build stops while a legal page is unpublished or the footer disclosures are not approved.
+{
+  const gaps = legalGaps(JSON.parse(readFileSync(file, 'utf8')));
+  const mode = legalGateMode(buildEnv);
+  for (const g of gaps) console[mode === 'strict' ? 'error' : 'warn'](`legal: ${g}`);
+  if (gaps.length && mode === 'strict') {
+    console.error(
+      'legal: the public site does not ship without its approved legal texts (VITE_LEGAL_GATE=strict).',
+    );
+    process.exit(1);
+  }
+  if (!gaps.length) console.log('legal: the legal pages and disclosures are published and approved');
+}
 
 // OG-055: Get paid is on in a development build of the US region unless VITE_ACCEPTANCE_ENABLED says otherwise (blank or
 // false is off); a production build and an AE build keep it off unless set. The dev deploy runs plain `npm run build`.

@@ -17,6 +17,8 @@ interface ImportMetaEnv {
   readonly VITE_CONTACT_EMAIL?: string;
   /** `production` for a production build (PS-002, PS-014); anything else is a dev or preview build. */
   readonly VITE_ENVIRONMENT?: string;
+  readonly VITE_PUBLIC_PRICING?: string;
+  readonly VITE_SIGN_IN_DEMO?: string;
   /** OG-037: the OpenTelemetry collector (blank: off; unset: the dev collector, none for production). */
   readonly VITE_OTEL_ENDPOINT?: string;
   /** OG-037: share of page loads, route changes and API calls traced, 0 to 1 (default 1). */

@@ -1,5 +1,5 @@
 // content-check: data (sample amounts and ids; sentences shown as UI copy are content keys)
-import { ApiError } from '../api/errors';
+import { DemoApiError } from '../api/errors';
 import { brand } from '../lib/brand';
 import { durationMs } from '../lib/duration';
 import type {
@@ -149,7 +149,7 @@ export class DemoAcceptance implements AcceptanceBackend {
 
   clientConfig = async (checkoutId: string): Promise<ClientConfig> => {
     const c = this.checkouts.get(checkoutId);
-    if (!c) throw new ApiError(404, 'acceptance_checkout_not_found');
+    if (!c) throw new DemoApiError(404, 'acceptance_checkout_not_found');
     return {
       checkoutId,
       provider: 'stripe',
@@ -169,7 +169,7 @@ export class DemoAcceptance implements AcceptanceBackend {
 
   confirm = async (checkoutId: string): Promise<ConfirmResult> => {
     const c = this.checkouts.get(checkoutId);
-    if (!c) throw new ApiError(404, 'acceptance_checkout_not_found');
+    if (!c) throw new DemoApiError(404, 'acceptance_checkout_not_found');
     const p = payment(this.next('apy'), checkoutId, 'SUCCEEDED', c.amount.amountMinor, this.now());
     this.paymentsState.unshift(p);
     this.pendingMinor += c.amount.amountMinor;
@@ -191,8 +191,8 @@ export class DemoAcceptance implements AcceptanceBackend {
 
   payout = async (amountMinor: number, destinationId: string): Promise<PayoutResult> => {
     if (!this.destination || destinationId !== this.destination.id)
-      throw new ApiError(404, 'acceptance_destination_not_found');
-    if (amountMinor > this.available) throw new ApiError(422, 'acceptance_insufficient_balance');
+      throw new DemoApiError(404, 'acceptance_destination_not_found');
+    if (amountMinor > this.available) throw new DemoApiError(422, 'acceptance_insufficient_balance');
     await this.stepUp('acceptance_payout');
     this.available -= amountMinor;
     const p: PayoutResult = {
@@ -227,7 +227,7 @@ export class DemoAcceptance implements AcceptanceBackend {
   createPayLink = async (input: NewPayLink): Promise<PayLink> => {
     const s = await this.payLinkSettings();
     if (input.amountMinor < s.minAmountMinor || input.amountMinor > s.maxAmountMinor)
-      throw new ApiError(422, 'validation_failed');
+      throw new DemoApiError(422, 'validation_failed');
     const created = this.now();
     const expires =
       input.expiresAt ??
@@ -253,8 +253,8 @@ export class DemoAcceptance implements AcceptanceBackend {
 
   revokePayLink = async (id: string): Promise<PayLink> => {
     const l = this.links.find((x) => x.id === id);
-    if (!l) throw new ApiError(404, 'pay_link_not_found');
-    if (l.state === 'PAID' || l.state === 'EXPIRED') throw new ApiError(409, 'pay_link_not_open');
+    if (!l) throw new DemoApiError(404, 'pay_link_not_found');
+    if (l.state === 'PAID' || l.state === 'EXPIRED') throw new DemoApiError(409, 'pay_link_not_open');
     l.state = 'REVOKED';
     l.revokedAt ??= this.now();
     return structuredClone(l);

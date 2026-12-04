@@ -335,7 +335,12 @@ export class LiveOnGemApi implements OnGemApi {
       const problems = Array.isArray(p.problems)
         ? p.problems.filter((x) => typeof x?.code === 'string')
         : undefined;
-      throw new ApiError(res.status, p.code ?? null, p.detail, where, p.until ?? undefined, problems, p);
+      // UX-A-11: the reference a founder quotes to support, from the problem or the response header.
+      const reference = typeof p.reference === 'string' ? p.reference : res.headers.get('X-Correlation-Id');
+      throw new ApiError(res.status, p.code ?? null, p.detail, where, p.until ?? undefined, problems, {
+        ...p,
+        ...(reference ? { reference } : {}),
+      });
     }
     if (res.status === 204) return undefined as T;
     if (read) return read(res);

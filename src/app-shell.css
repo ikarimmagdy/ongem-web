@@ -1897,6 +1897,41 @@
     min-width: 0;
     flex: 0 1 auto;
   }
+  /* UX-A-05 (G-191): the bar never scrolls sideways. The search, the company and its name give way; the badge and
+     the bell keep their size. The full name stays the switcher's accessible name and is in its menu. */
+  .fw-app .og-topbar {
+    min-inline-size: 0;
+    max-inline-size: 100vw;
+    overflow: clip;
+  }
+  .fw-app .og-topbar > .og-search {
+    min-inline-size: 0;
+    flex: 0 1 auto;
+  }
+  .fw-app .og-topbar__right {
+    min-inline-size: 0;
+    flex: 1 1 0;
+    justify-content: flex-end;
+  }
+  .fw-app .og-topbar__right > * {
+    flex: none;
+  }
+  .fw-app .og-topbar__right > .fw-topbar__company {
+    flex: 0 1 auto;
+    max-inline-size: 100%;
+  }
+  .fw-app .og-topbar .fw-topbar__company > *,
+  .fw-app .og-topbar .fw-topbar__company button {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .fw-app .og-topbar .fw-company {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 /* The overview (founder overview design, design system gallery `?view=overview`). */
@@ -2166,4 +2201,47 @@
   .fw-ov__hero > * + * {
     padding: calc(var(--space-md) + var(--space-xs)) calc(var(--space-md) + 2px);
   }
+}
+
+/* UX-A-04: a figure the API does not know reads "Not known" in the figure's place, quieter than a number. */
+.og-stat-block__value.fw-unknown {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-muted);
+}
+
+/* UX-A-33 (G-360): a count inside the switcher sits on the switcher, in the row, never on the side menu's corner. */
+.fw-switcher {
+  position: relative;
+}
+.fw-switcher .fw-bell__count {
+  position: static;
+  box-shadow: none;
+}
+
+/* UX-A-34 (G-361): a name keeps its own direction, so a Latin name in Arabic keeps its start and is cut at its end. */
+.fw-company,
+.fw-switcher__name,
+.og-sidecard__title {
+  unicode-bidi: plaintext;
+}
+
+/* UX-A-36 (G-363): standalone links and switches are at least 24 px in both directions. */
+.fw-app .fw-crumbs a,
+.fw-pp__link,
+.fw-ov__inline,
+.og-panel__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--space-lg);
+}
+.fw-app input[type='checkbox'][role='switch'] {
+  min-block-size: var(--space-lg);
+}
+
+/* UX-A-22 (G-270): the tab bar's Assistant is a button that looks like its neighbours. */
+.fw-bottom .og-nav__link.fw-tab--button {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
 }

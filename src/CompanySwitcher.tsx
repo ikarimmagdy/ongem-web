@@ -85,7 +85,9 @@ export function CompanySwitcher({
         {card && current?.companyName ? (
           <CompanyCard name={current.companyName} detail={accountKind} />
         ) : (
-          <span className="fw-company">{current?.companyName}</span>
+          <span className="fw-company" dir="auto" title={current?.companyName}>
+            {current?.companyName}
+          </span>
         )}
         {partialNote}
       </>
@@ -112,11 +114,15 @@ export function CompanySwitcher({
         {card && <Avatar name={currentName} initials={initialsOf(currentName)} tone="solid" shape="square" />}
         {card ? (
           <span className="og-sidecard__text">
-            <span className="og-sidecard__title fw-switcher__name">{currentName}</span>
+            <span className="og-sidecard__title fw-switcher__name" dir="auto">
+              {currentName}
+            </span>
             <span className="og-sidecard__detail">{accountKind}</span>
           </span>
         ) : (
-          <span className="fw-switcher__name">{currentName}</span>
+          <span className="fw-switcher__name" dir="auto">
+            {currentName}
+          </span>
         )}
         {invites.length > 0 && (
           <span className="fw-bell__count" data-testid="switcher-invites" aria-hidden="true">

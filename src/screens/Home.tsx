@@ -5,6 +5,7 @@ import {
   AreaChart,
   Avatar,
   BarChart,
+  Button,
   CardFace,
   ChangeBadge,
   CopyText,
@@ -13,12 +14,14 @@ import {
   IconTile,
   List,
   ListRow,
+  Notice,
   PageHeader,
   Panel,
   PanelLink,
   SegmentedControl,
   StatBlock,
   StatusPill,
+  type StatBlockProps,
   Tabs,
   type PillTone,
 } from '@ongem/design-system';
@@ -377,6 +380,11 @@ export function HomeScreen() {
             ]}
             payee={(p) => payeeName(p, accs, recs)}
             hidden={hidden}
+            upcomingFailed={
+              schedules.status === 'error' || payments.status === 'error'
+                ? () => [schedules, payments].filter((r) => r.status === 'error').forEach((r) => r.reload())
+                : undefined
+            }
           />
           <div className="fw-ov__side">
             <NeedsYou
@@ -426,11 +434,18 @@ function BalanceFigures({
   onHidden(h: boolean): void;
   change?: (r: Range) => number | null;
 }) {
-  const sum = (pick: (a: Account) => number) => list.reduce((s, a) => s + pick(a), 0);
+  // UX-A-04: a total over an account whose balance is not known is not known, never a zero.
+  const sum = (pick: (a: Account) => number | undefined): number | null =>
+    list.reduce<number | null>((s, a) => {
+      const v = pick(a);
+      return s === null || v === undefined ? null : s + v;
+    }, 0);
   const cur = list[0]?.currency ?? REGION_CONFIG.currency;
-  const posted = sum((a) => a.balance?.posted.amountMinor ?? 0);
-  const available = sum((a) => a.balance?.available.amountMinor ?? 0);
-  const hold = Math.max(0, posted - available);
+  const posted = sum((a) => a.balance?.posted.amountMinor);
+  const available = sum((a) => a.balance?.available.amountMinor);
+  const hold = posted === null || available === null ? null : Math.max(0, posted - available);
+  const shown = (minor: number | null) =>
+    minor === null ? null : decimal({ amountMinor: minor, currency: cur });
   const moving = onTheWay(payments);
   const pct = change?.('30d') ?? null;
   if (mixed && !indicative)
@@ -459,14 +474,14 @@ function BalanceFigures({
   return (
     <div className="fw-ov__figures">
       <div className="fw-total" data-testid="home-total" data-mask="">
-        <StatBlock
+        <KnownStat
           label={t('app.home.total', { currency: cur })}
           size="xl"
           hint={t('app.home.total_hint', { currency: cur })}
           hideable
           hidden={hidden}
           onHiddenChange={onHidden}
-          value={decimal({ amountMinor: posted, currency: cur })}
+          value={shown(posted)}
           meta={
             pct !== null ? (
               <>
@@ -478,18 +493,18 @@ function BalanceFigures({
         />
       </div>
       <div className="fw-ov__split" data-mask="">
-        <StatBlock
+        <KnownStat
           label={t('app.home.available_label')}
           size="md"
           hidden={hidden}
-          value={decimal({ amountMinor: available, currency: cur })}
+          value={shown(available)}
           meta={t('app.home.available_meta')}
         />
-        <StatBlock
+        <KnownStat
           label={t('app.home.on_hold')}
           size="md"
           hidden={hidden}
-          value={decimal({ amountMinor: hold, currency: cur })}
+          value={shown(hold)}
           meta={
             moving > 0 ? (
               <Link className="fw-ov__inline" to="/payments" data-testid="home-on-the-way">
@@ -502,6 +517,23 @@ function BalanceFigures({
           }
         />
       </div>
+    </div>
+  );
+}
+
+/** UX-A-04: a StatBlock whose figure may be not known; then the same block says so instead of a zero. */
+function KnownStat({
+  value,
+  ...rest
+}: Omit<StatBlockProps, 'value'> & { value: StatBlockProps['value'] | null }) {
+  if (value !== null) return <StatBlock value={value} {...rest} />;
+  return (
+    <div className={`og-stat-block og-stat-block--${rest.size ?? 'lg'}`} data-unknown="">
+      <div className="og-stat-block__label">
+        <span>{rest.label}</span>
+      </div>
+      <div className="og-stat-block__value fw-unknown">{t('app.accounts.not_known')}</div>
+      {rest.meta && <div className="og-stat-block__meta">{rest.meta}</div>}
     </div>
   );
 }
@@ -925,11 +957,14 @@ function ActivityPanel({
   upcoming,
   payee,
   hidden,
+  upcomingFailed,
 }: {
   payments: ReturnType<typeof useAsync<{ items: Payment[] }>>;
   upcoming: Upcoming[];
   payee(p: Payment): string;
   hidden: boolean;
+  /** UX-A-04: a read behind the upcoming list failed; its retry. Never "nothing upcoming" then. */
+  upcomingFailed?: () => void;
 }) {
   const [tab, setTab] = useState('recent');
   const row = (
@@ -1033,6 +1068,17 @@ function ActivityPanel({
                   ),
                 )}
               </List>
+            ) : upcomingFailed ? (
+              <Notice
+                status="failure"
+                action={
+                  <Button variant="secondary" onClick={upcomingFailed}>
+                    {t('app.common.try_again')}
+                  </Button>
+                }
+              >
+                <span data-testid="home-upcoming-error">{t('app.home.upcoming_error')}</span>
+              </Notice>
             ) : (
               <EmptyState title={t('app.home.no_upcoming')} />
             ),

@@ -53,8 +53,8 @@ describe('UI Skills review 2026-11-07 (OG-030 R-UX)', () => {
     expect(paymentLabel('PRECHECKED')).toBe('Sending');
   });
 
-  it('AC_R15_1 a top-up is titled Top-up and a transfer Transfer', () => {
-    expect(paymentKind({ fundingSourceId: 'fs_1' })).toBe('Top-up');
+  it('AC_R15_1 UX_A_16 money added is titled Add money and a transfer Transfer', () => {
+    expect(paymentKind({ fundingSourceId: 'fs_1' })).toBe('Add money');
     expect(paymentKind({ toAccountId: 'acc_2' })).toBe('Transfer');
     expect(paymentKind({})).toBe('Payment');
   });

@@ -332,10 +332,10 @@ export function SettingsScreen() {
             <div className="fw-xpanel__body">
               <KeyValue
                 items={[
-                  {
-                    label: t('app.settings.mode'),
-                    value: mode === 'demo' ? t('app.settings.mode_demo') : t('app.settings.mode_live'),
-                  },
+                  // UX-A-28: the mode row only in the demo, never "Mode: Live" to a founder.
+                  ...(mode === 'demo'
+                    ? [{ label: t('app.settings.mode'), value: t('app.settings.mode_demo') }]
+                    : []),
                   { label: t('app.settings.role'), value: role ? human(role) : t('app.settings.role_none') },
                   ...(bankState
                     ? [

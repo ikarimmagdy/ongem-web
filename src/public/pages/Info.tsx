@@ -21,7 +21,7 @@ import {
 } from '../content';
 import { posts } from '../media/blog';
 import { DemoLink, PrimaryCta, SIGN_IN } from '../Nav';
-import { SITE } from '../site';
+import { publicPricingOn, SITE } from '../site';
 import { DemoBand, Facts, Faq, FinalCta, PageHead } from './blocks';
 
 /** The capabilities each audience cares about most, linked from its page. */
@@ -156,11 +156,17 @@ function PricePlans({ catalogue }: { catalogue: Catalogue }) {
                           what: planWord('allowance', x.allowance, x.title),
                           limit: formatNumber(x.limit),
                         })}
+                    {/* UX-A-09 (G-195): the fee over the limit is on the public list too, the API's figure. */}
+                    {x.overageUnitMinor !== null && x.limit !== null
+                      ? ` ${t('app.plan.usage.overage', { amount: money(x.overageUnitMinor, catalogue.currency) })}`
+                      : ''}
                   </li>
                 ))}
-                {plan.features.map((key) => (
-                  <li key={key}>{planWord('feature', key, titles.get(key))}</li>
-                ))}
+                {plan.features
+                  .filter((key) => !plan.allowances.some((x) => x.allowance === key))
+                  .map((key) => (
+                    <li key={key}>{planWord('feature', key, titles.get(key))}</li>
+                  ))}
               </ul>
             </article>
           );
@@ -176,6 +182,8 @@ export function Pricing() {
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
   useEffect(() => {
     let alive = true;
+    // UX-A-09: the price list shows only where it is approved for the public (configuration, off in production).
+    if (!publicPricingOn()) return;
     void loadPublicCatalogue(CONTENT_API_BASE, brandOverride()).then((c) => alive && setCatalogue(c));
     return () => {
       alive = false;

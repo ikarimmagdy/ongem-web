@@ -1,5 +1,5 @@
 // content-check: data (sample plans, add-ons, invoices and the labels ongem-core would send; illustrative prices)
-import { ApiError, planRefused } from '../api/errors';
+import { DemoApiError, planRefused } from '../api/errors';
 import type {
   AllowancePeriod,
   Catalogue,
@@ -274,12 +274,12 @@ export class DemoPlans implements PlansBackend {
   }
 
   private requireOffered() {
-    if (!this.offered) throw new ApiError(404, PLANS_NOT_OFFERED);
+    if (!this.offered) throw new DemoApiError(404, PLANS_NOT_OFFERED);
   }
 
   private requireManage() {
     this.requireOffered();
-    if (!this.canManage()) throw new ApiError(403, 'forbidden');
+    if (!this.canManage()) throw new DemoApiError(403, 'forbidden');
   }
 
   private extra(allowance: string, held: Held[] = this.held): number {
@@ -585,8 +585,8 @@ export class DemoPlans implements PlansBackend {
   private previewOf(r: ChangeRequest): ChangePreview {
     if (r.cancel) return this.cancelPreview();
     const target = PLANS.find((p) => p.key === r.planKey);
-    if (!target) throw new ApiError(404, 'plan_not_found');
-    if (!TERMS.includes(r.termMonths)) throw new ApiError(422, 'term_not_offered');
+    if (!target) throw new DemoApiError(404, 'plan_not_found');
+    if (!TERMS.includes(r.termMonths)) throw new DemoApiError(422, 'term_not_offered');
     const none: ChangePreview = {
       kind: 'NONE',
       effect: 'NONE',
@@ -670,7 +670,7 @@ export class DemoPlans implements PlansBackend {
 
   private collect() {
     if (this.failCollection)
-      throw new ApiError(409, 'collection_failed', undefined, undefined, undefined, undefined, {
+      throw new DemoApiError(409, 'collection_failed', undefined, undefined, undefined, undefined, {
         reason: 'insufficient_funds',
       });
   }
@@ -719,7 +719,7 @@ export class DemoPlans implements PlansBackend {
     this.requireManage();
     const p = this.previewOf(r);
     if (p.refusals.length)
-      throw new ApiError(409, 'plan_does_not_fit', undefined, undefined, undefined, undefined, {
+      throw new DemoApiError(409, 'plan_does_not_fit', undefined, undefined, undefined, undefined, {
         refusals: p.refusals,
       });
     const target = PLANS.find((x) => x.key === r.planKey)!;
@@ -751,7 +751,7 @@ export class DemoPlans implements PlansBackend {
 
   keepPlan = async () => {
     this.requireManage();
-    if (!this.pending) throw new ApiError(404, 'no_pending_change');
+    if (!this.pending) throw new DemoApiError(404, 'no_pending_change');
     this.pending = null;
     return this.d.log('planKeep', this.view());
   };
@@ -761,7 +761,7 @@ export class DemoPlans implements PlansBackend {
     const fallback = PLANS.find((p) => p.key === SETTINGS.fallbackPlan)!;
     const p = this.cancelPreview();
     if (p.refusals.length)
-      throw new ApiError(409, 'plan_does_not_fit', undefined, undefined, undefined, undefined, {
+      throw new DemoApiError(409, 'plan_does_not_fit', undefined, undefined, undefined, undefined, {
         refusals: p.refusals,
       });
     if (p.effect === 'NOW') {
@@ -789,9 +789,9 @@ export class DemoPlans implements PlansBackend {
     this.requireManage();
     const doc = ADD_ONS.find((a) => a.key === key);
     if (!doc || (doc.plans.length && !doc.plans.includes(this.planKey)))
-      throw new ApiError(409, 'add_on_not_available');
+      throw new DemoApiError(409, 'add_on_not_available');
     if (doc.kind === 'FEATURE' && this.includes(doc.feature!) !== null)
-      throw new ApiError(409, 'add_on_already_active');
+      throw new DemoApiError(409, 'add_on_already_active');
     const { left, total } = this.remaining();
     const amountMinor = this.charged ? halfUp((doc.monthlyPriceMinor * this.termMonths * left) / total) : 0;
     let invoiceId: string | null = null;
@@ -812,13 +812,15 @@ export class DemoPlans implements PlansBackend {
   removeAddOn = async (id: string): Promise<ChangeResult> => {
     this.requireManage();
     const h = this.held.find((x) => x.id === id);
-    if (!h) throw new ApiError(404, 'add_on_not_found');
+    if (!h) throw new DemoApiError(404, 'add_on_not_found');
     const refusals = this.refusalsFor(
       this.plan,
       this.held.filter((x) => x !== h),
     );
     if (refusals.length)
-      throw new ApiError(409, 'plan_does_not_fit', undefined, undefined, undefined, undefined, { refusals });
+      throw new DemoApiError(409, 'plan_does_not_fit', undefined, undefined, undefined, undefined, {
+        refusals,
+      });
     h.state = 'REMOVING';
     return this.d.log('planRemoveAddOn', { subscription: this.view(), invoiceId: null });
   };
@@ -846,7 +848,7 @@ export class DemoPlans implements PlansBackend {
   invoice = async (id: string) => {
     this.requireOffered();
     const found = this.invoicesState.find((i) => i.id === id);
-    if (!found) throw new ApiError(404, 'invoice_not_found');
+    if (!found) throw new DemoApiError(404, 'invoice_not_found');
     return this.d.log('planInvoice', found);
   };
 }

@@ -52,7 +52,7 @@ describe('US build unchanged (OG-022 R18)', () => {
     expect(formatMinor({ amountMinor: 125_000, currency: 'USD' })).toBe('US$1,250.00');
     expect(formatDate('2026-10-20T14:42:00Z', { time: true })).toBe('20 Oct 2026 10:42 ET');
     expect(errorText(new ApiError(409, 'limit_exceeded'))).toBe(
-      'This top-up is over the limit of US$25,000.00 for one top-up.',
+      'This is over the limit of US$25,000.00 each time you add money.',
     );
     expect(errorText(new ApiError(422, 'capability_unavailable'))).toBe(
       'Scheduled transfers between your own accounts are not available yet. Schedule an ACH instead.',

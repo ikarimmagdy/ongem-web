@@ -2085,3 +2085,37 @@ p.pub-more {
 [data-testid='pub-plans'] + .pub-cta-row {
   margin-block-start: var(--space-lg);
 }
+
+/* UX-A-20 (G-268): at 320 px the header row fits: the brand, theme and Get started give way, the menu button keeps
+   its size and stays on screen. */
+@media (max-width: 400px) {
+  .pub-header__row {
+    gap: var(--space-xs);
+    padding-inline: var(--space-sm);
+  }
+  .pub-brand {
+    min-inline-size: 0;
+    flex: 0 1 auto;
+  }
+  .pub-brand img {
+    max-inline-size: 100%;
+    block-size: auto;
+    max-block-size: var(--space-lg);
+  }
+  .pub-header__tools,
+  .pub-header__actions {
+    gap: var(--space-xs);
+    margin-inline-start: auto;
+  }
+  .pub-header__actions + .pub-menu-btn,
+  .pub-header__tools + .pub-header__actions {
+    margin-inline-start: 0;
+  }
+  .pub-header__start.og-btn {
+    padding-inline: var(--space-md);
+    white-space: nowrap;
+  }
+  .pub-menu-btn {
+    flex: none;
+  }
+}

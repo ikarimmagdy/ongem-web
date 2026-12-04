@@ -187,7 +187,7 @@ describe('add money from another bank (G-40)', () => {
     const unverified = await top(f.id, 100).catch((e: unknown) => e);
     expect(errorText(unverified)).toMatch(/not verified this account yet/);
     const over = await top('fsrc_demo_main', 2_500_001).catch((e: unknown) => e);
-    expect(errorText(over)).toBe('This top-up is over the limit of US$25,000.00 for one top-up.');
+    expect(errorText(over)).toBe('This is over the limit of US$25,000.00 each time you add money.');
     expect(errorText(new ApiError(403, 'self_approval_forbidden'))).toBe(
       'A second person approves this, not the person who made it.',
     );

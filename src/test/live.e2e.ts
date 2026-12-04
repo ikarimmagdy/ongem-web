@@ -380,7 +380,9 @@ test.describe('live founder journey on dev', () => {
 
     await step('sign-in with TOTP (sign-up and authenticator set-up the first time)', async () => {
       const path = await signInOrUp(page);
-      await expect(page.getByTestId('env-badge')).toHaveText('Live');
+      // UX-A-28: no environment badge when signed in for real.
+      await expect(page.getByTestId('notice-bell')).toBeVisible();
+      await expect(page.getByTestId('env-badge')).toHaveCount(0);
       const me = last('GET', /^\/v1\/me$/);
       return `path ${path}; GET /v1/me ${me?.status ?? 'not seen'}`;
     });

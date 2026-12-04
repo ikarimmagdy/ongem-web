@@ -56,7 +56,9 @@ test.describe('@live OG-023 multi-company on dev', () => {
     let meB: Me | undefined;
     await ev.step('A signs in and is OWNER of an ACTIVE company', async () => {
       const path = await signInFounder(a, founderA);
-      await expect(a.getByTestId('env-badge')).toHaveText('Live');
+      // UX-A-28: no environment badge when signed in for real.
+      await expect(a.getByTestId('notice-bell')).toBeVisible();
+      await expect(a.getByTestId('env-badge')).toHaveCount(0);
       const m = await me('A');
       const current = m.memberships.find((x) => x.companyId === m.companyId) ?? m.memberships[0];
       if (!current || current.role !== 'OWNER')
