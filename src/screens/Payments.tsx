@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import './payments.css';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Permission } from '../api/client';
@@ -13,7 +14,6 @@ import {
   KeyValue,
   Notice,
   PageHeader,
-  StatusChip,
   TextArea,
 } from '@ongem/design-system';
 import { Modal } from '../lib/ui';
@@ -23,14 +23,7 @@ import { paymentLabel } from '../lib/states';
 import { t } from '../i18n';
 import { REGION_CONFIG } from '../region';
 import { useSession } from '../session';
-import {
-  AcctLast4,
-  Amt,
-  Drawer,
-  FilterChips,
-  Load,
-  stateStatus,
-} from './common';
+import { AcctLast4, Amt, Drawer, FilterChips, Load, stateStatus } from './common';
 import { formatDay, frequencyText } from '../lib/schedule';
 import { dateLocale } from '../i18n';
 import { Schedules } from './Schedules';
@@ -390,7 +383,7 @@ export function PaymentDetail({
                   <p className="fw-pd__amount og-money" data-mask="">
                     {formatMinor(p.amount)}
                   </p>
-                  <StatusChip status={stateStatus(p.state)}>{paymentLabel(p.state)}</StatusChip>
+                  <StatusBadge domain="payment" state={p.state} testId="payment-status" />
                   <p role="status" data-testid="payment-status-line">
                     {paymentStatusLine(p.state, p.providerReference, p.approvalBy)}
                   </p>
@@ -1184,7 +1177,7 @@ function PaymentsHub({
                               <span className="fw-ncard__sub">{sub(p)}</span>
                             </span>
                             <span className="fw-ncard__end">
-                              <StatusChip status={stateStatus(p.state)}>{paymentLabel(p.state)}</StatusChip>
+                              <StatusBadge domain="payment" state={p.state} explain={false} />
                               <span className="fw-ncard__amount" data-mask="">
                                 {formatMinor(p.amount)}
                               </span>
@@ -1339,7 +1332,7 @@ function PaymentsList({
                           {done ? (
                             <span className="og-visually-hidden">{paymentLabel(p.state)}</span>
                           ) : (
-                            <StatusChip status={stateStatus(p.state)}>{paymentLabel(p.state)}</StatusChip>
+                            <StatusBadge domain="payment" state={p.state} explain={false} />
                           )}
                         </span>
                       </button>

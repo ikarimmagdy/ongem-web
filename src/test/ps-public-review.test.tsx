@@ -480,8 +480,11 @@ describe('public site review fixes (US)', () => {
   });
 
   it('PS_044_reveal_motion_is_short_and_eases_out', () => {
-    expect(css).toMatch(/animation: pub-rise-in 0\.25s ease-out both/);
-    expect(css).toMatch(/animation: pub-rise 0\.3s ease-out both/);
+    // Production readiness part 2: the reveal takes the motion tokens (320 ms, standard easing, zero with reduced motion).
+    expect(css).toMatch(/animation: pub-rise-in var\(--motion-slow\) var\(--motion-ease\) both/);
+    expect(css).toMatch(/animation: pub-rise var\(--motion-slow\) var\(--motion-ease\) both/);
+    const motion = readFileSync(join(process.cwd(), 'src/motion.css'), 'utf8');
+    expect(motion).toMatch(/--motion-slow: 320ms/);
   });
 
   it('PS_045_theme_toggle_carries_its_words_in_the_panel', async () => {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { useNavigate, useParams } from 'react-router-dom';
 import { errorText } from '../api/errors';
 import {
@@ -8,7 +9,6 @@ import {
   Notice,
   PageHeader,
   Panel,
-  StatusPill,
   type CardFaceProps,
 } from '@ongem/design-system';
 import type { Card as CardModel, CardPage } from '../api/types';
@@ -18,7 +18,7 @@ import { useDrafts } from '../assistant/drafts';
 import { useSession } from '../session';
 import type { CardWidgetKind, CardWidgetSession } from '../api/types';
 import { CardWidget } from './CardWidget';
-import { HeroBand, HeroStat, LineIcon, Load, SetRow, human, stateStatus } from './common';
+import { HeroBand, HeroStat, LineIcon, Load, SetRow, human } from './common';
 import './cards.css';
 import { FAN } from './cardFan';
 
@@ -106,9 +106,11 @@ function CardDetail({ id, onListChanged }: { id: string; onListChanged?(): void 
                     <CardFace {...faceOf(c)} size="lg" />
                   </div>
                   <div className="fw-cards__state">
-                    <StatusPill tone={stateStatus(c.state)}>
-                      <span data-testid="card-state">{human(c.state)}</span>
-                    </StatusPill>
+                    <StatusBadge
+                      domain="card"
+                      state={c.state}
+                      label={<span data-testid="card-state">{human(c.state)}</span>}
+                    />
                     <p className="fw-cards__holder">{c.holderName}</p>
                     <p className="fw-cards__last4" data-mask="">
                       {t('app.cards.ending', { last4: c.last4 })}

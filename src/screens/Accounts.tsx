@@ -1,17 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import type { Account, Statement, Transaction } from '../api/types';
 import { errorText } from '../api/errors';
-import {
-  Button,
-  EmptyState,
-  KeyValue,
-  Notice,
-  PageHeader,
-  Panel,
-  StatusChip,
-  StatusPill,
-} from '@ongem/design-system';
+import { Button, EmptyState, KeyValue, Notice, PageHeader, Panel, StatusChip } from '@ongem/design-system';
 import { Modal, Table } from '../lib/ui';
 import { formatBankDate, formatDate, formatMinor, formatPeriod } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
@@ -329,7 +321,7 @@ function AccountDetail({ id }: { id: string }) {
                   <SetRow
                     icon="shield"
                     title={t('app.accounts.status')}
-                    end={<StatusPill tone={stateStatus(a.status)}>{human(a.status)}</StatusPill>}
+                    end={<StatusBadge domain="account" state={a.status} label={human(a.status)} />}
                   />
                 </div>
               </Panel>

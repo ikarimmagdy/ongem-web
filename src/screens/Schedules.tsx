@@ -1,17 +1,9 @@
 import { useRef, useState } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { Permission } from '../api/client';
 import { errorText } from '../api/errors';
 import type { Account, PaymentSchedule, Recipient } from '../api/types';
-import {
-  Button,
-  Card,
-  EmptyState,
-  Field,
-  Input,
-  Notice,
-  StatusChip,
-  type Status,
-} from '@ongem/design-system';
+import { Button, Card, EmptyState, Field, Input, Notice, type Status } from '@ongem/design-system';
 import { Select } from '../lib/Select';
 import { decimalToMinor, formatMinor } from '../lib/format';
 import { T, has, t } from '../i18n';
@@ -138,9 +130,12 @@ function ScheduleRow({
         {open && <Runs id={s.id} />}
       </span>
       <span className="fw-row__main">
-        <StatusChip status={st.status}>
-          <span data-testid={`schedule-state-${s.id}`}>{st.text}</span>
-        </StatusChip>
+        <StatusBadge
+          domain="schedule"
+          state={s.state}
+          tone={st.status}
+          label={<span data-testid={`schedule-state-${s.id}`}>{st.text}</span>}
+        />
         <div className="fw-actions">
           <Button
             size="sm"

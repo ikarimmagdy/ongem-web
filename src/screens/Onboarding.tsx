@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { errorText } from '../api/errors';
 import { ApiError } from '../api/errors';
 import type { OnGemApi } from '../api/client';
@@ -30,7 +31,7 @@ import { acceptedOwnerIds, IS_AE, type OwnerIdType } from '../region';
 
 const ID_TEST = IS_AE ? 'id' : 'ssn';
 import { useSession } from '../session';
-import { Load, stateStatus } from './common';
+import { Load } from './common';
 import { Glyph } from './glyphs';
 import './documents.css';
 import './support.css';
@@ -221,6 +222,13 @@ export function safeCaptureUrl(url: string | null | undefined): string | null {
 }
 
 /** A capture's stage in words, the same as the app's (G-111). */
+/** The capture's status key in the founder status catalog. */
+export function captureState(c: IdCapture): string {
+  if (c.stage === 'WAITING' || c.stage === 'CAPTURED') return c.stage;
+  const k = (c.kycStatus ?? '').toUpperCase();
+  return k === 'ACCEPTED' || k === 'REJECTED' ? k : 'REVIEWING';
+}
+
 export function captureStatus(c: IdCapture): { status: Status; text: string } {
   if (c.stage === 'WAITING') return { status: 'pending', text: t('app.onboarding.capture_waiting') };
   if (c.stage === 'CAPTURED') return { status: 'pending', text: t('app.onboarding.capture_captured') };
@@ -304,11 +312,16 @@ function IdCaptureCard({ app }: { app: Application }) {
       <p>{t('app.onboarding.capture_intro')}</p>
       {capture && s && (
         <p data-testid="id-capture-status">
-          <StatusChip status={s.status}>
-            <span role="status" aria-live="polite">
-              {s.text}
-            </span>
-          </StatusChip>
+          <StatusBadge
+            domain="id_capture"
+            state={captureState(capture)}
+            tone={s.status}
+            label={
+              <span role="status" aria-live="polite">
+                {s.text}
+              </span>
+            }
+          />
         </p>
       )}
       {capture?.smsRequested && !done && (
@@ -528,9 +541,12 @@ function DocumentsCard({ app, sent, onSent }: { app: Application; sent: boolean;
                         <span data-mask="">{d.name}</span> · {about(d)}
                       </span>
                     </span>
-                    <StatusChip status={s.status}>
-                      <span data-testid={`document-status-${d.id}`}>{s.text}</span>
-                    </StatusChip>
+                    <StatusBadge
+                      domain="document"
+                      state={d.status}
+                      tone={s.status}
+                      label={<span data-testid={`document-status-${d.id}`}>{s.text}</span>}
+                    />
                     {d.replaceable && (
                       <DocumentUpload
                         testId={`document-replace-${d.id}`}
@@ -752,9 +768,12 @@ export function OnboardingScreen() {
                     </h2>
                     <div className="fw-ob-hero__stats">
                       <span className="fw-ob-stat">
-                        <i className={`fw-ob-stat__dot fw-ob-stat__dot--${stateStatus(app.state)}`} />
                         {t('app.onboarding.status')}{' '}
-                        <b data-testid="application-state">{applicationLabel(app.state)}</b>
+                        <StatusBadge
+                          domain="application"
+                          state={app.state}
+                          label={<b data-testid="application-state">{applicationLabel(app.state)}</b>}
+                        />
                       </span>
                       <span className="fw-ob-stat">
                         <Glyph name="doc" size={14} />
@@ -830,9 +849,7 @@ export function OnboardingScreen() {
                                   )}
                                 </span>
                               </span>
-                              <StatusChip status={needs ? 'pending' : 'success'}>
-                                {t(needs ? 'app.onboarding.to_do' : 'app.onboarding.done')}
-                              </StatusChip>
+                              <StatusBadge domain="onboarding_step" state={needs ? 'TO_DO' : 'DONE'} />
                             </div>
                             {needs && idTypes.length > 0 && (
                               <OwnerId app={app} ownerId={o.id} types={idTypes} onDone={refresh} />

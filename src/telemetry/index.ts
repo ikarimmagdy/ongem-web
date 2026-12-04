@@ -75,6 +75,11 @@ function capture(e: EarlyError) {
   else if (early.length < 20) early.push(e);
 }
 
+/** UX-A-21: a render error an error boundary caught (React does not pass it to window's error event). */
+export function reportError(reason: unknown) {
+  capture(toError(reason, false));
+}
+
 /** Called by `start.ts`: hands over the queued errors and takes every later one. */
 export function takeErrors(next: (e: EarlyError) => void) {
   sink = next;

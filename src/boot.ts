@@ -5,6 +5,7 @@ import '@ongem/design-system/styles.css';
 import './public/media/media.css';
 import './public/public.css';
 import './web.css';
+import './motion.css';
 import { afterHero } from './boot-gate';
 
 afterHero(document, window.location.pathname, () => void import('./main'));

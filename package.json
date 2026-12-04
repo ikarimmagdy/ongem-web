@@ -20,7 +20,8 @@
     "api:paths": "node scripts/api-paths.mjs",
     "content:check": "node scripts/check-content.mjs",
     "content:snapshot": "node scripts/content-snapshot.mjs",
-    "acceptance:headers": "node scripts/acceptance-headers.mjs"
+    "acceptance:headers": "node scripts/acceptance-headers.mjs",
+    "status:catalog": "node scripts/status-catalog.mjs"
   },
   "dependencies": {
     "@clerk/localizations": "4.23.0",

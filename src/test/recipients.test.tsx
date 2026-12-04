@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { DemoOnGemApi } from '../api/demo';
 import { renderApp } from './render';
+import { t } from '../i18n';
 
 async function fill(routing: string) {
   await userEvent.click(await screen.findByTestId('recipient-add'));
@@ -28,7 +29,7 @@ describe('recipients (OG-030 R3)', () => {
     const row = (await screen.findByText('Globex LLC', { selector: '.fw-rname__n' })).closest('tr')!;
     expect(within(row).getByText('Globex LLC')).toBeInTheDocument();
     expect(within(row).getByText('•••• 6789')).toBeInTheDocument();
-    expect(within(row).getByText('Pending')).toBeInTheDocument();
+    expect(within(row).getByText(t('app.status.recipient.pending.label'))).toBeInTheDocument();
     expect(row.textContent).not.toContain('000123456789');
     expect(api.stepUps).toEqual(['recipient']);
   });

@@ -1,0 +1,511 @@
+{
+  "domains": {
+    "id_capture": "ID photo capture",
+    "onboarding_step": "Application steps",
+    "application": "Applications",
+    "payment": "Payments",
+    "movement": "Transfers abroad and exchanges",
+    "account": "Accounts",
+    "card": "Cards",
+    "recipient": "Recipients",
+    "funding_source": "Accounts at other banks",
+    "identity": "Identity checks by the bank (KYC and KYB)",
+    "document_request": "Documents the bank asked for",
+    "document": "Uploaded documents",
+    "ticket": "Support requests",
+    "subscription": "Plan",
+    "addon": "Plan add-ons",
+    "invoice": "Plan invoices",
+    "invitation": "Team invitations",
+    "schedule": "Scheduled payments"
+  },
+  "statuses": {
+    "application": {
+      "PREFILLING": {
+        "kind": "waiting",
+        "waitingOn": "system"
+      },
+      "COLLECTING": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/onboarding"
+        }
+      },
+      "READY_FOR_DISCLOSURES": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/onboarding"
+        }
+      },
+      "SUBMITTED": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "VERIFYING": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "MORE_INFO": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/onboarding/documents"
+        }
+      },
+      "EDD": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/onboarding"
+        }
+      },
+      "IN_REVIEW": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "PENDING_BANK": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "APPROVED": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "PROVISIONING": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "ACTIVE": {
+        "kind": "done"
+      },
+      "REJECTED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      },
+      "CANCELLED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      }
+    },
+    "payment": {
+      "DRAFT": {
+        "kind": "waiting",
+        "waitingOn": "system"
+      },
+      "PENDING_APPROVAL": {
+        "kind": "waiting",
+        "waitingOn": "other_person"
+      },
+      "PRECHECKED": {
+        "kind": "waiting",
+        "waitingOn": "system"
+      },
+      "SUBMITTED": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "SENT": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "BANK_REVIEW": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "SETTLED": {
+        "kind": "done"
+      },
+      "RETURNED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      },
+      "FAILED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      },
+      "REJECTED": {
+        "kind": "failed",
+        "action": {
+          "to": "/payments/new"
+        }
+      },
+      "REFUSED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      },
+      "CANCELLED": {
+        "kind": "done",
+        "tone": "neutral"
+      }
+    },
+    "movement": {
+      "PLANNED": {
+        "kind": "waiting",
+        "waitingOn": "system"
+      },
+      "PENDING_APPROVAL": {
+        "kind": "waiting",
+        "waitingOn": "other_person"
+      },
+      "RUNNING": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "PARKED": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "AWAITING_QUOTE": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {}
+      },
+      "NEEDS_OPS": {
+        "kind": "waiting",
+        "waitingOn": "review"
+      },
+      "SETTLED": {
+        "kind": "done"
+      },
+      "FAILED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      },
+      "REJECTED": {
+        "kind": "failed"
+      },
+      "REFUSED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      },
+      "CANCELLED": {
+        "kind": "done",
+        "tone": "neutral"
+      }
+    },
+    "account": {
+      "OPENING": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "ACTIVE": {
+        "kind": "done"
+      },
+      "FROZEN": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      },
+      "RESTRICTED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      },
+      "CLOSING": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "CLOSED": {
+        "kind": "done",
+        "tone": "neutral"
+      }
+    },
+    "card": {
+      "PENDING": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "ACTIVE": {
+        "kind": "done"
+      },
+      "FROZEN": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/cards"
+        }
+      },
+      "CANCELLED": {
+        "kind": "done",
+        "tone": "neutral"
+      },
+      "REJECTED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      }
+    },
+    "recipient": {
+      "PENDING": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "CLEAR": {
+        "kind": "done"
+      },
+      "BLOCKED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      }
+    },
+    "funding_source": {
+      "UNVERIFIED": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "VERIFIED": {
+        "kind": "done"
+      },
+      "REMOVED": {
+        "kind": "done",
+        "tone": "neutral"
+      }
+    },
+    "identity": {
+      "NOT_SUBMITTED": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/onboarding"
+        }
+      },
+      "PENDING": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "PROVISIONAL": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "REVIEW": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "ACCEPTED": {
+        "kind": "done"
+      },
+      "REJECTED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      },
+      "VENDOR_ERROR": {
+        "kind": "failed",
+        "waitingOn": "system",
+        "action": {
+          "to": "/support/new"
+        }
+      }
+    },
+    "document_request": {
+      "OPEN": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/onboarding/documents"
+        }
+      },
+      "FULFILLED": {
+        "kind": "done"
+      },
+      "CANCELLED": {
+        "kind": "done",
+        "tone": "neutral"
+      }
+    },
+    "document": {
+      "SCANNING": {
+        "kind": "waiting",
+        "waitingOn": "system"
+      },
+      "ACCEPTED": {
+        "kind": "waiting",
+        "waitingOn": "system"
+      },
+      "SENT_TO_BANK": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "REJECTED": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/onboarding/documents"
+        }
+      },
+      "REPLACED": {
+        "kind": "done",
+        "tone": "neutral"
+      }
+    },
+    "ticket": {
+      "RECEIVED": {
+        "kind": "waiting",
+        "waitingOn": "review"
+      },
+      "IN_REVIEW": {
+        "kind": "waiting",
+        "waitingOn": "review"
+      },
+      "WAITING_CUSTOMER": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {}
+      },
+      "RESOLVED": {
+        "kind": "done"
+      },
+      "CLOSED": {
+        "kind": "done",
+        "tone": "neutral",
+        "action": {
+          "to": "/support/new"
+        }
+      }
+    },
+    "subscription": {
+      "ACTIVE": {
+        "kind": "done"
+      },
+      "GRACE": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/payments/top-up"
+        }
+      }
+    },
+    "addon": {
+      "ACTIVE": {
+        "kind": "done"
+      },
+      "REMOVING": {
+        "kind": "waiting",
+        "waitingOn": "system"
+      },
+      "REMOVED": {
+        "kind": "done",
+        "tone": "neutral"
+      }
+    },
+    "invoice": {
+      "DUE": {
+        "kind": "waiting",
+        "waitingOn": "system"
+      },
+      "COLLECTING": {
+        "kind": "waiting",
+        "waitingOn": "system"
+      },
+      "PAID": {
+        "kind": "done"
+      },
+      "VOID": {
+        "kind": "done",
+        "tone": "neutral"
+      }
+    },
+    "invitation": {
+      "PENDING": {
+        "kind": "waiting",
+        "waitingOn": "other_person"
+      },
+      "ACCEPTED": {
+        "kind": "done"
+      },
+      "REVOKED": {
+        "kind": "done",
+        "tone": "neutral",
+        "action": {
+          "to": "/team"
+        }
+      },
+      "EXPIRED": {
+        "kind": "done",
+        "tone": "neutral",
+        "action": {
+          "to": "/team"
+        }
+      }
+    },
+    "schedule": {
+      "ACTIVE": {
+        "kind": "done"
+      },
+      "PAUSED": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/payments/schedules"
+        }
+      },
+      "CANCELLED": {
+        "kind": "done",
+        "tone": "neutral"
+      },
+      "COMPLETED": {
+        "kind": "done"
+      }
+    },
+    "id_capture": {
+      "WAITING": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/onboarding"
+        }
+      },
+      "CAPTURED": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "REVIEWING": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "ACCEPTED": {
+        "kind": "done"
+      },
+      "REJECTED": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      }
+    },
+    "onboarding_step": {
+      "TO_DO": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/onboarding"
+        }
+      },
+      "DONE": {
+        "kind": "done"
+      }
+    }
+  }
+}

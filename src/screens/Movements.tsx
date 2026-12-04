@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { Link, useNavigate } from 'react-router-dom';
 import { Permission } from '../api/client';
 import { errorText } from '../api/errors';
@@ -10,7 +11,7 @@ import type {
   MovementFx,
   MovementReceipt,
 } from '../api/types';
-import { Button, Card, EmptyState, KeyValue, Notice, StatusChip, Stepper } from '@ongem/design-system';
+import { Button, Card, EmptyState, KeyValue, Notice, Stepper } from '@ongem/design-system';
 import { Modal } from '../lib/ui';
 import { formatDate, formatMinor } from '../lib/format';
 import {
@@ -22,7 +23,6 @@ import {
   legTone,
   movementLabel,
   movementSentence,
-  movementTone,
   railName,
   rateLine,
 } from '../lib/fx';
@@ -140,7 +140,12 @@ export function MovementsList({ abroad, convert }: { abroad: boolean; convert: b
                       <span className="og-money" data-mask="">
                         {formatMinor(m.deliver)}
                       </span>
-                      <StatusChip status={movementTone(m.state)}>{movementLabel(m)}</StatusChip>
+                      <StatusBadge
+                        domain="movement"
+                        state={m.state}
+                        label={movementLabel(m)}
+                        explain={false}
+                      />
                     </span>
                   </button>
                 </li>
@@ -286,7 +291,13 @@ export function MovementDetail({ id, justSent = false }: { id: string; justSent?
             </p>
             <p className="fw-row__sub">{t('app.fx.detail.to', { payee })}</p>
             <p role="status" data-testid="movement-status-line">
-              <StatusChip status={movementTone(m.state)}>{movementLabel(m)}</StatusChip> {movementSentence(m)}
+              <StatusBadge
+                domain="movement"
+                state={m.state}
+                label={movementLabel(m)}
+                actionTo={`/payments/movements/${m.id}`}
+              />{' '}
+              {movementSentence(m)}
             </p>
             <KeyValue
               items={[
@@ -442,9 +453,11 @@ export function ReceiptModal({ id, onClose }: { id: string | null; onClose(): vo
                   {
                     label: t('app.fx.receipt.state'),
                     value: (
-                      <StatusChip status={movementTone(r.state)}>
-                        {movementLabel({ state: r.state, legs: [] })}
-                      </StatusChip>
+                      <StatusBadge
+                        domain="movement"
+                        state={r.state}
+                        label={movementLabel({ state: r.state, legs: [] })}
+                      />
                     ),
                   },
                   {

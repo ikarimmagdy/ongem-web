@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { Link } from 'react-router-dom';
 import { errorText } from '../api/errors';
 import type { DeviceView } from '../api/types';
-import { Button, KeyValue, Notice, PageHeader, Panel, StatusChip, StatusPill } from '@ongem/design-system';
+import { Button, KeyValue, Notice, PageHeader, Panel, StatusPill } from '@ongem/design-system';
 import { useAuthSession } from '../auth';
 import { useAsync } from '../lib/useAsync';
 import { useAppearance, useBrandThemeIds, type Appearance } from '../lib/appearance';
@@ -341,9 +342,11 @@ export function SettingsScreen() {
                         {
                           label: t('app.home.identity_at_bank'),
                           value: (
-                            <StatusChip status={stateStatus(bankState)}>
-                              <span data-testid="home-verification">{human(bankState)}</span>
-                            </StatusChip>
+                            <StatusBadge
+                              domain="identity"
+                              state={bankState}
+                              label={<span data-testid="home-verification">{human(bankState)}</span>}
+                            />
                           ),
                         },
                       ]

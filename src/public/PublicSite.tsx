@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
+import { ErrorBoundary } from '../lib/ErrorBoundary';
 import { Navigate, useLocation } from 'react-router-dom';
 import { t, useChannels } from '../i18n';
 import {
@@ -136,7 +137,11 @@ function PublicPage({ path }: { path: string }) {
       </a>
       <Header path={path} />
       <main id="main">
-        <Page path={path} />
+        <div className="fw-page" key={path}>
+          <ErrorBoundary resetKey={path}>
+            <Page path={path} />
+          </ErrorBoundary>
+        </div>
       </main>
       <Footer path={path} />
     </div>

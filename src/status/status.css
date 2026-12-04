@@ -1,0 +1,150 @@
+/* Status explainers (production readiness, part 2): the kind marks, the info button and the explainer. */
+.fw-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  vertical-align: middle;
+}
+.fw-status__info {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease);
+}
+.fw-status__info:hover {
+  color: var(--color-text-primary);
+  background: var(--color-surface-sunken);
+}
+.fw-status__info:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+.fw-status__info[aria-expanded='true'] {
+  color: var(--color-text-link);
+}
+.fw-status__next {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-status-pending-text);
+}
+
+/* Waiting on someone: the dot breathes slowly. Static with reduced motion. */
+.fw-status--waiting .og-chip__dot {
+  animation: fw-status-pulse 1.8s var(--motion-ease) infinite;
+}
+@keyframes fw-status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+/* The founder must act: an accent ring on the pill and one gentle nudge when it first shows. */
+.fw-status--action .og-chip {
+  box-shadow: 0 0 0 1px var(--color-status-pending);
+  animation: fw-status-nudge var(--motion-slow) var(--motion-ease) 1;
+  animation-delay: var(--motion-slow);
+}
+@keyframes fw-status-nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-2px);
+  }
+}
+
+/* The explainer: a popover from the mark on a wide screen, a bottom sheet on a phone. */
+.fw-explainer {
+  position: relative;
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  padding-inline-end: calc(var(--space-lg) + 24px);
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  box-shadow: var(--shadow-raised);
+  text-align: start;
+  white-space: normal;
+  font-weight: 400;
+}
+.fw-explainer:focus {
+  outline: none;
+}
+.fw-explainer:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+}
+.fw-explainer--popover {
+  position: fixed;
+  z-index: 70;
+  border-radius: var(--radius-lg);
+  animation: fw-pop-in var(--motion-base) var(--motion-ease) backwards;
+}
+.fw-explainer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: flex-end;
+  background: color-mix(in srgb, var(--color-brand-deep) 45%, transparent);
+  animation: fw-fade-in var(--motion-base) var(--motion-ease) backwards;
+}
+.fw-explainer--sheet {
+  inline-size: 100%;
+  max-block-size: 80vh;
+  overflow: auto;
+  border-start-start-radius: var(--radius-panel);
+  border-start-end-radius: var(--radius-panel);
+  padding-block-end: calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
+  animation: fw-sheet-in var(--motion-slow) var(--motion-ease) backwards;
+}
+.fw-explainer__h {
+  margin: var(--space-sm) 0 var(--space-xs);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.fw-explainer__h:first-child {
+  margin-block-start: 0;
+}
+.fw-explainer__p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+.fw-explainer__action {
+  margin-block-start: var(--space-xs);
+  text-decoration: none;
+}
+.fw-explainer__close {
+  position: absolute;
+  inset-block-start: var(--space-sm);
+  inset-inline-end: var(--space-sm);
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.fw-explainer__close:hover {
+  background: var(--color-surface-sunken);
+}

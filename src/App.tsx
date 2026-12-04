@@ -25,6 +25,8 @@ import { isAppPath, isPublicPath } from './public/content';
 import { Footer, Header, PublicSite } from './public/PublicSite';
 import { usePageHead } from './public/seo';
 import './web.css';
+import './motion.css';
+import { ErrorBoundary } from './lib/ErrorBoundary';
 
 export { NAV } from './nav';
 
@@ -116,7 +118,9 @@ export function SignInScreen() {
                 <h1 id="auth-title" className="fw-auth__title">
                   {signUp ? t('web.auth.sign_up_title') : t('web.auth.sign_in_title')}
                 </h1>
-                <p className="fw-auth__sub">{signUp ? t('web.auth.sign_up_sub') : t('web.auth.sign_in_sub')}</p>
+                <p className="fw-auth__sub">
+                  {signUp ? t('web.auth.sign_up_sub') : t('web.auth.sign_in_sub')}
+                </p>
               </div>
               {auth.pendingTask && auth.Task ? (
                 <auth.Task task={auth.pendingTask} />
@@ -214,7 +218,9 @@ export function App({ initialMode }: { initialMode?: Mode } = {}) {
         <ChromeLocale />
         <ToastProvider>
           <SessionProvider initialMode={initialMode}>
-            <Routed />
+            <ErrorBoundary root>
+              <Routed />
+            </ErrorBoundary>
           </SessionProvider>
         </ToastProvider>
       </LocaleProvider>

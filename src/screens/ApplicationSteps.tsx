@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { StatusBadge } from '../status/StatusBadge';
 import { t } from '../i18n';
 import { APPLICATION_STEPS, applicationStep } from '../lib/needs';
 import { applicationSentence } from '../lib/states';
@@ -53,7 +54,9 @@ export function ApplicationSteps({ state }: { state: string }) {
         <p className="fw-appsteps__current" data-testid="application-current">
           {t('app.home.steps.current', { n: current, step: name(current - 1) })}
         </p>
-        <p className="fw-appsteps__sentence">{applicationSentence(state)}</p>
+        <p className="fw-appsteps__sentence">
+          <StatusBadge domain="application" state={state} /> {applicationSentence(state)}
+        </p>
       </div>
       <Link
         className="og-btn og-btn--primary og-btn--md fw-appsteps__action"

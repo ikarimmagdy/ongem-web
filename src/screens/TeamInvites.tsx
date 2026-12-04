@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { invitableRoles, Permission } from '../api/client';
 import { errorText } from '../api/errors';
 import type { InviteView } from '../api/types';
-import { Avatar, Button, EmptyState, Field, Input, Notice, Panel, StatusPill } from '@ongem/design-system';
+import { Avatar, Button, EmptyState, Field, Input, Notice, Panel } from '@ongem/design-system';
 import { Select } from '../lib/Select';
 import { Skeleton } from '../lib/ui';
 import { formatDate } from '../lib/format';
@@ -137,9 +138,12 @@ export function TeamInvites() {
                 </span>
               </span>
               <span className="fw-setrow__end">
-                <StatusPill tone={STATE_STATUS[i.state]}>
-                  {t(`app.team.state.${i.state.toLowerCase()}`)}
-                </StatusPill>
+                <StatusBadge
+                  domain="invitation"
+                  state={i.state}
+                  tone={STATE_STATUS[i.state]}
+                  label={t(`app.team.state.${i.state.toLowerCase()}`)}
+                />
                 {i.state === 'PENDING' && (
                   <Button
                     variant="secondary"

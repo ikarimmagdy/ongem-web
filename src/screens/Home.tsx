@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { Link } from 'react-router-dom';
 import {
   AreaChart,
@@ -956,7 +957,9 @@ function ActivityPanel({
       }
       subtitle={t(inbound ? 'app.accounts.txn_in' : 'app.accounts.txn_out', { rail: railWord(rail) })}
       meta={day ? formatDate(day) : undefined}
-      status={<StatusPill tone={pillTone(state)}>{label}</StatusPill>}
+      status={
+        <StatusBadge domain="payment" state={state} tone={pillTone(state)} label={label} explain={false} />
+      }
       value={
         <Figure
           value={inbound ? amount : { ...amount, amountMinor: -Math.abs(amount.amountMinor) }}
@@ -1086,7 +1089,14 @@ function TeamPanel({
               leading={<Avatar name={i.email} />}
               title={i.email}
               subtitle={human(i.role)}
-              status={<StatusPill tone="warning">{t('app.home.invited')}</StatusPill>}
+              status={
+                <StatusBadge
+                  domain="invitation"
+                  state="PENDING"
+                  label={t('app.home.invited')}
+                  explain={false}
+                />
+              }
             />
           ))}
         </List>

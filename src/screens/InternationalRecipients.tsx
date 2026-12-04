@@ -1,8 +1,9 @@
 import { useRef, useState, type ReactNode } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { Permission } from '../api/client';
 import { errorText } from '../api/errors';
 import type { Corridor, InternationalRecipient } from '../api/types';
-import { Avatar, Button, EmptyState, Field, Input, Notice, StatusChip, useToast } from '@ongem/design-system';
+import { Avatar, Button, EmptyState, Field, Input, Notice, useToast } from '@ongem/design-system';
 import { Select } from '../lib/Select';
 import {
   recipientFormErrors,
@@ -17,7 +18,7 @@ import { useAsync } from '../lib/useAsync';
 import './payments.css';
 import { t } from '../i18n';
 import { useSession } from '../session';
-import { Last4, Load, human, stateStatus } from './common';
+import { Last4, Load, human } from './common';
 
 const EMPTY: RecipientForm = {
   kind: 'BUSINESS',
@@ -286,7 +287,7 @@ export function InternationalRecipients({ corridors }: { corridors: Corridor[] }
                       <span className="fw-arow__sub">{recipientLine(r)}</span>
                     </span>
                     <span className="fw-actions">
-                      <StatusChip status={stateStatus(r.screening)}>{human(r.screening)}</StatusChip>
+                      <StatusBadge domain="recipient" state={r.screening} />
                       {manage && (
                         <Button
                           variant="ghost"

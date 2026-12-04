@@ -1,19 +1,10 @@
 import { useRef, useState } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { useNavigate } from 'react-router-dom';
 import { Permission } from '../api/client';
 import { errorText } from '../api/errors';
 import type { Account, FundingSource } from '../api/types';
-import {
-  Button,
-  Card,
-  EmptyState,
-  Field,
-  Input,
-  KeyValue,
-  Notice,
-  StatusChip,
-  type Status,
-} from '@ongem/design-system';
+import { Button, Card, EmptyState, Field, Input, KeyValue, Notice, type Status } from '@ongem/design-system';
 import { Select } from '../lib/Select';
 import { has, t } from '../i18n';
 import { decimalToMinor, formatMinor } from '../lib/format';
@@ -387,9 +378,12 @@ export function TopUp() {
                         </span>
                       </span>
                       <span className="fw-row__main">
-                        <StatusChip status={s.status}>
-                          <span data-testid={`funding-${f.id}-state`}>{s.text}</span>
-                        </StatusChip>
+                        <StatusBadge
+                          domain="funding_source"
+                          state={f.state}
+                          tone={s.status}
+                          label={<span data-testid={`funding-${f.id}-state`}>{s.text}</span>}
+                        />
                         {f.state === 'UNVERIFIED' && (
                           <Button
                             size="sm"

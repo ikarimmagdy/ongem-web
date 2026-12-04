@@ -704,7 +704,7 @@
 /* Motion (OG-034 R1): a section rises a little as it scrolls into view and is never hidden or transparent, so a
    full-page capture, print or a page without script shows everything. Off with reduced motion and in print. */
 .pub [data-reveal].is-rising {
-  animation: pub-rise-in 0.25s ease-out both;
+  animation: pub-rise-in var(--motion-slow) var(--motion-ease) both;
 }
 @keyframes pub-rise-in {
   from {
@@ -715,7 +715,7 @@
   }
 }
 .pub-hero__stage {
-  animation: pub-rise 0.3s ease-out both;
+  animation: pub-rise var(--motion-slow) var(--motion-ease) both;
 }
 @keyframes pub-rise {
   from {
@@ -728,8 +728,8 @@
 .pub-card,
 .pub-browser {
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform var(--motion-base) var(--motion-ease),
+    box-shadow var(--motion-base) var(--motion-ease);
 }
 @media (prefers-reduced-motion: reduce) {
   .pub-faq__mark::before,
@@ -2022,7 +2022,6 @@ p.pub-more {
 .pub-footer__col a {
   min-height: 28px;
 }
-
 
 @media print {
   .pub *,

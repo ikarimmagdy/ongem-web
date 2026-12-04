@@ -1,17 +1,8 @@
 import { useRef, useState } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { errorText } from '../api/errors';
-import {
-  Button,
-  EmptyState,
-  Field,
-  Input,
-  Notice,
-  PageHeader,
-  Panel,
-  StatusChip,
-  TextArea,
-} from '@ongem/design-system';
+import { Button, EmptyState, Field, Input, Notice, PageHeader, Panel, TextArea } from '@ongem/design-system';
 import { Select } from '../lib/Select';
 import { formatDate } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
@@ -201,9 +192,7 @@ function Ticket({ id }: { id: string }) {
         <Panel
           title={tk.ticket.subject}
           data-testid="ticket-detail"
-          headerEnd={
-            <StatusChip status={stateStatus(tk.ticket.status)}>{human(tk.ticket.status)}</StatusChip>
-          }
+          headerEnd={<StatusBadge domain="ticket" state={tk.ticket.status} testId="ticket-status" />}
         >
           <div className="fw-help-thread" data-testid="ticket-thread">
             {tk.messages.map((m) => (
@@ -345,7 +334,7 @@ function Conversations({ current }: { current?: string }) {
                         <span className="fw-doc-row__name">{r.subject}</span>
                         <span className="fw-doc-row__sub">{formatDate(r.updatedAt)}</span>
                       </span>
-                      <StatusChip status={stateStatus(r.status)}>{human(r.status)}</StatusChip>
+                      <StatusBadge domain="ticket" state={r.status} explain={false} />
                     </button>
                   </li>
                 );

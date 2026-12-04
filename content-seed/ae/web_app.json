@@ -24396,6 +24396,3090 @@
       "meta": {},
       "en": "Too many digits after the decimal point for {currency}.",
       "ar": "عدد الأرقام بعد الفاصلة العشرية أكثر مما تقبله عملة {currency}."
+    },
+    {
+      "key": "app.status.info_button",
+      "format": "text",
+      "description": "Accessible name of the info mark beside a status",
+      "placeholders": [],
+      "meta": {},
+      "en": "What does this status mean?",
+      "ar": "ما معنى هذه الحالة؟"
+    },
+    {
+      "key": "app.status.heading.meaning",
+      "format": "text",
+      "description": "Status explainer heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "What this means",
+      "ar": "ما معنى ذلك"
+    },
+    {
+      "key": "app.status.heading.waiting_on",
+      "format": "text",
+      "description": "Status explainer heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting on",
+      "ar": "بانتظار"
+    },
+    {
+      "key": "app.status.heading.next",
+      "format": "text",
+      "description": "Status explainer heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "What happens next",
+      "ar": "ما الذي يحدث بعد ذلك"
+    },
+    {
+      "key": "app.status.heading.next_action",
+      "format": "text",
+      "description": "Status explainer heading",
+      "placeholders": [],
+      "meta": {},
+      "en": "Next action",
+      "ar": "الإجراء التالي"
+    },
+    {
+      "key": "app.status.next_label",
+      "format": "text",
+      "description": "Visible label beside a status that needs the founder",
+      "placeholders": [
+        "action"
+      ],
+      "meta": {},
+      "en": "Next: {action}",
+      "ar": "التالي: {action}"
+    },
+    {
+      "key": "app.status.close",
+      "format": "text",
+      "description": "Close button of the status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Close",
+      "ar": "إغلاق"
+    },
+    {
+      "key": "app.status.waiting_on.bank",
+      "format": "text",
+      "description": "Who a status waits on",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank",
+      "ar": "البنك"
+    },
+    {
+      "key": "app.status.waiting_on.review",
+      "format": "text",
+      "description": "Who a status waits on",
+      "placeholders": [],
+      "meta": {},
+      "en": "Our team",
+      "ar": "فريقنا"
+    },
+    {
+      "key": "app.status.waiting_on.system",
+      "format": "text",
+      "description": "Who a status waits on",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "{brand}, nothing for you to do",
+      "ar": "{brand}، لا يلزمك فعل شيء"
+    },
+    {
+      "key": "app.status.waiting_on.you",
+      "format": "text",
+      "description": "Who a status waits on",
+      "placeholders": [],
+      "meta": {},
+      "en": "You",
+      "ar": "أنت"
+    },
+    {
+      "key": "app.status.waiting_on.other_person",
+      "format": "text",
+      "description": "Who a status waits on",
+      "placeholders": [],
+      "meta": {},
+      "en": "Another person",
+      "ar": "شخص آخر"
+    },
+    {
+      "key": "app.status.application.prefilling.label",
+      "format": "text",
+      "description": "Status label: Applications, PREFILLING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Getting ready",
+      "ar": "قيد التجهيز"
+    },
+    {
+      "key": "app.status.application.prefilling.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, PREFILLING",
+      "placeholders": [],
+      "meta": {},
+      "en": "We are filling in what your partner already sent us.",
+      "ar": "نعمل على تعبئة البيانات التي أرسلها شريكك إلينا."
+    },
+    {
+      "key": "app.status.application.prefilling.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, PREFILLING",
+      "placeholders": [],
+      "meta": {},
+      "en": "When that is done you check the details and add what is missing.",
+      "ar": "عند الانتهاء تراجع التفاصيل وتضيف ما ينقص."
+    },
+    {
+      "key": "app.status.application.collecting.label",
+      "format": "text",
+      "description": "Status label: Applications, COLLECTING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Details needed",
+      "ar": "بيانات مطلوبة"
+    },
+    {
+      "key": "app.status.application.collecting.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, COLLECTING",
+      "placeholders": [],
+      "meta": {},
+      "en": "We need a few details from you to finish your application.",
+      "ar": "نحتاج إلى بعض البيانات منك لإكمال طلبك."
+    },
+    {
+      "key": "app.status.application.collecting.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, COLLECTING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Once the details are in, you read and accept the bank agreements.",
+      "ar": "بعد إكمال التفاصيل تقرأ اتفاقيات البنك وتقبلها."
+    },
+    {
+      "key": "app.status.application.collecting.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Applications, COLLECTING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Continue your application",
+      "ar": "تابع طلبك"
+    },
+    {
+      "key": "app.status.application.ready_for_disclosures.label",
+      "format": "text",
+      "description": "Status label: Applications, READY_FOR_DISCLOSURES",
+      "placeholders": [],
+      "meta": {},
+      "en": "Agreements to accept",
+      "ar": "اتفاقيات بانتظار موافقتك"
+    },
+    {
+      "key": "app.status.application.ready_for_disclosures.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, READY_FOR_DISCLOSURES",
+      "placeholders": [],
+      "meta": {},
+      "en": "Read and accept the bank agreements to send your application.",
+      "ar": "اقرأ اتفاقيات البنك ووافق عليها لإرسال طلبك."
+    },
+    {
+      "key": "app.status.application.ready_for_disclosures.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, READY_FOR_DISCLOSURES",
+      "placeholders": [],
+      "meta": {},
+      "en": "When you accept them, your application goes to the bank.",
+      "ar": "عند قبولها يُرسل طلبك إلى البنك."
+    },
+    {
+      "key": "app.status.application.ready_for_disclosures.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Applications, READY_FOR_DISCLOSURES",
+      "placeholders": [],
+      "meta": {},
+      "en": "Read the agreements",
+      "ar": "اقرأ الاتفاقيات"
+    },
+    {
+      "key": "app.status.application.submitted.label",
+      "format": "text",
+      "description": "Status label: Applications, SUBMITTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sent to the bank",
+      "ar": "أُرسل إلى البنك"
+    },
+    {
+      "key": "app.status.application.submitted.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, SUBMITTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your application is with the bank.",
+      "ar": "طلبك الآن لدى البنك."
+    },
+    {
+      "key": "app.status.application.submitted.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, SUBMITTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank checks your company and its owners. We tell you when it decides.",
+      "ar": "يتحقق البنك من شركتك ومالكيها. سنخبرك عندما يتخذ قراره."
+    },
+    {
+      "key": "app.status.application.verifying.label",
+      "format": "text",
+      "description": "Status label: Applications, VERIFYING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Being checked",
+      "ar": "قيد التحقق"
+    },
+    {
+      "key": "app.status.application.verifying.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, VERIFYING",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is checking your company and its owners.",
+      "ar": "يتحقق البنك من شركتك ومالكيها."
+    },
+    {
+      "key": "app.status.application.verifying.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, VERIFYING",
+      "placeholders": [],
+      "meta": {},
+      "en": "If the bank needs a document or an ID photo, it shows here and we tell you.",
+      "ar": "إذا احتاج البنك إلى مستند أو صورة هوية، يظهر الطلب هنا ونخبرك به."
+    },
+    {
+      "key": "app.status.application.more_info.label",
+      "format": "text",
+      "description": "Status label: Applications, MORE_INFO",
+      "placeholders": [],
+      "meta": {},
+      "en": "More details needed",
+      "ar": "مطلوب مزيد من البيانات"
+    },
+    {
+      "key": "app.status.application.more_info.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, MORE_INFO",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank asked for more details. Open your application to send them.",
+      "ar": "طلب البنك مزيداً من البيانات. افتح طلبك لإرسالها."
+    },
+    {
+      "key": "app.status.application.more_info.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, MORE_INFO",
+      "placeholders": [],
+      "meta": {},
+      "en": "When you send them, they go to the bank and its review carries on.",
+      "ar": "عند إرسالها تصل إلى البنك وتستمر مراجعته."
+    },
+    {
+      "key": "app.status.application.more_info.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Applications, MORE_INFO",
+      "placeholders": [],
+      "meta": {},
+      "en": "Send the documents",
+      "ar": "أرسل المستندات"
+    },
+    {
+      "key": "app.status.application.edd.label",
+      "format": "text",
+      "description": "Status label: Applications, EDD",
+      "placeholders": [],
+      "meta": {},
+      "en": "More questions",
+      "ar": "أسئلة إضافية"
+    },
+    {
+      "key": "app.status.application.edd.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, EDD",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank asked a few more questions about your business.",
+      "ar": "طرح البنك بعض الأسئلة الإضافية حول نشاطك التجاري."
+    },
+    {
+      "key": "app.status.application.edd.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, EDD",
+      "placeholders": [],
+      "meta": {},
+      "en": "When you answer, the bank carries on with its review.",
+      "ar": "عند إجابتك يواصل البنك مراجعته."
+    },
+    {
+      "key": "app.status.application.edd.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Applications, EDD",
+      "placeholders": [],
+      "meta": {},
+      "en": "Continue your application",
+      "ar": "تابع طلبك"
+    },
+    {
+      "key": "app.status.application.in_review.label",
+      "format": "text",
+      "description": "Status label: Applications, IN_REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "In review",
+      "ar": "قيد المراجعة"
+    },
+    {
+      "key": "app.status.application.in_review.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, IN_REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is reviewing your application. We will tell you when it decides.",
+      "ar": "يراجع البنك طلبك. سنُعلمك عند صدور قراره."
+    },
+    {
+      "key": "app.status.application.in_review.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, IN_REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank decides, this status changes and we tell you.",
+      "ar": "عندما يقرر البنك تتغير هذه الحالة ونخبرك."
+    },
+    {
+      "key": "app.status.application.pending_bank.label",
+      "format": "text",
+      "description": "Status label: Applications, PENDING_BANK",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for the bank",
+      "ar": "بانتظار البنك"
+    },
+    {
+      "key": "app.status.application.pending_bank.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, PENDING_BANK",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for the bank to decide.",
+      "ar": "بانتظار قرار البنك."
+    },
+    {
+      "key": "app.status.application.pending_bank.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, PENDING_BANK",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank decides, this status changes and we tell you.",
+      "ar": "عندما يقرر البنك تتغير هذه الحالة ونخبرك."
+    },
+    {
+      "key": "app.status.application.approved.label",
+      "format": "text",
+      "description": "Status label: Applications, APPROVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Approved",
+      "ar": "تمت الموافقة"
+    },
+    {
+      "key": "app.status.application.approved.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, APPROVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank approved your company. Your account is being opened.",
+      "ar": "وافق البنك على شركتك، وجارٍ فتح حسابك."
+    },
+    {
+      "key": "app.status.application.approved.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, APPROVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the account is open, this status reads Open.",
+      "ar": "عند فتح الحساب تصبح هذه الحالة «مفتوح»."
+    },
+    {
+      "key": "app.status.application.provisioning.label",
+      "format": "text",
+      "description": "Status label: Applications, PROVISIONING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Opening your account",
+      "ar": "جارٍ فتح حسابك"
+    },
+    {
+      "key": "app.status.application.provisioning.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, PROVISIONING",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank approved your company. Your account is being opened.",
+      "ar": "وافق البنك على شركتك، وجارٍ فتح حسابك."
+    },
+    {
+      "key": "app.status.application.provisioning.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, PROVISIONING",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the account is open, this status reads Open.",
+      "ar": "عند فتح الحساب تصبح هذه الحالة «مفتوح»."
+    },
+    {
+      "key": "app.status.application.active.label",
+      "format": "text",
+      "description": "Status label: Applications, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Open",
+      "ar": "مفتوح"
+    },
+    {
+      "key": "app.status.application.active.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your account is open.",
+      "ar": "حسابك مفتوح."
+    },
+    {
+      "key": "app.status.application.active.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more is needed for your application.",
+      "ar": "لا يلزم أي شيء آخر لطلبك."
+    },
+    {
+      "key": "app.status.application.rejected.label",
+      "format": "text",
+      "description": "Status label: Applications, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not approved",
+      "ar": "لم تتم الموافقة"
+    },
+    {
+      "key": "app.status.application.rejected.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank could not approve your application.",
+      "ar": "تعذّر على البنك الموافقة على طلبك."
+    },
+    {
+      "key": "app.status.application.rejected.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "If you have questions, contact support.",
+      "ar": "إذا كانت لديك أسئلة، تواصل مع الدعم."
+    },
+    {
+      "key": "app.status.application.rejected.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Applications, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.application.cancelled.label",
+      "format": "text",
+      "description": "Status label: Applications, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Closed",
+      "ar": "مغلق"
+    },
+    {
+      "key": "app.status.application.cancelled.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Applications, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your application was closed before the bank decided.",
+      "ar": "أُغلق طلبك قبل أن يقرر البنك."
+    },
+    {
+      "key": "app.status.application.cancelled.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Applications, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support to learn why and what you can do.",
+      "ar": "تواصل مع الدعم لمعرفة السبب وما يمكنك فعله."
+    },
+    {
+      "key": "app.status.application.cancelled.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Applications, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.payment.draft.label",
+      "format": "text",
+      "description": "Status label: Payments, DRAFT",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sending",
+      "ar": "جارٍ الإرسال"
+    },
+    {
+      "key": "app.status.payment.draft.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, DRAFT",
+      "placeholders": [],
+      "meta": {},
+      "en": "We are preparing the payment for the bank.",
+      "ar": "نجهّز الدفعة لإرسالها إلى البنك."
+    },
+    {
+      "key": "app.status.payment.draft.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, DRAFT",
+      "placeholders": [],
+      "meta": {},
+      "en": "It then goes to the bank, or to a second person first if your company asks for approval.",
+      "ar": "ثم تُرسل إلى البنك، أو إلى شخص ثانٍ أولاً إذا كانت شركتك تطلب الموافقة."
+    },
+    {
+      "key": "app.status.payment.pending_approval.label",
+      "format": "text",
+      "description": "Status label: Payments, PENDING_APPROVAL",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for approval",
+      "ar": "بانتظار الموافقة"
+    },
+    {
+      "key": "app.status.payment.pending_approval.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, PENDING_APPROVAL",
+      "placeholders": [],
+      "meta": {},
+      "en": "A second person in your company has to approve this payment.",
+      "ar": "يجب أن يوافق شخص ثانٍ في شركتك على هذه الدفعة."
+    },
+    {
+      "key": "app.status.payment.pending_approval.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, PENDING_APPROVAL",
+      "placeholders": [],
+      "meta": {},
+      "en": "If they approve it, it goes to the bank. If they decline it, it is not sent.",
+      "ar": "إذا وافق عليها تُرسل إلى البنك. وإذا رفضها لا تُرسل."
+    },
+    {
+      "key": "app.status.payment.prechecked.label",
+      "format": "text",
+      "description": "Status label: Payments, PRECHECKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sending",
+      "ar": "جارٍ الإرسال"
+    },
+    {
+      "key": "app.status.payment.prechecked.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, PRECHECKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "We checked the payment and are sending it to the bank.",
+      "ar": "تحققنا من الدفعة ونرسلها إلى البنك."
+    },
+    {
+      "key": "app.status.payment.prechecked.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, PRECHECKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank has it, this status reads Sent.",
+      "ar": "عندما يستلمها البنك تصبح هذه الحالة «أُرسلت»."
+    },
+    {
+      "key": "app.status.payment.submitted.label",
+      "format": "text",
+      "description": "Status label: Payments, SUBMITTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sent",
+      "ar": "أُرسلت"
+    },
+    {
+      "key": "app.status.payment.submitted.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, SUBMITTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank has the payment and is processing it.",
+      "ar": "البنك استلم الدفعة ويعالجها."
+    },
+    {
+      "key": "app.status.payment.submitted.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, SUBMITTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank settles it, this status reads Settled.",
+      "ar": "عندما يُتم البنك الدفعة تصبح هذه الحالة «تمت التسوية»."
+    },
+    {
+      "key": "app.status.payment.sent.label",
+      "format": "text",
+      "description": "Status label: Payments, SENT",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sent",
+      "ar": "أُرسلت"
+    },
+    {
+      "key": "app.status.payment.sent.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, SENT",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank has the payment and is processing it.",
+      "ar": "البنك استلم الدفعة ويعالجها."
+    },
+    {
+      "key": "app.status.payment.sent.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, SENT",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank settles it, this status reads Settled.",
+      "ar": "عندما يُتم البنك الدفعة تصبح هذه الحالة «تمت التسوية»."
+    },
+    {
+      "key": "app.status.payment.bank_review.label",
+      "format": "text",
+      "description": "Status label: Payments, BANK_REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "With the bank",
+      "ar": "لدى البنك"
+    },
+    {
+      "key": "app.status.payment.bank_review.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, BANK_REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is reviewing this payment before it moves.",
+      "ar": "يراجع البنك هذه الدفعة قبل تنفيذها."
+    },
+    {
+      "key": "app.status.payment.bank_review.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, BANK_REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank either sends it or stops it, and this status changes.",
+      "ar": "إما أن يرسلها البنك أو يوقفها، وتتغير هذه الحالة."
+    },
+    {
+      "key": "app.status.payment.settled.label",
+      "format": "text",
+      "description": "Status label: Payments, SETTLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Settled",
+      "ar": "تمت التسوية"
+    },
+    {
+      "key": "app.status.payment.settled.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, SETTLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The money has moved.",
+      "ar": "تم تحويل المبلغ."
+    },
+    {
+      "key": "app.status.payment.settled.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, SETTLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more is needed. You can download a receipt.",
+      "ar": "لا يلزم أي شيء آخر. يمكنك تنزيل إيصال."
+    },
+    {
+      "key": "app.status.payment.returned.label",
+      "format": "text",
+      "description": "Status label: Payments, RETURNED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Returned",
+      "ar": "مُرتجعة"
+    },
+    {
+      "key": "app.status.payment.returned.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, RETURNED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The payment came back from the receiving bank.",
+      "ar": "أُعيدت الدفعة من البنك المستلم."
+    },
+    {
+      "key": "app.status.payment.returned.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, RETURNED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Check the recipient's details, then send it again or contact support.",
+      "ar": "تحقق من بيانات المستلم، ثم أرسلها مجدداً أو تواصل مع الدعم."
+    },
+    {
+      "key": "app.status.payment.returned.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Payments, RETURNED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.payment.failed.label",
+      "format": "text",
+      "description": "Status label: Payments, FAILED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not sent",
+      "ar": "لم تُرسل"
+    },
+    {
+      "key": "app.status.payment.failed.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, FAILED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The payment could not be sent.",
+      "ar": "تعذّر إرسال الدفعة."
+    },
+    {
+      "key": "app.status.payment.failed.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, FAILED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Try again, or contact support and quote the payment.",
+      "ar": "حاول مجدداً، أو تواصل مع الدعم واذكر الدفعة."
+    },
+    {
+      "key": "app.status.payment.failed.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Payments, FAILED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.payment.rejected.label",
+      "format": "text",
+      "description": "Status label: Payments, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Declined",
+      "ar": "مرفوضة"
+    },
+    {
+      "key": "app.status.payment.rejected.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "A person in your company declined this payment, so it was not sent.",
+      "ar": "رفض شخص في شركتك هذه الدفعة، لذلك لم تُرسل."
+    },
+    {
+      "key": "app.status.payment.rejected.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Make a new payment if it is still needed.",
+      "ar": "أنشئ دفعة جديدة إذا كانت لا تزال لازمة."
+    },
+    {
+      "key": "app.status.payment.rejected.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Payments, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Send money",
+      "ar": "إرسال الأموال"
+    },
+    {
+      "key": "app.status.payment.refused.label",
+      "format": "text",
+      "description": "Status label: Payments, REFUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Stopped",
+      "ar": "أوقفت"
+    },
+    {
+      "key": "app.status.payment.refused.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, REFUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "This payment was stopped before it was sent.",
+      "ar": "أُوقفت هذه الدفعة قبل إرسالها."
+    },
+    {
+      "key": "app.status.payment.refused.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, REFUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support to learn why.",
+      "ar": "تواصل مع الدعم لمعرفة السبب."
+    },
+    {
+      "key": "app.status.payment.refused.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Payments, REFUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.payment.cancelled.label",
+      "format": "text",
+      "description": "Status label: Payments, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancelled",
+      "ar": "ملغاة"
+    },
+    {
+      "key": "app.status.payment.cancelled.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Payments, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "This payment was cancelled before it was sent.",
+      "ar": "أُلغيت هذه الدفعة قبل إرسالها."
+    },
+    {
+      "key": "app.status.payment.cancelled.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Payments, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more happens with it.",
+      "ar": "لن يحدث أي شيء آخر بشأنها."
+    },
+    {
+      "key": "app.status.movement.planned.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, PLANNED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Ready to send",
+      "ar": "جاهزة للإرسال"
+    },
+    {
+      "key": "app.status.movement.planned.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, PLANNED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The transfer is set up and about to start.",
+      "ar": "التحويل مُعدّ وعلى وشك البدء."
+    },
+    {
+      "key": "app.status.movement.planned.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, PLANNED",
+      "placeholders": [],
+      "meta": {},
+      "en": "It starts, or waits for a second person first if your company asks for approval.",
+      "ar": "يبدأ، أو ينتظر موافقة شخص ثانٍ أولاً إذا كانت شركتك تطلبها."
+    },
+    {
+      "key": "app.status.movement.pending_approval.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, PENDING_APPROVAL",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for approval",
+      "ar": "بانتظار الموافقة"
+    },
+    {
+      "key": "app.status.movement.pending_approval.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, PENDING_APPROVAL",
+      "placeholders": [],
+      "meta": {},
+      "en": "A second person in your company has to approve this transfer.",
+      "ar": "يجب أن يوافق شخص ثانٍ في شركتك على هذا التحويل."
+    },
+    {
+      "key": "app.status.movement.pending_approval.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, PENDING_APPROVAL",
+      "placeholders": [],
+      "meta": {},
+      "en": "If they approve it, it starts. If they decline it, it does not.",
+      "ar": "إذا وافق عليه يبدأ. وإذا رفضه لا يبدأ."
+    },
+    {
+      "key": "app.status.movement.running.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, RUNNING",
+      "placeholders": [],
+      "meta": {},
+      "en": "On its way",
+      "ar": "قيد التنفيذ"
+    },
+    {
+      "key": "app.status.movement.running.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, RUNNING",
+      "placeholders": [],
+      "meta": {},
+      "en": "The money is moving through each step shown below.",
+      "ar": "المال يمر بكل خطوة موضحة أدناه."
+    },
+    {
+      "key": "app.status.movement.running.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, RUNNING",
+      "placeholders": [],
+      "meta": {},
+      "en": "When every step is done, this status reads Completed.",
+      "ar": "عند اكتمال كل الخطوات تصبح هذه الحالة «مكتملة»."
+    },
+    {
+      "key": "app.status.movement.parked.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, PARKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Checking with the bank",
+      "ar": "جارٍ التحقق مع البنك"
+    },
+    {
+      "key": "app.status.movement.parked.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, PARKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "A step is waiting for an answer from the bank.",
+      "ar": "خطوة بانتظار رد من البنك."
+    },
+    {
+      "key": "app.status.movement.parked.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, PARKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank answers, the transfer carries on.",
+      "ar": "عندما يرد البنك يستمر التحويل."
+    },
+    {
+      "key": "app.status.movement.awaiting_quote.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, AWAITING_QUOTE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Needs a new price",
+      "ar": "تحتاج إلى سعر جديد"
+    },
+    {
+      "key": "app.status.movement.awaiting_quote.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, AWAITING_QUOTE",
+      "placeholders": [],
+      "meta": {},
+      "en": "The price for the exchange expired before the transfer finished.",
+      "ar": "انتهت صلاحية سعر الصرف قبل اكتمال التحويل."
+    },
+    {
+      "key": "app.status.movement.awaiting_quote.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, AWAITING_QUOTE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Accept a new price and the transfer carries on.",
+      "ar": "اقبل سعراً جديداً ويستمر التحويل."
+    },
+    {
+      "key": "app.status.movement.awaiting_quote.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Transfers abroad and exchanges, AWAITING_QUOTE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Get a new price",
+      "ar": "احصل على سعر جديد"
+    },
+    {
+      "key": "app.status.movement.needs_ops.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, NEEDS_OPS",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "{brand} is looking into it",
+      "ar": "يتابعها فريق {brand}"
+    },
+    {
+      "key": "app.status.movement.needs_ops.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, NEEDS_OPS",
+      "placeholders": [],
+      "meta": {},
+      "en": "Our team is checking a step of this transfer.",
+      "ar": "يتحقق فريقنا من إحدى خطوات هذا التحويل."
+    },
+    {
+      "key": "app.status.movement.needs_ops.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, NEEDS_OPS",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the check is done, the transfer carries on or this status changes.",
+      "ar": "عند انتهاء التحقق يستمر التحويل أو تتغير هذه الحالة."
+    },
+    {
+      "key": "app.status.movement.settled.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, SETTLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Completed",
+      "ar": "مكتملة"
+    },
+    {
+      "key": "app.status.movement.settled.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, SETTLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Every step is done and the money has arrived.",
+      "ar": "اكتملت كل الخطوات ووصل المال."
+    },
+    {
+      "key": "app.status.movement.settled.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, SETTLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more is needed. You can download a receipt.",
+      "ar": "لا يلزم أي شيء آخر. يمكنك تنزيل إيصال."
+    },
+    {
+      "key": "app.status.movement.failed.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, FAILED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Failed",
+      "ar": "فشلت"
+    },
+    {
+      "key": "app.status.movement.failed.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, FAILED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The transfer could not finish.",
+      "ar": "تعذّر إكمال التحويل."
+    },
+    {
+      "key": "app.status.movement.failed.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, FAILED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support and quote the transfer.",
+      "ar": "تواصل مع الدعم واذكر التحويل."
+    },
+    {
+      "key": "app.status.movement.failed.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Transfers abroad and exchanges, FAILED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.movement.rejected.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Declined",
+      "ar": "مرفوضة"
+    },
+    {
+      "key": "app.status.movement.rejected.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "A person in your company declined this transfer, so it did not start.",
+      "ar": "رفض شخص في شركتك هذا التحويل، لذلك لم يبدأ."
+    },
+    {
+      "key": "app.status.movement.rejected.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Start a new one if it is still needed.",
+      "ar": "ابدأ تحويلاً جديداً إذا كان لا يزال لازماً."
+    },
+    {
+      "key": "app.status.movement.refused.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, REFUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Refused",
+      "ar": "مرفوضة من البنك"
+    },
+    {
+      "key": "app.status.movement.refused.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, REFUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "This transfer was stopped before it started.",
+      "ar": "أُوقف هذا التحويل قبل أن يبدأ."
+    },
+    {
+      "key": "app.status.movement.refused.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, REFUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support to learn why.",
+      "ar": "تواصل مع الدعم لمعرفة السبب."
+    },
+    {
+      "key": "app.status.movement.refused.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Transfers abroad and exchanges, REFUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.movement.cancelled.label",
+      "format": "text",
+      "description": "Status label: Transfers abroad and exchanges, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancelled",
+      "ar": "ملغاة"
+    },
+    {
+      "key": "app.status.movement.cancelled.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Transfers abroad and exchanges, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "This transfer was cancelled.",
+      "ar": "أُلغي هذا التحويل."
+    },
+    {
+      "key": "app.status.movement.cancelled.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Transfers abroad and exchanges, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more happens with it.",
+      "ar": "لن يحدث أي شيء آخر بشأنه."
+    },
+    {
+      "key": "app.status.account.opening.label",
+      "format": "text",
+      "description": "Status label: Accounts, OPENING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Opening",
+      "ar": "قيد الفتح"
+    },
+    {
+      "key": "app.status.account.opening.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Accounts, OPENING",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is opening this account.",
+      "ar": "يفتح البنك هذا الحساب."
+    },
+    {
+      "key": "app.status.account.opening.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Accounts, OPENING",
+      "placeholders": [],
+      "meta": {},
+      "en": "When it is open, this status reads Active and you can use it.",
+      "ar": "عند فتحه تصبح الحالة «نشط» ويمكنك استخدامه."
+    },
+    {
+      "key": "app.status.account.active.label",
+      "format": "text",
+      "description": "Status label: Accounts, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Active",
+      "ar": "نشط"
+    },
+    {
+      "key": "app.status.account.active.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Accounts, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "The account is open and in use.",
+      "ar": "الحساب مفتوح وقيد الاستخدام."
+    },
+    {
+      "key": "app.status.account.active.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Accounts, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.status.account.frozen.label",
+      "format": "text",
+      "description": "Status label: Accounts, FROZEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "Frozen",
+      "ar": "مجمّد"
+    },
+    {
+      "key": "app.status.account.frozen.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Accounts, FROZEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "This account is frozen. Money cannot be sent from it here.",
+      "ar": "هذا الحساب مجمّد. لا يمكن إرسال الأموال منه هنا."
+    },
+    {
+      "key": "app.status.account.frozen.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Accounts, FROZEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support to learn why and what is needed.",
+      "ar": "تواصل مع الدعم لمعرفة السبب وما يلزم."
+    },
+    {
+      "key": "app.status.account.frozen.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Accounts, FROZEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.account.restricted.label",
+      "format": "text",
+      "description": "Status label: Accounts, RESTRICTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Restricted",
+      "ar": "مقيّد"
+    },
+    {
+      "key": "app.status.account.restricted.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Accounts, RESTRICTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "This account is restricted. Money cannot be sent from it here.",
+      "ar": "هذا الحساب مقيّد. لا يمكن إرسال الأموال منه هنا."
+    },
+    {
+      "key": "app.status.account.restricted.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Accounts, RESTRICTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support to learn why and what is needed.",
+      "ar": "تواصل مع الدعم لمعرفة السبب وما يلزم."
+    },
+    {
+      "key": "app.status.account.restricted.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Accounts, RESTRICTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.account.closing.label",
+      "format": "text",
+      "description": "Status label: Accounts, CLOSING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Closing",
+      "ar": "قيد الإغلاق"
+    },
+    {
+      "key": "app.status.account.closing.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Accounts, CLOSING",
+      "placeholders": [],
+      "meta": {},
+      "en": "This account is being closed.",
+      "ar": "يجري إغلاق هذا الحساب."
+    },
+    {
+      "key": "app.status.account.closing.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Accounts, CLOSING",
+      "placeholders": [],
+      "meta": {},
+      "en": "When it is closed, this status reads Closed.",
+      "ar": "عند إغلاقه تصبح الحالة «مغلق»."
+    },
+    {
+      "key": "app.status.account.closed.label",
+      "format": "text",
+      "description": "Status label: Accounts, CLOSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Closed",
+      "ar": "مغلق"
+    },
+    {
+      "key": "app.status.account.closed.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Accounts, CLOSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "This account is closed.",
+      "ar": "هذا الحساب مغلق."
+    },
+    {
+      "key": "app.status.account.closed.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Accounts, CLOSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Its statements stay in Statements.",
+      "ar": "تبقى كشوفه في قسم الكشوف."
+    },
+    {
+      "key": "app.status.card.pending.label",
+      "format": "text",
+      "description": "Status label: Cards, PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Being issued",
+      "ar": "قيد الإصدار"
+    },
+    {
+      "key": "app.status.card.pending.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Cards, PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is issuing this card.",
+      "ar": "يُصدر البنك هذه البطاقة."
+    },
+    {
+      "key": "app.status.card.pending.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Cards, PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "When it is issued, this status reads Active.",
+      "ar": "عند إصدارها تصبح الحالة «نشط»."
+    },
+    {
+      "key": "app.status.card.active.label",
+      "format": "text",
+      "description": "Status label: Cards, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Active",
+      "ar": "نشط"
+    },
+    {
+      "key": "app.status.card.active.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Cards, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "The card can be used.",
+      "ar": "يمكن استخدام البطاقة."
+    },
+    {
+      "key": "app.status.card.active.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Cards, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.status.card.frozen.label",
+      "format": "text",
+      "description": "Status label: Cards, FROZEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "Frozen",
+      "ar": "مجمّد"
+    },
+    {
+      "key": "app.status.card.frozen.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Cards, FROZEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "The card is frozen and cannot be used until it is unfrozen.",
+      "ar": "البطاقة مجمّدة ولا يمكن استخدامها حتى يُلغى التجميد."
+    },
+    {
+      "key": "app.status.card.frozen.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Cards, FROZEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "Unfreeze it on the card page when you want to use it again.",
+      "ar": "ألغِ تجميدها من صفحة البطاقة عندما تريد استخدامها مجدداً."
+    },
+    {
+      "key": "app.status.card.frozen.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Cards, FROZEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "Open cards",
+      "ar": "افتح البطاقات"
+    },
+    {
+      "key": "app.status.card.cancelled.label",
+      "format": "text",
+      "description": "Status label: Cards, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancelled",
+      "ar": "ملغاة"
+    },
+    {
+      "key": "app.status.card.cancelled.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Cards, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "This card is cancelled and cannot be used.",
+      "ar": "هذه البطاقة ملغاة ولا يمكن استخدامها."
+    },
+    {
+      "key": "app.status.card.cancelled.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Cards, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more happens with it.",
+      "ar": "لن يحدث أي شيء آخر بشأنها."
+    },
+    {
+      "key": "app.status.card.rejected.label",
+      "format": "text",
+      "description": "Status label: Cards, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not issued",
+      "ar": "لم تُصدر"
+    },
+    {
+      "key": "app.status.card.rejected.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Cards, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank did not issue this card.",
+      "ar": "لم يُصدر البنك هذه البطاقة."
+    },
+    {
+      "key": "app.status.card.rejected.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Cards, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support to learn why.",
+      "ar": "تواصل مع الدعم لمعرفة السبب."
+    },
+    {
+      "key": "app.status.card.rejected.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Cards, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.recipient.pending.label",
+      "format": "text",
+      "description": "Status label: Recipients, PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Checked on first payment",
+      "ar": "يُتحقق منه عند أول دفعة"
+    },
+    {
+      "key": "app.status.recipient.pending.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Recipients, PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "This recipient is checked when you first pay them.",
+      "ar": "يُتحقق من هذا المستلم عند أول دفعة له."
+    },
+    {
+      "key": "app.status.recipient.pending.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Recipients, PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "You can pay them now.",
+      "ar": "يمكنك الدفع له الآن."
+    },
+    {
+      "key": "app.status.recipient.clear.label",
+      "format": "text",
+      "description": "Status label: Recipients, CLEAR",
+      "placeholders": [],
+      "meta": {},
+      "en": "Ready to pay",
+      "ar": "جاهز للدفع"
+    },
+    {
+      "key": "app.status.recipient.clear.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Recipients, CLEAR",
+      "placeholders": [],
+      "meta": {},
+      "en": "This recipient can be paid.",
+      "ar": "يمكن الدفع لهذا المستلم."
+    },
+    {
+      "key": "app.status.recipient.clear.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Recipients, CLEAR",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.status.recipient.blocked.label",
+      "format": "text",
+      "description": "Status label: Recipients, BLOCKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cannot be paid",
+      "ar": "لا يمكن الدفع له"
+    },
+    {
+      "key": "app.status.recipient.blocked.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Recipients, BLOCKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments to this recipient are not possible.",
+      "ar": "لا يمكن إرسال دفعات إلى هذا المستلم."
+    },
+    {
+      "key": "app.status.recipient.blocked.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Recipients, BLOCKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support if you think this is wrong.",
+      "ar": "تواصل مع الدعم إذا كنت ترى أن هذا خطأ."
+    },
+    {
+      "key": "app.status.recipient.blocked.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Recipients, BLOCKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.funding_source.unverified.label",
+      "format": "text",
+      "description": "Status label: Accounts at other banks, UNVERIFIED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for the bank to verify it",
+      "ar": "بانتظار تحقق البنك منه"
+    },
+    {
+      "key": "app.status.funding_source.unverified.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Accounts at other banks, UNVERIFIED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is verifying this account before money can be added from it.",
+      "ar": "يتحقق البنك من هذا الحساب قبل إضافة الأموال منه."
+    },
+    {
+      "key": "app.status.funding_source.unverified.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Accounts at other banks, UNVERIFIED",
+      "placeholders": [],
+      "meta": {},
+      "en": "When it is verified, you can add money from it.",
+      "ar": "عند التحقق منه يمكنك إضافة الأموال منه."
+    },
+    {
+      "key": "app.status.funding_source.verified.label",
+      "format": "text",
+      "description": "Status label: Accounts at other banks, VERIFIED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Verified",
+      "ar": "تم التحقق"
+    },
+    {
+      "key": "app.status.funding_source.verified.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Accounts at other banks, VERIFIED",
+      "placeholders": [],
+      "meta": {},
+      "en": "You can add money from this account.",
+      "ar": "يمكنك إضافة الأموال من هذا الحساب."
+    },
+    {
+      "key": "app.status.funding_source.verified.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Accounts at other banks, VERIFIED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.status.funding_source.removed.label",
+      "format": "text",
+      "description": "Status label: Accounts at other banks, REMOVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Removed",
+      "ar": "تمت الإزالة"
+    },
+    {
+      "key": "app.status.funding_source.removed.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Accounts at other banks, REMOVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "This account was removed. Money is no longer added from it.",
+      "ar": "أُزيل هذا الحساب. لم تعد الأموال تُضاف منه."
+    },
+    {
+      "key": "app.status.funding_source.removed.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Accounts at other banks, REMOVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add it again if you need it.",
+      "ar": "أضفه مجدداً إذا احتجت إليه."
+    },
+    {
+      "key": "app.status.identity.not_submitted.label",
+      "format": "text",
+      "description": "Status label: Identity checks by the bank (KYC and KYB), NOT_SUBMITTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not submitted",
+      "ar": "لم يُقدَّم"
+    },
+    {
+      "key": "app.status.identity.not_submitted.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Identity checks by the bank (KYC and KYB), NOT_SUBMITTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your identity has not been sent to the bank yet.",
+      "ar": "لم تُرسل هويتك إلى البنك بعد."
+    },
+    {
+      "key": "app.status.identity.not_submitted.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Identity checks by the bank (KYC and KYB), NOT_SUBMITTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "It is sent with your application.",
+      "ar": "تُرسل مع طلبك."
+    },
+    {
+      "key": "app.status.identity.not_submitted.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Identity checks by the bank (KYC and KYB), NOT_SUBMITTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Continue your application",
+      "ar": "تابع طلبك"
+    },
+    {
+      "key": "app.status.identity.pending.label",
+      "format": "text",
+      "description": "Status label: Identity checks by the bank (KYC and KYB), PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Being checked",
+      "ar": "قيد التحقق"
+    },
+    {
+      "key": "app.status.identity.pending.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Identity checks by the bank (KYC and KYB), PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is checking your identity.",
+      "ar": "يتحقق البنك من هويتك."
+    },
+    {
+      "key": "app.status.identity.pending.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Identity checks by the bank (KYC and KYB), PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank decides, this status changes and we tell you.",
+      "ar": "عندما يقرر البنك تتغير هذه الحالة ونخبرك."
+    },
+    {
+      "key": "app.status.identity.provisional.label",
+      "format": "text",
+      "description": "Status label: Identity checks by the bank (KYC and KYB), PROVISIONAL",
+      "placeholders": [],
+      "meta": {},
+      "en": "Being checked",
+      "ar": "قيد التحقق"
+    },
+    {
+      "key": "app.status.identity.provisional.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Identity checks by the bank (KYC and KYB), PROVISIONAL",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank has a first result and is still checking your identity.",
+      "ar": "لدى البنك نتيجة أولية ولا يزال يتحقق من هويتك."
+    },
+    {
+      "key": "app.status.identity.provisional.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Identity checks by the bank (KYC and KYB), PROVISIONAL",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank decides, this status changes and we tell you.",
+      "ar": "عندما يقرر البنك تتغير هذه الحالة ونخبرك."
+    },
+    {
+      "key": "app.status.identity.review.label",
+      "format": "text",
+      "description": "Status label: Identity checks by the bank (KYC and KYB), REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "In review",
+      "ar": "قيد المراجعة"
+    },
+    {
+      "key": "app.status.identity.review.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Identity checks by the bank (KYC and KYB), REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is reviewing your identity.",
+      "ar": "يراجع البنك هويتك."
+    },
+    {
+      "key": "app.status.identity.review.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Identity checks by the bank (KYC and KYB), REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank decides, this status changes and we tell you.",
+      "ar": "عندما يقرر البنك تتغير هذه الحالة ونخبرك."
+    },
+    {
+      "key": "app.status.identity.accepted.label",
+      "format": "text",
+      "description": "Status label: Identity checks by the bank (KYC and KYB), ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Verified",
+      "ar": "تم التحقق"
+    },
+    {
+      "key": "app.status.identity.accepted.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Identity checks by the bank (KYC and KYB), ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank verified your identity.",
+      "ar": "تحقق البنك من هويتك."
+    },
+    {
+      "key": "app.status.identity.accepted.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Identity checks by the bank (KYC and KYB), ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.status.identity.rejected.label",
+      "format": "text",
+      "description": "Status label: Identity checks by the bank (KYC and KYB), REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not verified",
+      "ar": "لم يتم التحقق"
+    },
+    {
+      "key": "app.status.identity.rejected.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Identity checks by the bank (KYC and KYB), REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank could not verify your identity.",
+      "ar": "لم يتمكن البنك من التحقق من هويتك."
+    },
+    {
+      "key": "app.status.identity.rejected.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Identity checks by the bank (KYC and KYB), REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support to learn what you can do.",
+      "ar": "تواصل مع الدعم لمعرفة ما يمكنك فعله."
+    },
+    {
+      "key": "app.status.identity.rejected.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Identity checks by the bank (KYC and KYB), REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.identity.vendor_error.label",
+      "format": "text",
+      "description": "Status label: Identity checks by the bank (KYC and KYB), VENDOR_ERROR",
+      "placeholders": [],
+      "meta": {},
+      "en": "Check not finished",
+      "ar": "لم يكتمل التحقق"
+    },
+    {
+      "key": "app.status.identity.vendor_error.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Identity checks by the bank (KYC and KYB), VENDOR_ERROR",
+      "placeholders": [],
+      "meta": {},
+      "en": "The identity check did not finish.",
+      "ar": "لم يكتمل التحقق من الهوية."
+    },
+    {
+      "key": "app.status.identity.vendor_error.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Identity checks by the bank (KYC and KYB), VENDOR_ERROR",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support so we can look at it.",
+      "ar": "تواصل مع الدعم لنتمكن من مراجعته."
+    },
+    {
+      "key": "app.status.identity.vendor_error.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Identity checks by the bank (KYC and KYB), VENDOR_ERROR",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.document_request.open.label",
+      "format": "text",
+      "description": "Status label: Documents the bank asked for, OPEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "Needed",
+      "ar": "مطلوب"
+    },
+    {
+      "key": "app.status.document_request.open.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Documents the bank asked for, OPEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank asked for this document.",
+      "ar": "طلب البنك هذا المستند."
+    },
+    {
+      "key": "app.status.document_request.open.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Documents the bank asked for, OPEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "Upload it. We check the file, then send it to the bank.",
+      "ar": "ارفعه. نتحقق من الملف ثم نرسله إلى البنك."
+    },
+    {
+      "key": "app.status.document_request.open.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Documents the bank asked for, OPEN",
+      "placeholders": [],
+      "meta": {},
+      "en": "Upload the document",
+      "ar": "ارفع المستند"
+    },
+    {
+      "key": "app.status.document_request.fulfilled.label",
+      "format": "text",
+      "description": "Status label: Documents the bank asked for, FULFILLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Done",
+      "ar": "مكتمل"
+    },
+    {
+      "key": "app.status.document_request.fulfilled.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Documents the bank asked for, FULFILLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank has what it asked for.",
+      "ar": "لدى البنك ما طلبه."
+    },
+    {
+      "key": "app.status.document_request.fulfilled.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Documents the bank asked for, FULFILLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more is needed for this request.",
+      "ar": "لا يلزم أي شيء آخر لهذا الطلب."
+    },
+    {
+      "key": "app.status.document_request.cancelled.label",
+      "format": "text",
+      "description": "Status label: Documents the bank asked for, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancelled",
+      "ar": "ملغاة"
+    },
+    {
+      "key": "app.status.document_request.cancelled.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Documents the bank asked for, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank no longer needs this document.",
+      "ar": "لم يعد البنك بحاجة إلى هذا المستند."
+    },
+    {
+      "key": "app.status.document_request.cancelled.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Documents the bank asked for, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.status.document.scanning.label",
+      "format": "text",
+      "description": "Status label: Uploaded documents, SCANNING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Being checked",
+      "ar": "قيد الفحص"
+    },
+    {
+      "key": "app.status.document.scanning.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Uploaded documents, SCANNING",
+      "placeholders": [],
+      "meta": {},
+      "en": "We are checking the file you uploaded.",
+      "ar": "نتحقق من الملف الذي رفعته."
+    },
+    {
+      "key": "app.status.document.scanning.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Uploaded documents, SCANNING",
+      "placeholders": [],
+      "meta": {},
+      "en": "If the file passes, it goes on to the bank. If not, we say why and you can upload another.",
+      "ar": "إذا اجتاز الملف التحقق يُرسل إلى البنك. وإن لم يجتزه نوضح السبب ويمكنك رفع ملف آخر."
+    },
+    {
+      "key": "app.status.document.accepted.label",
+      "format": "text",
+      "description": "Status label: Uploaded documents, ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Received",
+      "ar": "تم الاستلام"
+    },
+    {
+      "key": "app.status.document.accepted.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Uploaded documents, ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The file passed our checks.",
+      "ar": "اجتاز الملف تحققنا."
+    },
+    {
+      "key": "app.status.document.accepted.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Uploaded documents, ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "It is sent to the bank next.",
+      "ar": "يُرسل إلى البنك بعد ذلك."
+    },
+    {
+      "key": "app.status.document.sent_to_bank.label",
+      "format": "text",
+      "description": "Status label: Uploaded documents, SENT_TO_BANK",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sent to the bank",
+      "ar": "أُرسل إلى البنك"
+    },
+    {
+      "key": "app.status.document.sent_to_bank.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Uploaded documents, SENT_TO_BANK",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank has the document.",
+      "ar": "المستند لدى البنك."
+    },
+    {
+      "key": "app.status.document.sent_to_bank.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Uploaded documents, SENT_TO_BANK",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank reviews it with your application.",
+      "ar": "يراجعه البنك مع طلبك."
+    },
+    {
+      "key": "app.status.document.rejected.label",
+      "format": "text",
+      "description": "Status label: Uploaded documents, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not accepted",
+      "ar": "غير مقبول"
+    },
+    {
+      "key": "app.status.document.rejected.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Uploaded documents, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "We could not accept this file.",
+      "ar": "لم نتمكن من قبول هذا الملف."
+    },
+    {
+      "key": "app.status.document.rejected.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Uploaded documents, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Upload another file for the same request.",
+      "ar": "ارفع ملفاً آخر للطلب نفسه."
+    },
+    {
+      "key": "app.status.document.rejected.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Uploaded documents, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Upload again",
+      "ar": "ارفع مجدداً"
+    },
+    {
+      "key": "app.status.document.replaced.label",
+      "format": "text",
+      "description": "Status label: Uploaded documents, REPLACED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Replaced",
+      "ar": "تم استبداله"
+    },
+    {
+      "key": "app.status.document.replaced.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Uploaded documents, REPLACED",
+      "placeholders": [],
+      "meta": {},
+      "en": "A newer file replaced this one.",
+      "ar": "استُبدل هذا الملف بملف أحدث."
+    },
+    {
+      "key": "app.status.document.replaced.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Uploaded documents, REPLACED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.status.ticket.received.label",
+      "format": "text",
+      "description": "Status label: Support requests, RECEIVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Received",
+      "ar": "مستلَم"
+    },
+    {
+      "key": "app.status.ticket.received.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Support requests, RECEIVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "We have your request.",
+      "ar": "استلمنا طلبك."
+    },
+    {
+      "key": "app.status.ticket.received.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Support requests, RECEIVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "A person on our team reads it and answers here.",
+      "ar": "يقرأه أحد أعضاء فريقنا ويرد هنا."
+    },
+    {
+      "key": "app.status.ticket.in_review.label",
+      "format": "text",
+      "description": "Status label: Support requests, IN_REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "In review",
+      "ar": "قيد المراجعة"
+    },
+    {
+      "key": "app.status.ticket.in_review.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Support requests, IN_REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "Our team is working on your request.",
+      "ar": "يعمل فريقنا على طلبك."
+    },
+    {
+      "key": "app.status.ticket.in_review.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Support requests, IN_REVIEW",
+      "placeholders": [],
+      "meta": {},
+      "en": "We answer here and tell you when we do.",
+      "ar": "نرد هنا ونخبرك عند الرد."
+    },
+    {
+      "key": "app.status.ticket.waiting_customer.label",
+      "format": "text",
+      "description": "Status label: Support requests, WAITING_CUSTOMER",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for you",
+      "ar": "بانتظارك"
+    },
+    {
+      "key": "app.status.ticket.waiting_customer.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Support requests, WAITING_CUSTOMER",
+      "placeholders": [],
+      "meta": {},
+      "en": "We asked you something on this request.",
+      "ar": "طرحنا عليك سؤالاً في هذا الطلب."
+    },
+    {
+      "key": "app.status.ticket.waiting_customer.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Support requests, WAITING_CUSTOMER",
+      "placeholders": [],
+      "meta": {},
+      "en": "Reply here and our team carries on.",
+      "ar": "رد هنا ويواصل فريقنا العمل."
+    },
+    {
+      "key": "app.status.ticket.waiting_customer.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Support requests, WAITING_CUSTOMER",
+      "placeholders": [],
+      "meta": {},
+      "en": "Reply",
+      "ar": "رد"
+    },
+    {
+      "key": "app.status.ticket.resolved.label",
+      "format": "text",
+      "description": "Status label: Support requests, RESOLVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Resolved",
+      "ar": "تمت المعالجة"
+    },
+    {
+      "key": "app.status.ticket.resolved.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Support requests, RESOLVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "We marked your request as resolved.",
+      "ar": "وضعنا علامة على طلبك بأنه تمت معالجته."
+    },
+    {
+      "key": "app.status.ticket.resolved.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Support requests, RESOLVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "If you still need help, reply and it opens again.",
+      "ar": "إذا كنت لا تزال بحاجة إلى مساعدة، رد عليه وسيُفتح مجدداً."
+    },
+    {
+      "key": "app.status.ticket.closed.label",
+      "format": "text",
+      "description": "Status label: Support requests, CLOSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Closed",
+      "ar": "مغلق"
+    },
+    {
+      "key": "app.status.ticket.closed.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Support requests, CLOSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "This request is closed.",
+      "ar": "هذا الطلب مغلق."
+    },
+    {
+      "key": "app.status.ticket.closed.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Support requests, CLOSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Start a new request if you need more help.",
+      "ar": "ابدأ طلباً جديداً إذا احتجت إلى مساعدة أخرى."
+    },
+    {
+      "key": "app.status.ticket.closed.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Support requests, CLOSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "New request",
+      "ar": "طلب جديد"
+    },
+    {
+      "key": "app.status.subscription.active.label",
+      "format": "text",
+      "description": "Status label: Plan, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Active",
+      "ar": "نشط"
+    },
+    {
+      "key": "app.status.subscription.active.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Plan, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan is active.",
+      "ar": "خطتك نشطة."
+    },
+    {
+      "key": "app.status.subscription.active.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Plan, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "It renews on the date shown on this page.",
+      "ar": "تتجدد في التاريخ الظاهر في هذه الصفحة."
+    },
+    {
+      "key": "app.status.subscription.grace.label",
+      "format": "text",
+      "description": "Status label: Plan, GRACE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payment needed",
+      "ar": "مطلوب الدفع"
+    },
+    {
+      "key": "app.status.subscription.grace.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Plan, GRACE",
+      "placeholders": [],
+      "meta": {},
+      "en": "We could not take your plan payment from your account.",
+      "ar": "لم نتمكن من خصم دفعة خطتك من حسابك."
+    },
+    {
+      "key": "app.status.subscription.grace.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Plan, GRACE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add money by the date shown to keep your plan. After that date your company moves to the free plan.",
+      "ar": "أضف أموالاً قبل التاريخ الظاهر للاحتفاظ بخطتك. بعد ذلك التاريخ تنتقل شركتك إلى الخطة المجانية."
+    },
+    {
+      "key": "app.status.subscription.grace.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Plan, GRACE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add money",
+      "ar": "إضافة أموال"
+    },
+    {
+      "key": "app.status.addon.active.label",
+      "format": "text",
+      "description": "Status label: Plan add-ons, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Active",
+      "ar": "نشط"
+    },
+    {
+      "key": "app.status.addon.active.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Plan add-ons, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "This add-on is part of your plan.",
+      "ar": "هذه الإضافة جزء من خطتك."
+    },
+    {
+      "key": "app.status.addon.active.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Plan add-ons, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "It renews with your plan.",
+      "ar": "تتجدد مع خطتك."
+    },
+    {
+      "key": "app.status.addon.removing.label",
+      "format": "text",
+      "description": "Status label: Plan add-ons, REMOVING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Ends with your term",
+      "ar": "تنتهي مع مدتك"
+    },
+    {
+      "key": "app.status.addon.removing.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Plan add-ons, REMOVING",
+      "placeholders": [],
+      "meta": {},
+      "en": "You removed this add-on. It stays until your term ends.",
+      "ar": "أزلت هذه الإضافة. تبقى حتى نهاية مدتك."
+    },
+    {
+      "key": "app.status.addon.removing.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Plan add-ons, REMOVING",
+      "placeholders": [],
+      "meta": {},
+      "en": "It is not charged again and ends with your term.",
+      "ar": "لا تُخصم مرة أخرى وتنتهي مع نهاية مدتك."
+    },
+    {
+      "key": "app.status.addon.removed.label",
+      "format": "text",
+      "description": "Status label: Plan add-ons, REMOVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Removed",
+      "ar": "محذوف"
+    },
+    {
+      "key": "app.status.addon.removed.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Plan add-ons, REMOVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "This add-on has ended.",
+      "ar": "انتهت هذه الإضافة."
+    },
+    {
+      "key": "app.status.addon.removed.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Plan add-ons, REMOVED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add it again on this page if you need it.",
+      "ar": "أضفها مجدداً من هذه الصفحة إذا احتجت إليها."
+    },
+    {
+      "key": "app.status.invoice.due.label",
+      "format": "text",
+      "description": "Status label: Plan invoices, DUE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Due",
+      "ar": "مستحقة"
+    },
+    {
+      "key": "app.status.invoice.due.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Plan invoices, DUE",
+      "placeholders": [],
+      "meta": {},
+      "en": "This invoice is due.",
+      "ar": "هذه الفاتورة مستحقة."
+    },
+    {
+      "key": "app.status.invoice.due.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Plan invoices, DUE",
+      "placeholders": [],
+      "meta": {},
+      "en": "It is taken from your account.",
+      "ar": "تُخصم من حسابك."
+    },
+    {
+      "key": "app.status.invoice.collecting.label",
+      "format": "text",
+      "description": "Status label: Plan invoices, COLLECTING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Being collected",
+      "ar": "قيد التحصيل"
+    },
+    {
+      "key": "app.status.invoice.collecting.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Plan invoices, COLLECTING",
+      "placeholders": [],
+      "meta": {},
+      "en": "We are taking this invoice from your account.",
+      "ar": "نخصم هذه الفاتورة من حسابك."
+    },
+    {
+      "key": "app.status.invoice.collecting.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Plan invoices, COLLECTING",
+      "placeholders": [],
+      "meta": {},
+      "en": "When it is taken, this status reads Paid.",
+      "ar": "عند خصمها تصبح الحالة «مدفوعة»."
+    },
+    {
+      "key": "app.status.invoice.paid.label",
+      "format": "text",
+      "description": "Status label: Plan invoices, PAID",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paid",
+      "ar": "مدفوعة"
+    },
+    {
+      "key": "app.status.invoice.paid.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Plan invoices, PAID",
+      "placeholders": [],
+      "meta": {},
+      "en": "This invoice is paid.",
+      "ar": "هذه الفاتورة مدفوعة."
+    },
+    {
+      "key": "app.status.invoice.paid.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Plan invoices, PAID",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.status.invoice.void.label",
+      "format": "text",
+      "description": "Status label: Plan invoices, VOID",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancelled",
+      "ar": "ملغاة"
+    },
+    {
+      "key": "app.status.invoice.void.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Plan invoices, VOID",
+      "placeholders": [],
+      "meta": {},
+      "en": "This invoice was cancelled and is not charged.",
+      "ar": "أُلغيت هذه الفاتورة ولن تُخصم."
+    },
+    {
+      "key": "app.status.invoice.void.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Plan invoices, VOID",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.status.invitation.pending.label",
+      "format": "text",
+      "description": "Status label: Team invitations, PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Invited",
+      "ar": "مدعو"
+    },
+    {
+      "key": "app.status.invitation.pending.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Team invitations, PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "We sent the invitation. The person has not accepted it yet.",
+      "ar": "أرسلنا الدعوة. لم يقبلها الشخص بعد."
+    },
+    {
+      "key": "app.status.invitation.pending.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Team invitations, PENDING",
+      "placeholders": [],
+      "meta": {},
+      "en": "They join your company when they accept. The invitation stops working after its expiry date.",
+      "ar": "ينضم إلى شركتك عندما يقبل. تتوقف الدعوة عن العمل بعد تاريخ انتهائها."
+    },
+    {
+      "key": "app.status.invitation.accepted.label",
+      "format": "text",
+      "description": "Status label: Team invitations, ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Accepted",
+      "ar": "مقبول"
+    },
+    {
+      "key": "app.status.invitation.accepted.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Team invitations, ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The person accepted and joined your company.",
+      "ar": "قبل الشخص الدعوة وانضم إلى شركتك."
+    },
+    {
+      "key": "app.status.invitation.accepted.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Team invitations, ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.status.invitation.revoked.label",
+      "format": "text",
+      "description": "Status label: Team invitations, REVOKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Revoked",
+      "ar": "ملغاة"
+    },
+    {
+      "key": "app.status.invitation.revoked.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Team invitations, REVOKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The invitation was withdrawn and no longer works.",
+      "ar": "سُحبت الدعوة ولم تعد صالحة."
+    },
+    {
+      "key": "app.status.invitation.revoked.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Team invitations, REVOKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Send a new invitation if you still want them to join.",
+      "ar": "أرسل دعوة جديدة إذا كنت لا تزال تريد انضمامه."
+    },
+    {
+      "key": "app.status.invitation.revoked.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Team invitations, REVOKED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Open team",
+      "ar": "افتح الفريق"
+    },
+    {
+      "key": "app.status.invitation.expired.label",
+      "format": "text",
+      "description": "Status label: Team invitations, EXPIRED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Expired",
+      "ar": "منتهية"
+    },
+    {
+      "key": "app.status.invitation.expired.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Team invitations, EXPIRED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The invitation expired before it was accepted.",
+      "ar": "انتهت صلاحية الدعوة قبل قبولها."
+    },
+    {
+      "key": "app.status.invitation.expired.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Team invitations, EXPIRED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Send a new invitation if you still want them to join.",
+      "ar": "أرسل دعوة جديدة إذا كنت لا تزال تريد انضمامه."
+    },
+    {
+      "key": "app.status.invitation.expired.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Team invitations, EXPIRED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Open team",
+      "ar": "افتح الفريق"
+    },
+    {
+      "key": "app.status.schedule.active.label",
+      "format": "text",
+      "description": "Status label: Scheduled payments, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Active",
+      "ar": "نشطة"
+    },
+    {
+      "key": "app.status.schedule.active.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Scheduled payments, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments go out on their dates.",
+      "ar": "تُرسل الدفعات في مواعيدها."
+    },
+    {
+      "key": "app.status.schedule.active.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Scheduled payments, ACTIVE",
+      "placeholders": [],
+      "meta": {},
+      "en": "The next payment date is shown with it.",
+      "ar": "يظهر تاريخ الدفعة التالية معها."
+    },
+    {
+      "key": "app.status.schedule.paused.label",
+      "format": "text",
+      "description": "Status label: Scheduled payments, PAUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paused",
+      "ar": "متوقفة مؤقتًا"
+    },
+    {
+      "key": "app.status.schedule.paused.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Scheduled payments, PAUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "No payments go out while it is paused.",
+      "ar": "لا تُرسل أي دفعات أثناء الإيقاف المؤقت."
+    },
+    {
+      "key": "app.status.schedule.paused.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Scheduled payments, PAUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Resume it when you want payments to go out again.",
+      "ar": "استأنفه عندما تريد إرسال الدفعات مجدداً."
+    },
+    {
+      "key": "app.status.schedule.paused.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Scheduled payments, PAUSED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Open scheduled payments",
+      "ar": "افتح الدفعات المجدولة"
+    },
+    {
+      "key": "app.status.schedule.cancelled.label",
+      "format": "text",
+      "description": "Status label: Scheduled payments, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancelled",
+      "ar": "ملغاة"
+    },
+    {
+      "key": "app.status.schedule.cancelled.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Scheduled payments, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "No more payments go out from this schedule.",
+      "ar": "لن تُرسل دفعات أخرى من هذا الجدول."
+    },
+    {
+      "key": "app.status.schedule.cancelled.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Scheduled payments, CANCELLED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments already sent are not affected.",
+      "ar": "الدفعات المرسلة سابقاً لا تتأثر."
+    },
+    {
+      "key": "app.status.schedule.completed.label",
+      "format": "text",
+      "description": "Status label: Scheduled payments, COMPLETED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Finished",
+      "ar": "منتهية"
+    },
+    {
+      "key": "app.status.schedule.completed.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Scheduled payments, COMPLETED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Every payment in this schedule has gone out.",
+      "ar": "أُرسلت كل دفعات هذا الجدول."
+    },
+    {
+      "key": "app.status.schedule.completed.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Scheduled payments, COMPLETED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is needed from you.",
+      "ar": "لا يلزم منك أي شيء."
+    },
+    {
+      "key": "app.errors.screen_failed_title",
+      "format": "text",
+      "description": "UX-A-21: a screen failed to show (render error)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This page could not be shown",
+      "ar": "تعذّر عرض هذه الصفحة"
+    },
+    {
+      "key": "app.errors.screen_failed_text",
+      "format": "text",
+      "description": "UX-A-21: under the title when a screen failed to show",
+      "placeholders": [],
+      "meta": {},
+      "en": "Something went wrong on our side. Reload the page. If it happens again, contact support.",
+      "ar": "حدث خطأ من جهتنا. أعد تحميل الصفحة. إذا تكرر ذلك، تواصل مع الدعم."
+    },
+    {
+      "key": "app.errors.screen_failed_reload",
+      "format": "text",
+      "description": "UX-A-21: reload button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Reload",
+      "ar": "إعادة التحميل"
+    },
+    {
+      "key": "app.errors.screen_failed_support",
+      "format": "text",
+      "description": "UX-A-21: contact support button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.id_capture.waiting.label",
+      "format": "text",
+      "description": "Status label: ID photo capture, WAITING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for your photos",
+      "ar": "بانتظار صورك"
+    },
+    {
+      "key": "app.status.id_capture.waiting.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: ID photo capture, WAITING",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is waiting for photos of your ID.",
+      "ar": "ينتظر البنك صور هويتك."
+    },
+    {
+      "key": "app.status.id_capture.waiting.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: ID photo capture, WAITING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Take the photos in this browser or from the text message. The bank then checks them.",
+      "ar": "التقط الصور في هذا المتصفح أو من الرسالة النصية. ثم يتحقق البنك منها."
+    },
+    {
+      "key": "app.status.id_capture.waiting.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: ID photo capture, WAITING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Take the photos",
+      "ar": "التقط الصور"
+    },
+    {
+      "key": "app.status.id_capture.captured.label",
+      "format": "text",
+      "description": "Status label: ID photo capture, CAPTURED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Photos received",
+      "ar": "تم استلام الصور"
+    },
+    {
+      "key": "app.status.id_capture.captured.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: ID photo capture, CAPTURED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Photos received. The bank is checking them.",
+      "ar": "تم استلام الصور، ويقوم البنك بالتحقق منها."
+    },
+    {
+      "key": "app.status.id_capture.captured.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: ID photo capture, CAPTURED",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank decides, this status changes.",
+      "ar": "عندما يقرر البنك تتغير هذه الحالة."
+    },
+    {
+      "key": "app.status.id_capture.reviewing.label",
+      "format": "text",
+      "description": "Status label: ID photo capture, REVIEWING",
+      "placeholders": [],
+      "meta": {},
+      "en": "Being reviewed",
+      "ar": "قيد المراجعة"
+    },
+    {
+      "key": "app.status.id_capture.reviewing.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: ID photo capture, REVIEWING",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is reviewing your ID",
+      "ar": "يراجع البنك هويتك"
+    },
+    {
+      "key": "app.status.id_capture.reviewing.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: ID photo capture, REVIEWING",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank decides, this status changes.",
+      "ar": "عندما يقرر البنك تتغير هذه الحالة."
+    },
+    {
+      "key": "app.status.id_capture.accepted.label",
+      "format": "text",
+      "description": "Status label: ID photo capture, ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Verified",
+      "ar": "تم التحقق"
+    },
+    {
+      "key": "app.status.id_capture.accepted.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: ID photo capture, ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your ID is verified",
+      "ar": "تم التحقق من هويتك"
+    },
+    {
+      "key": "app.status.id_capture.accepted.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: ID photo capture, ACCEPTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more is needed for your ID.",
+      "ar": "لا يلزم أي شيء آخر لهويتك."
+    },
+    {
+      "key": "app.status.id_capture.rejected.label",
+      "format": "text",
+      "description": "Status label: ID photo capture, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not verified",
+      "ar": "لم يتم التحقق"
+    },
+    {
+      "key": "app.status.id_capture.rejected.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: ID photo capture, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank could not verify this ID",
+      "ar": "تعذر على البنك التحقق من هذه الهوية"
+    },
+    {
+      "key": "app.status.id_capture.rejected.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: ID photo capture, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Take the photos again, or contact support.",
+      "ar": "التقط الصور مجدداً، أو تواصل مع الدعم."
+    },
+    {
+      "key": "app.status.id_capture.rejected.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: ID photo capture, REJECTED",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.onboarding_step.to_do.label",
+      "format": "text",
+      "description": "Status label: Application steps, TO_DO",
+      "placeholders": [],
+      "meta": {},
+      "en": "To do",
+      "ar": "مطلوب"
+    },
+    {
+      "key": "app.status.onboarding_step.to_do.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Application steps, TO_DO",
+      "placeholders": [],
+      "meta": {},
+      "en": "This step still needs something from you.",
+      "ar": "لا تزال هذه الخطوة تحتاج إلى شيء منك."
+    },
+    {
+      "key": "app.status.onboarding_step.to_do.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Application steps, TO_DO",
+      "placeholders": [],
+      "meta": {},
+      "en": "When every step is done, you can send your application.",
+      "ar": "عند اكتمال كل الخطوات يمكنك إرسال طلبك."
+    },
+    {
+      "key": "app.status.onboarding_step.to_do.action",
+      "format": "text",
+      "description": "Status explainer, the founder next action: Application steps, TO_DO",
+      "placeholders": [],
+      "meta": {},
+      "en": "Continue your application",
+      "ar": "تابع طلبك"
+    },
+    {
+      "key": "app.status.onboarding_step.done.label",
+      "format": "text",
+      "description": "Status label: Application steps, DONE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Done",
+      "ar": "مكتمل"
+    },
+    {
+      "key": "app.status.onboarding_step.done.meaning",
+      "format": "text",
+      "description": "Status explainer, what it means: Application steps, DONE",
+      "placeholders": [],
+      "meta": {},
+      "en": "This step is complete.",
+      "ar": "اكتملت هذه الخطوة."
+    },
+    {
+      "key": "app.status.onboarding_step.done.next",
+      "format": "text",
+      "description": "Status explainer, what happens next: Application steps, DONE",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more is needed for it.",
+      "ar": "لا يلزم أي شيء آخر لها."
     }
   ]
 }

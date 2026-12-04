@@ -19,7 +19,7 @@
   background: var(--color-surface-card);
   border-inline-start: 1px solid var(--color-border-default);
   box-shadow: var(--shadow-raised);
-  animation: fw-drawer-in 0.2s ease;
+  animation: fw-drawer-in var(--motion-base) var(--motion-ease);
 }
 @keyframes fw-drawer-in {
   from {

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { Link, Navigate } from 'react-router-dom';
 import { ApiError, errorText, planWord } from '../api/errors';
 import {
@@ -140,6 +141,7 @@ function GraceNotice({ s }: { s: Subscription }) {
         }
       >
         <p>
+          <StatusBadge domain="subscription" state={s.state} />{' '}
           <strong>
             {t('app.plan.grace.title', { amount: money(s.grace.amountMinor, s.currency), plan: s.plan.name })}
           </strong>
@@ -657,6 +659,7 @@ function AddOns({
               <li key={a.id} className="fw-row fw-row--static" data-testid={`plan-addon-${a.id}`}>
                 <span className="fw-row__main">
                   <strong>{a.name}</strong>
+                  {a.state === 'REMOVING' && <StatusBadge domain="addon" state={a.state} />}
                   <span className="fw-row__sub">
                     {a.state === 'REMOVING'
                       ? t('app.plan.addons.removing', { date: formatDate(a.endsAt ?? s.termEnd) })
@@ -726,9 +729,12 @@ const periodText = (i: InvoiceView) =>
 function InvoiceState_({ invoice }: { invoice: InvoiceView }) {
   return (
     <>
-      <StatusChip status={INVOICE_STATUS[invoice.state] ?? 'pending'}>
-        {planState('invoice_state', invoice.state)}
-      </StatusChip>
+      <StatusBadge
+        domain="invoice"
+        state={invoice.state}
+        tone={INVOICE_STATUS[invoice.state] ?? 'pending'}
+        label={planState('invoice_state', invoice.state)}
+      />
       {invoice.state === 'DUE' && invoice.dueReason && (
         <span className="fw-hint fw-plan-reason"> {dueReasonText(invoice.dueReason)}</span>
       )}

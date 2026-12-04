@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { StatusBadge } from '../status/StatusBadge';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import './payments.css';
 import { Permission } from '../api/client';
@@ -13,7 +14,6 @@ import {
   KeyValue,
   Notice,
   PageHeader,
-  StatusChip,
   useToast,
 } from '@ongem/design-system';
 import { Select } from '../lib/Select';
@@ -27,7 +27,6 @@ import { useSession } from '../session';
 import { AcctLast4, Drawer, Load, human, stateStatus } from './common';
 import type { Payment, Recipient } from '../api/types';
 import { formatDate, formatMinor } from '../lib/format';
-import { paymentLabel } from '../lib/states';
 
 /** Checked before any call (OG-030 AC-R3.1): name, ABA routing number, 4 to 17 digit account number. */
 export function recipientErrors(name: string, routing: string, account: string) {
@@ -269,7 +268,7 @@ function RecipientDetail({
           { label: t('app.recipients.account_type_label'), value: human(r.accountType) },
           {
             label: t('app.recipients.col_screening'),
-            value: <StatusChip status={stateStatus(r.screening)}>{human(r.screening)}</StatusChip>,
+            value: <StatusBadge domain="recipient" state={r.screening} />,
           },
         ]}
       />
@@ -290,7 +289,7 @@ function RecipientDetail({
                     <span className="og-money" data-mask="">
                       {formatMinor(p.amount)}
                     </span>
-                    <StatusChip status={stateStatus(p.state)}>{paymentLabel(p.state)}</StatusChip>
+                    <StatusBadge domain="payment" state={p.state} explain={false} />
                   </span>
                 </Link>
               </li>
@@ -512,9 +511,7 @@ export function RecipientsScreen({ tabs }: { tabs?: ReactNode } = {}) {
                                 <span className="fw-rname__s">{human(r.accountType)}</span>
                               </td>
                               <td className="fw-rtable__hide">
-                                <StatusChip status={stateStatus(r.screening)}>
-                                  {human(r.screening)}
-                                </StatusChip>
+                                <StatusBadge domain="recipient" state={r.screening} />
                               </td>
                               <td className="fw-rtable__hide fw-rtable__end fw-muted">
                                 {lastPaid(r.id) ?? t('app.recipients.not_paid')}

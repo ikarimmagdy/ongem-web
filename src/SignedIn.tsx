@@ -14,6 +14,7 @@ import {
   type NavGroup,
 } from '@ongem/design-system';
 import { Skeleton } from './lib/ui';
+import { ErrorBoundary } from './lib/ErrorBoundary';
 import { setCurrencies } from './lib/currencies';
 import { useAsync } from './lib/useAsync';
 import { ApiError, errorText } from './api/errors';
@@ -458,9 +459,7 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
               <AvatarMenu
                 name={personName}
                 detail={
-                  membership
-                    ? [human(membership.role), person?.email].filter(Boolean).join(' · ')
-                    : undefined
+                  membership ? [human(membership.role), person?.email].filter(Boolean).join(' · ') : undefined
                 }
                 items={[
                   {
@@ -488,7 +487,12 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
                         },
                       ]
                     : []),
-                  { label: t('app.common.sign_out'), icon: 'logout', testId: 'profile-sign-out', onSelect: leave },
+                  {
+                    label: t('app.common.sign_out'),
+                    icon: 'logout',
+                    testId: 'profile-sign-out',
+                    onSelect: leave,
+                  },
                 ]}
               />
             )}
@@ -694,9 +698,22 @@ function FeatureRoutes({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   if (!pathOn(pathname, flags)) return <Navigate to="/" replace />;
   // OG-106: a page the plan does not include stays, and shows the upgrade prompt in place of its content.
+  // Production readiness: the screen enters with the page transition when the section changes; a render error in it
+  // keeps the shell (UX-A-21).
   return (
     <PlanGate>
-      <Routes>{children}</Routes>
+      <div className="fw-page" key={pathname.split('/')[1] ?? ''}>
+        <ErrorBoundary
+          resetKey={pathname}
+          support={
+            <Link className="og-btn og-btn--secondary og-btn--md" to="/support/new">
+              {t('app.errors.screen_failed_support')}
+            </Link>
+          }
+        >
+          <Routes>{children}</Routes>
+        </ErrorBoundary>
+      </div>
     </PlanGate>
   );
 }

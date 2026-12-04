@@ -1145,3 +1145,18 @@ a.og-btn:hover {
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
 }
+
+/* UX-A-21: a screen that failed to show keeps the shell and offers Reload and support. */
+.fw-crash {
+  padding: var(--space-2xl) var(--space-lg);
+}
+.fw-crash__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.fw-crash-page {
+  min-block-size: 100vh;
+  display: grid;
+  place-items: center;
+}

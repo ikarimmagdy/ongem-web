@@ -70,6 +70,8 @@ describe('recording (OG-031 R5, R6, R8)', () => {
     const api = new DemoOnGemApi();
     renderApp('/', { api });
     await screen.findByTestId('home-total');
+    // The recorder mounts once the recording settings have been read; under load that can follow the first screen.
+    await waitFor(() => expect(api.calls).toContain('startRecording'));
     await userEvent.click(navLink('accounts')!);
     await screen.findByTestId('accounts-list');
     await userEvent.click(screen.getByTestId('account-acc_demo_ops'));

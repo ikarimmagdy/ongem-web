@@ -1,0 +1,166 @@
+/*
+ * Motion tokens (production readiness, part 2): quiet and professional, never bouncy. Every animation in the founder
+ * web and the public site takes its duration and easing from here. With reduced motion every duration is zero and
+ * the animations below are off, so nothing moves and the waiting dot is static.
+ */
+:root {
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-stagger: 30ms;
+}
+
+@keyframes fw-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fw-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes fw-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes fw-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes fw-number-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(3px);
+  }
+}
+
+/* Page transitions: the routed screen fades and rises a little when the section changes. */
+.fw-page {
+  animation: fw-rise-in var(--motion-base) var(--motion-ease) backwards;
+}
+
+/* Lists and table rows enter with a light stagger (the first eight; the rest arrive with the eighth). */
+.og-list > *,
+.og-table tbody > tr,
+.fw-stagger > * {
+  animation: fw-rise-in var(--motion-base) var(--motion-ease) backwards;
+}
+.og-list > :nth-child(2),
+.og-table tbody > tr:nth-child(2),
+.fw-stagger > :nth-child(2) {
+  animation-delay: calc(var(--motion-stagger) * 1);
+}
+.og-list > :nth-child(3),
+.og-table tbody > tr:nth-child(3),
+.fw-stagger > :nth-child(3) {
+  animation-delay: calc(var(--motion-stagger) * 2);
+}
+.og-list > :nth-child(4),
+.og-table tbody > tr:nth-child(4),
+.fw-stagger > :nth-child(4) {
+  animation-delay: calc(var(--motion-stagger) * 3);
+}
+.og-list > :nth-child(5),
+.og-table tbody > tr:nth-child(5),
+.fw-stagger > :nth-child(5) {
+  animation-delay: calc(var(--motion-stagger) * 4);
+}
+.og-list > :nth-child(6),
+.og-table tbody > tr:nth-child(6),
+.fw-stagger > :nth-child(6) {
+  animation-delay: calc(var(--motion-stagger) * 5);
+}
+.og-list > :nth-child(7),
+.og-table tbody > tr:nth-child(7),
+.fw-stagger > :nth-child(7) {
+  animation-delay: calc(var(--motion-stagger) * 6);
+}
+.og-list > :nth-child(n + 8),
+.og-table tbody > tr:nth-child(n + 8),
+.fw-stagger > :nth-child(n + 8) {
+  animation-delay: calc(var(--motion-stagger) * 7);
+}
+
+/* A balance or figure that changes settles in place (`AnimatedFigure` keys it on its value). */
+.fw-figure {
+  display: inline-block;
+  animation: fw-number-in var(--motion-slow) var(--motion-ease) backwards;
+}
+
+/* Button press. */
+.og-btn {
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+.og-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Popovers, menus, dialogs, sheets and toasts. */
+.og-modal__backdrop {
+  animation: fw-fade-in var(--motion-base) var(--motion-ease) backwards;
+}
+.og-modal {
+  animation: fw-pop-in var(--motion-base) var(--motion-ease) backwards;
+}
+.og-popover__panel,
+.og-menu,
+.og-avatarmenu__panel,
+.og-usermenu__panel,
+.og-select__list {
+  animation: fw-pop-in var(--motion-fast) var(--motion-ease) backwards;
+}
+.og-toast {
+  animation: fw-rise-in var(--motion-base) var(--motion-ease) backwards;
+}
+
+/* Skeletons shimmer at the slow pace (the design system's shimmer is off with reduced motion). */
+.og-skeleton__line {
+  animation-duration: calc(var(--motion-slow) * 5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+    --motion-stagger: 0ms;
+  }
+  .fw-page,
+  .og-list > *,
+  .og-table tbody > tr,
+  .fw-stagger > *,
+  .fw-figure,
+  .og-modal__backdrop,
+  .og-modal,
+  .og-popover__panel,
+  .og-menu,
+  .og-avatarmenu__panel,
+  .og-usermenu__panel,
+  .og-select__list,
+  .og-toast,
+  .og-skeleton__line,
+  .fw-status--waiting .og-chip__dot,
+  .fw-status--action .og-chip,
+  .fw-explainer--popover,
+  .fw-explainer--sheet,
+  .fw-explainer-backdrop {
+    animation: none;
+  }
+  .og-btn,
+  .fw-status__info {
+    transition: none;
+  }
+  .og-btn:active:not(:disabled) {
+    transform: none;
+  }
+}
