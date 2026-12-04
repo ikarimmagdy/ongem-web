@@ -562,26 +562,6 @@
       "ar": "مسودة قيد المراجعة القانونية. غير معتمدة للنشر."
     },
     {
-      "key": "web.facts.security.label",
-      "format": "text",
-      "description": "Security page extra fact: what it means",
-      "placeholders": [],
-      "meta": {},
-      "en": "Automated tests behind every release",
-      "ar": "اختبار آلي وراء كل إصدار"
-    },
-    {
-      "key": "web.facts.security.value",
-      "format": "text",
-      "description": "Security page extra fact: the figure (source: Testing evidence, 7 Nov 2026)",
-      "placeholders": [],
-      "meta": {
-        "source": "Testing evidence, 7 Nov 2026"
-      },
-      "en": "1,189",
-      "ar": "1,189"
-    },
-    {
       "key": "web.faq.all",
       "format": "text",
       "description": "Link to the FAQ page from a list of questions",
@@ -2239,11 +2219,21 @@
     {
       "key": "web.page.status.description",
       "format": "text",
-      "description": "Page description for search results: status",
-      "placeholders": ["brand"],
+      "description": "Page description for search results: status; no placeholder wording (UX-A-28)",
+      "placeholders": [
+        "brand"
+      ],
       "meta": {},
-      "en": "A public status page for each part of {brand} is being built. Until then, Support in the app is the place to tell us.",
-      "ar": "يجري إنشاء صفحة حالة عامة لكل جزء من {brand}. وحتى ذلك الحين، الدعم في التطبيق هو المكان لإبلاغنا."
+      "en": "How to tell {brand} when something is not working: Support in the app, where a person answers.",
+      "ar": "كيف تبلغ {brand} عندما لا يعمل شيء: الدعم في التطبيق، حيث يرد عليك شخص.",
+      "replaces": {
+        "en": [
+          "A public status page for each part of {brand} is being built. Until then, Support in the app is the place to tell us."
+        ],
+        "ar": [
+          "يجري إنشاء صفحة حالة عامة لكل جزء من {brand}. وحتى ذلك الحين، الدعم في التطبيق هو المكان لإبلاغنا."
+        ]
+      }
     },
     {
       "key": "web.page.status.title",
@@ -2878,20 +2868,38 @@
     {
       "key": "web.status.lede",
       "format": "text",
-      "description": "Status page: sentence",
-      "placeholders": ["brand"],
+      "description": "Status page: sentence; no placeholder wording (UX-A-28)",
+      "placeholders": [
+        "brand"
+      ],
       "meta": {},
-      "en": "A public status page for each part of {brand} is being built on our monitoring.",
-      "ar": "يجري إنشاء صفحة حالة عامة لكل جزء من {brand}، اعتمادًا على أنظمة المراقبة لدينا."
+      "en": "If something in {brand} is not working as it should, we want to know.",
+      "ar": "إذا لم يعمل شيء في {brand} كما ينبغي، نريد أن نعرف.",
+      "replaces": {
+        "en": [
+          "A public status page for each part of {brand} is being built on our monitoring."
+        ],
+        "ar": [
+          "يجري إنشاء صفحة حالة عامة لكل جزء من {brand}، اعتمادًا على أنظمة المراقبة لدينا."
+        ]
+      }
     },
     {
       "key": "web.status.text",
       "format": "text",
-      "description": "Status page: what to do meanwhile",
+      "description": "Status page: what to do meanwhile; no placeholder wording (UX-A-28)",
       "placeholders": [],
       "meta": {},
-      "en": "Until it is live, if something is not working, tell us through Support in the app and a person will answer.",
-      "ar": "حتى تصبح متاحة، إذا لم يعمل شيء كما ينبغي، أخبرنا عبر الدعم في التطبيق وسيرد عليك شخص."
+      "en": "Tell us through Support in the app and a person will answer.",
+      "ar": "أخبرنا عبر الدعم في التطبيق وسيرد عليك شخص.",
+      "replaces": {
+        "en": [
+          "Until it is live, if something is not working, tell us through Support in the app and a person will answer."
+        ],
+        "ar": [
+          "حتى تصبح متاحة، إذا لم يعمل شيء كما ينبغي، أخبرنا عبر الدعم في التطبيق وسيرد عليك شخص."
+        ]
+      }
     },
     {
       "key": "web.status.title",

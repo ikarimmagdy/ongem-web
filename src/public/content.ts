@@ -275,15 +275,8 @@ export const facts = (): Fact[] =>
     source: metaOf(`web.numbers.${i + 1}.value`).source ?? '',
   }));
 
-/** The security page leads with the facts after the first, plus the engineering fact (OG-032 R19). */
-export const securityFacts = (): Fact[] => [
-  ...facts().slice(1),
-  {
-    value: t('web.facts.security.value'),
-    label: t('web.facts.security.label'),
-    source: metaOf('web.facts.security.value').source ?? '',
-  },
-];
+/** The security page leads with the facts after the first (OG-032 R19); no test-count claim (UX-A-28). */
+export const securityFacts = (): Fact[] => facts().slice(1);
 
 /** Old product anchors (`/product#topup`, kept in blog posts' meta) to the page that now holds them (AC-R2.3). */
 const ANCHOR: Record<string, string> = {

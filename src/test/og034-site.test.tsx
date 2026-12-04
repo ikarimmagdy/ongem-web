@@ -260,7 +260,8 @@ describe('OG-034 public site structure (US build)', () => {
   it('status_placeholder_AC_R5_2', () => {
     renderApp('/status', { mode: 'none' });
     expect(screen.getByRole('heading', { level: 1, name: t('web.status.title') })).toBeInTheDocument();
-    expect(screen.getByText(t('web.status.lede'))).toHaveTextContent(/monitoring/);
+    // UX-A-28: the lede says how to tell us, with no promise of a page still being built.
+    expect(screen.getByText(t('web.status.lede'))).not.toHaveTextContent(/being built/);
     expect(screen.getByTestId('status-placeholder')).toHaveTextContent(t('web.status.text'));
   });
 

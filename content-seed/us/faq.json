@@ -274,11 +274,19 @@
     {
       "key": "faq.general.5.a",
       "format": "text",
-      "description": "FAQ general: answer",
+      "description": "FAQ general: answer; points to the pricing page and states no price, so it cannot contradict it (UX-A-09)",
       "placeholders": [],
       "meta": {},
-      "en": "Pricing is agreed with each company when its account is set up. There is no public price list yet, so ask us when you sign up.",
-      "ar": "يُتفق على السعر مع كل شركة عند إعداد حسابها. لا توجد قائمة أسعار منشورة بعد، لذا اسألنا عند التسجيل."
+      "en": "The pricing page lists each plan and what it includes. It is the one place for current prices, so check it there.",
+      "ar": "تعرض صفحة الأسعار كل خطة وما تتضمنه. وهي المصدر الوحيد للأسعار الحالية، لذا راجعها هناك.",
+      "replaces": {
+        "en": [
+          "Pricing is agreed with each company when its account is set up. There is no public price list yet, so ask us when you sign up."
+        ],
+        "ar": [
+          "يُتفق على السعر مع كل شركة عند إعداد حسابها. لا توجد قائمة أسعار منشورة بعد، لذا اسألنا عند التسجيل."
+        ]
+      }
     },
     {
       "key": "faq.general.5.q",

@@ -207,10 +207,11 @@ describe('public site (OG-032)', () => {
     expect(within(facts).getAllByRole('term')[0]).toHaveTextContent(factList()[0]!.label);
   });
 
-  it('security_facts_keep_the_tests_fact_AC_R19_3', () => {
+  it('security_facts_make_no_test_count_claim_UX_A_28', () => {
     renderApp('/security', { mode: 'none' });
     const facts = screen.getByTestId('pub-facts');
     expect(within(facts).getByText(securityFacts().at(-1)!.label)).toBeInTheDocument();
+    expect(facts.textContent).not.toMatch(/1,189|Automated tests/);
   });
 
   it('faq_ends_with_a_next_step_and_pricing_has_no_numbers_AC_R21_1_AC_R22_1', () => {
