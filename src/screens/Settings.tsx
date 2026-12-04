@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StatusBadge } from '../status/StatusBadge';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { errorText } from '../api/errors';
 import type { DeviceView } from '../api/types';
 import { Button, KeyValue, Notice, PageHeader, Panel, StatusPill } from '@ongem/design-system';
@@ -14,6 +14,7 @@ import { useSession } from '../session';
 import { HeroBand, HeroStat, LineIcon, Load, Ring, SetRow, human, stateStatus } from './common';
 import './settings.css';
 import { lastSignInText, signInDevice, signInLine } from '../lib/signins';
+import { planOffered, PLAN_PATH, usePlan } from '../plans/state';
 
 /** FA-055: the sign-in before this session, beside the bank disclosure; nothing while it loads or when it fails. */
 export function LastSignIn({ testId, className }: { testId: string; className?: string }) {
@@ -134,6 +135,17 @@ function SignInsSummary() {
   );
 }
 
+/** UX-A-23 (G-271): how many devices show before "Show all". */
+const DEVICES_SHOWN = 5;
+
+const seen = (d: DeviceView) => d.revokedAt ?? d.lastSeenAt ?? d.createdAt;
+
+/** This device first, then the signed-in ones newest first, then the signed-out ones newest first. */
+export function orderDevices(list: DeviceView[]): DeviceView[] {
+  const rank = (d: DeviceView) => (d.current ? 0 : d.revokedAt ? 2 : 1);
+  return [...list].sort((a, b) => rank(a) - rank(b) || seen(b).localeCompare(seen(a)));
+}
+
 /** FA-029: Security: the devices bound to this person (GET /v1/devices), when each was last used, and Sign out. */
 function SecuritySection() {
   const { api } = useSession();
@@ -141,6 +153,7 @@ function SecuritySection() {
   const devices = useAsync(() => api.devices(), [api, n]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const revoke = async (d: DeviceView) => {
     setBusy(d.id);
     setError(null);
@@ -169,48 +182,68 @@ function SecuritySection() {
         </div>
       )}
       <Load state={devices} label="devices">
-        {(list) =>
-          list.length ? (
-            <ul className="fw-settings__rows" data-testid="device-list">
-              {list.map((d) => (
-                <li key={d.id} className="fw-setrow" data-testid={`device-${d.id}`}>
-                  <span className="fw-setrow__start">
-                    <span className="fw-tile fw-tile--violet" aria-hidden="true">
-                      <LineIcon name="shield" />
-                    </span>
-                    <span className="fw-setrow__text">
-                      <span className="fw-setrow__name">{d.name ?? d.model ?? human(d.platform)}</span>
-                      <span className="fw-setrow__sub">
-                        {d.revokedAt
-                          ? t('app.settings.security.revoked_on', { date: formatDate(d.revokedAt) })
-                          : d.current
-                            ? t('app.settings.security.this_device')
-                            : d.lastSeenAt
-                              ? t('app.settings.security.last_used', { date: formatDate(d.lastSeenAt) })
-                              : t('app.settings.security.added_on', { date: formatDate(d.createdAt) })}
+        {(all) => {
+          const list = orderDevices(all);
+          const shown = showAll ? list : list.slice(0, DEVICES_SHOWN);
+          return list.length ? (
+            <>
+              <ul className="fw-settings__rows" id="device-list" data-testid="device-list">
+                {shown.map((d) => (
+                  <li key={d.id} className="fw-setrow" data-testid={`device-${d.id}`}>
+                    <span className="fw-setrow__start">
+                      <span className="fw-tile fw-tile--violet" aria-hidden="true">
+                        <LineIcon name="shield" />
+                      </span>
+                      <span className="fw-setrow__text">
+                        <span className="fw-setrow__name">{d.name ?? d.model ?? human(d.platform)}</span>
+                        <span className="fw-setrow__sub">
+                          {d.revokedAt
+                            ? t('app.settings.security.revoked_on', { date: formatDate(d.revokedAt) })
+                            : d.current
+                              ? t('app.settings.security.this_device')
+                              : d.lastSeenAt
+                                ? t('app.settings.security.last_used', { date: formatDate(d.lastSeenAt) })
+                                : t('app.settings.security.added_on', { date: formatDate(d.createdAt) })}
+                        </span>
                       </span>
                     </span>
-                  </span>
-                  {!d.current && !d.revokedAt && (
-                    <span className="fw-setrow__end">
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        data-testid={`device-revoke-${d.id}`}
-                        disabled={busy !== null}
-                        onClick={() => void revoke(d)}
-                      >
-                        {t('app.settings.security.sign_out_device')}
-                      </Button>
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+                    {!d.current && !d.revokedAt && (
+                      <span className="fw-setrow__end">
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          data-testid={`device-revoke-${d.id}`}
+                          disabled={busy !== null}
+                          onClick={() => void revoke(d)}
+                        >
+                          {t('app.settings.security.sign_out_device')}
+                        </Button>
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {list.length > DEVICES_SHOWN && (
+                <div className="fw-xpanel__body">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    data-testid="device-show-all"
+                    aria-expanded={showAll}
+                    aria-controls="device-list"
+                    onClick={() => setShowAll((x) => !x)}
+                  >
+                    {showAll
+                      ? t('app.settings.security.show_fewer')
+                      : t('app.settings.security.show_all', { count: String(list.length) })}
+                  </Button>
+                </div>
+              )}
+            </>
           ) : (
             <p className="fw-settings__note">{t('app.settings.security.empty')}</p>
-          )
-        }
+          );
+        }}
       </Load>
     </Panel>
   );
@@ -280,105 +313,144 @@ function SecurityHero({ bankState }: { bankState: string | null }) {
   );
 }
 
-export function SettingsScreen() {
+type SettingsSection = 'general' | 'security' | 'notifications';
+
+/** UX-A-23 (G-271): Settings in sections with their own addresses, each a short page, and plan and billing beside. */
+function SettingsNav() {
+  const plan = usePlan();
+  const items: { to: string; label: string; id: string; end?: boolean }[] = [
+    { to: '/settings', label: t('app.settings.section.general'), id: 'general', end: true },
+    { to: '/settings/security', label: t('app.settings.section.security'), id: 'security' },
+    { to: '/settings/notifications', label: t('app.settings.section.notifications'), id: 'notifications' },
+    ...(planOffered(plan) ? [{ to: PLAN_PATH, label: t('app.nav.plan'), id: 'plan' }] : []),
+  ];
+  return (
+    <nav className="fw-settings__nav" aria-label={t('app.settings.section.label')} data-testid="settings-nav">
+      <ul>
+        {items.map((i) => (
+          <li key={i.id}>
+            <NavLink
+              to={i.to}
+              end={i.end}
+              data-testid={`settings-nav-${i.id}`}
+              className="fw-settings__navlink"
+            >
+              {i.label}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export function SettingsScreen({ section = 'general' }: { section?: SettingsSection }) {
   const { api, mode, role, leave } = useSession();
   // G-157: the person's identity state at the bank (it moved here from Home's company card, OG-035 R1).
   const me = useAsync(() => api.me(), [api]);
   const bankState = me.status === 'success' ? (me.data.providerState ?? 'NOT_SUBMITTED') : null;
   const recordingSettings = useRecordingSettings();
+  const general = (
+    <div className="fw-grid2">
+      <div className="fw-stack">
+        <Panel title={t('app.settings.preferences')} padding="flush" className="fw-xpanel">
+          <div className="fw-setrows">
+            <SetRow icon="globe" tone="mint" title={t('app.settings.language.title')}>
+              <div className="fw-settings__control" data-testid="settings-language">
+                <LanguageSwitch
+                  variant="choice"
+                  onChange={(l) => void api.setLocale(l).catch(() => undefined)}
+                />
+              </div>
+            </SetRow>
+            <SetRow icon="sliders" tone="blue" title={t('app.settings.appearance')}>
+              <div className="fw-settings__control">
+                <AppearanceChoice />
+              </div>
+            </SetRow>
+          </div>
+        </Panel>
+        <Panel title={t('app.settings.exports_title')} padding="flush" className="fw-xpanel">
+          <div className="fw-setrows">
+            <SetRow
+              icon="doc"
+              tone="mint"
+              title={t('app.settings.statements_row')}
+              sub={t('app.settings.statements_row_text')}
+              end={
+                <Link className="og-btn og-btn--secondary og-btn--sm" to="/documents">
+                  {t('app.settings.open')}
+                </Link>
+              }
+            />
+          </div>
+        </Panel>
+      </div>
+      <div className="fw-stack">
+        <Panel title={t('app.settings.session')} padding="flush" className="fw-xpanel">
+          <div className="fw-xpanel__body">
+            <KeyValue
+              items={[
+                // UX-A-28: the mode row only in the demo, never "Mode: Live" to a founder.
+                ...(mode === 'demo'
+                  ? [{ label: t('app.settings.mode'), value: t('app.settings.mode_demo') }]
+                  : []),
+                { label: t('app.settings.role'), value: role ? human(role) : t('app.settings.role_none') },
+                ...(bankState
+                  ? [
+                      {
+                        label: t('app.home.identity_at_bank'),
+                        value: (
+                          <StatusBadge
+                            domain="identity"
+                            state={bankState}
+                            label={<span data-testid="home-verification">{human(bankState)}</span>}
+                          />
+                        ),
+                      },
+                    ]
+                  : []),
+              ]}
+            />
+            <div className="fw-actions">
+              <Button variant="secondary" data-testid="sign-out" onClick={leave}>
+                {mode === 'demo' ? t('app.settings.leave_demo') : t('app.common.sign_out')}
+              </Button>
+            </div>
+          </div>
+        </Panel>
+        <Panel className="fw-settings__help">
+          <SetRow icon="help" title={t('app.settings.help_title')} sub={t('app.settings.help_text')}>
+            <Link className="fw-settings__link" to="/support">
+              {t('app.settings.help_link')}
+            </Link>
+          </SetRow>
+        </Panel>
+        <Panel title={t('app.settings.privacy')} padding="flush" className="fw-xpanel">
+          <div className="fw-xpanel__body">
+            <p className="fw-privacy" data-testid="privacy-line">
+              {privacyLine(recordingSettings)}
+            </p>
+          </div>
+        </Panel>
+      </div>
+    </div>
+  );
   return (
     <div className="fw-settings-page">
       <PageHeader title={t('app.settings.title')} subtitle={t('app.settings.subtitle')} />
       <SecurityHero bankState={bankState} />
-      <div className="fw-grid2">
-        <div className="fw-stack">
-          <SecuritySection />
-          <NotificationChoices />
-        </div>
-        <div className="fw-stack">
-          <Panel title={t('app.settings.preferences')} padding="flush" className="fw-xpanel">
-            <div className="fw-setrows">
-              <SetRow icon="globe" tone="mint" title={t('app.settings.language.title')}>
-                <div className="fw-settings__control" data-testid="settings-language">
-                  <LanguageSwitch
-                    variant="choice"
-                    onChange={(l) => void api.setLocale(l).catch(() => undefined)}
-                  />
-                </div>
-              </SetRow>
-              <SetRow icon="sliders" tone="blue" title={t('app.settings.appearance')}>
-                <div className="fw-settings__control">
-                  <AppearanceChoice />
-                </div>
-              </SetRow>
-            </div>
-          </Panel>
-          <Panel title={t('app.settings.exports_title')} padding="flush" className="fw-xpanel">
-            <div className="fw-setrows">
-              <SetRow
-                icon="doc"
-                tone="mint"
-                title={t('app.settings.statements_row')}
-                sub={t('app.settings.statements_row_text')}
-                end={
-                  <Link className="og-btn og-btn--secondary og-btn--sm" to="/documents">
-                    {t('app.settings.open')}
-                  </Link>
-                }
-              />
-            </div>
-          </Panel>
-          <Panel title={t('app.settings.session')} padding="flush" className="fw-xpanel">
-            <div className="fw-xpanel__body">
-              <KeyValue
-                items={[
-                  // UX-A-28: the mode row only in the demo, never "Mode: Live" to a founder.
-                  ...(mode === 'demo'
-                    ? [{ label: t('app.settings.mode'), value: t('app.settings.mode_demo') }]
-                    : []),
-                  { label: t('app.settings.role'), value: role ? human(role) : t('app.settings.role_none') },
-                  ...(bankState
-                    ? [
-                        {
-                          label: t('app.home.identity_at_bank'),
-                          value: (
-                            <StatusBadge
-                              domain="identity"
-                              state={bankState}
-                              label={<span data-testid="home-verification">{human(bankState)}</span>}
-                            />
-                          ),
-                        },
-                      ]
-                    : []),
-                ]}
-              />
-              <div className="fw-actions">
-                <Button variant="secondary" data-testid="sign-out" onClick={leave}>
-                  {mode === 'demo' ? t('app.settings.leave_demo') : t('app.common.sign_out')}
-                </Button>
-              </div>
-            </div>
-          </Panel>
-          <Panel className="fw-settings__help">
-            <SetRow icon="help" title={t('app.settings.help_title')} sub={t('app.settings.help_text')}>
-              <Link className="fw-settings__link" to="/support">
-                {t('app.settings.help_link')}
-              </Link>
-            </SetRow>
-          </Panel>
-          <Panel title={t('app.settings.privacy')} padding="flush" className="fw-xpanel">
-            <div className="fw-xpanel__body">
-              <p className="fw-privacy" data-testid="privacy-line">
-                {privacyLine(recordingSettings)}
-              </p>
-            </div>
-          </Panel>
-          <div className="fw-settings__bank">
-            <p data-testid="settings-disclosure">{t('app.shell.disclosure')}</p>
-            <LastSignIn testId="settings-last-sign-in" />
-          </div>
-        </div>
+      <SettingsNav />
+      {section === 'security' ? (
+        <SecuritySection />
+      ) : section === 'notifications' ? (
+        <NotificationChoices />
+      ) : (
+        general
+      )}
+      <div className="fw-settings__bank">
+        <p data-testid="settings-disclosure">{t('app.shell.disclosure')}</p>
+        <LastSignIn testId="settings-last-sign-in" />
       </div>
     </div>
   );

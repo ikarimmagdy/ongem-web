@@ -46,7 +46,7 @@ describe('OG-014 notifications (contract 2026-11-20)', () => {
 
   it('OG014_choices_per_channel_grouped_with_mandatory_locked', async () => {
     const api = new DemoOnGemApi();
-    renderApp('/settings', { api });
+    renderApp('/settings/notifications', { api });
     expect(await screen.findByTestId('pref-group-MONEY')).toHaveTextContent('Money');
     const inApp = screen.getByTestId('pref-inapp-PAYMENT_FAILED');
     expect(inApp).toBeChecked();
@@ -60,7 +60,7 @@ describe('OG-014 notifications (contract 2026-11-20)', () => {
 
   it('OG014_company_override_shows_its_source_and_resets', async () => {
     const api = new DemoOnGemApi();
-    renderApp('/settings', { api });
+    renderApp('/settings/notifications', { api });
     await userEvent.click(await screen.findByTestId('pref-scope-company'));
     expect(await screen.findByTestId('pref-source-MONEY_IN')).toHaveTextContent('Default');
     await userEvent.click(screen.getByTestId('pref-email-MONEY_IN'));

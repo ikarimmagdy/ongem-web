@@ -67,7 +67,7 @@ describe('founder web review 2026-11-12 follow-up', () => {
   });
 
   it('FA_029 Settings shows the authenticator, recent sign-ins with device and place, and what to do', async () => {
-    renderApp('/settings');
+    renderApp('/settings/security');
     expect(await screen.findByTestId('security-authenticator')).toHaveTextContent('On.');
     expect(await screen.findByTestId('sign-in-0')).toHaveTextContent('Chrome on macOS');
     expect(screen.getByTestId('sign-in-0')).toHaveTextContent('This session');
@@ -85,7 +85,7 @@ describe('founder web review 2026-11-12 follow-up', () => {
   it('FA_029 a summary that cannot load says so and the devices still show', async () => {
     const api = new DemoOnGemApi();
     api.securitySummary = () => Promise.reject(new Error('down'));
-    renderApp('/settings', { api });
+    renderApp('/settings/security', { api });
     expect(await screen.findByTestId('security-error')).toHaveTextContent('could not be loaded');
     expect(await screen.findByTestId('device-dev_demo_web')).toBeInTheDocument();
   });

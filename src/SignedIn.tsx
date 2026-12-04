@@ -684,6 +684,8 @@ function CompanyScope() {
               <Route path="/support/new" element={<SupportScreen />} />
               <Route path="/support/:id" element={<SupportScreen />} />
               <Route path="/settings" element={<SettingsScreen />} />
+              <Route path="/settings/security" element={<SettingsScreen section="security" />} />
+              <Route path="/settings/notifications" element={<SettingsScreen section="notifications" />} />
               <Route path="/settings/plan" element={<PlanScreen />} />
               <Route path="/notifications" element={<NotificationsScreen />} />
               {ACCEPTANCE_ENABLED && (

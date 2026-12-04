@@ -84,3 +84,38 @@
     order: 2;
   }
 }
+
+/* UX-A-23 (G-271): the sections of Settings, each its own address; a row of links that scrolls on a phone. */
+.fw-settings__nav {
+  margin-block: var(--space-md);
+  border-block-end: 1px solid var(--color-border-subtle);
+  overflow-x: auto;
+}
+.fw-settings__nav ul {
+  display: flex;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fw-settings__navlink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--space-2xl);
+  padding-inline: var(--space-md);
+  border-block-end: 2px solid transparent;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-label-weight);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.fw-settings__navlink:hover {
+  color: var(--color-text-primary);
+}
+.fw-settings__navlink[aria-current='page'] {
+  border-block-end-color: var(--color-action-primary-bg);
+  color: var(--color-text-primary);
+}
+.fw-settings-page > .fw-settings__bank {
+  margin-block-start: var(--space-lg);
+}

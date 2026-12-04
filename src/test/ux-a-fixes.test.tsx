@@ -6,6 +6,8 @@ import { ApiError, errorText } from '../api/errors';
 import { LiveOnGemApi } from '../api/live';
 import { setPageTitle } from '../lib/title';
 import { LEGAL_PAGES, legalGaps, legalGateMode } from '../../scripts/legal-gate.mjs';
+import { orderDevices } from '../screens/Settings';
+import type { DeviceView } from '../api/types';
 import { renderApp } from './render';
 
 /** Production readiness audit 4 Dec 2026, part A (founder web): one test or more per fixed finding. */
@@ -252,5 +254,53 @@ describe('UX-A-28 no internal words for a real founder (G-276)', () => {
     expect(await screen.findByText(/To ask for one, send us a support request/)).toBeInTheDocument();
     expect(screen.getByTestId('cards-ask')).toHaveAttribute('href', '/support/new');
     expect(screen.queryByText(/ops/)).toBeNull();
+  });
+});
+
+describe('UX-A-23 Settings in sections, devices bounded (G-271)', () => {
+  const device = (id: string, over: Partial<DeviceView> = {}): DeviceView => ({
+    id,
+    platform: 'web',
+    name: `Device ${id}`,
+    model: null,
+    createdAt: '2026-11-01T10:00:00Z',
+    lastSeenAt: null,
+    revokedAt: null,
+    current: false,
+    ...over,
+  });
+
+  it('UX_A_23_sections_have_their_own_addresses', async () => {
+    renderApp('/settings');
+    const nav = await screen.findByTestId('settings-nav');
+    expect(nav).toHaveAccessibleName('Settings sections');
+    expect(screen.getByTestId('settings-nav-general')).toHaveAttribute('aria-current', 'page');
+    expect(screen.queryByTestId('settings-security')).toBeNull();
+    await userEvent.click(screen.getByTestId('settings-nav-security'));
+    expect(await screen.findByTestId('settings-security')).toBeInTheDocument();
+    expect(screen.getByTestId('settings-nav-security')).toHaveAttribute('aria-current', 'page');
+    expect(screen.queryByTestId('settings-language')).toBeNull();
+  });
+
+  it('UX_A_23_devices_this_one_first_then_newest_and_a_few_until_show_all', async () => {
+    const list = [
+      device('old', { lastSeenAt: '2026-11-02T10:00:00Z' }),
+      device('out', { revokedAt: '2026-12-03T10:00:00Z' }),
+      device('here', { current: true, lastSeenAt: '2026-11-01T10:00:00Z' }),
+      ...[3, 4, 5, 6, 7].map((d) => device(`d${d}`, { lastSeenAt: `2026-11-2${d}T10:00:00Z` })),
+    ];
+    expect(orderDevices(list).map((d) => d.id)).toEqual(['here', 'd7', 'd6', 'd5', 'd4', 'd3', 'old', 'out']);
+    const api = new Broken({});
+    api.devices = () => Promise.resolve(list);
+    renderApp('/settings/security', { api });
+    const shown = await screen.findByTestId('device-list');
+    expect(within(shown).getAllByRole('listitem')).toHaveLength(5);
+    expect(within(shown).getAllByRole('listitem')[0]).toHaveTextContent('This device');
+    const all = screen.getByTestId('device-show-all');
+    expect(all).toHaveTextContent('Show all 8 devices');
+    expect(all).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(all);
+    expect(within(screen.getByTestId('device-list')).getAllByRole('listitem')).toHaveLength(8);
+    expect(all).toHaveTextContent('Show fewer');
   });
 });

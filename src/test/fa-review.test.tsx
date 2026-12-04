@@ -204,7 +204,7 @@ describe('founder web review 2026-11-12, shell and brand', () => {
 describe('founder web review 2026-11-12, settings and lists', () => {
   it('FA_029 Settings lists the devices signed in and signs another one out', async () => {
     const api = new DemoOnGemApi({ stepUp: () => Promise.resolve(true) });
-    renderApp('/settings', { api });
+    renderApp('/settings/security', { api });
     expect(await screen.findByTestId('device-dev_demo_web')).toHaveTextContent('This device');
     expect(screen.queryByTestId('device-revoke-dev_demo_web')).not.toBeInTheDocument();
     await userEvent.click(screen.getByTestId('device-revoke-dev_demo_phone'));

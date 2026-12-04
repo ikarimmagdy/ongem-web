@@ -30598,6 +30598,62 @@
       "meta": {},
       "en": "Not included",
       "ar": "غير مشمولة"
+    },
+    {
+      "key": "app.settings.section.label",
+      "format": "text",
+      "description": "Settings: name of the list of its sections (UX-A-23)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Settings sections",
+      "ar": "أقسام الإعدادات"
+    },
+    {
+      "key": "app.settings.section.general",
+      "format": "text",
+      "description": "Settings section: language, appearance, statements, your role, help and privacy (UX-A-23)",
+      "placeholders": [],
+      "meta": {},
+      "en": "General",
+      "ar": "عام"
+    },
+    {
+      "key": "app.settings.section.security",
+      "format": "text",
+      "description": "Settings section: sign-ins and devices (UX-A-23)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Security and devices",
+      "ar": "الأمان والأجهزة"
+    },
+    {
+      "key": "app.settings.section.notifications",
+      "format": "text",
+      "description": "Settings section: notification choices (UX-A-23)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Notifications",
+      "ar": "الإشعارات"
+    },
+    {
+      "key": "app.settings.security.show_all",
+      "format": "text",
+      "description": "Settings, devices: button that shows every device; count is how many (UX-A-23)",
+      "placeholders": [
+        "count"
+      ],
+      "meta": {},
+      "en": "Show all {count} devices",
+      "ar": "عرض كل الأجهزة ({count})"
+    },
+    {
+      "key": "app.settings.security.show_fewer",
+      "format": "text",
+      "description": "Settings, devices: button that shows the first few devices again (UX-A-23)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Show fewer",
+      "ar": "عرض أقل"
     }
   ]
 }

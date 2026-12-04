@@ -37,7 +37,7 @@ describe('notifications (M-3-R31 to R34, R36; OG-014 client)', () => {
 
   it('AC_R33_1 choices per kind: mandatory email locked, a change is saved', async () => {
     const api = new DemoOnGemApi();
-    renderApp('/settings', { api });
+    renderApp('/settings/notifications', { api });
     const mandatory = await screen.findByTestId('pref-email-PAYMENT_RETURNED');
     expect(mandatory).toBeChecked();
     expect(mandatory).toBeDisabled();
@@ -52,7 +52,7 @@ describe('notifications (M-3-R31 to R34, R36; OG-014 client)', () => {
   });
 
   it('AC_R34_1 SMS number verified with the code; a wrong code is explained', async () => {
-    renderApp('/settings');
+    renderApp('/settings/notifications');
     await userEvent.type(await screen.findByTestId('sms-number'), '+15551234567');
     await userEvent.click(await screen.findByTestId('sms-consent-accept'));
     await userEvent.click(screen.getByTestId('sms-number-save'));
@@ -68,7 +68,7 @@ describe('notifications (M-3-R31 to R34, R36; OG-014 client)', () => {
   });
 
   it('AC_R34_1 an invalid number shows the reason', async () => {
-    renderApp('/settings');
+    renderApp('/settings/notifications');
     await userEvent.type(await screen.findByTestId('sms-number'), '5551234');
     await userEvent.click(await screen.findByTestId('sms-consent-accept'));
     await userEvent.click(screen.getByTestId('sms-number-save'));
@@ -77,7 +77,7 @@ describe('notifications (M-3-R31 to R34, R36; OG-014 client)', () => {
 
   it('OG-075 the SMS terms are shown with a checkbox; no code is sent until they are accepted', async () => {
     const api = new DemoOnGemApi();
-    renderApp('/settings', { api });
+    renderApp('/settings/notifications', { api });
     await userEvent.type(await screen.findByTestId('sms-number'), '+15551234567');
     const text = await screen.findByTestId('sms-consent-text');
     expect(text).toHaveTextContent(/Reply STOP to stop and HELP for help/);

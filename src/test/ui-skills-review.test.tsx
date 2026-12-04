@@ -80,7 +80,7 @@ describe('UI Skills review 2026-11-07 (OG-030 R-UX)', () => {
   });
 
   it('AC_R18_1 notification choices are switches in a 44px target', async () => {
-    renderApp('/settings');
+    renderApp('/settings/notifications');
     const email = await screen.findByTestId('pref-email-PAYMENT_SENT');
     expect(email).toHaveAttribute('role', 'switch');
     expect(email.closest('label')).toHaveClass('fw-toggle');

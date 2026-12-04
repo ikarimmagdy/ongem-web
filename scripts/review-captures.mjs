@@ -62,6 +62,8 @@ const APP = [
   '/support/new',
   '/support/tkt_demo_1',
   '/settings',
+  '/settings/security',
+  '/settings/notifications',
   '/notifications',
 ];
 

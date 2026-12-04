@@ -463,6 +463,8 @@ test('AC_R18_2 the assistant never covers content, titles name the page, contras
   await goSettings();
   await expect(page).toHaveTitle('Settings | OnGem');
   await check('settings');
+  // UX-A-23: notification choices are their own Settings section.
+  await page.getByTestId('settings-nav-notifications').click();
   const toggle = page.getByTestId('pref-email-PAYMENT_SENT').locator('xpath=..');
   const t = await toggle.boundingBox();
   expect(t && t.width >= 40 && t.height >= 40).toBeTruthy();

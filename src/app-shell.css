@@ -2242,6 +2242,6 @@
 .fw-bottom .og-nav__link.fw-tab--button {
   border: 0;
   background: none;
-  font: inherit;
+  font-family: var(--font-body);
   cursor: pointer;
 }
