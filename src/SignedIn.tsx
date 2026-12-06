@@ -30,6 +30,7 @@ import {
   switchable,
 } from './lib/company';
 import { AccountsScreen } from './screens/Accounts';
+import { AccountClosureScreen } from './screens/AccountClosure';
 import { CardsScreen } from './screens/Cards';
 import { HomeScreen } from './screens/Home';
 import { OnboardingScreen } from './screens/Onboarding';
@@ -668,12 +669,14 @@ function CompanyScope() {
               <Route path="/" element={<HomeOrSpend />} />
               <Route path="/accounts" element={<AccountsScreen />} />
               <Route path="/accounts/:id" element={<AccountsScreen />} />
+              <Route path="/accounts/:id/closure" element={<AccountClosureScreen />} />
               <Route path="/payments" element={<PaymentsScreen />} />
               <Route path="/payments/new" element={<PaymentsScreen />} />
               <Route path="/payments/top-up" element={<PaymentsScreen />} />
               <Route path="/payments/schedules" element={<PaymentsScreen />} />
               <Route path="/payments/recipients" element={<PaymentsScreen />} />
               <Route path="/payments/approvals" element={<PaymentsScreen />} />
+              <Route path="/payments/staff-decisions" element={<PaymentsScreen />} />
               <Route path="/payments/international" element={<PaymentsScreen />} />
               <Route path="/payments/convert" element={<PaymentsScreen />} />
               <Route path="/payments/abroad" element={<PaymentsScreen />} />

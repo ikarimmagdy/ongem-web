@@ -17,7 +17,11 @@
     "addon": "Plan add-ons",
     "invoice": "Plan invoices",
     "invitation": "Team invitations",
-    "schedule": "Scheduled payments"
+    "schedule": "Scheduled payments",
+    "plan_payment": "Plan fees",
+    "plan_proposal": "Plan proposals",
+    "closure_hold": "Held balance at closure",
+    "staff_decision": "Staff payment decisions"
   },
   "statuses": {
     "application": {
@@ -425,6 +429,10 @@
       "VOID": {
         "kind": "done",
         "tone": "neutral"
+      },
+      "AWAITING_BANK_DEBIT": {
+        "kind": "waiting",
+        "waitingOn": "bank"
       }
     },
     "invitation": {
@@ -505,6 +513,69 @@
       },
       "DONE": {
         "kind": "done"
+      }
+    },
+    "plan_payment": {
+      "PENDING_PAYMENT": {
+        "kind": "waiting",
+        "waitingOn": "system"
+      },
+      "AWAITING_BANK_DEBIT": {
+        "kind": "waiting",
+        "waitingOn": "bank"
+      },
+      "ARREARS": {
+        "kind": "failed",
+        "action": {
+          "to": "/support/new"
+        }
+      }
+    },
+    "plan_proposal": {
+      "PROPOSED": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {}
+      },
+      "ACCEPTED": {
+        "kind": "waiting",
+        "waitingOn": "review"
+      },
+      "DECLINED": {
+        "kind": "done",
+        "tone": "neutral"
+      },
+      "USED": {
+        "kind": "done"
+      },
+      "EXPIRED": {
+        "kind": "done",
+        "tone": "neutral"
+      }
+    },
+    "closure_hold": {
+      "HELD": {
+        "kind": "action",
+        "waitingOn": "you",
+        "action": {
+          "to": "/payments/top-up"
+        }
+      },
+      "PAYOUT_PROPOSED": {
+        "kind": "waiting",
+        "waitingOn": "review"
+      },
+      "PAID_OUT": {
+        "kind": "done"
+      }
+    },
+    "staff_decision": {
+      "APPROVED": {
+        "kind": "done"
+      },
+      "REJECTED": {
+        "kind": "failed",
+        "tone": "danger"
       }
     }
   }

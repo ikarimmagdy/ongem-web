@@ -218,14 +218,88 @@ export interface Payment {
   fundingSourceId?: string | null;
   /**
    * Q-091: who approves a payment in PENDING_APPROVAL. COMPANY: another person of the company; ONGEM: OnGem ops,
-   * because nobody but its maker can approve. Absent in any other state.
+   * because nobody but its maker can approve; ADD_APPROVER (G-637): staff no longer approve, so the company must add a
+   * second person who can approve payments. Absent in any other state.
    */
-  approvalBy?: 'COMPANY' | 'ONGEM' | null;
+  approvalBy?: 'COMPANY' | 'ONGEM' | 'ADD_APPROVER' | null;
+  /** G-638: the decisions on the payment while it waited; a staff one names the brand, never a person. */
+  decisions?: PaymentDecision[];
   /** FA-037: the name of the person who asked for it; null when no name is known (never an email). */
   requestedBy?: string | null;
   /** FA-037: on a REJECTED payment, who declined it and the reason they gave, if any. */
   declinedBy?: string | null;
   declineReason?: string | null;
+}
+
+/** G-638: one decision on a payment that waited for approval. */
+export interface PaymentDecision {
+  /** CUSTOMER or BRAND_STAFF. */
+  actorKind: string;
+  /** APPROVED or REJECTED. */
+  decision: string;
+  at: string;
+  /** A person of the company, or the brand's name for a staff decision. */
+  by?: string | null;
+  /** Staff decisions: whether every approval check was met. */
+  criteriaMet?: boolean | null;
+}
+
+/** G-638: a decision the brand's staff made on one of the company's payments (`GET /v1/payments/staff-decisions`). */
+export interface StaffDecision {
+  paymentId: string;
+  decision: string;
+  at: string;
+  /** The brand's name, never a staff member's. */
+  by: string;
+  criteriaMet?: boolean | null;
+  reason?: string | null;
+}
+
+/** G-633: whether the company must keep a verified account of its own at another bank, and whether it has one. */
+export interface FundingRequirement {
+  /** NEVER, WHILE_BALANCE_HELD, BEFORE_FIRST_DEPOSIT or BEFORE_ACCOUNT_OPENING. */
+  requiredWhen: string;
+  required: boolean;
+  met: boolean;
+}
+
+/** G-634: a balance held for the closure payout until the company's own account is verified. */
+export interface ClosureHold {
+  /** HELD, PAYOUT_PROPOSED or PAID_OUT. */
+  state: string;
+  amountMinor: number;
+  currency: string;
+  deadline: string;
+  linkRequired: boolean;
+}
+
+/** G-635: the closure notice as it was sent; every field may be absent. */
+export interface ClosureNotice {
+  closureDate?: string | null;
+  startedBy?: string | null;
+  payout?: string | null;
+  destinationLast4?: string | null;
+  destinationBank?: string | null;
+  pendingPayments?: number | null;
+  pendingMinor?: number | null;
+  currency?: string | null;
+  arrearsMinor?: number | null;
+  arrearsCurrency?: string | null;
+  negativeMinor?: number | null;
+  heldMinor?: number | null;
+  linkRequired?: boolean | null;
+  deadline?: string | null;
+}
+
+/** G-634, G-635: `GET /v1/accounts/{id}/closure`. */
+export interface AccountClosure {
+  accountId: string;
+  /** ACTIVE, FROZEN, RESTRICTED (balance held for the payout), CLOSING or CLOSED. */
+  status: string;
+  closing: boolean;
+  hold?: ClosureHold | null;
+  notice?: ClosureNotice | null;
+  noticeSentAt?: string | null;
 }
 
 /**

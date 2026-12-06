@@ -350,6 +350,52 @@ function TopUpForm({ sources, accounts }: { sources: FundingSource[]; accounts: 
  * G-40, add money: the company's own accounts at other banks (linked, verified by the bank, removed) and a top-up by
  * ACH debit from a verified one. The top-up is a payment; its detail shows the approval and the bank's progress.
  */
+/** G-633: the words for when the company's own verified account at another bank is required. */
+const REQUIREMENT_TEXT: Record<string, string> = {
+  WHILE_BALANCE_HELD: 'app.topup.requirement.held',
+  BEFORE_FIRST_DEPOSIT: 'app.topup.requirement.deposit',
+  BEFORE_ACCOUNT_OPENING: 'app.topup.requirement.opening',
+};
+
+/**
+ * G-633: when the company must have its own verified account at another bank and has none, a prompt to link and verify
+ * one; once it has one, a note that the last one stays while the rule applies.
+ */
+function FundingRequirement({ n, canLink }: { n: number; canLink: boolean }) {
+  const { api } = useSession();
+  const req = useAsync(() => api.fundingRequirement().catch(() => null), [api, n]);
+  if (req.status !== 'success' || !req.data?.required) return null;
+  const r = req.data;
+  if (r.met)
+    return (
+      <p className="fw-hint" data-testid="funding-requirement-keep">
+        {t('app.topup.requirement.keep')}
+      </p>
+    );
+  const toForm = () => {
+    const form = document.querySelector<HTMLElement>('[data-testid="funding-link-form"]');
+    form?.scrollIntoView?.({ block: 'start' });
+    form?.querySelector<HTMLElement>('input, select, button')?.focus();
+  };
+  return (
+    <div data-testid="funding-requirement">
+      <Notice
+        status="pending"
+        action={
+          canLink ? (
+            <Button size="sm" data-testid="funding-requirement-link" onClick={toForm}>
+              {t('app.topup.requirement.link')}
+            </Button>
+          ) : undefined
+        }
+      >
+        <strong>{t('app.topup.requirement.title')}</strong>{' '}
+        {t(REQUIREMENT_TEXT[r.requiredWhen] ?? 'app.topup.requirement.held')}
+      </Notice>
+    </div>
+  );
+}
+
 export function TopUp() {
   const { api, can } = useSession();
   const [n, setN] = useState(0);
@@ -362,6 +408,7 @@ export function TopUp() {
   const remove = (id: string) => run(async () => void (await api.removeFundingSource(id)).id).then(refresh);
   return (
     <div className="fw-stack fw-moneyforms fw-moneyforms--pair" data-testid="topup">
+      <FundingRequirement n={n} canLink={can(Permission.RECIPIENT_MANAGE) && accs.length > 0} />
       <Card title={t('app.topup.sources.title')}>
         <Load state={sources} label={t('app.topup.loading.sources')}>
           {(list) =>

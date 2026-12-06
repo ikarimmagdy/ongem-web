@@ -10,7 +10,7 @@ export type Grant = 'PAID' | 'LEGACY' | 'COMPLIMENTARY';
 export type SubscriptionState = 'ACTIVE' | 'GRACE';
 export type LineKind = 'PLAN' | 'ADD_ON' | 'OVERAGE' | 'CREDIT';
 export type ChangeKind = 'UPGRADE' | 'DOWNGRADE' | 'TERM_CHANGE' | 'CANCEL' | 'NONE';
-export type InvoiceState = 'DUE' | 'COLLECTING' | 'PAID' | 'VOID';
+export type InvoiceState = 'DUE' | 'COLLECTING' | 'AWAITING_BANK_DEBIT' | 'PAID' | 'VOID';
 export type InvoiceKind = 'RENEWAL' | 'CHANGE' | 'ADD_ON' | 'OVERAGE' | 'REFUND';
 export type AllowancePeriod = 'STANDING' | 'MONTHLY';
 
@@ -70,6 +70,54 @@ export interface Subscription {
   features: { key: string; title: string; included: boolean; source: 'PLAN' | 'ADD_ON' | null }[];
   addOns: HeldAddOn[];
   canManage: boolean;
+  /** G-630: the fee schedule (plan catalogue) version in force, 0 when none, and when it took force. */
+  catalogueVersion?: number;
+  catalogueEffectiveAt?: string | null;
+  /** G-630: the schedule version the company accepted last, and how; null when it never accepted one. */
+  acceptedSchedule?: AcceptedSchedule | null;
+  /** G-632: plan fees issued and not collected yet, per currency; they stay due until paid. */
+  arrears: { amountMinor: number; currency: string }[];
+  /** G-632: changes and add-ons that take force once their fee is collected. */
+  pendingPayments: PendingPayment[];
+}
+
+export interface AcceptedSchedule {
+  version: number;
+  planKey: string;
+  termMonths: number;
+  acceptedAt: string;
+  /** WEB or APP (the founder), OPS (staff, on the customer's request or consent), NOTICE (the notice period passed). */
+  channel: string;
+  effectiveAt?: string | null;
+}
+
+export interface PendingPayment {
+  invoiceId: string;
+  number: string;
+  /** CHANGE or ADD_ON. */
+  type: string;
+  planKey?: string | null;
+  addOnKey?: string | null;
+  amountMinor: number;
+  currency: string;
+  /** DUE (OnGem collects it), COLLECTING, or AWAITING_BANK_DEBIT (the bank debits it itself). */
+  invoiceState: InvoiceState;
+}
+
+/** G-631: a plan change OnGem's staff propose; it is made only after the company accepts it. */
+export interface Proposal {
+  id: string;
+  planKey: string;
+  planName?: string | null;
+  termMonths: number;
+  /** PAID or COMPLIMENTARY. */
+  grant: string;
+  reason: string;
+  /** PROPOSED, ACCEPTED, DECLINED, USED or EXPIRED. */
+  state: string;
+  proposedAt: string;
+  expiresAt: string;
+  decidedAt?: string | null;
 }
 
 export interface TermPrice {
@@ -121,6 +169,9 @@ export interface Catalogue {
   addOns: CatalogueAddOn[];
   /** The plan a cancel and an unpaid grace period move to; absent from an older core. */
   fallbackPlan?: string | null;
+  /** G-630: the fee schedule version shown; sent back when a plan is chosen. */
+  catalogueVersion?: number;
+  catalogueEffectiveAt?: string | null;
   featureCatalogue: { key: string; title: string; description: string }[];
   allowanceCatalogue: {
     key: string;
@@ -136,6 +187,8 @@ export interface ChangeRequest {
   termMonths: number;
   /** Preview only: what `POST /v1/subscription/cancel` would do (kind CANCEL). */
   cancel?: boolean;
+  /** G-630: the fee schedule version the founder was shown (422 `catalogue_version_required`, 409 `..._stale`). */
+  catalogueVersion?: number;
 }
 
 /** Why a lower plan does not fit what the company uses now. */
@@ -161,6 +214,8 @@ export interface ChangePreview {
 export interface ChangeResult {
   subscription: Subscription;
   invoiceId: string | null;
+  /** G-632: the change waits for its fee to be collected (PENDING_PAYMENT) and takes force once it is. */
+  pendingPayment?: boolean;
 }
 
 export interface InvoiceView {
@@ -198,7 +253,21 @@ export interface PlansBackend {
   removeAddOn(id: string): Promise<ChangeResult>;
   invoices(): Promise<InvoiceView[]>;
   invoice(id: string): Promise<InvoiceDetail>;
+  /** G-631: the plan changes staff proposed, newest first. */
+  proposals(): Promise<Proposal[]>;
+  /** Accepts with the fee schedule version shown; 409 `catalogue_version_stale`, 404 `proposal_not_found`. */
+  acceptProposal(id: string, catalogueVersion: number): Promise<Proposal>;
+  declineProposal(id: string): Promise<Proposal>;
+  /** G-632: drops a change or add-on that waits for its fee while the invoice is DUE. */
+  withdrawPendingPayment(invoiceId: string): Promise<Subscription>;
 }
+
+/** Where the founder chose: the web app. */
+export const CHANNEL = 'WEB';
+
+/** 422 `catalogue_version_required` and 409 `catalogue_version_stale`: the plans changed; reload and show them again. */
+export const catalogueStale = (e: unknown): boolean =>
+  e instanceof ApiError && (e.code === 'catalogue_version_stale' || e.code === 'catalogue_version_required');
 
 const q = encodeURIComponent;
 const BASE = '/v1/subscription';
@@ -214,6 +283,10 @@ export const planPaths = {
   addOn: (id: string) => `${BASE}/add-ons/${q(id)}`,
   invoices: `${BASE}/invoices`,
   invoice: (id: string) => `${BASE}/invoices/${q(id)}`,
+  proposals: `${BASE}/proposals`,
+  acceptProposal: (id: string) => `${BASE}/proposals/${q(id)}/accept`,
+  declineProposal: (id: string) => `${BASE}/proposals/${q(id)}/decline`,
+  pendingPayment: (invoiceId: string) => `${BASE}/pending-payments/${q(invoiceId)}`,
   /** The catalogue without a token, for the request's brand (the public pricing page). */
   publicCatalogue: '/v1/public/brand/plans',
 };
@@ -225,6 +298,21 @@ type Caller = {
   call<T>(method: string, path: string, body?: Body, accept?: string, idempotencyKey?: string): Promise<T>;
 };
 
+/** A subscription answer with its lists present; anything else reads as a brand that sells no plans. */
+function asSubscription(body: Partial<Subscription> | null): Subscription {
+  if (!body || typeof body.plan?.key !== 'string' || typeof body.currency !== 'string')
+    throw new ApiError(404, PLANS_NOT_OFFERED);
+  return {
+    ...body,
+    usage: Array.isArray(body.usage) ? body.usage : [],
+    features: Array.isArray(body.features) ? body.features : [],
+    addOns: Array.isArray(body.addOns) ? body.addOns : [],
+    canManage: body.canManage === true,
+    arrears: Array.isArray(body.arrears) ? body.arrears : [],
+    pendingPayments: Array.isArray(body.pendingPayments) ? body.pendingPayments : [],
+  } as Subscription;
+}
+
 /** The subscription endpoints through the live client: bearer, the company, an Idempotency-Key on every write. */
 export class LivePlans implements PlansBackend {
   constructor(private readonly api: Caller) {}
@@ -234,26 +322,20 @@ export class LivePlans implements PlansBackend {
     this.api.call<T>('POST', path, json === undefined ? undefined : { json }, undefined, key);
 
   /** An answer that is not a subscription (an older core, a proxy's page) reads as a brand that sells no plans. */
-  subscription = async () => {
-    const body = await this.get<Partial<Subscription> | null>(planPaths.subscription);
-    if (!body || typeof body.plan?.key !== 'string' || typeof body.currency !== 'string')
-      throw new ApiError(404, PLANS_NOT_OFFERED);
-    return {
-      ...body,
-      usage: Array.isArray(body.usage) ? body.usage : [],
-      features: Array.isArray(body.features) ? body.features : [],
-      addOns: Array.isArray(body.addOns) ? body.addOns : [],
-      canManage: body.canManage === true,
-    } as Subscription;
-  };
+  subscription = async () =>
+    asSubscription(await this.get<Partial<Subscription> | null>(planPaths.subscription));
   catalogue = () => this.get<Catalogue>(planPaths.catalogue);
   preview = ({ planKey, termMonths, cancel }: ChangeRequest) =>
     this.post<ChangePreview>(
       planPaths.preview,
       cancel ? { planKey, termMonths, cancel } : { planKey, termMonths },
     );
-  change = ({ planKey, termMonths }: ChangeRequest, key?: string) =>
-    this.post<ChangeResult>(planPaths.change, { planKey, termMonths }, key);
+  change = ({ planKey, termMonths, catalogueVersion }: ChangeRequest, key?: string) =>
+    this.post<ChangeResult>(
+      planPaths.change,
+      { planKey, termMonths, catalogueVersion, channel: CHANNEL },
+      key,
+    );
   keepPlan = () => this.api.call<Subscription>('DELETE', planPaths.pendingChange);
   cancel = (key?: string) => this.post<ChangeResult>(planPaths.cancel, undefined, key);
   addAddOn = (addOnKey: string, key?: string) =>
@@ -265,6 +347,14 @@ export class LivePlans implements PlansBackend {
   };
   invoices = async () => (await this.get<{ items: InvoiceView[] }>(planPaths.invoices)).items ?? [];
   invoice = (id: string) => this.get<InvoiceDetail>(planPaths.invoice(id));
+  proposals = async () => (await this.get<{ items?: Proposal[] }>(planPaths.proposals)).items ?? [];
+  acceptProposal = (id: string, catalogueVersion: number) =>
+    this.post<Proposal>(planPaths.acceptProposal(id), { catalogueVersion, channel: CHANNEL });
+  declineProposal = (id: string) => this.post<Proposal>(planPaths.declineProposal(id), { channel: CHANNEL });
+  withdrawPendingPayment = async (invoiceId: string) =>
+    asSubscription(
+      await this.api.call<Partial<Subscription> | null>('DELETE', planPaths.pendingPayment(invoiceId)),
+    );
 }
 
 /** A demo client without plans answers as a brand that sells none. */

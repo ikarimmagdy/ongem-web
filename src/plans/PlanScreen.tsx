@@ -21,6 +21,7 @@ import { useAsync } from '../lib/useAsync';
 import { AcctLast4, FilterChips, Load } from '../screens/common';
 import { useSession } from '../session';
 import {
+  catalogueStale,
   plansNotOffered,
   plansOf,
   type Catalogue,
@@ -37,6 +38,7 @@ import {
   type UsageView,
 } from './api';
 import { setSubscription } from './state';
+import { PlanFees, Proposals } from './PlanFees';
 import {
   dueReasonText,
   fitRefusalText,
@@ -206,6 +208,31 @@ function CurrentPlan({
       label: ends ? t('app.plan.current.ends') : t('app.plan.current.renews'),
       value: <span data-testid="plan-term-end">{formatDate(s.termEnd)}</span>,
     });
+  // G-630: the fee schedule the company accepted, and a newer one when it took force since.
+  rows.push({
+    label: t('app.plan.schedule.label'),
+    value: (
+      <span data-testid="plan-schedule">
+        {s.acceptedSchedule
+          ? t('app.plan.schedule.accepted', {
+              version: s.acceptedSchedule.version,
+              date: formatDate(s.acceptedSchedule.acceptedAt),
+            })
+          : t('app.plan.schedule.none')}
+        {!!s.catalogueVersion &&
+          s.catalogueVersion !== s.acceptedSchedule?.version &&
+          s.catalogueEffectiveAt && (
+            <span className="fw-row__sub" data-testid="plan-schedule-newer">
+              {' '}
+              {t('app.plan.schedule.newer', {
+                version: s.catalogueVersion,
+                date: formatDate(s.catalogueEffectiveAt),
+              })}
+            </span>
+          )}
+      </span>
+    ),
+  });
   if (s.nextCharge)
     rows.push({
       label: t('app.plan.current.next_charge'),
@@ -483,13 +510,16 @@ function ChangeDialog({
   cancel,
   onClose,
   onDone,
+  onStale,
 }: {
   request: ChangeRequest;
   planName: string;
   currency: string;
   cancel: boolean;
   onClose(): void;
-  onDone(s: Subscription): void;
+  onDone(s: Subscription, pendingPayment: boolean): void;
+  /** G-630: the plans changed since the page loaded; the page reloads them and says so. */
+  onStale(message: string): void;
 }) {
   const { api } = useSession();
   const [key] = useState(() => crypto.randomUUID());
@@ -507,8 +537,9 @@ function ChangeDialog({
     setError(null);
     try {
       const done = cancel ? await plansOf(api).cancel(key) : await plansOf(api).change(request, key);
-      onDone(done.subscription);
+      onDone(done.subscription, done.pendingPayment === true);
     } catch (e) {
+      if (catalogueStale(e)) return onStale(errorText(e));
       const list = refusalsOf(e);
       setRefused(list);
       setError(list.length ? null : planErrorText(e));
@@ -724,6 +755,7 @@ const INVOICE_STATUS: Record<InvoiceState, Status> = {
   PAID: 'success',
   DUE: 'failure',
   COLLECTING: 'info',
+  AWAITING_BANK_DEBIT: 'info',
   VOID: 'neutral',
 };
 
@@ -895,9 +927,19 @@ function Compare({
 export function PlanScreen() {
   const { api } = useSession();
   const toast = useToast();
-  const state = useAsync(() => plansOf(api).subscription(), [api]);
+  const [reload, setReload] = useState(0);
+  const state = useAsync(() => plansOf(api).subscription(), [api, reload]);
   const [changed, setChanged] = useState<Subscription | null>(null);
   const [n, setN] = useState(0);
+  const [stale, setStale] = useState<string | null>(null);
+  /** G-630: the fee schedule changed: read the plan and the plans again, and show the new schedule. */
+  const onStale = (message: string) => {
+    setChange(null);
+    setChanged(null);
+    setStale(message);
+    setReload((x) => x + 1);
+    setN((x) => x + 1);
+  };
   const catalogue = useAsync(() => plansOf(api).catalogue(), [api, n]);
   const [change, setChange] = useState<{ request: ChangeRequest; cancel: boolean } | null>(null);
   const [addOn, setAddOn] = useState<AddOnAsk | null>(null);
@@ -907,6 +949,7 @@ export function PlanScreen() {
   }, [loaded]);
   if (state.status === 'error' && plansNotOffered(state.error)) return <Navigate to="/" replace />;
   const apply = (s: Subscription, message: string) => {
+    setStale(null);
     setChanged(s);
     setSubscription(s);
     setN((x) => x + 1);
@@ -932,6 +975,13 @@ export function PlanScreen() {
           const s = changed ?? first;
           return (
             <div className="fw-stack fw-plan-page" data-testid="plan-page">
+              {stale && (
+                <div data-testid="plan-stale" role="status">
+                  <Notice status="info">
+                    {stale} {t('app.plan.stale')}
+                  </Notice>
+                </div>
+              )}
               <GraceNotice s={s} />
               <CurrentPlan
                 s={s}
@@ -945,6 +995,25 @@ export function PlanScreen() {
                         })
                     : undefined
                 }
+              />
+              <PlanFees
+                s={s}
+                planName={planName}
+                addOnName={(key) =>
+                  (catalogue.status === 'success'
+                    ? catalogue.data.addOns.find((a) => a.key === key)?.name
+                    : null) ?? key
+                }
+                onChanged={(next) => apply(next, t('app.plan.fees.withdrawn'))}
+              />
+              <Proposals
+                s={s}
+                catalogueVersion={
+                  catalogue.status === 'success' ? catalogue.data.catalogueVersion : undefined
+                }
+                planName={planName}
+                reloadKey={n}
+                onStale={onStale}
               />
               <Card title={t('app.plan.usage.title')} data-testid="plan-usage">
                 {s.usage.length ? (
@@ -966,7 +1035,12 @@ export function PlanScreen() {
                       <Compare
                         s={s}
                         catalogue={c}
-                        onChoose={(request) => setChange({ request, cancel: false })}
+                        onChoose={(request) =>
+                          setChange({
+                            request: { ...request, catalogueVersion: c.catalogueVersion },
+                            cancel: false,
+                          })
+                        }
                       />
                       <AddOns s={s} catalogue={c} onAsk={setAddOn} />
                     </>
@@ -981,14 +1055,17 @@ export function PlanScreen() {
                   currency={s.currency}
                   cancel={change.cancel}
                   onClose={() => setChange(null)}
-                  onDone={(next) =>
+                  onStale={onStale}
+                  onDone={(next, pendingPayment) =>
                     apply(
                       next,
-                      change.cancel && next.pendingChange
-                        ? t('app.plan.cancel.done')
-                        : next.pendingChange
-                          ? t('app.plan.preview.done_later')
-                          : t('app.plan.preview.done'),
+                      pendingPayment
+                        ? t('app.plan.preview.done_pending_payment')
+                        : change.cancel && next.pendingChange
+                          ? t('app.plan.cancel.done')
+                          : next.pendingChange
+                            ? t('app.plan.preview.done_later')
+                            : t('app.plan.preview.done'),
                     )
                   }
                 />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Account, CurrencyAccountOptions, ReceivingDetails } from '../api/types';
-import { errorText } from '../api/errors';
+import { Link } from 'react-router-dom';
+import { ApiError, errorText } from '../api/errors';
 import { Button, Card, Field, Input, KeyValue, Notice } from '@ongem/design-system';
 import { Select } from '../lib/Select';
 import { Modal } from '../lib/ui';
@@ -37,6 +38,7 @@ export function OpenCurrencyAccount({
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
+  const [needsLink, setNeedsLink] = useState(false);
   const [opened, setOpened] = useState<Account | null>(null);
   const inFlight = useRef(false);
   const option = choices.find((o) => o.currency === currency);
@@ -60,6 +62,7 @@ export function OpenCurrencyAccount({
       onOpened(a);
     } catch (e) {
       setFailure(errorText(e));
+      setNeedsLink(e instanceof ApiError && e.code === 'verified_external_account_required');
     } finally {
       inFlight.current = false;
       setBusy(false);
@@ -129,7 +132,21 @@ export function OpenCurrencyAccount({
               onChange={(e) => setNickname(e.target.value)}
             />
           </Field>
-          {failure && <Notice status="failure">{failure}</Notice>}
+          {failure && (
+            <Notice
+              status="failure"
+              action={
+                needsLink ? (
+                  // G-633: another account opens only once the company's own account at another bank is verified.
+                  <Link to="/payments/top-up" data-testid="currency-account-link-first">
+                    {t('app.accounts.open.link_first')}
+                  </Link>
+                ) : undefined
+              }
+            >
+              {failure}
+            </Notice>
+          )}
           <div className="fw-actions">
             <Button variant="secondary" type="button" disabled={busy} onClick={close}>
               {t('app.fx.cancel')}

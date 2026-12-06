@@ -37,6 +37,8 @@ import { ConvertScreen } from './Convert';
 import { SendAbroadScreen } from './SendAbroad';
 import { NewPayment } from './SendForm';
 import { setPageTitle } from '../lib/title';
+import { companyApproves } from '../lib/needs';
+import { StaffDecisions } from './StaffDecisions';
 
 /** Payments per page on the list (UX-16): the list stays short and the form beside it stays in view. */
 export const PAYMENTS_PAGE = 10;
@@ -67,7 +69,9 @@ export function paymentStatusLine(
     case 'PENDING_APPROVAL':
       return approvalBy === 'ONGEM'
         ? t('app.payments.status_line.pending_approval_ongem')
-        : t('app.payments.status_line.pending_approval');
+        : approvalBy === 'ADD_APPROVER'
+          ? t('app.payments.status_line.pending_approval_add_approver')
+          : t('app.payments.status_line.pending_approval');
     case 'REJECTED':
       return t('app.payments.status_line.rejected');
     case 'DRAFT':
@@ -281,6 +285,30 @@ export function timelineSteps(timeline: Payment['timeline']): { label: string; a
   return out;
 }
 
+/**
+ * G-638: the progress with the brand's own decisions on it, in time order. A staff decision reads "Approved by OnGem" or
+ * "Declined by OnGem" (the brand's name, never a person's) with whether every approval check was met.
+ */
+export function progressItems(p: Pick<Payment, 'timeline' | 'decisions'>) {
+  const items: { label: string; at: string; decision?: string; criteriaMet?: boolean | null }[] =
+    timelineSteps(p.timeline);
+  for (const d of p.decisions ?? [])
+    if (d.actorKind === 'BRAND_STAFF')
+      items.push({
+        label:
+          d.decision === 'REJECTED'
+            ? t('app.payments.decision.rejected_by', { by: d.by ?? '' })
+            : t('app.payments.decision.approved_by', { by: d.by ?? '' }),
+        at: d.at,
+        decision: d.decision,
+        criteriaMet: d.criteriaMet,
+      });
+  return items
+    .map((x, i) => ({ x, i }))
+    .sort((a, b) => Date.parse(a.x.at) - Date.parse(b.x.at) || a.i - b.i)
+    .map(({ x }) => x);
+}
+
 /** A payment's title: "Payment to Acme Supplies LLC", a transfer or a top-up to an account (FA-035). */
 export function paymentTitle(p: Payment, payee: string): string {
   return p.fundingSourceId
@@ -336,7 +364,7 @@ export function PaymentDetail({
         {(p) => {
           const payee = payeeName(p, accs, recs);
           const from = accs.find((a) => a.id === (p.fundingSourceId ? undefined : p.fromAccountId));
-          const steps = timelineSteps(p.timeline);
+          const progress = progressItems(p);
           return (
             <>
               {justSent && (
@@ -394,8 +422,20 @@ export function PaymentDetail({
                     </p>
                   )}
                 </div>
+                {p.state === 'PENDING_APPROVAL' && p.approvalBy === 'ADD_APPROVER' && (
+                  // G-637: nobody else in the company can approve and the brand no longer does; add a second approver.
+                  <div className="fw-actions" data-testid="payment-add-approver">
+                    <Link
+                      className="og-btn og-btn--primary og-btn--md"
+                      to="/team"
+                      data-testid="payment-add-approver-team"
+                    >
+                      {t('app.payments.add_approver.link')}
+                    </Link>
+                  </div>
+                )}
                 {p.state === 'PENDING_APPROVAL' &&
-                  p.approvalBy !== 'ONGEM' &&
+                  companyApproves(p.approvalBy) &&
                   can(Permission.PAYMENT_APPROVE) && (
                     <Approval
                       id={p.id}
@@ -419,19 +459,32 @@ export function PaymentDetail({
                     aria-label={t('app.payments.detail.timeline')}
                     data-testid="payment-timeline"
                   >
-                    {steps.map((step, i) => (
+                    {progress.map((step, i) => (
                       <li
                         key={i}
-                        className={i === steps.length - 1 ? 'fw-tl__item is-current' : 'fw-tl__item'}
+                        className={i === progress.length - 1 ? 'fw-tl__item is-current' : 'fw-tl__item'}
+                        data-testid={step.decision ? `payment-decision-${i}` : undefined}
                       >
                         <span className="fw-tl__dot" aria-hidden="true" />
                         <span>
                           <span className="fw-tl__label">{step.label}</span>
                           <span className="fw-tl__date">{formatDate(step.at, { time: true })}</span>
+                          {step.decision && step.criteriaMet != null && (
+                            <span className="fw-tl__date">
+                              {step.criteriaMet
+                                ? t('app.payments.decision.criteria_met')
+                                : t('app.payments.decision.criteria_not_met')}
+                            </span>
+                          )}
                         </span>
                       </li>
                     ))}
                   </ol>
+                  {progress.some((x) => x.decision) && (
+                    <Link to="/payments/staff-decisions" data-testid="payment-staff-decisions">
+                      {t('app.payments.staff_decisions.open')}
+                    </Link>
+                  )}
                 </section>
                 <section aria-labelledby={`pd-facts-${p.id}`}>
                   <h3 id={`pd-facts-${p.id}`} className="fw-pd__eyebrow">
@@ -648,6 +701,7 @@ export function Approvals() {
     [api],
   );
   const waitingAbroad = movements.status === 'success' ? movements.data : [];
+  const decided = useAsync(() => api.staffDecisions().catch(() => []), [api, n]);
   return (
     <>
       {waitingAbroad.length > 0 && (
@@ -674,7 +728,7 @@ export function Approvals() {
       <Load state={list} label="payments">
         {(page) => {
           const waiting = page.items.filter(
-            (p) => p.state === 'PENDING_APPROVAL' && p.approvalBy !== 'ONGEM',
+            (p) => p.state === 'PENDING_APPROVAL' && companyApproves(p.approvalBy),
           );
           return waiting.length ? (
             <ul className="fw-cards fw-cards--page" data-testid="approvals-list">
@@ -717,6 +771,13 @@ export function Approvals() {
           );
         }}
       </Load>
+      {decided.status === 'success' && decided.data.length > 0 && (
+        <p className="fw-hint">
+          <Link to="/payments/staff-decisions" data-testid="approvals-staff-decisions">
+            {t('app.payments.staff_decisions.open')}
+          </Link>
+        </p>
+      )}
     </>
   );
 }
@@ -752,7 +813,8 @@ export function PaymentsScreen() {
   );
   const waiting =
     pending.status === 'success' && pending.data
-      ? pending.data.items.filter((p) => p.state === 'PENDING_APPROVAL' && p.approvalBy !== 'ONGEM').length
+      ? pending.data.items.filter((p) => p.state === 'PENDING_APPROVAL' && companyApproves(p.approvalBy))
+          .length
       : 0;
   const [search] = useSearchParams();
   const tabs = (
@@ -762,6 +824,17 @@ export function PaymentsScreen() {
       international={(fxOn || intl) && movementsOn(flags)}
     />
   );
+  // G-638: the payments the brand approved or declined as the second person.
+  if (location.pathname.replace(/\/+$/, '') === '/payments/staff-decisions')
+    return (
+      <>
+        <PageHeader title={t('app.payments.title')} actions={<PaymentsActions current="all" />} />
+        {tabs}
+        <div className="fw-tab-panel" data-testid="payments-panel-staff-decisions">
+          <StaffDecisions accs={accs} recs={recs} />
+        </div>
+      </>
+    );
   // Design v7: Recipients is a page of its own, with its own title, under the same tabs.
   if (!intl && tab === 'recipients')
     return (
@@ -1008,7 +1081,8 @@ function PaymentsHub({
   const items = recent.status === 'success' ? recent.data.items : [];
   const approver = can(Permission.PAYMENT_APPROVE);
   const sender = can(Permission.PAYMENT_CREATE);
-  const toApprove = (p: Payment) => approver && p.state === 'PENDING_APPROVAL' && p.approvalBy !== 'ONGEM';
+  const toApprove = (p: Payment) =>
+    approver && p.state === 'PENDING_APPROVAL' && companyApproves(p.approvalBy);
   const needs = items.filter((p) => toApprove(p) || ['RETURNED', 'FAILED'].includes(p.state));
   const moving = items.filter((p) => IN_FLIGHT.includes(p.state) && !toApprove(p));
   const inFlight = items.filter((p) => IN_FLIGHT.includes(p.state));

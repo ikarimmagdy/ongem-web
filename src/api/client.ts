@@ -21,6 +21,9 @@ import type {
   CreateSchedule,
   PaymentSchedule,
   FundingSource,
+  FundingRequirement,
+  AccountClosure,
+  StaffDecision,
   LinkFundingSource,
   CreateRecipient,
   DisclosureEventView,
@@ -153,6 +156,8 @@ export interface OnGemApi {
   archiveRecipient(id: string): Promise<Recipient>;
   payments(cursor?: string | null, limit?: number): Promise<PaymentPage>;
   payment(id: string): Promise<Payment>;
+  /** G-638: every decision the brand's staff made on the company's payments, newest first. */
+  staffDecisions(): Promise<StaffDecision[]>;
   createPayment(request: CreatePayment): Promise<Payment>;
   /** Step-up, the same Idempotency-Key on the retry. */
   sendPayment(id: string): Promise<Payment>;
@@ -164,6 +169,10 @@ export interface OnGemApi {
   paymentReceipt(id: string): Promise<Blob>;
   /** G-40: the company's own accounts at other banks, not removed, newest first. */
   fundingSources(): Promise<FundingSource[]>;
+  /** G-633: whether a verified account of the company's own at another bank is required now, and whether it has one. */
+  fundingRequirement(): Promise<FundingRequirement>;
+  /** G-634, G-635: the account's closure status, its held balance and the last closure notice. */
+  accountClosure(accountId: string): Promise<AccountClosure>;
   /** One, read again at the bank: an UNVERIFIED one becomes VERIFIED once the bank holds it so. */
   fundingSource(id: string): Promise<FundingSource>;
   /** Step-up. Typed in, so it starts UNVERIFIED. */

@@ -8,6 +8,9 @@ import type {
   ChangePreview,
   ChangeRequest,
   ChangeResult,
+  AcceptedSchedule,
+  PendingPayment,
+  Proposal,
   ChargeLine,
   FitRefusal,
   Grant,
@@ -29,8 +32,11 @@ export interface DemoPlansDeps {
   used(): Record<string, number>;
   /** The last four digits of the account a charge is taken from. */
   accountLast4(): string | null;
-  /** `plan_limits`: Pro with every allowance used up; `plan_grace`: the renewal could not be collected. */
-  scenario(): 'plan_limits' | 'plan_grace' | null;
+  /**
+   * `plan_limits`: Pro with every allowance used up; `plan_grace`: the renewal could not be collected; `plan_fees`: an
+   * upgrade waiting for the bank's debit, unpaid fees and a staff proposal.
+   */
+  scenario(): 'plan_limits' | 'plan_grace' | 'plan_fees' | null;
 }
 
 /** The plan document as an operator would enter it (contract section 1); every price shown is computed from it. */
@@ -221,6 +227,13 @@ export class DemoPlans implements PlansBackend {
   private invoicesState: InvoiceDetail[] = [];
   private atLimits = false;
   private seq = 0;
+  /** G-630: the fee schedule version in force; tests raise it to stand for a new schedule taking force. */
+  catalogueVersion = 3;
+  private catalogueEffectiveAt: string;
+  private accepted: AcceptedSchedule | null = null;
+  private arrears: { amountMinor: number; currency: string }[] = [];
+  private pendingPaymentsState: PendingPayment[] = [];
+  private proposalsState: Proposal[] = [];
 
   constructor(private readonly d: DemoPlansDeps) {
     const now = Date.parse(d.now());
@@ -233,6 +246,72 @@ export class DemoPlans implements PlansBackend {
       this.seedInvoices();
     }
     if (scenario === 'plan_grace') this.startGrace();
+    this.catalogueEffectiveAt = new Date(now - 40 * DAY).toISOString();
+    this.accepted = {
+      version: this.catalogueVersion,
+      planKey: this.planKey,
+      termMonths: this.termMonths,
+      acceptedAt: this.termStart,
+      channel: 'WEB',
+      effectiveAt: this.catalogueEffectiveAt,
+    };
+    if (scenario === 'plan_fees') this.seedFees(now);
+  }
+
+  /** `plan_fees`: an add-on waiting for the bank's debit, a renewal fee still unpaid and a proposal from staff. */
+  private seedFees(now: number) {
+    const currency = this.d.currency();
+    const pack = ADD_ONS[1]!;
+    const inv = this.issue(
+      'ADD_ON',
+      [{ kind: 'ADD_ON', label: pack.name, amountMinor: pack.monthlyPriceMinor }],
+      new Date(now - DAY).toISOString(),
+      [this.termStart, this.termEnd],
+      'AWAITING_BANK_DEBIT',
+    );
+    this.pendingPaymentsState = [
+      {
+        invoiceId: inv.id,
+        number: inv.number,
+        type: 'ADD_ON',
+        addOnKey: pack.key,
+        amountMinor: inv.totalMinor,
+        currency,
+        invoiceState: 'AWAITING_BANK_DEBIT',
+      },
+    ];
+    this.arrears = [{ amountMinor: 4_900, currency }];
+    this.proposalsState = [
+      {
+        id: 'prp_demo_1',
+        planKey: 'pro',
+        planName: PLANS.find((p) => p.key === 'pro')!.name,
+        termMonths: 12,
+        grant: 'PAID',
+        reason: 'You asked support for a yearly plan with fewer cards.',
+        state: 'PROPOSED',
+        proposedAt: new Date(now - 2 * DAY).toISOString(),
+        expiresAt: new Date(now + 12 * DAY).toISOString(),
+        decidedAt: null,
+      },
+    ];
+  }
+
+  /** G-630: a choice must cite the schedule shown, and it must still be the one in force. */
+  private checkVersion(version: number | undefined) {
+    if (version === undefined || version === null) throw new DemoApiError(422, 'catalogue_version_required');
+    if (version !== this.catalogueVersion) throw new DemoApiError(409, 'catalogue_version_stale');
+  }
+
+  private acceptSchedule(planKey: string, termMonths: number, channel: string) {
+    this.accepted = {
+      version: this.catalogueVersion,
+      planKey,
+      termMonths,
+      acceptedAt: this.d.now(),
+      channel,
+      effectiveAt: this.catalogueEffectiveAt,
+    };
   }
 
   /**
@@ -365,6 +444,11 @@ export class DemoPlans implements PlansBackend {
         endsAt: h.state === 'REMOVING' ? this.termEnd : null,
       })),
       canManage: this.canManage(),
+      catalogueVersion: this.catalogueVersion,
+      catalogueEffectiveAt: this.catalogueEffectiveAt,
+      acceptedSchedule: this.accepted,
+      arrears: this.arrears,
+      pendingPayments: this.pendingPaymentsState,
     };
   }
 
@@ -426,6 +510,8 @@ export class DemoPlans implements PlansBackend {
       plans: PLANS.map((p) => this.cataloguePlan(p)),
       addOns: ADD_ONS.map((a) => this.addOnView(a, this.addOnAvailable(a))),
       fallbackPlan: SETTINGS.fallbackPlan,
+      catalogueVersion: this.catalogueVersion,
+      catalogueEffectiveAt: this.catalogueEffectiveAt,
       featureCatalogue: FEATURES.map(([key, title, description]) => ({ key, title, description })),
       allowanceCatalogue: ALLOWANCES.map(([key, title, description, unit, period]) => ({
         key,
@@ -717,6 +803,7 @@ export class DemoPlans implements PlansBackend {
 
   change = async (r: ChangeRequest): Promise<ChangeResult> => {
     this.requireManage();
+    this.checkVersion(r.catalogueVersion);
     const p = this.previewOf(r);
     if (p.refusals.length)
       throw new DemoApiError(409, 'plan_does_not_fit', undefined, undefined, undefined, undefined, {
@@ -746,6 +833,7 @@ export class DemoPlans implements PlansBackend {
         effectiveAt: this.termEnd,
       };
     }
+    if (p.effect !== 'NONE') this.acceptSchedule(target.key, r.termMonths, 'WEB');
     return this.d.log('planChange', { subscription: this.view(), invoiceId });
   };
 
@@ -850,5 +938,39 @@ export class DemoPlans implements PlansBackend {
     const found = this.invoicesState.find((i) => i.id === id);
     if (!found) throw new DemoApiError(404, 'invoice_not_found');
     return this.d.log('planInvoice', found);
+  };
+
+  proposals = async () => {
+    this.requireOffered();
+    return this.d.log('planProposals', this.proposalsState);
+  };
+
+  private answer(id: string, state: 'ACCEPTED' | 'DECLINED'): Proposal {
+    const p = this.proposalsState.find((x) => x.id === id && x.state === 'PROPOSED');
+    if (!p) throw new DemoApiError(404, 'proposal_not_found');
+    const next = { ...p, state, decidedAt: this.d.now() };
+    this.proposalsState = this.proposalsState.map((x) => (x.id === id ? next : x));
+    return next;
+  }
+
+  acceptProposal = async (id: string, catalogueVersion: number) => {
+    this.requireManage();
+    this.checkVersion(catalogueVersion);
+    return this.d.log('planAcceptProposal', this.answer(id, 'ACCEPTED'));
+  };
+
+  declineProposal = async (id: string) => {
+    this.requireManage();
+    return this.d.log('planDeclineProposal', this.answer(id, 'DECLINED'));
+  };
+
+  withdrawPendingPayment = async (invoiceId: string) => {
+    this.requireManage();
+    const p = this.pendingPaymentsState.find((x) => x.invoiceId === invoiceId);
+    if (!p) throw new DemoApiError(404, 'invoice_not_found');
+    if (p.invoiceState !== 'DUE') throw new DemoApiError(409, 'invalid_transition');
+    this.pendingPaymentsState = this.pendingPaymentsState.filter((x) => x !== p);
+    this.invoicesState = this.invoicesState.map((i) => (i.id === invoiceId ? { ...i, state: 'VOID' } : i));
+    return this.d.log('planWithdrawPending', this.view());
   };
 }

@@ -200,6 +200,9 @@ const SCENARIOS: DemoScenario[] = [
   'spend_review',
   'plan_limits',
   'plan_grace',
+  'plan_fees',
+  'closing',
+  'pilot',
 ];
 
 /**

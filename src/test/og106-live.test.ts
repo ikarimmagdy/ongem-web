@@ -74,7 +74,7 @@ describe('OG-106 subscription calls on the live client', () => {
       expect(s.headers.Authorization).toBe('Bearer t');
       expect(s.headers['X-Company-Id']).toBe('cmp_1');
     }
-    expect(JSON.parse(seen[3]!.body as string)).toEqual({ planKey: 'ultra', termMonths: 12 });
+    expect(JSON.parse(seen[3]!.body as string)).toEqual({ planKey: 'ultra', termMonths: 12, channel: 'WEB' });
     expect(JSON.parse(seen[6]!.body as string)).toEqual({ key: 'cards_pack_5' });
   });
 

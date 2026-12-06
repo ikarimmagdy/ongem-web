@@ -22,6 +22,7 @@ import type {
   DeviceView,
   InviteStatus,
   SignUpConsent,
+  StaffDecision,
 } from './types';
 
 export interface LiveOptions {
@@ -433,6 +434,7 @@ export class LiveOnGemApi implements OnGemApi {
   accounts: OnGemApi['accounts'] = () => this.call('GET', paths.accounts);
   accountsTotal: OnGemApi['accountsTotal'] = () => this.call('GET', paths.accountsTotal);
   account: OnGemApi['account'] = (id: string) => this.call('GET', paths.account(id));
+  accountClosure: OnGemApi['accountClosure'] = (id) => this.call('GET', paths.accountClosure(id));
   transactions: OnGemApi['transactions'] = (id: string, limit: number) =>
     this.call('GET', paths.transactions(id, Math.min(100, Math.max(1, limit))));
   statements: OnGemApi['statements'] = (id: string) => this.call('GET', paths.statements(id));
@@ -459,6 +461,8 @@ export class LiveOnGemApi implements OnGemApi {
   payments: OnGemApi['payments'] = (cursor?: string | null, limit = 20) =>
     this.call('GET', paths.payments(cursor, limit));
   payment: OnGemApi['payment'] = (id: string) => this.call('GET', paths.payment(id));
+  staffDecisions: OnGemApi['staffDecisions'] = async () =>
+    (await this.call<{ items?: StaffDecision[] }>('GET', paths.staffDecisions)).items ?? [];
   createPayment: OnGemApi['createPayment'] = (p: CreatePayment) =>
     this.call('POST', paths.createPayment, { json: p });
   sendPayment: OnGemApi['sendPayment'] = (id: string) => this.call('POST', paths.sendPayment(id));
@@ -478,6 +482,7 @@ export class LiveOnGemApi implements OnGemApi {
     );
   securitySummary: OnGemApi['securitySummary'] = () => this.call('GET', paths.security);
   fundingSources: OnGemApi['fundingSources'] = () => this.call('GET', paths.fundingSources);
+  fundingRequirement: OnGemApi['fundingRequirement'] = () => this.call('GET', paths.fundingRequirement);
   fundingSource: OnGemApi['fundingSource'] = (id) => this.call('GET', paths.fundingSource(id));
   linkFundingSource: OnGemApi['linkFundingSource'] = (r) =>
     this.call('POST', paths.fundingSources, { json: r });

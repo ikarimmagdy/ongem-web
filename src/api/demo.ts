@@ -150,7 +150,10 @@ export type DemoScenario =
   | 'invites'
   | 'spend_review'
   | 'plan_limits'
-  | 'plan_grace';
+  | 'plan_grace'
+  | 'plan_fees'
+  | 'closing'
+  | 'pilot';
 
 const COMPANY_SUFFIX = /_(cmp_[A-Za-z0-9_]+)$/;
 /** Web A-23: ongem-core's `ongem.identity.devices.hide-signed-out-after` default, 30 days. */
@@ -235,7 +238,117 @@ export class DemoOnGemApi implements OnGemApi {
       this.accountsState = [...this.accountsState, ...demoForeignAccounts()];
     if (company && company !== this.home)
       this.accountsState = this.accountsState.map((a) => ({ ...a, id: `${a.id}_${company}` }));
+    // G-634: `?state=closing` holds the second account's balance for the closure payout, with no own account verified.
+    if (opts.scenario === 'closing') {
+      const second = this.accountsState[1];
+      if (second)
+        this.accountsState = this.accountsState.map((a) =>
+          a.id === second.id ? { ...a, status: 'RESTRICTED' } : a,
+        );
+      this.fundingState = this.fundingState.filter((f) => f.state !== 'VERIFIED');
+    }
+    // G-637, G-638: `?state=pilot`: a payment staff approved, and one waiting for the company to add an approver.
+    if (opts.scenario === 'pilot') {
+      const waiting = this.paymentsState.find((p) => p.state === 'PENDING_APPROVAL');
+      const sent = this.paymentsState.find((p) => p.state === 'SENT');
+      this.paymentsState = this.paymentsState.map((p) =>
+        p === waiting
+          ? { ...p, approvalBy: 'ADD_APPROVER' }
+          : p === sent
+            ? {
+                ...p,
+                decisions: [
+                  {
+                    actorKind: 'BRAND_STAFF',
+                    decision: 'APPROVED',
+                    at: p.timeline[1]?.at ?? p.createdAt ?? this.now(),
+                    by: activeBrand().names.product,
+                    criteriaMet: true,
+                  },
+                ],
+              }
+            : p,
+      );
+    }
   }
+
+  /** G-633: as ongem-core's default setting, a verified own account is required while a closure balance is held. */
+  fundingRequirement = async () => {
+    this.require(Permission.PAYMENT_VIEW);
+    const held = this.accountsState.some((a) => a.status === 'RESTRICTED');
+    return this.log('fundingRequirement', {
+      requiredWhen: 'WHILE_BALANCE_HELD',
+      required: held,
+      met: this.fundingState.some((f) => f.state === 'VERIFIED'),
+    });
+  };
+
+  /** G-634, G-635: a RESTRICTED account holds its balance for the payout; a verified own account proposes the payout. */
+  accountClosure = async (id: string) => {
+    const a = await this.account(id);
+    if (a.status !== 'RESTRICTED')
+      return this.log('accountClosure', {
+        accountId: id,
+        status: a.status,
+        closing: false,
+        hold: null,
+        notice: null,
+      });
+    const day = 24 * 60 * 60 * 1000;
+    const at = (days: number) => new Date(Date.parse(this.now()) + days * day).toISOString();
+    const own = this.fundingState.find((f) => f.state === 'VERIFIED');
+    const currency = a.balance?.posted.currency ?? REGION_CONFIG.currency;
+    const heldMinor = a.balance?.posted.amountMinor ?? 0;
+    return this.log('accountClosure', {
+      accountId: id,
+      status: a.status,
+      closing: true,
+      hold: {
+        state: own ? 'PAYOUT_PROPOSED' : 'HELD',
+        amountMinor: heldMinor,
+        currency,
+        deadline: at(60),
+        linkRequired: !own,
+      },
+      notice: {
+        closureDate: at(30).slice(0, 10),
+        startedBy: 'COMPANY',
+        payout: 'HOLD_FOR_PAYOUT',
+        destinationLast4: own?.last4 ?? null,
+        destinationBank: own?.nickname ?? null,
+        pendingPayments: 1,
+        pendingMinor: 12_500,
+        currency,
+        arrearsMinor: 4_900,
+        arrearsCurrency: currency,
+        negativeMinor: 0,
+        heldMinor,
+        linkRequired: !own,
+        deadline: at(60),
+      },
+      noticeSentAt: this.now(),
+    });
+  };
+
+  /** G-638: the staff decisions on this company's payments, newest first. */
+  staffDecisions = async () => {
+    this.require(Permission.PAYMENT_VIEW);
+    const items = this.paymentsState
+      .flatMap((p) =>
+        (p.decisions ?? [])
+          .filter((d) => d.actorKind === 'BRAND_STAFF')
+          .map((d) => ({
+            paymentId: p.id,
+            decision: d.decision,
+            at: d.at,
+            by: d.by ?? activeBrand().names.product,
+            criteriaMet: d.criteriaMet ?? null,
+            reason: d.decision === 'REJECTED' ? (p.declineReason ?? null) : null,
+          })),
+      )
+      .sort((x, y) => y.at.localeCompare(x.at));
+    return this.log('staffDecisions', items);
+  };
 
   /** OG-055: a sample Get paid in a build with acceptance on (the shell shows it only then). */
   readonly acceptance = ACCEPTANCE_ENABLED
@@ -304,7 +417,9 @@ export class DemoOnGemApi implements OnGemApi {
       }),
       accountLast4: () => this.accountsState[0]?.last4 ?? null,
       scenario: () =>
-        this.opts.scenario === 'plan_limits' || this.opts.scenario === 'plan_grace'
+        this.opts.scenario === 'plan_limits' ||
+        this.opts.scenario === 'plan_grace' ||
+        this.opts.scenario === 'plan_fees'
           ? this.opts.scenario
           : null,
     });
@@ -1010,6 +1125,9 @@ export class DemoOnGemApi implements OnGemApi {
   removeFundingSource = async (id: string) => {
     this.require(Permission.RECIPIENT_MANAGE);
     const f = this.fundingState.find((x) => x.id === id) ?? this.notFound('funding_source');
+    const verified = this.fundingState.filter((x) => x.state === 'VERIFIED');
+    if ((await this.fundingRequirement()).required && f.state === 'VERIFIED' && verified.length === 1)
+      throw new DemoApiError(409, 'last_verified_account_required');
     await this.stepUp('funding_source', { action: 'funding_remove', last4: f.last4 ?? undefined });
     const removed = { ...f, state: 'REMOVED' };
     this.fundingState = this.fundingState.map((x) => (x.id === id ? removed : x));

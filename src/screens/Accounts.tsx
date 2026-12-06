@@ -157,6 +157,9 @@ export function StatementModal({ statement, onClose }: { statement: Statement | 
   );
 }
 
+/** The states in which an account has closure details (G-634): RESTRICTED holds a balance for the payout. */
+const CLOSURE_STATES = new Set(['RESTRICTED', 'CLOSING', 'CLOSED']);
+
 function AccountDetail({ id }: { id: string }) {
   const { api } = useSession();
   const [limit, setLimit] = useState(PAGE);
@@ -217,6 +220,19 @@ function AccountDetail({ id }: { id: string }) {
             }
           />
           {a.balance?.stale && <p className="fw-stale">{t('app.accounts.stale_balance')}</p>}
+          {CLOSURE_STATES.has(a.status) && (
+            // G-634, G-635: a closing account says what happens to its balance and payments.
+            <Notice
+              status="pending"
+              action={
+                <Link to={`/accounts/${a.id}/closure`} data-testid="account-closure-open">
+                  {t('app.accounts.closure.open')}
+                </Link>
+              }
+            >
+              <span data-testid="account-closure-notice">{t('app.accounts.closure.notice')}</span>
+            </Notice>
+          )}
           <div className="fw-grid2">
             <div className="fw-stack">
               <Panel

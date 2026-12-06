@@ -25,6 +25,13 @@ export type NeedItem =
   | { kind: 'card'; id: string; state: 'FROZEN' | 'PENDING'; last4: string; to: string }
   | { kind: 'notice'; id: string; title: string; to: string };
 
+/**
+ * Whether a person of the company approves a payment waiting for approval: not when OnGem approves it (Q-091, G-636), and
+ * not when the company must first add a second approver (G-637, ADD_APPROVER).
+ */
+export const companyApproves = (approvalBy?: Payment['approvalBy']) =>
+  approvalBy !== 'ONGEM' && approvalBy !== 'ADD_APPROVER';
+
 export const MAX_APPROVALS = 5;
 export const MAX_NOTICES = 3;
 
@@ -46,7 +53,7 @@ export function needsItems(input: {
   const out: NeedItem[] = [];
   if (input.canApprove)
     for (const p of input.payments
-      .filter((x) => x.state === 'PENDING_APPROVAL' && x.approvalBy !== 'ONGEM')
+      .filter((x) => x.state === 'PENDING_APPROVAL' && companyApproves(x.approvalBy))
       .slice(0, MAX_APPROVALS))
       out.push({
         kind: 'approval',
