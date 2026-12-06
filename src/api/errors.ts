@@ -216,6 +216,16 @@ const KNOWN = new Set([
   'sms_consent_outdated',
   'sms_consent_unavailable',
   'sms_code_limit',
+  // Counsel's points (G-630 to G-638): codes a founder can meet.
+  'catalogue_version_required',
+  'catalogue_version_stale',
+  'change_pending_payment',
+  'proposal_not_found',
+  'last_verified_account_required',
+  'verified_external_account_required',
+  'hold_not_needed',
+  'pilot_staff_approval_ended',
+  'payee_changed_since_creation',
   ...OG054_CODES,
 ]);
 

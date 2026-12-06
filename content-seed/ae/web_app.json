@@ -32263,6 +32263,1200 @@
       "meta": {},
       "en": "Transfer requested",
       "ar": "تم طلب التحويل"
+    },
+    {
+      "key": "app.errors.sign_off_required",
+      "format": "text",
+      "description": "Error shown for the API problem code sign_off_required (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This setting is locked. Add the reference of the written sign-off.",
+      "ar": "هذا الإعداد مقفل. أضف مرجع الموافقة المكتوبة."
+    },
+    {
+      "key": "app.errors.signer_not_authorised",
+      "format": "text",
+      "description": "Error shown for the API problem code signer_not_authorised (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The sign-off must come from an authorised signer.",
+      "ar": "يجب أن تصدر الموافقة عن موقّع مخوّل."
+    },
+    {
+      "key": "app.errors.locked_setting_signers_not_configured",
+      "format": "text",
+      "description": "Error shown for the API problem code locked_setting_signers_not_configured (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This setting is locked and no authorised signer is set up yet, so it cannot be changed.",
+      "ar": "هذا الإعداد مقفل ولم يُحدَّد أي موقّع مخوّل بعد، لذا لا يمكن تغييره."
+    },
+    {
+      "key": "app.errors.catalogue_version_required",
+      "format": "text",
+      "description": "Error shown for the API problem code catalogue_version_required (G-630)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Reload the plans and choose again.",
+      "ar": "أعد تحميل الباقات واختر مرة أخرى."
+    },
+    {
+      "key": "app.errors.catalogue_version_stale",
+      "format": "text",
+      "description": "Error shown for the API problem code catalogue_version_stale (G-630)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The plans or prices changed since you opened this page. Review them and choose again.",
+      "ar": "تغيرت الباقات أو الأسعار منذ فتحت هذه الصفحة. راجعها واختر مرة أخرى."
+    },
+    {
+      "key": "app.errors.change_pending_payment",
+      "format": "text",
+      "description": "Error shown for the API problem code change_pending_payment (G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Another plan change is waiting for its fee to be paid. It starts once the fee is paid, or you can withdraw it.",
+      "ar": "هناك تغيير آخر في الباقة ينتظر دفع رسومه. يبدأ بعد دفع الرسوم، أو يمكنك سحبه."
+    },
+    {
+      "key": "app.errors.customer_request_reference_required",
+      "format": "text",
+      "description": "Error shown for the API problem code customer_request_reference_required (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add the customer's support ticket or their accepted proposal.",
+      "ar": "أضف تذكرة دعم العميل أو موافقته على الاقتراح."
+    },
+    {
+      "key": "app.errors.customer_request_reference_not_found",
+      "format": "text",
+      "description": "Error shown for the API problem code customer_request_reference_not_found (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "We could not find that support ticket or accepted proposal for this company.",
+      "ar": "لم نجد تذكرة الدعم أو الاقتراح المقبول لهذه الشركة."
+    },
+    {
+      "key": "app.errors.consent_not_accepted",
+      "format": "text",
+      "description": "Error shown for the API problem code consent_not_accepted (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The customer has not accepted this proposal, or it was already used.",
+      "ar": "لم يقبل العميل هذا الاقتراح، أو تم استخدامه من قبل."
+    },
+    {
+      "key": "app.errors.proposal_not_found",
+      "format": "text",
+      "description": "Error shown for the API problem code proposal_not_found (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This plan proposal is no longer available.",
+      "ar": "لم يعد اقتراح الباقة هذا متاحا."
+    },
+    {
+      "key": "app.errors.last_verified_account_required",
+      "format": "text",
+      "description": "Error shown for the API problem code last_verified_account_required (G-633)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Link and verify another account at another bank before you remove this one, so a closing balance always has an account of yours to go to.",
+      "ar": "اربط حسابًا آخر لدى بنك آخر وتحقق منه قبل إزالة هذا الحساب، حتى يكون لرصيد أي حساب يُغلق حساب لك يذهب إليه."
+    },
+    {
+      "key": "app.errors.verified_external_account_required",
+      "format": "text",
+      "description": "Error shown for the API problem code verified_external_account_required (G-633)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Link your company's own account at another bank and have it verified before you open another account.",
+      "ar": "اربط حساب شركتك لدى بنك آخر وأكمل التحقق منه قبل فتح حساب آخر."
+    },
+    {
+      "key": "app.errors.hold_not_needed",
+      "format": "text",
+      "description": "Error shown for the API problem code hold_not_needed (G-634)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This balance can be paid out now, so it is not held.",
+      "ar": "يمكن صرف هذا الرصيد الآن، لذا لا يُحتفظ به."
+    },
+    {
+      "key": "app.errors.pilot_criteria_not_configured",
+      "format": "text",
+      "description": "Error shown for the API problem code pilot_criteria_not_configured (G-636)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Staff cannot decide this payment yet. Add a second person who can approve payments, or wait for staff approval to be set up.",
+      "ar": "لا يمكن للموظفين البت في هذه الدفعة بعد. أضف شخصًا ثانيًا يمكنه الموافقة على الدفعات، أو انتظر حتى يتم إعداد موافقة الموظفين."
+    },
+    {
+      "key": "app.errors.pilot_staff_approval_ended",
+      "format": "text",
+      "description": "Error shown for the API problem code pilot_staff_approval_ended (G-637)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Staff no longer approve payments for your company. Add a second person who can approve payments.",
+      "ar": "لم يعد الموظفون يوافقون على دفعات شركتك. أضف شخصًا ثانيًا يمكنه الموافقة على الدفعات."
+    },
+    {
+      "key": "app.errors.pilot_criteria_unanswered",
+      "format": "text",
+      "description": "Error shown for the API problem code pilot_criteria_unanswered (G-636)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Answer every approval check before deciding this payment.",
+      "ar": "أجب عن كل فحوصات الموافقة قبل البت في هذه الدفعة."
+    },
+    {
+      "key": "app.errors.pilot_criteria_not_met",
+      "format": "text",
+      "description": "Error shown for the API problem code pilot_criteria_not_met (G-636)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not every approval check is met, so this payment cannot be approved. Decline it with the reason.",
+      "ar": "لم تتحقق كل فحوصات الموافقة، لذا لا يمكن الموافقة على هذه الدفعة. ارفضها مع ذكر السبب."
+    },
+    {
+      "key": "app.errors.payee_changed_since_creation",
+      "format": "text",
+      "description": "Error shown for the API problem code payee_changed_since_creation (G-639)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The recipient's details changed after this payment was made, so it cannot be sent. Make a new payment.",
+      "ar": "تغيرت بيانات المستلم بعد إنشاء هذه الدفعة، لذا لا يمكن إرسالها. أنشئ دفعة جديدة."
+    },
+    {
+      "key": "app.plan.schedule.accepted",
+      "format": "text",
+      "description": "Plan and billing: the fee schedule version the company accepted and when (G-630)",
+      "placeholders": [
+        "date",
+        "version"
+      ],
+      "meta": {},
+      "en": "Fee schedule version {version}, accepted on {date}",
+      "ar": "جدول الرسوم الإصدار {version}، تم قبوله في {date}"
+    },
+    {
+      "key": "app.plan.schedule.none",
+      "format": "text",
+      "description": "Plan and billing: no accepted fee schedule is recorded yet (G-630)",
+      "placeholders": [],
+      "meta": {},
+      "en": "No accepted fee schedule is recorded yet. The version you accept is recorded when you next choose a plan.",
+      "ar": "لا يوجد جدول رسوم مقبول مسجّل بعد. يُسجَّل الإصدار الذي تقبله عند اختيارك خطة في المرة القادمة."
+    },
+    {
+      "key": "app.plan.schedule.newer",
+      "format": "text",
+      "description": "Plan and billing: a newer fee schedule version applies from a date (G-630)",
+      "placeholders": [
+        "date",
+        "version"
+      ],
+      "meta": {},
+      "en": "Fee schedule version {version} applies from {date}.",
+      "ar": "يسري جدول الرسوم الإصدار {version} اعتباراً من {date}."
+    },
+    {
+      "key": "app.plan.schedule.label",
+      "format": "text",
+      "description": "Plan and billing: label of the accepted fee schedule row (G-630)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Fee schedule",
+      "ar": "جدول الرسوم"
+    },
+    {
+      "key": "app.plan.stale",
+      "format": "text",
+      "description": "Plan and billing: the plans or prices changed while the page was open; the new schedule is shown (G-630)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The new fee schedule is shown below.",
+      "ar": "يظهر جدول الرسوم الجديد أدناه."
+    },
+    {
+      "key": "app.plan.preview.done_pending_payment",
+      "format": "text",
+      "description": "Toast: the plan change waits for its fee to be paid (G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan change starts once its fee is paid.",
+      "ar": "يبدأ تغيير خطتك بعد دفع رسومه."
+    },
+    {
+      "key": "app.plan.fees.title",
+      "format": "text",
+      "description": "Plan and billing: card of fees still due and changes waiting for their fee (G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Fees to pay",
+      "ar": "رسوم مستحقة الدفع"
+    },
+    {
+      "key": "app.plan.fees.arrears_title",
+      "format": "text",
+      "description": "Plan and billing: plan fees that are still due (G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Unpaid plan fees",
+      "ar": "رسوم خطة غير مدفوعة"
+    },
+    {
+      "key": "app.plan.fees.arrears_text",
+      "format": "text",
+      "description": "Plan and billing: what unpaid plan fees mean (G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "These plan fees were not paid and stay due.",
+      "ar": "لم تُدفع رسوم الخطة هذه وتبقى مستحقة."
+    },
+    {
+      "key": "app.plan.fees.change",
+      "format": "text",
+      "description": "Plan and billing: a plan change waiting for its fee (G-632)",
+      "placeholders": [
+        "plan"
+      ],
+      "meta": {},
+      "en": "Change to {plan}",
+      "ar": "التغيير إلى {plan}"
+    },
+    {
+      "key": "app.plan.fees.add_on",
+      "format": "text",
+      "description": "Plan and billing: an add-on waiting for its fee (G-632)",
+      "placeholders": [
+        "name"
+      ],
+      "meta": {},
+      "en": "Add {name}",
+      "ar": "إضافة {name}"
+    },
+    {
+      "key": "app.plan.fees.pending_text",
+      "format": "text",
+      "description": "Plan and billing: a change takes force once its fee is paid (G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "It starts once its fee is paid.",
+      "ar": "يبدأ بعد دفع رسومه."
+    },
+    {
+      "key": "app.plan.fees.awaiting_bank_text",
+      "format": "text",
+      "description": "Plan and billing: the bank debits the fee itself (G-629, G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank takes this fee from your account. It starts once the bank has taken it.",
+      "ar": "يأخذ البنك هذه الرسوم من حسابك. يبدأ بعد أن يأخذها البنك."
+    },
+    {
+      "key": "app.plan.fees.withdraw",
+      "format": "text",
+      "description": "Plan and billing: button to withdraw a change still waiting for its fee (G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Withdraw",
+      "ar": "سحب"
+    },
+    {
+      "key": "app.plan.fees.withdrawn",
+      "format": "text",
+      "description": "Toast: a change waiting for its fee was withdrawn (G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The change was withdrawn.",
+      "ar": "تم سحب التغيير."
+    },
+    {
+      "key": "app.plan.proposals.title",
+      "format": "text",
+      "description": "Plan and billing: plan changes {brand} staff propose (G-631)",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "Plan changes proposed by {brand}",
+      "ar": "تغييرات الخطة المقترحة من {brand}"
+    },
+    {
+      "key": "app.plan.proposals.offer",
+      "format": "text",
+      "description": "Plan and billing: a proposed plan and term (G-631)",
+      "placeholders": [
+        "plan",
+        "term"
+      ],
+      "meta": {},
+      "en": "{plan}, {term}",
+      "ar": "{plan}، {term}"
+    },
+    {
+      "key": "app.plan.proposals.complimentary",
+      "format": "text",
+      "description": "Plan and billing: the proposed plan is given at no charge (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "At no charge",
+      "ar": "دون رسوم"
+    },
+    {
+      "key": "app.plan.proposals.reason",
+      "format": "text",
+      "description": "Plan and billing: the reason staff gave for a proposal (G-631)",
+      "placeholders": [
+        "reason"
+      ],
+      "meta": {},
+      "en": "Reason: {reason}",
+      "ar": "السبب: {reason}"
+    },
+    {
+      "key": "app.plan.proposals.expires",
+      "format": "text",
+      "description": "Plan and billing: until when a proposal can be answered (G-631)",
+      "placeholders": [
+        "date"
+      ],
+      "meta": {},
+      "en": "Answer by {date}",
+      "ar": "أجب قبل {date}"
+    },
+    {
+      "key": "app.plan.proposals.proposed_on",
+      "format": "text",
+      "description": "Plan and billing: when a proposal was made (G-631)",
+      "placeholders": [
+        "date"
+      ],
+      "meta": {},
+      "en": "Proposed on {date}",
+      "ar": "اقتُرح في {date}"
+    },
+    {
+      "key": "app.plan.proposals.accept",
+      "format": "text",
+      "description": "Plan and billing: accept a proposed plan change (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Accept",
+      "ar": "قبول"
+    },
+    {
+      "key": "app.plan.proposals.decline",
+      "format": "text",
+      "description": "Plan and billing: decline a proposed plan change (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Decline",
+      "ar": "رفض"
+    },
+    {
+      "key": "app.plan.proposals.note",
+      "format": "text",
+      "description": "Plan and billing: what accepting a proposal does (G-631)",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "Accepting records your consent and the fee schedule shown. Your plan changes only when {brand} makes the change.",
+      "ar": "يسجّل القبول موافقتك وجدول الرسوم المعروض. لا تتغير خطتك إلا عندما يُجري {brand} التغيير."
+    },
+    {
+      "key": "app.common.loading.plan_proposals",
+      "format": "text",
+      "description": "Loading: plan proposals",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading plan proposals",
+      "ar": "جارٍ تحميل اقتراحات الخطة"
+    },
+    {
+      "key": "app.topup.requirement.title",
+      "format": "text",
+      "description": "Add money: the company must link and verify its own account at another bank (G-633)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Link your own account at another bank",
+      "ar": "اربط حساباً لشركتك في بنك آخر"
+    },
+    {
+      "key": "app.topup.requirement.held",
+      "format": "text",
+      "description": "Add money: why the account is needed while a balance is held (G-633)",
+      "placeholders": [],
+      "meta": {},
+      "en": "A balance of yours is held until your company has its own verified account at another bank to pay it out to. Link one and verify it.",
+      "ar": "رصيد لك محتجز حتى يكون لشركتك حساب خاص بها موثّق في بنك آخر لتحويله إليه. اربط حساباً ووثّقه."
+    },
+    {
+      "key": "app.topup.requirement.deposit",
+      "format": "text",
+      "description": "Add money: the account is needed before the first deposit (G-633)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Before your first deposit, link your company's own account at another bank and verify it.",
+      "ar": "قبل أول إيداع، اربط حساباً لشركتك في بنك آخر ووثّقه."
+    },
+    {
+      "key": "app.topup.requirement.opening",
+      "format": "text",
+      "description": "Add money: the account is needed before another account opens (G-633)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Before another account can open, link your company's own account at another bank and verify it.",
+      "ar": "قبل فتح حساب آخر، اربط حساباً لشركتك في بنك آخر ووثّقه."
+    },
+    {
+      "key": "app.topup.requirement.link",
+      "format": "text",
+      "description": "Add money: button that goes to the link form (G-633)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Link an account",
+      "ar": "اربط حساباً"
+    },
+    {
+      "key": "app.topup.requirement.keep",
+      "format": "text",
+      "description": "Add money: the last verified account stays while it is required (G-633)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Keep at least one verified account at another bank while this applies.",
+      "ar": "احتفظ بحساب موثّق واحد على الأقل في بنك آخر طالما ينطبق ذلك."
+    },
+    {
+      "key": "app.accounts.open.link_first",
+      "format": "text",
+      "description": "Open an account: link the company's own account first (G-633)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Link an account at another bank",
+      "ar": "اربط حساباً في بنك آخر"
+    },
+    {
+      "key": "app.accounts.closure.title",
+      "format": "text",
+      "description": "Account closure screen title (G-634, G-635)",
+      "placeholders": [
+        "name"
+      ],
+      "meta": {},
+      "en": "Closing {name}",
+      "ar": "إغلاق {name}"
+    },
+    {
+      "key": "app.accounts.closure.back",
+      "format": "text",
+      "description": "Account closure: back to the account",
+      "placeholders": [],
+      "meta": {},
+      "en": "Back to the account",
+      "ar": "العودة إلى الحساب"
+    },
+    {
+      "key": "app.accounts.closure.notice",
+      "format": "text",
+      "description": "Account detail: the account is closing, with a link to the closure details (G-634)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This account is closing. See what happens to its balance and payments.",
+      "ar": "يجري إغلاق هذا الحساب. اطّلع على ما يحدث لرصيده ودفعاته."
+    },
+    {
+      "key": "app.accounts.closure.open",
+      "format": "text",
+      "description": "Account detail: link to the closure details (G-634)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Closure details",
+      "ar": "تفاصيل الإغلاق"
+    },
+    {
+      "key": "app.accounts.closure.not_closing",
+      "format": "text",
+      "description": "Account closure: the account is not closing",
+      "placeholders": [],
+      "meta": {},
+      "en": "This account is not closing.",
+      "ar": "هذا الحساب لا يجري إغلاقه."
+    },
+    {
+      "key": "app.accounts.closure.date",
+      "format": "text",
+      "description": "Account closure: the closure date (G-635)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Closure date",
+      "ar": "تاريخ الإغلاق"
+    },
+    {
+      "key": "app.accounts.closure.destination",
+      "format": "text",
+      "description": "Account closure: where the balance goes (G-635)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Balance goes to",
+      "ar": "يُحوَّل الرصيد إلى"
+    },
+    {
+      "key": "app.accounts.closure.destination_none",
+      "format": "text",
+      "description": "Account closure: no destination yet (G-635)",
+      "placeholders": [],
+      "meta": {},
+      "en": "No account of yours yet",
+      "ar": "لا يوجد حساب لك بعد"
+    },
+    {
+      "key": "app.accounts.closure.pending",
+      "format": "text",
+      "description": "Account closure: payments still pending (G-635)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments still pending",
+      "ar": "دفعات لا تزال معلّقة"
+    },
+    {
+      "key": "app.accounts.closure.pending_value",
+      "format": "text",
+      "description": "Account closure: count and total of pending payments (G-635)",
+      "placeholders": [
+        "amount",
+        "count"
+      ],
+      "meta": {},
+      "en": "{count} for {amount}",
+      "ar": "{count} بقيمة {amount}"
+    },
+    {
+      "key": "app.accounts.closure.arrears",
+      "format": "text",
+      "description": "Account closure: unpaid plan fees (G-635)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Unpaid plan fees",
+      "ar": "رسوم خطة غير مدفوعة"
+    },
+    {
+      "key": "app.accounts.closure.negative",
+      "format": "text",
+      "description": "Account closure: a negative balance (G-635)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Negative balance",
+      "ar": "رصيد سالب"
+    },
+    {
+      "key": "app.accounts.closure.held",
+      "format": "text",
+      "description": "Account closure: the balance held for the payout (G-634)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Held balance",
+      "ar": "الرصيد المحتجز"
+    },
+    {
+      "key": "app.accounts.closure.notice_sent",
+      "format": "text",
+      "description": "Account closure: when the closure notice was sent (G-635)",
+      "placeholders": [
+        "date"
+      ],
+      "meta": {},
+      "en": "Notice sent on {date}",
+      "ar": "أُرسل الإشعار في {date}"
+    },
+    {
+      "key": "app.accounts.closure.link_title",
+      "format": "text",
+      "description": "Account closure: how to receive a held balance (G-634)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Link an account to receive this balance",
+      "ar": "اربط حساباً لاستلام هذا الرصيد"
+    },
+    {
+      "key": "app.accounts.closure.link_text",
+      "format": "text",
+      "description": "Account closure: link and verify an own account by the deadline (G-634)",
+      "placeholders": [
+        "date"
+      ],
+      "meta": {},
+      "en": "Link your company's own account at another bank and verify it by {date}. Then the held balance is paid out to it.",
+      "ar": "اربط حساباً لشركتك في بنك آخر ووثّقه قبل {date}. بعدها يُحوَّل الرصيد المحتجز إليه."
+    },
+    {
+      "key": "app.accounts.closure.link",
+      "format": "text",
+      "description": "Account closure: button to link an account (G-634)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Link an account",
+      "ar": "اربط حساباً"
+    },
+    {
+      "key": "app.common.loading.closure",
+      "format": "text",
+      "description": "Loading: account closure",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading the closure details",
+      "ar": "جارٍ تحميل تفاصيل الإغلاق"
+    },
+    {
+      "key": "app.payments.status_line.pending_approval_add_approver",
+      "format": "text",
+      "description": "Payment detail status: nobody else in the company can approve it (G-637)",
+      "placeholders": [],
+      "meta": {},
+      "en": "No one else in your company can approve this payment. Add a second person who can approve payments.",
+      "ar": "لا يوجد شخص آخر في شركتك يمكنه الموافقة على هذه الدفعة. أضف شخصاً ثانياً يمكنه الموافقة على الدفعات."
+    },
+    {
+      "key": "app.payments.add_approver.link",
+      "format": "text",
+      "description": "Payment detail: link to Team to add a second approver (G-637)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Go to Team",
+      "ar": "انتقل إلى الفريق"
+    },
+    {
+      "key": "app.payments.decision.approved_by",
+      "format": "text",
+      "description": "Payment timeline: approved by the brand (G-638)",
+      "placeholders": [
+        "by"
+      ],
+      "meta": {},
+      "en": "Approved by {by}",
+      "ar": "وافق عليها {by}"
+    },
+    {
+      "key": "app.payments.decision.rejected_by",
+      "format": "text",
+      "description": "Payment timeline: declined by the brand (G-638)",
+      "placeholders": [
+        "by"
+      ],
+      "meta": {},
+      "en": "Declined by {by}",
+      "ar": "رفضها {by}"
+    },
+    {
+      "key": "app.payments.decision.criteria_met",
+      "format": "text",
+      "description": "Payment timeline: every approval check was met (G-638)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Every approval check was met",
+      "ar": "استُوفيت كل شروط الموافقة"
+    },
+    {
+      "key": "app.payments.decision.criteria_not_met",
+      "format": "text",
+      "description": "Payment timeline: not every approval check was met (G-638)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not every approval check was met",
+      "ar": "لم تُستوفَ كل شروط الموافقة"
+    },
+    {
+      "key": "app.payments.decision.reason",
+      "format": "text",
+      "description": "Staff decisions: the reason given (G-638)",
+      "placeholders": [
+        "reason"
+      ],
+      "meta": {},
+      "en": "Reason: {reason}",
+      "ar": "السبب: {reason}"
+    },
+    {
+      "key": "app.payments.staff_decisions.title",
+      "format": "text",
+      "description": "Staff decisions view title (G-638)",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "Decisions by {brand}",
+      "ar": "قرارات {brand}"
+    },
+    {
+      "key": "app.payments.staff_decisions.intro",
+      "format": "text",
+      "description": "Staff decisions view: what it lists (G-638)",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "Payments {brand} approved or declined as the second person.",
+      "ar": "الدفعات التي وافق عليها {brand} أو رفضها بصفته الشخص الثاني."
+    },
+    {
+      "key": "app.payments.staff_decisions.empty",
+      "format": "text",
+      "description": "Staff decisions view: none yet (G-638)",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "{brand} has not decided any of your payments.",
+      "ar": "لم يتخذ {brand} قراراً بشأن أي من دفعاتك."
+    },
+    {
+      "key": "app.payments.staff_decisions.open",
+      "format": "text",
+      "description": "Link to the staff decisions view (G-638)",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "Decisions by {brand}",
+      "ar": "قرارات {brand}"
+    },
+    {
+      "key": "app.payments.staff_decisions.payment",
+      "format": "text",
+      "description": "Staff decisions: open the payment",
+      "placeholders": [],
+      "meta": {},
+      "en": "Open the payment",
+      "ar": "افتح الدفعة"
+    },
+    {
+      "key": "app.common.loading.staff_decisions",
+      "format": "text",
+      "description": "Loading: staff decisions",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading the decisions",
+      "ar": "جارٍ تحميل القرارات"
+    },
+    {
+      "key": "app.status.invoice.awaiting_bank_debit.label",
+      "format": "text",
+      "description": "Status: invoice waiting for the bank's debit (G-629)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for the bank's debit",
+      "ar": "بانتظار خصم البنك"
+    },
+    {
+      "key": "app.status.invoice.awaiting_bank_debit.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank takes this fee from your account itself.",
+      "ar": "يأخذ البنك هذه الرسوم من حسابك بنفسه."
+    },
+    {
+      "key": "app.status.invoice.awaiting_bank_debit.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank has taken it, this status reads Paid.",
+      "ar": "عندما يأخذها البنك تصبح هذه الحالة «مدفوعة»."
+    },
+    {
+      "key": "app.status.plan_payment.pending_payment.label",
+      "format": "text",
+      "description": "Status: a plan change waits for its fee (G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for payment",
+      "ar": "بانتظار الدفع"
+    },
+    {
+      "key": "app.status.plan_payment.pending_payment.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "This change waits for its fee to be paid.",
+      "ar": "ينتظر هذا التغيير دفع رسومه."
+    },
+    {
+      "key": "app.status.plan_payment.pending_payment.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the fee is paid, the change starts. Until then you can withdraw it.",
+      "ar": "عند دفع الرسوم يبدأ التغيير. وحتى ذلك الحين يمكنك سحبه."
+    },
+    {
+      "key": "app.status.plan_payment.awaiting_bank_debit.label",
+      "format": "text",
+      "description": "Status: the bank debits the fee (G-629)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for the bank's debit",
+      "ar": "بانتظار خصم البنك"
+    },
+    {
+      "key": "app.status.plan_payment.awaiting_bank_debit.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank takes this fee from your account itself.",
+      "ar": "يأخذ البنك هذه الرسوم من حسابك بنفسه."
+    },
+    {
+      "key": "app.status.plan_payment.awaiting_bank_debit.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "When the bank has taken it, the change starts.",
+      "ar": "عندما يأخذها البنك يبدأ التغيير."
+    },
+    {
+      "key": "app.status.plan_payment.arrears.label",
+      "format": "text",
+      "description": "Status: plan fees still due (G-632)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Unpaid",
+      "ar": "غير مدفوعة"
+    },
+    {
+      "key": "app.status.plan_payment.arrears.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "These plan fees were not paid and stay due.",
+      "ar": "لم تُدفع رسوم الخطة هذه وتبقى مستحقة."
+    },
+    {
+      "key": "app.status.plan_payment.arrears.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "They stay due until they are paid. Contact support if you have a question about them.",
+      "ar": "تبقى مستحقة حتى تُدفع. تواصل مع الدعم إذا كان لديك سؤال عنها."
+    },
+    {
+      "key": "app.status.plan_payment.arrears.action",
+      "format": "text",
+      "description": "Status explainer action",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contact support",
+      "ar": "تواصل مع الدعم"
+    },
+    {
+      "key": "app.status.plan_proposal.proposed.label",
+      "format": "text",
+      "description": "Status: a plan change proposal waits for the company's answer (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for your answer",
+      "ar": "بانتظار ردّك"
+    },
+    {
+      "key": "app.status.plan_proposal.proposed.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "{brand} proposes this plan change and needs your consent.",
+      "ar": "يقترح {brand} تغيير الخطة هذا ويحتاج إلى موافقتك."
+    },
+    {
+      "key": "app.status.plan_proposal.proposed.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "Accept or decline it. If you accept, {brand} can make the change.",
+      "ar": "اقبله أو ارفضه. إذا قبلته يمكن لـ{brand} إجراء التغيير."
+    },
+    {
+      "key": "app.status.plan_proposal.proposed.action",
+      "format": "text",
+      "description": "Status explainer action",
+      "placeholders": [],
+      "meta": {},
+      "en": "Accept or decline",
+      "ar": "اقبل أو ارفض"
+    },
+    {
+      "key": "app.status.plan_proposal.accepted.label",
+      "format": "text",
+      "description": "Status: proposal accepted (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Accepted",
+      "ar": "مقبول"
+    },
+    {
+      "key": "app.status.plan_proposal.accepted.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "You accepted this plan change.",
+      "ar": "قبلت تغيير الخطة هذا."
+    },
+    {
+      "key": "app.status.plan_proposal.accepted.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "If {brand} makes the change, this status reads Done.",
+      "ar": "إذا أجرى {brand} التغيير تصبح هذه الحالة «تم»."
+    },
+    {
+      "key": "app.status.plan_proposal.declined.label",
+      "format": "text",
+      "description": "Status: proposal declined (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Declined",
+      "ar": "مرفوض"
+    },
+    {
+      "key": "app.status.plan_proposal.declined.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "You declined this plan change.",
+      "ar": "رفضت تغيير الخطة هذا."
+    },
+    {
+      "key": "app.status.plan_proposal.declined.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan stays as it is.",
+      "ar": "تبقى خطتك كما هي."
+    },
+    {
+      "key": "app.status.plan_proposal.used.label",
+      "format": "text",
+      "description": "Status: the proposed change was made (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Done",
+      "ar": "تم"
+    },
+    {
+      "key": "app.status.plan_proposal.used.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "{brand} made this plan change.",
+      "ar": "أجرى {brand} تغيير الخطة هذا."
+    },
+    {
+      "key": "app.status.plan_proposal.used.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more is needed.",
+      "ar": "لا يلزم أي شيء آخر."
+    },
+    {
+      "key": "app.status.plan_proposal.expired.label",
+      "format": "text",
+      "description": "Status: proposal expired (G-631)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Expired",
+      "ar": "منتهي"
+    },
+    {
+      "key": "app.status.plan_proposal.expired.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "This proposal was not answered in time.",
+      "ar": "لم يُرد على هذا الاقتراح في الوقت المحدد."
+    },
+    {
+      "key": "app.status.plan_proposal.expired.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your plan stays as it is.",
+      "ar": "تبقى خطتك كما هي."
+    },
+    {
+      "key": "app.status.closure_hold.held.label",
+      "format": "text",
+      "description": "Status: a balance held for the payout (G-634)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Held",
+      "ar": "محتجز"
+    },
+    {
+      "key": "app.status.closure_hold.held.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "This balance is held until your company has its own verified account at another bank.",
+      "ar": "هذا الرصيد محتجز حتى يكون لشركتك حساب خاص بها موثّق في بنك آخر."
+    },
+    {
+      "key": "app.status.closure_hold.held.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Link your account and verify it. Then the balance is paid out to it.",
+      "ar": "اربط حسابك ووثّقه. بعدها يُحوَّل الرصيد إليه."
+    },
+    {
+      "key": "app.status.closure_hold.held.action",
+      "format": "text",
+      "description": "Status explainer action",
+      "placeholders": [],
+      "meta": {},
+      "en": "Link an account",
+      "ar": "اربط حساباً"
+    },
+    {
+      "key": "app.status.closure_hold.payout_proposed.label",
+      "format": "text",
+      "description": "Status: the payout is being prepared (G-634)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paying out",
+      "ar": "قيد التحويل"
+    },
+    {
+      "key": "app.status.closure_hold.payout_proposed.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "Your account at another bank is verified. {brand} is paying the balance out to it.",
+      "ar": "حسابك في البنك الآخر موثّق. يحوّل {brand} الرصيد إليه."
+    },
+    {
+      "key": "app.status.closure_hold.payout_proposed.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "When it is paid out, this status reads Paid out.",
+      "ar": "عند تحويله تصبح هذه الحالة «تم التحويل»."
+    },
+    {
+      "key": "app.status.closure_hold.paid_out.label",
+      "format": "text",
+      "description": "Status: the held balance was paid out (G-634)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paid out",
+      "ar": "تم التحويل"
+    },
+    {
+      "key": "app.status.closure_hold.paid_out.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "The balance was paid out to your account at another bank.",
+      "ar": "تم تحويل الرصيد إلى حسابك في البنك الآخر."
+    },
+    {
+      "key": "app.status.closure_hold.paid_out.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing more is needed.",
+      "ar": "لا يلزم أي شيء آخر."
+    },
+    {
+      "key": "app.status.staff_decision.approved.label",
+      "format": "text",
+      "description": "Status: the brand approved a payment (G-638)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Approved",
+      "ar": "تمت الموافقة"
+    },
+    {
+      "key": "app.status.staff_decision.approved.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "{brand} approved this payment as the second person.",
+      "ar": "وافق {brand} على هذه الدفعة بصفته الشخص الثاني."
+    },
+    {
+      "key": "app.status.staff_decision.approved.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "The payment goes on to the bank.",
+      "ar": "تُرسل الدفعة بعد ذلك إلى البنك."
+    },
+    {
+      "key": "app.status.staff_decision.rejected.label",
+      "format": "text",
+      "description": "Status: the brand declined a payment (G-638)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Declined",
+      "ar": "مرفوضة"
+    },
+    {
+      "key": "app.status.staff_decision.rejected.meaning",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [
+        "brand"
+      ],
+      "meta": {},
+      "en": "{brand} declined this payment as the second person, so it was not sent.",
+      "ar": "رفض {brand} هذه الدفعة بصفته الشخص الثاني، لذلك لم تُرسل."
+    },
+    {
+      "key": "app.status.staff_decision.rejected.next",
+      "format": "text",
+      "description": "Status explainer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Read the reason, then make a new payment if it is still needed.",
+      "ar": "اقرأ السبب، ثم أنشئ دفعة جديدة إذا كانت لا تزال لازمة."
     }
   ]
 }
