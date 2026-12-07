@@ -10,6 +10,7 @@ import { resolve } from 'node:path';
 import { build, loadEnv } from 'vite';
 import { DEFAULT_API, fetchSnapshot, LOCALES, PUBLIC_CHANNELS, regionOf } from './content.mjs';
 import { siteConfigErrors } from './site-check.mjs';
+import { clerkConfigErrors, clerkHeaders } from './clerk-check.mjs';
 import { legalGaps, legalGateMode } from './legal-gate.mjs';
 
 const arg = (name) => {
@@ -24,6 +25,13 @@ const buildEnv = { ...loadEnv('production', process.cwd(), 'VITE_'), ...process.
 // OG-100: the local sign-in exists for the unified local platform only, never in a production build.
 if (buildEnv.VITE_LOCAL_IDENTITY === 'true' && buildEnv.VITE_ENVIRONMENT === 'production') {
   console.error('identity: VITE_LOCAL_IDENTITY is for local builds only; a production build refuses it.');
+  process.exit(1);
+}
+
+// G-172: a production build stops without the founder production instance's live key; no build takes a secret key.
+const clerkErrors = clerkConfigErrors(buildEnv);
+if (clerkErrors.length) {
+  for (const e of clerkErrors) console.error(`clerk: ${e}`);
   process.exit(1);
 }
 
@@ -91,6 +99,11 @@ const acceptance = process.env.VITE_ACCEPTANCE_ENABLED === 'true' && region === 
 console.log(`acceptance: Get paid ${acceptance ? 'on' : 'off'}`);
 
 await build({ build: { outDir } });
+// G-432: this build's headers, with its own Clerk Frontend API (ongem-infra deploys production from this file).
+const headers = clerkHeaders(JSON.parse(readFileSync('security-headers.json', 'utf8')), buildEnv);
+writeFileSync(`${outDir}/security-headers.json`, `${JSON.stringify(headers, null, 2)}\n`);
+console.log(`${outDir}/security-headers.json`);
 // With Get paid on, the headers policy that allows the card form's frames and API sits beside the build.
-if (acceptance && outDir === 'dist') (await import('./acceptance-headers.mjs')).writeAcceptanceHeaders();
+if (acceptance && outDir === 'dist')
+  (await import('./acceptance-headers.mjs')).writeAcceptanceHeaders('sandbox', headers);
 await import('./prerender.mjs');

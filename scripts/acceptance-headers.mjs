@@ -47,8 +47,8 @@ export function acceptanceHeaders(env = 'sandbox', base = readBase()) {
 }
 
 /** Writes dist/security-headers.acceptance.json; `npm run build` calls it for a build with Get paid on. */
-export function writeAcceptanceHeaders(env = 'sandbox') {
-  const headers = acceptanceHeaders(env);
+export function writeAcceptanceHeaders(env = 'sandbox', base = readBase()) {
+  const headers = acceptanceHeaders(env, base);
   mkdirSync(new URL('../dist/', import.meta.url), { recursive: true });
   writeFileSync(
     new URL('../dist/security-headers.acceptance.json', import.meta.url),

@@ -9,4 +9,4 @@ export interface HeadersPolicy {
   CustomHeadersConfig: { Items: Array<{ Header: string; Value: string }> };
 }
 export function acceptanceHeaders(env?: 'sandbox' | 'production', base?: HeadersPolicy): HeadersPolicy;
-export function writeAcceptanceHeaders(env?: 'sandbox' | 'production'): void;
+export function writeAcceptanceHeaders(env?: 'sandbox' | 'production', base?: HeadersPolicy): void;
