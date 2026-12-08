@@ -254,18 +254,33 @@ async function typeCode(page: Page, input: Locator, code: string) {
     });
 }
 
-/** Signs [who] in on the founder web until the app shell shows; never signs up or sets up an authenticator. */
+/**
+ * Signs [who] in on the founder web until the app shell shows; never signs up or sets up an authenticator. A founder
+ * with no recorded sign-up consent (UX-A-03) accepts the terms and privacy notice as served and continues.
+ */
 export async function signInFounder(page: Page, who: Who): Promise<string> {
   const path: string[] = [];
   await page.goto('/sign-in');
   const shell = page.getByTestId('shell');
+  const consent = page.getByTestId('consent-gate');
   const code = page.locator('input[autocomplete="one-time-code"]').first();
   const emailField = page.getByLabel('Email address');
   const passwordField = page.getByLabel('Password', { exact: true });
   for (let round = 0; round < 15; round++) {
-    await expect(shell.or(code).or(emailField).or(passwordField).first()).toBeVisible({ timeout: 30_000 });
+    await expect(shell.or(consent).or(code).or(emailField).or(passwordField).first()).toBeVisible({
+      timeout: 30_000,
+    });
     await page.waitForTimeout(500);
     if (await shell.isVisible()) return path.join(' > ');
+    if (await consent.isVisible()) {
+      path.push('consent');
+      const accept = consent.getByTestId('signup-consent-accept');
+      await expect(accept).toBeVisible({ timeout: 30_000 });
+      await accept.check();
+      await consent.getByTestId('signup-consent-continue').click();
+      await expect(consent).toBeHidden({ timeout: 30_000 });
+      continue;
+    }
     const text = await page.locator('body').innerText();
     if (/Create your account|Couldn.t find your account/.test(text))
       throw new Blocked(`${who.label} has no account on the Clerk instance`);
