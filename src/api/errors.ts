@@ -181,6 +181,9 @@ export const OG054_CODES = [
 /** The problem codes a founder reads a sentence for: content entries `app.errors.<code>` (OG-033 R1). */
 const KNOWN = new Set([
   'reverification_cancelled',
+  'ach_person_payee_not_allowed',
+  'simulator_only',
+  'method_not_available',
   'reverification_required',
   'permission_denied',
   'forbidden',

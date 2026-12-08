@@ -340,3 +340,11 @@ describe('scheduled payments (G-120)', () => {
     expect(screen.queryByTestId('schedule-form')).not.toBeInTheDocument();
   });
 });
+
+describe('new refusal codes reach the founder as their own sentence (G-177, G-460, G-506)', () => {
+  it.each(['ach_person_payee_not_allowed', 'simulator_only', 'method_not_available'])('%s', (code) => {
+    const text = errorText(new ApiError(409, code, 'x'));
+    expect(text).not.toBe(errorText(new ApiError(409, 'some_unknown_code', 'x')));
+    expect(text).not.toMatch(/app\.errors\./);
+  });
+});
