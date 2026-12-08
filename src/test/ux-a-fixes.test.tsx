@@ -463,7 +463,8 @@ describe('UX-A-03 sign-up consent and the recording choice (G-164)', () => {
   it('UX_A_03_nothing_to_accept_while_the_legal_texts_are_not_published', async () => {
     renderApp('/sign-in?mode=sign-up', { mode: 'none', auth: clerk() });
     expect(await screen.findByTestId('signup-consent-not-ready')).toBeInTheDocument();
-    expect(screen.getByTestId('signup-consent-continue')).toBeDisabled();
+    expect(screen.getByTestId('signup-consent-retry')).toBeEnabled();
+    expect(screen.queryByTestId('signup-consent-continue')).toBeNull();
   });
 });
 

@@ -2,7 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import { Button, Card, Notice, PageHeader } from '@ongem/design-system';
 import type { SignUpConsent } from '../api/types';
 import { errorText } from '../api/errors';
-import { channelContent, getLocale, has, Md, metaOf, t, useChannels } from '../i18n';
+import { channelContent, getLocale, has, Md, metaOf, refreshChannel, t, useChannels } from '../i18n';
 import { Skeleton } from '../lib/ui';
 import { useAsync } from '../lib/useAsync';
 import { legalTitle } from '../public/content';
@@ -26,6 +26,14 @@ export function legalVersion(slug: 'terms' | 'privacy'): string {
   const m = { ...metaOf(`legal.${slug}.body`), ...metaOf(`legal.${slug}.title`) };
   const own = typeof m.version === 'string' || typeof m.version === 'number' ? String(m.version).trim() : '';
   return (own || channelContent('legal', getLocale())?.version || '').slice(0, MAX_VERSION);
+}
+
+/**
+ * UX-A-03: whether a legal page shown is a non-production placeholder (ongem-core serves it with `placeholder: true`);
+ * the step then says so, and ongem-core records the acceptance as a draft, never an agreement.
+ */
+export function legalPlaceholder(slug: 'terms' | 'privacy'): boolean {
+  return [`legal.${slug}.body`, `legal.${slug}.title`].some((k) => String(metaOf(k).placeholder) === 'true');
 }
 
 /** The choice made on the sign-up screen, kept in this tab until the first signed-in call records it. */
@@ -84,9 +92,19 @@ export function ConsentForm({
   const [accepted, setAccepted] = useState(false);
   const [record, setRecord] = useState(false);
   const [missing, setMissing] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const termsVersion = legalVersion('terms');
   const privacyVersion = legalVersion('privacy');
   const ready = !!termsVersion && !!privacyVersion;
+  const placeholder = ready && (legalPlaceholder('terms') || legalPlaceholder('privacy'));
+  const retry = async () => {
+    setRetrying(true);
+    try {
+      await refreshChannel('legal');
+    } finally {
+      setRetrying(false);
+    }
+  };
   const submit = () => {
     if (!accepted) return setMissing(true);
     onAccept({ termsVersion, privacyVersion, sessionRecording: recording.enabled && record });
@@ -101,11 +119,23 @@ export function ConsentForm({
       <strong id="signup-consent-title">{t('app.consent.title')}</strong>
       <p>{t('app.consent.intro')}</p>
       {!ready ? (
-        <Notice status="pending">
+        <Notice
+          status="failure"
+          action={
+            <Button data-testid="signup-consent-retry" disabled={retrying} onClick={() => void retry()}>
+              {t('app.common.try_again')}
+            </Button>
+          }
+        >
           <span data-testid="signup-consent-not-ready">{t('app.consent.not_ready')}</span>
         </Notice>
       ) : (
         <>
+          {placeholder && (
+            <Notice status="pending">
+              <span data-testid="signup-consent-placeholder">{t('app.consent.placeholder')}</span>
+            </Notice>
+          )}
           {(['terms', 'privacy'] as const).map((slug) => (
             <details key={slug} className="fw-signup-consent__doc" data-testid={`signup-consent-${slug}`}>
               <summary>{legalTitle(slug)}</summary>
@@ -151,11 +181,13 @@ export function ConsentForm({
           <span data-testid="signup-consent-error">{error}</span>
         </Notice>
       )}
-      <div>
-        <Button data-testid="signup-consent-continue" disabled={!ready || busy} onClick={submit}>
-          {t('app.consent.continue')}
-        </Button>
-      </div>
+      {ready && (
+        <div>
+          <Button data-testid="signup-consent-continue" disabled={busy} onClick={submit}>
+            {t('app.consent.continue')}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

@@ -99,6 +99,69 @@ describe('UX-A-03 consent gate', () => {
     expect(await screen.findByTestId('app')).toHaveTextContent('no recording');
   });
 
+  it('UX_A_03_unloaded_legal_texts_show_an_error_with_retry_not_a_dead_continue', async () => {
+    const served = {
+      channel: 'legal',
+      locale: 'en',
+      version: 'sha256:legal-v2',
+      entries: {
+        'legal.terms.title': 'Terms of use',
+        'legal.terms.body': 'Published terms.',
+        'legal.privacy.title': 'Privacy notice',
+        'legal.privacy.body': 'Published notice.',
+      },
+      meta: {},
+      fallback: [],
+    };
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError('offline'))
+      .mockResolvedValueOnce(new Response(JSON.stringify(served), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      gate(new DemoOnGemApi());
+      expect(await screen.findByTestId('signup-consent-not-ready')).toBeInTheDocument();
+      expect(screen.queryByTestId('signup-consent-continue')).toBeNull();
+      await userEvent.click(screen.getByTestId('signup-consent-retry'));
+      expect(await screen.findByTestId('signup-consent-not-ready')).toBeInTheDocument();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      await userEvent.click(screen.getByTestId('signup-consent-retry'));
+      expect(await screen.findByTestId('signup-consent-accept')).toBeInTheDocument();
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(String(fetchMock.mock.calls[1]?.[0])).toContain('/v1/public/content/legal?locale=en');
+      expect(screen.getByTestId('signup-consent-continue')).toBeEnabled();
+      expect(screen.queryByTestId('signup-consent-placeholder')).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('UX_A_03_placeholder_legal_texts_are_marked_as_drafts', async () => {
+    legal();
+    act(() =>
+      setChannel('en', 'legal', {
+        channel: 'legal',
+        locale: 'en',
+        version: 'sha256:legal-placeholder',
+        entries: {
+          'legal.terms.title': 'Terms of use',
+          'legal.terms.body': 'Placeholder terms.',
+          'legal.privacy.title': 'Privacy notice',
+          'legal.privacy.body': 'Placeholder notice.',
+        },
+        meta: {
+          'legal.terms.body': { approved: false, placeholder: true } as unknown as Record<string, string>,
+        },
+        fallback: [],
+      }),
+    );
+    gate(new DemoOnGemApi());
+    expect(await screen.findByTestId('signup-consent-placeholder')).toHaveTextContent(
+      'Draft, not approved: placeholder text.',
+    );
+    expect(screen.getByTestId('signup-consent-continue')).toBeEnabled();
+  });
+
   it('UX_A_03_the_demo_has_no_step', async () => {
     session.mode = 'demo';
     const api = new DemoOnGemApi();

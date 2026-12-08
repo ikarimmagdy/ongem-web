@@ -35328,6 +35328,15 @@
       "ar": "تعذّر تحميل شروط الاستخدام وإشعار الخصوصية، لذا لا يمكن قبولها بعد. حاول مرة أخرى بعد قليل."
     },
     {
+      "key": "app.consent.placeholder",
+      "format": "text",
+      "description": "Sign-up consent step: the terms and privacy texts shown are non-production placeholders, not approved legal texts; accepting them is not an agreement (UX-A-03)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Draft, not approved: placeholder text.",
+      "ar": "مسودة غير معتمدة: نص مؤقت."
+    },
+    {
       "key": "app.dispute.charge_named",
       "format": "text",
       "description": "Dispute: a card charge with the merchant or the bank's description (UX-C-08)",
