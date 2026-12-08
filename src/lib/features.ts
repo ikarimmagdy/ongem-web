@@ -141,10 +141,13 @@ export async function loadFeatures(
   return current;
 }
 
-/** The feature a signed-in path belongs to, or null for a path that is plain banking. */
+/**
+ * The feature a signed-in path belongs to, or null for a path that is plain banking. `/payments/top-up` belongs to none:
+ * it also holds linking an account by hand and the G-633 requirement, which stay while Add money is off; its top-up form
+ * is hidden there instead.
+ */
 const PATH_FEATURES: [RegExp, FeatureKey][] = [
   [/^\/cards(\/|$)/, 'cards'],
-  [/^\/payments\/top-up(\/|$)/, 'add_money'],
   [/^\/payments\/schedules(\/|$)/, 'scheduled_payments'],
   [/^\/payments\/abroad(\/|$)/, 'international_payments'],
   [/^\/payments\/convert(\/|$)/, 'currency_accounts'],

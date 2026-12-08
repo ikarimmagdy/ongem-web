@@ -39,7 +39,8 @@ describe('OG-101 R6: the flags and what they hide', () => {
   it('AC_R6_2 each page and menu entry belongs to its feature, and plain banking to none', () => {
     expect(featureOfPath('/cards')).toBe('cards');
     expect(featureOfPath('/cards/crd_1')).toBe('cards');
-    expect(featureOfPath('/payments/top-up')).toBe('add_money');
+    // G-633: the page also holds linking an account by hand and the requirement; only its top-up form is Add money's.
+    expect(featureOfPath('/payments/top-up')).toBeNull();
     expect(featureOfPath('/payments/schedules')).toBe('scheduled_payments');
     expect(featureOfPath('/payments/abroad')).toBe('international_payments');
     expect(featureOfPath('/payments/convert')).toBe('currency_accounts');
@@ -144,7 +145,7 @@ describe('G-479: a production build shows only what core says is on', () => {
     expect(featureOn('add_money')).toBe(false);
     expect(navOn('cards')).toBe(true);
     expect(navOn('exchange')).toBe(false);
-    expect(pathOn('/payments/top-up')).toBe(false);
+    expect(pathOn('/payments/top-up')).toBe(true);
     expect(pathOn('/payments/abroad')).toBe(false);
     expect(pathOn('/payments/movements')).toBe(false);
     expect(pathOn('/accounts')).toBe(true);

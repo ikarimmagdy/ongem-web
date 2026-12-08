@@ -9,6 +9,7 @@ import { Select } from '../lib/Select';
 import { has, t } from '../i18n';
 import { decimalToMinor, formatMinor } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
+import { featureOn, useFeatures } from '../lib/features';
 import { normaliseIban, uaeIbanValid } from '../lib/iban';
 import { IS_AE, REGION_CONFIG } from '../region';
 import { useSession } from '../session';
@@ -398,6 +399,7 @@ function FundingRequirement({ n, canLink }: { n: number; canLink: boolean }) {
 
 export function TopUp() {
   const { api, can } = useSession();
+  const flags = useFeatures();
   const [n, setN] = useState(0);
   const refresh = () => setN((x) => x + 1);
   const sources = useAsync(() => api.fundingSources(), [api, n]);
@@ -465,7 +467,8 @@ export function TopUp() {
         </Load>
         {error && <Notice status="failure">{error}</Notice>}
       </Card>
-      {can(Permission.PAYMENT_CREATE) && sources.status === 'success' && (
+      {/* G-633: with Add money off only the top-up goes; linking by hand and the requirement stay. */}
+      {can(Permission.PAYMENT_CREATE) && featureOn('add_money', flags) && sources.status === 'success' && (
         <TopUpForm sources={sources.data} accounts={accs} />
       )}
       {can(Permission.RECIPIENT_MANAGE) && accs.length > 0 && (

@@ -8,6 +8,7 @@ import { companyApproves } from '../lib/needs';
 import { plansOf } from '../plans/api';
 import { resetPlan } from '../plans/state';
 import { brand as activeBrand } from '../lib/brand';
+import { setFeatures } from '../lib/features';
 import { chooseOption, renderApp } from './render';
 
 /**
@@ -202,6 +203,22 @@ describe('G-633 the company own verified account at another bank', () => {
     await userEvent.click(screen.getByTestId('currency-account-submit'));
     expect(await screen.findByText(/Link your company's own account at another bank/)).toBeInTheDocument();
     expect(screen.getByTestId('currency-account-link-first')).toHaveAttribute('href', '/payments/top-up');
+  });
+});
+
+describe('G-633 with Add money off, linking an account for payouts still works', () => {
+  afterEach(() => setFeatures({}));
+
+  it('G-633 the closure link opens the page with the requirement and the link form, and no top-up form', async () => {
+    setFeatures({ add_money: false });
+    const api = new DemoOnGemApi({ scenario: 'closing' });
+    const second = (await api.accounts())[1]!;
+    renderApp(`/accounts/${second.id}/closure`, { api });
+    await userEvent.click(await screen.findByTestId('closure-link-account'));
+    expect(await screen.findByTestId('funding-requirement')).toBeInTheDocument();
+    expect(screen.getByTestId('funding-link-form')).toBeInTheDocument();
+    expect(screen.queryByTestId('topup-review-button')).toBeNull();
+    expect(screen.queryByTestId('payments-tab-add_money')).toBeNull();
   });
 });
 
