@@ -35440,6 +35440,15 @@
       "ar": "لم تتحقق كل فحوصات الموافقة، لذا لا يمكن الموافقة على هذه الدفعة. ارفضها مع ذكر السبب."
     },
     {
+      "key": "app.errors.ach_person_payee_not_allowed",
+      "format": "text",
+      "description": "Error shown for the API problem code ach_person_payee_not_allowed (G-177)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments by ACH to a person are not available yet. Payments to businesses are not affected.",
+      "ar": "المدفوعات عبر ACH إلى الأفراد غير متاحة بعد. لا يتأثر الدفع إلى الشركات."
+    },
+    {
       "key": "app.errors.payee_changed_since_creation",
       "format": "text",
       "description": "Error shown for the API problem code payee_changed_since_creation (G-639)",
