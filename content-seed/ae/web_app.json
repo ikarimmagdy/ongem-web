@@ -28797,6 +28797,96 @@
       "ar": "طلب الدعم هذا مغلق."
     },
     {
+      "key": "app.errors.complaint_not_found",
+      "format": "text",
+      "description": "Error shown for the API problem code complaint_not_found (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This request has no complaint record.",
+      "ar": "لا يوجد سجل شكوى لهذا الطلب."
+    },
+    {
+      "key": "app.errors.pilot_not_admitted",
+      "format": "text",
+      "description": "Error shown for the API problem code pilot_not_admitted (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This company is not in the pilot yet, so this cannot go ahead.",
+      "ar": "هذه الشركة ليست في البرنامج التجريبي بعد، لذا لا يمكن المتابعة."
+    },
+    {
+      "key": "app.errors.pilot_full",
+      "format": "text",
+      "description": "Error shown for the API problem code pilot_full (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The pilot already has as many companies as it allows.",
+      "ar": "يضم البرنامج التجريبي بالفعل أقصى عدد مسموح من الشركات."
+    },
+    {
+      "key": "app.errors.bank_limit_missing",
+      "format": "text",
+      "description": "Error shown for the API problem code bank_limit_missing (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Record the bank's limit with its evidence before starting the pilot.",
+      "ar": "سجّل حد البنك مع مستنده قبل بدء البرنامج التجريبي."
+    },
+    {
+      "key": "app.errors.cap_above_bank_limit",
+      "format": "text",
+      "description": "Error shown for the API problem code cap_above_bank_limit (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "A pilot cap is above the bank's limit. Lower it first.",
+      "ar": "أحد حدود البرنامج التجريبي أعلى من حد البنك. خفّضه أولًا."
+    },
+    {
+      "key": "app.errors.exit_not_approved",
+      "format": "text",
+      "description": "Error shown for the API problem code exit_not_approved (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The pilot can end only after the exit review is approved.",
+      "ar": "لا ينتهي البرنامج التجريبي إلا بعد الموافقة على مراجعة الخروج."
+    },
+    {
+      "key": "app.errors.exit_checks_failed",
+      "format": "text",
+      "description": "Error shown for the API problem code exit_checks_failed (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "A check of the exit review is not met yet.",
+      "ar": "لم يتحقق أحد شروط مراجعة الخروج بعد."
+    },
+    {
+      "key": "app.errors.mismatch_unexplained",
+      "format": "text",
+      "description": "Error shown for the API problem code mismatch_unexplained (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Explain every item of the day first.",
+      "ar": "اشرح كل بند في اليوم أولًا."
+    },
+    {
+      "key": "app.errors.restriction_not_found",
+      "format": "text",
+      "description": "Error shown for the API problem code restriction_not_found (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This restriction was not found.",
+      "ar": "لم يتم العثور على هذا القيد."
+    },
+    {
+      "key": "app.errors.review_item_not_found",
+      "format": "text",
+      "description": "Error shown for the API problem code review_item_not_found (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This review item was not found.",
+      "ar": "لم يتم العثور على بند المراجعة هذا."
+    },
+    {
       "key": "app.errors.case_type_not_linkable",
       "format": "text",
       "description": "Error shown for the API problem code case_type_not_linkable (UX-A-11)",
