@@ -132,3 +132,34 @@ describe('OG-101 R4: reading the flags, and an older core', () => {
     expect(featureOn('cards')).toBe(false);
   });
 });
+
+describe('G-479: a production build shows only what core says is on', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('a missing key is off in a production build and on in a development build', () => {
+    vi.stubEnv('VITE_ENVIRONMENT', 'production');
+    FEATURE_KEYS.forEach((k) => expect(featureOn(k)).toBe(false));
+    setFeatures({ cards: true });
+    expect(featureOn('cards')).toBe(true);
+    expect(featureOn('add_money')).toBe(false);
+    expect(navOn('cards')).toBe(true);
+    expect(navOn('exchange')).toBe(false);
+    expect(pathOn('/payments/top-up')).toBe(false);
+    expect(pathOn('/payments/abroad')).toBe(false);
+    expect(pathOn('/payments/movements')).toBe(false);
+    expect(pathOn('/accounts')).toBe(true);
+    vi.stubEnv('VITE_ENVIRONMENT', '');
+    expect(featureOn('add_money')).toBe(true);
+  });
+
+  it('no answer from core leaves every feature off in a production build', async () => {
+    vi.stubEnv('VITE_ENVIRONMENT', 'production');
+    await loadFeatures('ongem', '/api', answer(null, false, 404), null);
+    FEATURE_KEYS.forEach((k) => expect(featureOn(k)).toBe(false));
+    const down = (async () => {
+      throw new Error('offline');
+    }) as unknown as typeof fetch;
+    await loadFeatures('ongem', '/api', down, null);
+    expect(featureOn('international_payments')).toBe(false);
+  });
+});

@@ -175,7 +175,7 @@ export function demoStatement(accountId: string, period: string): Statement {
   };
 }
 
-/** G-40: the company's own account at another bank, already verified through the aggregator (sample). */
+/** G-40: the company's own account at another bank, verified through a simulated aggregator (sample; G-506: no vendor named). */
 export const demoFundingSources = IS_AE
   ? AE.demoFundingSources
   : (): FundingSource[] => [
@@ -183,7 +183,7 @@ export const demoFundingSources = IS_AE
         id: 'fsrc_demo_main',
         accountId: OPS,
         method: 'AGGREGATOR',
-        aggregator: 'PLAID',
+        aggregator: 'SIMULATED',
         nickname: 'Main bank',
         last4: '3321',
         routingNumber: '021000021',

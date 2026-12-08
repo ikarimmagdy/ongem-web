@@ -1,5 +1,6 @@
 // content-check: data (feature keys of ongem-core's catalogue; no text a customer reads)
 import { useSyncExternalStore } from 'react';
+import { isProduction } from '../public/site';
 import { brandOverride } from './brand';
 
 /**
@@ -8,7 +9,8 @@ import { brandOverride } from './brand';
  * Home like any path that does not exist. The API refuses it whatever the web shows.
  *
  * The contract with an older core: a key that is missing, an answer that cannot be read and no answer at all (404, no
- * network) each mean "on", so a core that has not been upgraded loses nothing.
+ * network) each mean "on" in a development build, so a core that has not been upgraded loses nothing. In a production
+ * build (`VITE_ENVIRONMENT=production`) they mean "off": only what core answers as on is shown (G-479).
  */
 export const FEATURE_KEYS = [
   'cards',
@@ -35,8 +37,9 @@ const NONE: FeatureFlags = Object.freeze({});
 let current: FeatureFlags = NONE;
 const listeners = new Set<() => void>();
 
-/** Whether [key] is on: anything but an explicit false. */
-export const featureOn = (key: FeatureKey, flags: FeatureFlags = current): boolean => flags[key] !== false;
+/** Whether [key] is on: core's answer, else on in a development build and off in a production build (G-479). */
+export const featureOn = (key: FeatureKey, flags: FeatureFlags = current): boolean =>
+  flags[key] ?? !isProduction();
 
 export const features = (): FeatureFlags => current;
 
@@ -101,7 +104,8 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL?.trim() || '/api-dev';
 
 /**
  * Reads `GET /v1/public/brand/features` once at start, with the brand (`?brand=` passes an allowed override through).
- * Until it answers, the flags kept from the last answer for [brandId] hold; when it cannot answer, everything is on.
+ * Until it answers, the flags kept from the last answer for [brandId] hold; when it cannot answer, everything is on in
+ * a development build and off in a production build.
  */
 export async function loadFeatures(
   brandId: string,
@@ -128,11 +132,11 @@ export async function loadFeatures(
         return next;
       }
     }
-    // An older core has no such endpoint, or the answer is not one: everything is on, and nothing stale is kept.
+    // An older core has no such endpoint, or the answer is not one: everything is on (off in production), nothing stale is kept.
     setFeatures(NONE);
     forget();
   } catch {
-    // Unreachable server: what was kept stays; with nothing kept, everything is on.
+    // Unreachable server: what was kept stays; with nothing kept, everything is on (off in production).
   }
   return current;
 }

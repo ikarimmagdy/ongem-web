@@ -32427,6 +32427,24 @@
       "ar": "التحويلات المصرفية إلى الأفراد غير متاحة بعد. لا يتأثر الدفع إلى الشركات."
     },
     {
+      "key": "app.errors.simulator_only",
+      "format": "text",
+      "description": "Error shown for the API problem code simulator_only (G-460)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This feature cannot be switched on yet: it runs only on a test simulator.",
+      "ar": "لا يمكن تشغيل هذه الميزة بعد: فهي تعمل على محاكي اختبار فقط."
+    },
+    {
+      "key": "app.errors.method_not_available",
+      "format": "text",
+      "description": "Error shown for the API problem code method_not_available (G-506)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Linking an account this way is not available yet.",
+      "ar": "ربط حساب بهذه الطريقة غير متاح بعد."
+    },
+    {
       "key": "app.errors.payee_changed_since_creation",
       "format": "text",
       "description": "Error shown for the API problem code payee_changed_since_creation (G-639)",
