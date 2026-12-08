@@ -353,8 +353,9 @@ export async function consolePage(browser: Browser): Promise<Page> {
     localStorage.setItem('ongem-admin.api', JSON.stringify({ mode: 'live', baseUrl: '/api-dev' })),
   );
   await page.reload();
-  const heading = page.getByRole('heading', { name: /Sign in to the .* Console/ });
-  const badge = page.getByTestId('env-badge');
+  // The design system shell shows the environment as a band (env-band); the sign-in heading has no "the".
+  const heading = page.getByRole('heading', { name: /Sign in to .* Console/ });
+  const badge = page.getByTestId('env-band');
   await expect(heading.or(badge).first()).toBeVisible({ timeout: 30_000 });
   if (await heading.isVisible()) {
     await page.getByLabel('Email address').fill(ops.email);
@@ -367,12 +368,13 @@ export async function consolePage(browser: Browser): Promise<Page> {
     for (let i = 0; i < 6; i++) {
       await expect(badge.or(code).first()).toBeVisible({ timeout: 30_000 });
       if (await badge.isVisible()) break;
-      await page.waitForTimeout(1_000);
-      const totpStep = await page
-        .getByText(/authenticator app/i)
+      // The sign-in card shows no step title: only the email code step has a Resend link.
+      const totpStep = !(await page
+        .getByText(/Resend/)
         .first()
-        .isVisible();
-      if (!totpStep) await expect(page.getByText(/Resend/)).toBeVisible({ timeout: 15_000 });
+        .waitFor({ state: 'visible', timeout: 5_000 })
+        .then(() => true)
+        .catch(() => false));
       await typeCode(page, code, totpStep ? await freshTotp(page, ops.totp) : '424242');
     }
   }

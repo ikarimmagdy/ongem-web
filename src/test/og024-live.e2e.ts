@@ -37,7 +37,7 @@ const HEADER_FIELDS = [
   'reexport_of',
 ];
 const LINES_HEADER =
-  'section,posted_on,effective_date,direction,amount,currency,rail,subtype,origin,counterparty,reference,trace_number,return_code,transaction_id,provider_reference,linked_transaction_id,belongs_to_period';
+  'section,posted_on,effective_date,direction,amount,currency,rail,subtype,origin,counterparty,reference,trace_number,return_code,transaction_id,provider_reference,linked_transaction_id,belongs_to_period,fx_pair,fx_rate,fx_provider_fee_minor,fx_margin_minor,fx_quote_id';
 
 /** A bank date as the app writes it (1 Oct 2026), without any time zone. */
 function dayText(iso: string): string {
