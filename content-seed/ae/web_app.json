@@ -36472,6 +36472,222 @@
       "meta": {},
       "en": "{name} is updated.",
       "ar": "تم تحديث {name}."
+    },
+    {
+      "key": "app.mobile.recipients.address",
+      "format": "text",
+      "description": "Recipient detail: the payee's address (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Address",
+      "ar": "العنوان"
+    },
+    {
+      "key": "app.mobile.recipients.address_line1",
+      "format": "text",
+      "description": "Recipient form: first address line, required in the UAE (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Address line 1",
+      "ar": "العنوان، السطر الأول"
+    },
+    {
+      "key": "app.mobile.recipients.address_line2",
+      "format": "text",
+      "description": "Recipient form: second address line, optional (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Address line 2 (optional)",
+      "ar": "العنوان، السطر الثاني (اختياري)"
+    },
+    {
+      "key": "app.mobile.recipients.address_hint",
+      "format": "text",
+      "description": "Recipient form: the bank takes the address in English letters only, 35 characters a line (ruya Svc p47, p124)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank needs the address in English letters and numbers, up to 35 characters a line.",
+      "ar": "يحتاج البنك إلى العنوان بالحروف الإنجليزية والأرقام، بحد أقصى 35 حرفا في كل سطر."
+    },
+    {
+      "key": "app.mobile.recipients.address_required",
+      "format": "text",
+      "description": "Recipient form error: address line 1 is empty",
+      "placeholders": [],
+      "meta": {},
+      "en": "Enter the recipient's address. The bank needs it.",
+      "ar": "أدخل عنوان المستفيد، فالبنك يحتاج إليه."
+    },
+    {
+      "key": "app.mobile.recipients.address_too_long",
+      "format": "text",
+      "description": "Recipient form error: an address line is longer than 35 characters",
+      "placeholders": [],
+      "meta": {},
+      "en": "Use 35 characters or fewer on this line.",
+      "ar": "استخدم 35 حرفا أو أقل في هذا السطر."
+    },
+    {
+      "key": "app.mobile.recipients.address_not_latin",
+      "format": "text",
+      "description": "Recipient form error: an address line has Arabic or other letters the bank refuses",
+      "placeholders": [],
+      "meta": {},
+      "en": "Write the address in English letters and numbers.",
+      "ar": "اكتب العنوان بالحروف الإنجليزية والأرقام."
+    },
+    {
+      "key": "app.mobile.recipients.address_missing",
+      "format": "text",
+      "description": "Recipient detail: a UAE recipient saved without an address",
+      "placeholders": [],
+      "meta": {},
+      "en": "No address yet. The bank needs one before you can pay this recipient. Edit the recipient to add it.",
+      "ar": "لا يوجد عنوان بعد. يحتاج البنك إلى عنوان قبل أن تتمكن من الدفع لهذا المستفيد. عدّل بيانات المستفيد لإضافته."
+    },
+    {
+      "key": "app.mobile.recipients.edit",
+      "format": "text",
+      "description": "Recipient detail: button and title to change a recipient",
+      "placeholders": [],
+      "meta": {},
+      "en": "Edit recipient",
+      "ar": "تعديل المستفيد"
+    },
+    {
+      "key": "app.mobile.recipients.reason",
+      "format": "text",
+      "description": "Recipient edit: why it changes (kept with the new version)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Why it changes",
+      "ar": "سبب التعديل"
+    },
+    {
+      "key": "app.mobile.recipients.reason_error",
+      "format": "text",
+      "description": "Recipient edit error: no reason given",
+      "placeholders": [],
+      "meta": {},
+      "en": "Say why the recipient changes.",
+      "ar": "اذكر سبب تعديل المستفيد."
+    },
+    {
+      "key": "app.mobile.recipients.save_changes",
+      "format": "text",
+      "description": "Recipient edit: save button",
+      "placeholders": [],
+      "meta": {},
+      "en": "Save changes",
+      "ar": "حفظ التعديلات"
+    },
+    {
+      "key": "app.mobile.stepup.recipient_edit",
+      "format": "text",
+      "description": "Step-up dialog: changing a recipient",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "Change {name}",
+      "ar": "تعديل {name}"
+    },
+    {
+      "key": "app.mobile.statement.not_available",
+      "format": "text",
+      "description": "Statements list: a month the bank does not provide to us yet",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not available yet",
+      "ar": "غير متاح بعد"
+    },
+    {
+      "key": "app.mobile.statement.unavailable_title",
+      "format": "text",
+      "description": "Statement view: title when the bank does not provide the statement yet (409 statement_not_available)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This statement is not available yet",
+      "ar": "هذا الكشف غير متاح بعد"
+    },
+    {
+      "key": "app.mobile.statement.unavailable_text",
+      "format": "text",
+      "description": "Statement view: the bank does not provide the statement yet; transactions stay in the account history",
+      "placeholders": [],
+      "meta": {},
+      "en": "This bank does not provide this statement to us yet. Your transactions are still in your account history.",
+      "ar": "لا يقدّم هذا البنك هذا الكشف إلينا بعد. معاملاتك لا تزال موجودة في سجل حسابك."
+    },
+    {
+      "key": "app.payments.pending.payee_check_not_offered.label",
+      "format": "text",
+      "description": "Payment status: held because the bank does not check payees for us yet (pendingReason payee_check_not_offered)",
+      "placeholders": [],
+      "meta": {},
+      "en": "On hold",
+      "ar": "معلّقة"
+    },
+    {
+      "key": "app.payments.pending.payee_check_not_offered.text",
+      "format": "text",
+      "description": "Payment detail: why it is held (pendingReason payee_check_not_offered)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank does not check recipients for us yet, so we are holding this payment. Nothing has left your account.",
+      "ar": "لا يتحقق البنك من المستفيدين لصالحنا بعد، لذلك نحتفظ بهذه الدفعة. لم يخرج أي مبلغ من حسابك."
+    },
+    {
+      "key": "app.payments.pending.payee_check_pending.label",
+      "format": "text",
+      "description": "Payment status: the bank is checking the recipient (pendingReason payee_check_pending)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Checking recipient",
+      "ar": "جارٍ التحقق من المستفيد"
+    },
+    {
+      "key": "app.payments.pending.payee_check_pending.text",
+      "format": "text",
+      "description": "Payment detail: the bank's check of the recipient is still running",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is still checking the recipient. The payment is sent after that check.",
+      "ar": "لا يزال البنك يتحقق من المستفيد. تُرسل الدفعة بعد هذا التحقق."
+    },
+    {
+      "key": "app.payments.pending.payee_in_review.label",
+      "format": "text",
+      "description": "Payment status: the bank is reviewing the recipient (pendingReason payee_in_review)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Recipient in review",
+      "ar": "المستفيد قيد المراجعة"
+    },
+    {
+      "key": "app.payments.pending.payee_in_review.text",
+      "format": "text",
+      "description": "Payment detail: the bank is reviewing the recipient",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is reviewing the recipient. The payment is sent after that review.",
+      "ar": "يراجع البنك بيانات المستفيد. تُرسل الدفعة بعد هذه المراجعة."
+    },
+    {
+      "key": "app.payments.pending.sending.label",
+      "format": "text",
+      "description": "Payment status: being sent to the bank (pendingReason sending)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sending",
+      "ar": "جارٍ الإرسال"
+    },
+    {
+      "key": "app.payments.pending.sending.text",
+      "format": "text",
+      "description": "Payment detail: the payment is being sent to the bank",
+      "placeholders": [],
+      "meta": {},
+      "en": "We are sending this payment to the bank.",
+      "ar": "نرسل هذه الدفعة إلى البنك الآن."
     }
   ]
 }
