@@ -36229,6 +36229,249 @@
       "meta": {},
       "en": "Receipt",
       "ar": "الإيصال"
+    },
+    {
+      "key": "app.payments.pending_reason.payee_check_not_offered.label",
+      "format": "text",
+      "description": "Payment status label: OnGem holds a checked payment because the bank does not check payees for it yet (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Held before sending",
+      "ar": "محتجزة قبل الإرسال"
+    },
+    {
+      "key": "app.payments.pending_reason.payee_check_not_offered.text",
+      "format": "text",
+      "description": "Payment detail status: held because the bank does not check payees for OnGem yet; nothing has left the account (OG-022)",
+      "placeholders": ["brand"],
+      "meta": {},
+      "en": "{brand} is holding this payment because the bank does not check recipients for us yet. Nothing has left your account.",
+      "ar": "تحتجز {brand} هذه الدفعة لأن البنك لا يتحقق من المستفيدين لصالحنا بعد. لم يخرج أي مبلغ من حسابك."
+    },
+    {
+      "key": "app.payments.pending_reason.payee_check_pending.label",
+      "format": "text",
+      "description": "Payment status label: the bank's check of the recipient is still running (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Checking recipient",
+      "ar": "جارٍ التحقق من المستفيد"
+    },
+    {
+      "key": "app.payments.pending_reason.payee_check_pending.text",
+      "format": "text",
+      "description": "Payment detail status: the bank's check of the recipient is still running; not sent yet (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is still checking the recipient. When the check passes, we send the payment. It has not been sent yet.",
+      "ar": "لا يزال البنك يتحقق من المستفيد. عند اجتياز التحقق نرسل الدفعة. لم تُرسل بعد."
+    },
+    {
+      "key": "app.payments.pending_reason.payee_in_review.label",
+      "format": "text",
+      "description": "Payment status label: the bank is reviewing the recipient (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Recipient in review",
+      "ar": "المستفيد قيد المراجعة"
+    },
+    {
+      "key": "app.payments.pending_reason.payee_in_review.text",
+      "format": "text",
+      "description": "Payment detail status: the bank is reviewing the recipient; not sent yet (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank is reviewing the recipient. If the bank clears them, we send the payment. It has not been sent yet.",
+      "ar": "يراجع البنك بيانات المستفيد. إذا وافق البنك عليه نرسل الدفعة. لم تُرسل بعد."
+    },
+    {
+      "key": "app.payments.pending_reason.sending.label",
+      "format": "text",
+      "description": "Payment status label: being sent to the bank now (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sending",
+      "ar": "جارٍ الإرسال"
+    },
+    {
+      "key": "app.payments.pending_reason.sending.text",
+      "format": "text",
+      "description": "Payment detail status: being sent to the bank now (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "We are sending this payment to the bank now.",
+      "ar": "نرسل هذه الدفعة إلى البنك الآن."
+    },
+    {
+      "key": "app.payments.failure.payee_address_required",
+      "format": "text",
+      "description": "Payment failed because the recipient has no address, which the bank needs (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank needs the recipient's address before it can pay them. Nothing left your account. Add the address to the recipient, then send the payment again.",
+      "ar": "يحتاج البنك إلى عنوان المستفيد قبل الدفع له. لم يخرج أي مبلغ من حسابك. أضف العنوان إلى بيانات المستفيد ثم أرسل الدفعة مرة أخرى."
+    },
+    {
+      "key": "app.payments.failure.edit_recipient",
+      "format": "text",
+      "description": "Link on a failed payment: edit the recipient to add the address (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Edit recipient",
+      "ar": "تعديل المستفيد"
+    },
+    {
+      "key": "app.statements.unavailable_label",
+      "format": "text",
+      "description": "Statement row: the bank does not provide this statement yet (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not available yet",
+      "ar": "غير متاح بعد"
+    },
+    {
+      "key": "app.statements.unavailable_text",
+      "format": "text",
+      "description": "A statement the bank does not provide to OnGem yet (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank does not provide this statement to us yet. Your transactions are still in your account history.",
+      "ar": "لا يوفّر البنك هذا الكشف لنا بعد. معاملاتك لا تزال في سجل حسابك."
+    },
+    {
+      "key": "app.errors.statement_not_available",
+      "format": "text",
+      "description": "Error shown for the API problem code statement_not_available (OG-022)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank does not provide this statement to us yet. Your transactions are still in your account history.",
+      "ar": "لا يوفّر البنك هذا الكشف لنا بعد. معاملاتك لا تزال في سجل حسابك."
+    },
+    {
+      "key": "app.recipients.address_line1_label",
+      "format": "text",
+      "description": "Recipient form: address line 1 (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Address line 1",
+      "ar": "العنوان، السطر 1"
+    },
+    {
+      "key": "app.recipients.address_line2_label",
+      "format": "text",
+      "description": "Recipient form: address line 2, optional (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Address line 2 (optional)",
+      "ar": "العنوان، السطر 2 (اختياري)"
+    },
+    {
+      "key": "app.recipients.address_hint",
+      "format": "text",
+      "description": "Recipient form: the bank needs the address in English letters (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank needs the address in English letters, up to 35 characters a line.",
+      "ar": "يحتاج البنك إلى العنوان بأحرف إنجليزية، حتى 35 حرفا في كل سطر."
+    },
+    {
+      "key": "app.recipients.address_label",
+      "format": "text",
+      "description": "Recipient detail: address (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Address",
+      "ar": "العنوان"
+    },
+    {
+      "key": "app.recipients.error_address_required",
+      "format": "text",
+      "description": "Form error: address line 1 missing (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Enter the recipient's address. The bank needs it to pay them.",
+      "ar": "أدخل عنوان المستفيد، فالبنك يحتاجه للدفع له."
+    },
+    {
+      "key": "app.recipients.error_address_length",
+      "format": "text",
+      "description": "Form error: an address line over 35 characters (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Keep each address line to 35 characters or fewer.",
+      "ar": "اجعل كل سطر من العنوان 35 حرفا أو أقل."
+    },
+    {
+      "key": "app.recipients.error_address_latin",
+      "format": "text",
+      "description": "Form error: an address line with characters other than English letters, digits and punctuation (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Write the address in English letters. The bank does not accept Arabic characters here.",
+      "ar": "اكتب العنوان بأحرف إنجليزية، فالبنك لا يقبل الأحرف العربية هنا."
+    },
+    {
+      "key": "app.recipients.error_reason",
+      "format": "text",
+      "description": "Form error: no reason given for a recipient change (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Say why the recipient changes.",
+      "ar": "اذكر سبب تغيير بيانات المستفيد."
+    },
+    {
+      "key": "app.recipients.reason_label",
+      "format": "text",
+      "description": "Recipient edit form: why it changes (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Why it changes",
+      "ar": "سبب التغيير"
+    },
+    {
+      "key": "app.recipients.edit",
+      "format": "text",
+      "description": "Button: edit a recipient (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Edit",
+      "ar": "تعديل"
+    },
+    {
+      "key": "app.recipients.edit_named",
+      "format": "text",
+      "description": "Accessible name: edit the named recipient (OG-022 AE)",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "Edit {name}",
+      "ar": "تعديل {name}"
+    },
+    {
+      "key": "app.recipients.edit_title",
+      "format": "text",
+      "description": "Side sheet title: edit a recipient (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Edit recipient",
+      "ar": "تعديل المستفيد"
+    },
+    {
+      "key": "app.recipients.edit_save",
+      "format": "text",
+      "description": "Button: save a recipient's changes (OG-022 AE)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Save changes",
+      "ar": "حفظ التغييرات"
+    },
+    {
+      "key": "app.recipients.edited",
+      "format": "text",
+      "description": "Toast: a recipient was changed (OG-022 AE)",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "{name} is updated.",
+      "ar": "تم تحديث {name}."
     }
   ]
 }

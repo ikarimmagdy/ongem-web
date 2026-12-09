@@ -933,6 +933,8 @@ export class DemoOnGemApi implements OnGemApi {
     this.require(Permission.RECIPIENT_MANAGE);
     if (IS_AE && !uaeIbanValid(r.iban ?? ''))
       throw new DemoApiError(422, 'iban_invalid', t('app.demo.error.iban_format'));
+    if (IS_AE && !r.address?.line1?.trim())
+      throw new DemoApiError(422, 'validation_failed', t('app.recipients.error_address_required'));
     await this.stepUp('recipient', { action: 'recipient', payee: r.name.trim() });
     const created = {
       id: this.next('rcp'),
@@ -944,9 +946,29 @@ export class DemoOnGemApi implements OnGemApi {
       screening: 'PENDING',
       status: 'ACTIVE',
       createdAt: this.now(),
+      ...(IS_AE ? { address: r.address ?? null } : {}),
     };
     this.recipientsState = [...this.recipientsState, created];
     return this.log('createRecipient', created);
+  };
+
+  /** As ongem-core: a reason is required, a blank IBAN keeps the current account, AE needs an address line. */
+  updateRecipient = async (id: string, r: CreateRecipient) => {
+    this.require(Permission.RECIPIENT_MANAGE);
+    const now = this.recipientsState.find((x) => x.id === id) ?? this.notFound('recipient');
+    if (!r.reason?.trim()) throw new DemoApiError(422, 'validation_failed', t('app.recipients.error_reason'));
+    if (IS_AE && !r.address?.line1?.trim())
+      throw new DemoApiError(422, 'validation_failed', t('app.recipients.error_address_required'));
+    await this.stepUp('recipient', { action: 'recipient', payee: r.name.trim() });
+    const iban = IS_AE && r.iban ? normaliseIban(r.iban) : '';
+    const changed = {
+      ...now,
+      name: r.name.trim(),
+      accountLast4: iban ? iban.slice(-4) : now.accountLast4,
+      ...(IS_AE ? { address: r.address ?? null } : {}),
+    };
+    this.recipientsState = this.recipientsState.map((x) => (x.id === id ? changed : x));
+    return this.log('updateRecipient', changed);
   };
 
   archiveRecipient = async (id: string) => {

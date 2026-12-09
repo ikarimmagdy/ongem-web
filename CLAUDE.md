@@ -401,3 +401,10 @@ Workspace rules live in the OnGem workspace `Career/Others/other-1/` (WS): `cons
   `app.cards.app_only`. `FEATURE_KEYS` adds `term_deposits`, `bill_payments`, `bank_cases` (without an answer on only in
   a development build for AE). Every write carries an Idempotency-Key kept until it succeeds. Content keys are lower
   case (core's `content_entries` key check). Tests `og022-t33.test.tsx`.
+- 2026-12-10: OG-022 leftovers. AE recipients carry a top-level `address` (line 1 required, line 2 optional, at most 35
+  ASCII characters each, the bank refuses Arabic letters) on add and on the new AE edit (`PUT /v1/recipients/{id}` with
+  a reason, a blank IBAN keeps the account; `?edit=<id>` on `/payments/recipients` opens it); the detail shows the
+  address. A statement listed with `available: false`, or answered 409 `statement_not_available`, reads
+  `app.statements.unavailable_text` with nothing to open; 503 stays a failure. A PRECHECKED payment shows its
+  `pendingReason` (`app.payments.pending_reason.<reason>.label|text`), and `failureCode` `payee_address_required`
+  says to add the address with a link to edit the recipient. Tests `og022-leftovers.test.tsx`.

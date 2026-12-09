@@ -466,6 +466,8 @@ export class LiveOnGemApi implements OnGemApi {
   createRecipient: OnGemApi['createRecipient'] = (r: CreateRecipient) =>
     this.call('POST', paths.recipients, { json: r });
   archiveRecipient: OnGemApi['archiveRecipient'] = (id: string) => this.call('DELETE', paths.recipient(id));
+  updateRecipient: OnGemApi['updateRecipient'] = (id, r) =>
+    this.call('PUT', paths.recipient(id), { json: r });
   payments: OnGemApi['payments'] = (cursor?: string | null, limit = 20) =>
     this.call('GET', paths.payments(cursor, limit));
   payment: OnGemApi['payment'] = (id: string) => this.call('GET', paths.payment(id));

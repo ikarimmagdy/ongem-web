@@ -33,4 +33,19 @@ describe('recipients (OG-030 R3)', () => {
     expect(row.textContent).not.toContain('000123456789');
     expect(api.stepUps).toEqual(['recipient']);
   });
+
+  it('us_recipient_sends_no_address_and_shows_no_address_field', async () => {
+    const api = new DemoOnGemApi({ stepUp: () => Promise.resolve(true) });
+    const sent: unknown[] = [];
+    const create = api.createRecipient;
+    api.createRecipient = (r) => {
+      sent.push(r);
+      return create(r);
+    };
+    renderApp('/recipients', { api });
+    await fill('021000021');
+    expect(screen.queryByTestId('recipient-address-line1')).toBeNull();
+    await screen.findByText('Globex LLC', { selector: '.fw-rname__n' });
+    expect(sent[0]).not.toHaveProperty('address');
+  });
 });

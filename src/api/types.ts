@@ -150,6 +150,10 @@ export interface TransactionFx {
 
 export interface StatementRef {
   period: string;
+  /** OG-022: false when the bank does not provide this statement to OnGem yet; absent means available. */
+  available?: boolean;
+  /** `statement_not_available` when [available] is false. */
+  unavailableReason?: string | null;
 }
 
 export interface StatementLine {
@@ -177,17 +181,33 @@ export interface Recipient {
   screening: string;
   status: string;
   createdAt?: string | null;
+  /** OG-022 AE: the payee's address, which the bank needs; null when none was given. */
+  address?: RecipientAddress | null;
 }
 
-/** POST /v1/recipients. Built when the form is sent; never kept in screen state. */
+/** OG-022 AE: a payee's address; line 1 and line 2 at most 35 characters in English letters. */
+export interface RecipientAddress {
+  line1: string;
+  line2?: string;
+  city?: string;
+  region?: string;
+  postalCode?: string;
+  country?: string;
+}
+
+/** POST /v1/recipients and PUT /v1/recipients/{id}. Built when the form is sent; never kept in screen state. */
 export interface CreateRecipient {
   kind: string;
   name: string;
-  /** US: account and routing number. AE (OG-022 R18): the UAE IBAN instead. */
+  /** US: account and routing number. AE (OG-022 R18): the UAE IBAN instead; blank on an edit keeps the current one. */
   accountNumber?: string;
   routingNumber?: string;
   iban?: string;
   accountType: string;
+  /** AE: required on every recipient. */
+  address?: RecipientAddress;
+  /** Why it changed (an edit only). */
+  reason?: string;
 }
 
 export interface PaymentTransition {
@@ -210,6 +230,11 @@ export interface Payment {
   reference?: string | null;
   providerReference?: string | null;
   failureCode?: string | null;
+  /**
+   * OG-022: why a PRECHECKED payment has not gone to the bank yet: payee_check_not_offered, payee_check_pending,
+   * payee_in_review or sending. Null in any other state.
+   */
+  pendingReason?: string | null;
   timeline: PaymentTransition[];
   createdAt?: string | null;
   returnCode?: string | null;

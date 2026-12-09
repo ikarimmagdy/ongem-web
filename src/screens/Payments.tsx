@@ -57,6 +57,33 @@ export function payeeName(p: Payment, accounts: Account[], recipients: Recipient
 }
 
 /**
+ * OG-022: why a PRECHECKED payment has not gone to the bank yet, as ongem-core says it. The bank may not check payees
+ * for OnGem yet (OnGem holds the payment), its check may still run or be in review, or the payment is being sent.
+ */
+export const PENDING_REASONS = new Set([
+  'payee_check_not_offered',
+  'payee_check_pending',
+  'payee_in_review',
+  'sending',
+]);
+
+/** The pending reason of a payment that is checked and not yet sent, when it is one this web knows. */
+export function pendingReasonOf(p: Pick<Payment, 'state' | 'pendingReason'>): string | null {
+  return p.state === 'PRECHECKED' && p.pendingReason && PENDING_REASONS.has(p.pendingReason)
+    ? p.pendingReason
+    : null;
+}
+
+/** The status label for a held payment ("Held before sending"); undefined keeps the catalog's. */
+export function pendingLabel(p: Pick<Payment, 'state' | 'pendingReason'>): string | undefined {
+  const r = pendingReasonOf(p);
+  return r ? t(`app.payments.pending_reason.${r}.label`) : undefined;
+}
+
+/** OG-022: failure codes a founder reads a sentence and a next step for. */
+export const FAILURE_CODES = new Set(['payee_address_required']);
+
+/**
  * Where the payment is, in words (SL1-15): sending, sent with the bank's reference, or settled. A payment waiting for
  * approval names who approves it (Q-091): OnGem when nobody else in the company can.
  */
@@ -64,7 +91,10 @@ export function paymentStatusLine(
   state: string,
   bankReference?: string | null,
   approvalBy?: Payment['approvalBy'],
+  pendingReason?: string | null,
 ): string {
+  const held = pendingReasonOf({ state: state.toUpperCase(), pendingReason });
+  if (held) return t(`app.payments.pending_reason.${held}.text`);
   switch (state.toUpperCase()) {
     case 'PENDING_APPROVAL':
       return approvalBy === 'ONGEM'
@@ -412,9 +442,14 @@ export function PaymentDetail({
                   <p className="fw-pd__amount og-money" data-mask="">
                     {formatMinor(p.amount)}
                   </p>
-                  <StatusBadge domain="payment" state={p.state} testId="payment-status" />
+                  <StatusBadge
+                    domain="payment"
+                    state={p.state}
+                    label={pendingLabel(p)}
+                    testId="payment-status"
+                  />
                   <p role="status" data-testid="payment-status-line">
-                    {paymentStatusLine(p.state, p.providerReference, p.approvalBy)}
+                    {paymentStatusLine(p.state, p.providerReference, p.approvalBy, p.pendingReason)}
                   </p>
                   {p.state === 'REJECTED' && p.declinedBy && (
                     <p data-testid="payment-declined-by">
@@ -422,6 +457,27 @@ export function PaymentDetail({
                     </p>
                   )}
                 </div>
+                {p.state === 'FAILED' && p.failureCode && FAILURE_CODES.has(p.failureCode) && (
+                  <div data-testid="payment-failure">
+                    <Notice
+                      status="failure"
+                      action={
+                        p.recipientId &&
+                        can(Permission.RECIPIENT_MANAGE) && (
+                          <Link
+                            className="og-btn og-btn--secondary og-btn--sm"
+                            to={`/payments/recipients?edit=${encodeURIComponent(p.recipientId)}`}
+                            data-testid="payment-failure-edit-recipient"
+                          >
+                            {t('app.payments.failure.edit_recipient')}
+                          </Link>
+                        )
+                      }
+                    >
+                      {t(`app.payments.failure.${p.failureCode}`)}
+                    </Notice>
+                  </div>
+                )}
                 {p.state === 'PENDING_APPROVAL' && p.approvalBy === 'ADD_APPROVER' && (
                   // G-637: nobody else in the company can approve and the brand no longer does; add a second approver.
                   <div className="fw-actions" data-testid="payment-add-approver">
@@ -1106,7 +1162,9 @@ function PaymentsHub({
         ? t('app.payments.hub.approval_by', { name: p.requestedBy })
         : t('app.payments.hub.approval_text')
       : p.state === 'FAILED'
-        ? t('app.payments.hub.failed_text')
+        ? p.failureCode && FAILURE_CODES.has(p.failureCode)
+          ? t(`app.payments.failure.${p.failureCode}`)
+          : t('app.payments.hub.failed_text')
         : p.returnReason || t('app.payments.hub.returned_text');
     const again = new URLSearchParams({
       ...(p.recipientId ? { recipient: p.recipientId } : {}),
@@ -1282,7 +1340,12 @@ function PaymentsHub({
                               <span className="fw-ncard__sub">{sub(p)}</span>
                             </span>
                             <span className="fw-ncard__end">
-                              <StatusBadge domain="payment" state={p.state} explain={false} />
+                              <StatusBadge
+                                domain="payment"
+                                state={p.state}
+                                label={pendingLabel(p)}
+                                explain={false}
+                              />
                               <span className="fw-ncard__amount" data-mask="">
                                 {formatMinor(p.amount)}
                               </span>
@@ -1437,7 +1500,12 @@ function PaymentsList({
                           {done ? (
                             <span className="og-visually-hidden">{paymentLabel(p.state)}</span>
                           ) : (
-                            <StatusBadge domain="payment" state={p.state} explain={false} />
+                            <StatusBadge
+                              domain="payment"
+                              state={p.state}
+                              label={pendingLabel(p)}
+                              explain={false}
+                            />
                           )}
                         </span>
                       </button>

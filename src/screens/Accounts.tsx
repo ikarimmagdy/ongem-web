@@ -20,8 +20,11 @@ import {
   LineIcon,
   Load,
   SetRow,
+  StatementUnavailable,
   human,
   stateStatus,
+  statementAvailable,
+  statementNotAvailable,
 } from './common';
 import { ExportActivity } from './ExportActivity';
 import './accounts.css';
@@ -174,9 +177,15 @@ function AccountDetail({ id }: { id: string }) {
   const [statement, setStatement] = useState<Statement | null>(null);
   const [direction, setDirection] = useState('all');
   const [statementError, setStatementError] = useState<string | null>(null);
+  const [statementMissing, setStatementMissing] = useState(false);
   const openStatement = (period: string) => {
     setStatementError(null);
-    api.statement(id, period).then(setStatement, (e: unknown) => setStatementError(errorText(e)));
+    setStatementMissing(false);
+    api
+      .statement(id, period)
+      .then(setStatement, (e: unknown) =>
+        statementNotAvailable(e) ? setStatementMissing(true) : setStatementError(errorText(e)),
+      );
   };
   return (
     <Load state={account} label="account">
@@ -363,19 +372,39 @@ function AccountDetail({ id }: { id: string }) {
                         <ul className="fw-acct__stmts">
                           {list.map((s) => (
                             <li key={s.period}>
-                              <button
-                                className="fw-acct__stmt"
-                                data-testid={`statement-${s.period}`}
-                                onClick={() => openStatement(s.period)}
-                              >
-                                <span className="fw-tile fw-tile--neutral" aria-hidden="true">
-                                  <LineIcon name="doc" />
-                                </span>
-                                <span className="fw-acct__stmtname">
-                                  {t('app.accounts.statement_period', { period: formatPeriod(s.period) })}
-                                </span>
-                                <LineIcon name="arrow" size={16} />
-                              </button>
+                              {statementAvailable(s) ? (
+                                <button
+                                  className="fw-acct__stmt"
+                                  data-testid={`statement-${s.period}`}
+                                  onClick={() => openStatement(s.period)}
+                                >
+                                  <span className="fw-tile fw-tile--neutral" aria-hidden="true">
+                                    <LineIcon name="doc" />
+                                  </span>
+                                  <span className="fw-acct__stmtname">
+                                    {t('app.accounts.statement_period', { period: formatPeriod(s.period) })}
+                                  </span>
+                                  <LineIcon name="arrow" size={16} />
+                                </button>
+                              ) : (
+                                <div
+                                  className="fw-acct__stmt fw-acct__stmt--off"
+                                  data-testid={`statement-${s.period}`}
+                                >
+                                  <span className="fw-tile fw-tile--neutral" aria-hidden="true">
+                                    <LineIcon name="doc" />
+                                  </span>
+                                  <span className="fw-acct__stmtname">
+                                    {t('app.accounts.statement_period', { period: formatPeriod(s.period) })}
+                                    <span className="fw-acct__stmtsub">
+                                      {t('app.statements.unavailable_text')}
+                                    </span>
+                                  </span>
+                                  <span className="fw-acct__stmtoff">
+                                    {t('app.statements.unavailable_label')}
+                                  </span>
+                                </div>
+                              )}
                             </li>
                           ))}
                         </ul>
@@ -387,6 +416,11 @@ function AccountDetail({ id }: { id: string }) {
                   {statementError && (
                     <div className="fw-xpanel__body">
                       <Notice status="failure">{statementError}</Notice>
+                    </div>
+                  )}
+                  {statementMissing && (
+                    <div className="fw-xpanel__body">
+                      <StatementUnavailable />
                     </div>
                   )}
                 </Panel>

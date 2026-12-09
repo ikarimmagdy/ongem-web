@@ -162,6 +162,11 @@ button.fw-doc-row:focus-visible {
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
+.fw-doc-row__off {
+  flex: none;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
 .fw-doc-row__go {
   flex: none;
   display: inline-flex;

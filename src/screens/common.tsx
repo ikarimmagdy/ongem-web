@@ -5,7 +5,7 @@ import './hero.css';
 import { LINE_ICONS } from './lineIcons';
 import { ApiError, errorText, PLAN_UPGRADE_REQUIRED } from '../api/errors';
 import { UpgradePanel } from '../plans/UpgradePrompt';
-import type { Amount } from '../api/types';
+import type { Amount, StatementRef } from '../api/types';
 import {
   Button,
   DatePicker,
@@ -469,5 +469,21 @@ export function Ring({
       </svg>
       <span className="fw-ring__center">{children}</span>
     </span>
+  );
+}
+
+/** OG-022: a listed statement the bank does not provide to OnGem yet; it has no page to open. */
+export const statementAvailable = (s: StatementRef) => s.available !== false;
+
+/** OG-022: 409 `statement_not_available`, met when a statement is opened: the calm sentence, not a failure. */
+export const statementNotAvailable = (e: unknown) =>
+  e instanceof ApiError && e.code === 'statement_not_available';
+
+/** What a founder reads for a statement the bank does not provide yet. */
+export function StatementUnavailable({ testId = 'statement-unavailable' }: { testId?: string }) {
+  return (
+    <div data-testid={testId}>
+      <Notice status="info">{t('app.statements.unavailable_text')}</Notice>
+    </div>
   );
 }

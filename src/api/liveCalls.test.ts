@@ -44,6 +44,14 @@ async function record() {
       accountType: 'CHECKING',
     }),
     api.archiveRecipient('r'),
+    api.updateRecipient('r', {
+      kind: 'BUSINESS',
+      name: 'n',
+      iban: '',
+      accountType: 'CURRENT',
+      reason: 'moved',
+      address: { line1: 'Office 1' },
+    }),
     api.payments(null),
     api.payment('p'),
     api.createPayment({ fromAccountId: 'a', rail: 'ACH', amountMinor: 1, currency: 'USD' }),
@@ -169,7 +177,7 @@ function served(call: { method: string; path: string }) {
 describe('every live call is an ongem-core endpoint (OG-030 R8)', () => {
   it('every_live_call_is_in_the_openapi_AC_R8_1', async () => {
     const calls = await record();
-    expect(calls).toHaveLength(97);
+    expect(calls).toHaveLength(98);
     expect(calls.filter((c) => !served(c))).toEqual([]);
   });
 });

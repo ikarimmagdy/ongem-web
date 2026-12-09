@@ -105,6 +105,23 @@
 [dir='rtl'] .fw-acct__stmt > .fw-lineicon:last-child {
   transform: scaleX(-1);
 }
+.fw-acct__stmt--off {
+  cursor: default;
+}
+.fw-acct__stmt--off:hover {
+  background: transparent;
+}
+.fw-acct__stmtsub {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-body-weight);
+  color: var(--color-text-muted);
+}
+.fw-acct__stmtoff {
+  flex: none;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
 .fw-acct .og-card {
   margin: 0;
 }

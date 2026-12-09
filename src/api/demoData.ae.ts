@@ -163,6 +163,7 @@ export const demoRecipients = (): Recipient[] => [
     screening: 'CLEAR',
     status: 'ACTIVE',
     createdAt: '2026-10-02T10:00:00Z',
+    address: { line1: 'Office 4, Al Quoz Industrial 3', line2: 'Dubai', country: 'AE' },
   },
   {
     id: 'rcp_demo_harbor',

@@ -260,6 +260,8 @@ const KNOWN = new Set([
   'invalid_state',
   'card_not_found',
   'application_exists',
+  // OG-022: a statement the bank does not provide to OnGem yet.
+  'statement_not_available',
 ]);
 
 /** The line a screen shows for a failure; never the API's own prose (UX-A-11): an unknown code is one general sentence with the request's reference. */

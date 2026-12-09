@@ -154,6 +154,8 @@ export interface OnGemApi {
   /** Step-up: a 403 reverification_required is answered before this returns. */
   createRecipient(request: CreateRecipient): Promise<Recipient>;
   archiveRecipient(id: string): Promise<Recipient>;
+  /** recipient:manage and step-up (recipient); a new version with the reason. */
+  updateRecipient(id: string, request: CreateRecipient): Promise<Recipient>;
   payments(cursor?: string | null, limit?: number): Promise<PaymentPage>;
   payment(id: string): Promise<Payment>;
   /** G-638: every decision the brand's staff made on the company's payments, newest first. */

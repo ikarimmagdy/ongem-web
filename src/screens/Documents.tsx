@@ -10,7 +10,14 @@ import { formatBankDate, formatMinor, formatPeriod } from '../lib/format';
 import { t } from '../i18n';
 import { useSession } from '../session';
 import { ExportActivity } from './ExportActivity';
-import { AcctLast4, Amt, Load } from './common';
+import {
+  AcctLast4,
+  Amt,
+  Load,
+  StatementUnavailable,
+  statementAvailable,
+  statementNotAvailable,
+} from './common';
 import { Glyph } from './glyphs';
 import './documents.css';
 
@@ -38,23 +45,39 @@ function AccountStatements({ account, onOpen }: { account: Account; onOpen(perio
               <ul className="fw-doc-rows">
                 {rows.map((s) => (
                   <li key={s.period}>
-                    <button
-                      className="fw-doc-row"
-                      data-testid={`documents-statement-${account.id}-${s.period}`}
-                      onClick={() => onOpen(s.period)}
-                    >
-                      <span className="fw-doc-tile" aria-hidden="true">
-                        <Glyph name="doc" size={16} />
-                      </span>
-                      <span className="fw-doc-row__text">
-                        <span className="fw-doc-row__name">{formatPeriod(s.period)}</span>
-                        <span className="fw-doc-row__sub">{t('app.documents.monthly')}</span>
-                      </span>
-                      <span className="fw-doc-row__go">
-                        {t('app.documents.view')}
-                        <Glyph name="chevr" size={16} />
-                      </span>
-                    </button>
+                    {statementAvailable(s) ? (
+                      <button
+                        className="fw-doc-row"
+                        data-testid={`documents-statement-${account.id}-${s.period}`}
+                        onClick={() => onOpen(s.period)}
+                      >
+                        <span className="fw-doc-tile" aria-hidden="true">
+                          <Glyph name="doc" size={16} />
+                        </span>
+                        <span className="fw-doc-row__text">
+                          <span className="fw-doc-row__name">{formatPeriod(s.period)}</span>
+                          <span className="fw-doc-row__sub">{t('app.documents.monthly')}</span>
+                        </span>
+                        <span className="fw-doc-row__go">
+                          {t('app.documents.view')}
+                          <Glyph name="chevr" size={16} />
+                        </span>
+                      </button>
+                    ) : (
+                      <div
+                        className="fw-doc-row"
+                        data-testid={`documents-statement-${account.id}-${s.period}`}
+                      >
+                        <span className="fw-doc-tile" aria-hidden="true">
+                          <Glyph name="doc" size={16} />
+                        </span>
+                        <span className="fw-doc-row__text">
+                          <span className="fw-doc-row__name">{formatPeriod(s.period)}</span>
+                          <span className="fw-doc-row__sub">{t('app.statements.unavailable_text')}</span>
+                        </span>
+                        <span className="fw-doc-row__off">{t('app.statements.unavailable_label')}</span>
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -231,12 +254,15 @@ export function DocumentsScreen() {
   const [picked, setPicked] = useState<string | null>(null);
   const [statement, setStatement] = useState<{ statement: Statement; account: Account } | null>(null);
   const [statementError, setStatementError] = useState<string | null>(null);
+  const [statementMissing, setStatementMissing] = useState(false);
   const flags = useFeatures();
   const openStatement = (account: Account, period: string) => {
     setStatementError(null);
+    setStatementMissing(false);
     api.statement(account.id, period).then(
       (s) => setStatement({ statement: s, account }),
-      (e: unknown) => setStatementError(errorText(e)),
+      (e: unknown) =>
+        statementNotAvailable(e) ? setStatementMissing(true) : setStatementError(errorText(e)),
     );
   };
   return (
@@ -263,6 +289,7 @@ export function DocumentsScreen() {
                       ))}
                     </ul>
                     {statementError && <Notice status="failure">{statementError}</Notice>}
+                    {statementMissing && <StatementUnavailable />}
                   </section>
                 )}
                 <section

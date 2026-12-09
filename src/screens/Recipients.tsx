@@ -25,7 +25,7 @@ import { useAsync } from '../lib/useAsync';
 import { useDrafts } from '../assistant/drafts';
 import { useSession } from '../session';
 import { AcctLast4, Drawer, Load, human, stateStatus } from './common';
-import type { Payment, Recipient } from '../api/types';
+import type { Payment, Recipient, RecipientAddress } from '../api/types';
 import { formatDate, formatMinor } from '../lib/format';
 
 /** Checked before any call (OG-030 AC-R3.1): name, ABA routing number, 4 to 17 digit account number. */
@@ -46,6 +46,76 @@ export function ibanRecipientErrors(name: string, iban: string) {
   };
 }
 
+/** The bank takes at most 35 characters per address line. */
+export const ADDRESS_LINE_MAX = 35;
+
+/**
+ * OG-022 AE: the bank needs the payee's address in English letters (it refuses Arabic characters): line 1 required,
+ * line 2 optional, each at most 35 printable ASCII characters.
+ */
+export function addressErrors(line1: string, line2: string) {
+  const check = (v: string, required: boolean) => {
+    const x = v.trim();
+    if (!x) return required ? t('app.recipients.error_address_required') : undefined;
+    if (x.length > ADDRESS_LINE_MAX) return t('app.recipients.error_address_length');
+    return /^[\x20-\x7E]+$/.test(x) ? undefined : t('app.recipients.error_address_latin');
+  };
+  return { line1: check(line1, true), line2: check(line2, false) };
+}
+
+/** The address as sent: line 2 only when given. */
+function addressOf(line1: string, line2: string): RecipientAddress {
+  return { line1: line1.trim(), ...(line2.trim() ? { line2: line2.trim() } : {}) };
+}
+
+/** The address on one line, for the recipient's details. */
+function addressText(a: RecipientAddress) {
+  return [a.line1, a.line2, a.city, a.region, a.postalCode].filter((x) => x?.trim()).join(', ');
+}
+
+function AddressFields({
+  line1,
+  line2,
+  setLine1,
+  setLine2,
+  errors,
+}: {
+  line1: string;
+  line2: string;
+  setLine1(v: string): void;
+  setLine2(v: string): void;
+  errors: ReturnType<typeof addressErrors>;
+}) {
+  return (
+    <div className="fw-form" data-testid="recipient-address-form">
+      <Field
+        label={t('app.recipients.address_line1_label')}
+        hint={t('app.recipients.address_hint')}
+        error={errors.line1}
+      >
+        <Input
+          data-testid="recipient-address-line1"
+          autoComplete="off"
+          dir="ltr"
+          value={line1}
+          onChange={(e) => setLine1(e.target.value)}
+        />
+      </Field>
+      <Field label={t('app.recipients.address_line2_label')} error={errors.line2}>
+        <Input
+          data-testid="recipient-address-line2"
+          autoComplete="off"
+          dir="ltr"
+          value={line2}
+          onChange={(e) => setLine2(e.target.value)}
+        />
+      </Field>
+    </div>
+  );
+}
+
+const NO_ADDRESS_ERRORS = { line1: undefined, line2: undefined };
+
 export function AddRecipient({
   initialName = '',
   onAdded,
@@ -60,6 +130,9 @@ export function AddRecipient({
   const [routing, setRouting] = useState('');
   const [account, setAccount] = useState('');
   const [type, setType] = useState('CHECKING');
+  const [line1, setLine1] = useState('');
+  const [line2, setLine2] = useState('');
+  const [addrErrors, setAddrErrors] = useState<ReturnType<typeof addressErrors>>(NO_ADDRESS_ERRORS);
   const [errors, setErrors] = useState<ReturnType<typeof recipientErrors>>({
     name: undefined,
     routing: undefined,
@@ -73,14 +146,22 @@ export function AddRecipient({
     if (inFlight.current) return;
     const errs = IS_AE ? ibanRecipientErrors(name, account) : recipientErrors(name, routing, account);
     setErrors(errs);
-    if (errs.name || errs.routing || errs.account) return;
+    const addr = IS_AE ? addressErrors(line1, line2) : NO_ADDRESS_ERRORS;
+    setAddrErrors(addr);
+    if (errs.name || errs.routing || errs.account || addr.line1 || addr.line2) return;
     inFlight.current = true;
     setBusy(true);
     setFailure(null);
     try {
       const r = await api.createRecipient(
         IS_AE
-          ? { kind: 'BUSINESS', name: name.trim(), iban: normaliseIban(account), accountType: 'CURRENT' }
+          ? {
+              kind: 'BUSINESS',
+              name: name.trim(),
+              iban: normaliseIban(account),
+              accountType: 'CURRENT',
+              address: addressOf(line1, line2),
+            }
           : {
               kind: 'BUSINESS',
               name: name.trim(),
@@ -92,6 +173,8 @@ export function AddRecipient({
       setAccount('');
       setRouting('');
       setName('');
+      setLine1('');
+      setLine2('');
       toast.show(t('app.recipients.added', { name: r.name, screening: human(r.screening) }), 'success');
       await drafts.done(['RECIPIENT_ADD'], r.id);
       onAdded?.(r.id);
@@ -122,6 +205,15 @@ export function AddRecipient({
             onChange={(e) => setAccount(e.target.value.toUpperCase())}
           />
         </Field>
+      ) : null}
+      {IS_AE ? (
+        <AddressFields
+          line1={line1}
+          line2={line2}
+          setLine1={setLine1}
+          setLine2={setLine2}
+          errors={addrErrors}
+        />
       ) : (
         <>
           <Field label={t('app.recipients.routing_label')} error={errors.routing}>
@@ -166,6 +258,86 @@ export function AddRecipient({
   );
 }
 
+/**
+ * OG-022 AE: change a recipient's name or address (the bank needs an address before it pays). ongem-core keeps a new
+ * version with the reason; a blank IBAN keeps the current account.
+ */
+function EditRecipient({ r, onDone, onCancel }: { r: Recipient; onDone(): void; onCancel(): void }) {
+  const { api } = useSession();
+  const toast = useToast();
+  const [name, setName] = useState(r.name);
+  const [line1, setLine1] = useState(r.address?.line1 ?? '');
+  const [line2, setLine2] = useState(r.address?.line2 ?? '');
+  const [reason, setReason] = useState('');
+  const [errors, setErrors] = useState<{ name?: string; reason?: string }>({});
+  const [addrErrors, setAddrErrors] = useState<ReturnType<typeof addressErrors>>(NO_ADDRESS_ERRORS);
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+  const inFlight = useRef(false);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (inFlight.current) return;
+    const errs = {
+      name: name.trim() ? undefined : t('app.recipients.error_name'),
+      reason: reason.trim() ? undefined : t('app.recipients.error_reason'),
+    };
+    const addr = addressErrors(line1, line2);
+    setErrors(errs);
+    setAddrErrors(addr);
+    if (errs.name || errs.reason || addr.line1 || addr.line2) return;
+    inFlight.current = true;
+    setBusy(true);
+    setFailure(null);
+    try {
+      const changed = await api.updateRecipient(r.id, {
+        kind: r.kind,
+        name: name.trim(),
+        iban: '',
+        accountType: r.accountType,
+        address: addressOf(line1, line2),
+        reason: reason.trim(),
+      });
+      toast.show(t('app.recipients.edited', { name: changed.name }), 'success');
+      onDone();
+    } catch (err) {
+      setFailure(errorText(err));
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
+  };
+  return (
+    <form className="fw-form" onSubmit={submit} noValidate data-testid="recipient-edit-form">
+      <Field label={t('app.recipients.name_label')} error={errors.name}>
+        <Input data-testid="recipient-edit-name" value={name} onChange={(e) => setName(e.target.value)} />
+      </Field>
+      <AddressFields
+        line1={line1}
+        line2={line2}
+        setLine1={setLine1}
+        setLine2={setLine2}
+        errors={addrErrors}
+      />
+      <Field label={t('app.recipients.reason_label')} error={errors.reason}>
+        <Input
+          data-testid="recipient-edit-reason"
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+        />
+      </Field>
+      {failure && <Notice status="failure">{failure}</Notice>}
+      <div className="fw-actions">
+        <Button type="button" variant="secondary" onClick={onCancel} disabled={busy}>
+          {t('app.common.cancel')}
+        </Button>
+        <Button type="submit" data-testid="recipient-edit-save" disabled={busy}>
+          {t('app.recipients.edit_save')}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
 /** The last payment to each recipient and how much reached them, from the latest payments. */
 function paidByRecipient(payments: Payment[]) {
   const out = new Map<string, { count: number; last?: string; delivered: number; list: Payment[] }>();
@@ -190,6 +362,8 @@ function RecipientDetail({
   archiving,
   onArchive,
   onClose,
+  editing = false,
+  onEdited,
 }: {
   r: Recipient;
   paid?: { count: number; delivered: number; list: Payment[] };
@@ -197,9 +371,27 @@ function RecipientDetail({
   archiving: boolean;
   onArchive(): void;
   onClose(): void;
+  /** OG-022 AE: open on the edit form (a payment failed for want of an address). */
+  editing?: boolean;
+  onEdited?(): void;
 }) {
   const { can } = useSession();
   const navigate = useNavigate();
+  const canEdit = IS_AE && manage;
+  const [edit, setEdit] = useState(editing && canEdit);
+  if (edit)
+    return (
+      <Drawer title={t('app.recipients.edit_title')} onClose={onClose} testId="recipient-drawer">
+        <EditRecipient
+          r={r}
+          onCancel={() => setEdit(false)}
+          onDone={() => {
+            setEdit(false);
+            onEdited?.();
+          }}
+        />
+      </Drawer>
+    );
   return (
     <Drawer
       title={t('app.recipients.detail_title')}
@@ -207,6 +399,16 @@ function RecipientDetail({
       testId="recipient-drawer"
       footer={
         <>
+          {canEdit && (
+            <Button
+              variant="secondary"
+              data-testid="recipient-edit"
+              aria-label={t('app.recipients.edit_named', { name: r.name })}
+              onClick={() => setEdit(true)}
+            >
+              {t('app.recipients.edit')}
+            </Button>
+          )}
           {manage && (
             <Button
               variant="secondary"
@@ -266,6 +468,18 @@ function RecipientDetail({
               ]
             : []),
           { label: t('app.recipients.account_type_label'), value: human(r.accountType) },
+          ...(r.address?.line1
+            ? [
+                {
+                  label: t('app.recipients.address_label'),
+                  value: (
+                    <span data-testid="recipient-address" data-mask="" dir="ltr">
+                      {addressText(r.address)}
+                    </span>
+                  ),
+                },
+              ]
+            : []),
           {
             label: t('app.recipients.col_screening'),
             value: <StatusBadge domain="recipient" state={r.screening} />,
@@ -326,7 +540,8 @@ export function RecipientsScreen({ tabs }: { tabs?: ReactNode } = {}) {
   );
   const paid = paidByRecipient(payments.status === 'success' ? payments.data : []);
   const [adding, setAdding] = useState(q.get('add') === '1');
-  const [open, setOpen] = useState<string | null>(null);
+  const editId = q.get('edit');
+  const [open, setOpen] = useState<string | null>(editId);
   const [query, setQuery] = useState('');
   const [failure, setFailure] = useState<string | null>(null);
   const [archiving, setArchiving] = useState<string | null>(null);
@@ -551,12 +766,15 @@ export function RecipientsScreen({ tabs }: { tabs?: ReactNode } = {}) {
               <p className="fw-row__sub">{REGION_CONFIG.recipientsSubtitle}</p>
               {current && (
                 <RecipientDetail
+                  key={current.id}
                   r={current}
                   paid={paid.get(current.id)}
                   manage={manage}
                   archiving={archiving !== null}
                   onArchive={() => archive(current.id)}
                   onClose={() => setOpen(null)}
+                  editing={current.id === editId}
+                  onEdited={() => setN((x) => x + 1)}
                 />
               )}
             </div>
