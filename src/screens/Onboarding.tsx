@@ -28,6 +28,7 @@ import { t } from '../i18n';
 import { useAsync } from '../lib/useAsync';
 import { applicationLabel } from '../lib/states';
 import { acceptedOwnerIds, IS_AE, type OwnerIdType } from '../region';
+import { RecordCard } from '../uae/Record';
 
 const ID_TEST = IS_AE ? 'id' : 'ssn';
 import { useSession } from '../session';
@@ -667,6 +668,9 @@ function AskList({ asks }: { asks: Ask[] }) {
   );
 }
 
+/** OG-022 T33: the company and owner record the UAE bank opens the account from (an AE build or an AE company). */
+const RECORD_SHOWN = (region: string) => IS_AE || region === 'AE';
+
 export function OnboardingScreen() {
   const { api } = useSession();
   const [n, setN] = useState(0);
@@ -811,6 +815,7 @@ export function OnboardingScreen() {
                     }}
                   />
                   {WAITING.includes(app.state) && <IdCaptureCard app={app} />}
+                  {RECORD_SHOWN(api.region) && <RecordCard app={app} />}
                   <Panel title={t('app.onboarding.owners')} className="fw-ob-owners">
                     {threshold.status === 'success' && (
                       <p className="fw-ob-lead" data-testid="owners-threshold">

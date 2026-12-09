@@ -31,6 +31,9 @@ export const NAV: NavEntry[] = [
   // OG-039 Get paid: only in a build with payment acceptance on (VITE_ACCEPTANCE_ENABLED, never AE).
   ...(ACCEPTANCE_ENABLED ? [{ to: '/get-paid', id: 'get_paid' }] : []),
   { to: '/cards', id: 'cards' },
+  // OG-022 T33: the UAE bank's term deposits and bill payments, while the brand has them on.
+  { to: '/deposits', id: 'deposits' },
+  { to: '/bills', id: 'bills' },
   // OG-054: only while the company holds accounts in more than one currency (`useFxFeatures().convert`).
   { to: '/payments/convert', id: 'exchange' },
   // OG-087: shown only while the company's spend programme is ACTIVE (the shell asks GET /v1/spend/program).
@@ -66,6 +69,8 @@ export const NAV_GROUPS: { id: string | null; ids: string[] }[] = [
       'payments',
       'get_paid',
       'cards',
+      'deposits',
+      'bills',
       'exchange',
       'spend',
       'team',
@@ -88,6 +93,8 @@ export const PHONE_TABS: NavEntry[] = [
 /** What More lists on a phone (OG-035 R8), before Sign out. */
 export const MORE: NavEntry[] = [
   ...(ACCEPTANCE_ENABLED ? [{ to: '/get-paid', id: 'get_paid' }] : []),
+  { to: '/deposits', id: 'deposits' },
+  { to: '/bills', id: 'bills' },
   { to: '/spend', id: 'spend' },
   { to: '/support', id: 'support' },
   { to: '/team', id: 'team' },
@@ -113,6 +120,9 @@ const TITLES: [RegExp, string][] = [
   [/^\/recipients/, 'recipients'],
   [/^\/get-paid/, 'get_paid'],
   [/^\/cards/, 'cards'],
+  [/^\/deposits/, 'deposits'],
+  [/^\/bills/, 'bills'],
+  [/^\/second-bank/, 'second_bank'],
   [/^\/spend\/me/, 'my_spend'],
   [/^\/spend/, 'spend'],
   [/^\/team/, 'team'],

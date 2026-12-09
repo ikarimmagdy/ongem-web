@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { StatusBadge } from '../status/StatusBadge';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { errorText } from '../api/errors';
+import { ApiError, errorText } from '../api/errors';
+import { ActivateCard, AppOnlyNote, CancelCard, CardLimitsPanel } from '../uae/CardActions';
 import {
   Button,
   CardFace,
@@ -57,6 +58,8 @@ function CardDetail({ id, onListChanged }: { id: string; onListChanged?(): void 
   const inFlight = useRef(false);
   const [widget, setWidget] = useState<CardWidgetSession | null>(null);
   const [opening, setOpening] = useState<CardWidgetKind | null>(null);
+  // OG-022 T23: the bank's processor shows card details and the PIN in the app only; the web keeps the last four.
+  const [appOnly, setAppOnly] = useState(false);
   const openWidget = async (kind: CardWidgetKind) => {
     if (opening) return;
     setOpening(kind);
@@ -65,7 +68,8 @@ function CardDetail({ id, onListChanged }: { id: string; onListChanged?(): void 
     try {
       setWidget(await api.cardWidget(id, kind));
     } catch (e) {
-      setError(errorText(e));
+      if (e instanceof ApiError && e.code === 'card_details_app_only') setAppOnly(true);
+      else setError(errorText(e));
     } finally {
       setOpening(null);
     }
@@ -119,6 +123,16 @@ function CardDetail({ id, onListChanged }: { id: string; onListChanged?(): void 
                   </div>
                 </div>
                 {error && <Notice status="failure">{error}</Notice>}
+                {appOnly && <AppOnlyNote last4={c.last4} />}
+                {c.activationRequired && (
+                  <ActivateCard
+                    card={c}
+                    onDone={() => {
+                      setN((x) => x + 1);
+                      onListChanged?.();
+                    }}
+                  />
+                )}
                 {widget && (
                   <CardWidget
                     key={`${widget.kind}-${widget.expiresAt}`}
@@ -127,11 +141,13 @@ function CardDetail({ id, onListChanged }: { id: string; onListChanged?(): void 
                   />
                 )}
                 <div className="fw-cards__actions" data-testid="card-widget-actions" hidden={Boolean(widget)}>
-                  {(c.state === 'ACTIVE' || c.state === 'FROZEN'
-                    ? (['REVEAL', 'GET_PIN', 'SET_PIN'] as const)
-                    : c.state === 'PENDING'
-                      ? (['ACTIVATE'] as const)
-                      : []
+                  {(appOnly
+                    ? []
+                    : c.state === 'ACTIVE' || c.state === 'FROZEN'
+                      ? (['REVEAL', 'GET_PIN', 'SET_PIN'] as const)
+                      : c.state === 'PENDING' && !c.activationRequired
+                        ? (['ACTIVATE'] as const)
+                        : []
                   ).map((k) => (
                     <Button
                       key={k}
@@ -171,6 +187,13 @@ function CardDetail({ id, onListChanged }: { id: string; onListChanged?(): void 
                   >
                     {t('app.cards.dispute')}
                   </Button>
+                  <CancelCard
+                    card={c}
+                    onDone={() => {
+                      setN((x) => x + 1);
+                      onListChanged?.();
+                    }}
+                  />
                 </div>
               </Panel>
             </div>
@@ -202,6 +225,7 @@ function CardDetail({ id, onListChanged }: { id: string; onListChanged?(): void 
                   />
                 </div>
               </Panel>
+              <CardLimitsPanel card={c} />
               <Panel className="fw-cards__tip">
                 <SetRow icon="shield" title={t('app.cards.tip_title')} sub={t('app.cards.tip_text')} />
               </Panel>

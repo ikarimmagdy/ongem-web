@@ -70,7 +70,8 @@ describe('review fixes: sign-in, shell, widget and headers', () => {
       api.abandonAssistantDraft = () => Promise.reject(new ApiError(0, 'network'));
       renderApp('/accounts/acc_demo_ops', { api });
       await userEvent.click(await screen.findByTestId('statement-2026-09'));
-      expect(await screen.findByText(/Something went wrong\. Try again\./)).toBeInTheDocument();
+      // OG-022 T33: bank_unavailable is a known code with its own sentence; the API's prose is still never shown.
+      expect(await screen.findByText('The bank did not answer. Try again in a moment.')).toBeInTheDocument();
       expect(screen.queryByText('The bank did not answer.')).toBeNull();
       await userEvent.click(screen.getByTestId('assistant-open'));
       await userEvent.type(screen.getByTestId('assistant-input'), 'Freeze my card');

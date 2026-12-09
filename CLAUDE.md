@@ -387,3 +387,17 @@ Workspace rules live in the OnGem workspace `Career/Others/other-1/` (WS): `cons
   is unpublished or `web.disclosures` lacks `meta.approved` (`VITE_LEGAL_GATE` strict or warn, UX-A-01).
   `VITE_PUBLIC_PRICING` (off in production until fees are approved, UX-A-09) and `VITE_SIGN_IN_DEMO` (UX-A-32). Names
   follow the founder app: Home, Documents, Send money, Add money (UX-A-16); the send form has no step track (UX-A-17).
+- 2026-12-09: OG-022 T33, the UAE bank in the web (ADR-0070). New module `src/uae/` (`api.ts` types, paths and the live
+  client, `uaeOf(api)`; `demoData.ts` the demo backend; `common.tsx`). `/onboarding/record` (`Record.tsx`): company,
+  licence (PUT after confirm), owners with several identity documents (number sent once, last four shown), tax
+  self-certification against `app.consent.placeholder` with `selfCertificationVersion` `draft`, and the bank's party
+  checks as `app.record.check.*` (409 `party_checks_failed`, `business_country_not_accepted`); the document types are
+  `RECORD_DOCUMENTS` in `region.ts`. `/second-bank` (`SecondBank.tsx`) only while `GET /v1/second-bank` says enabled and
+  the person has `onboarding:manage`, from Settings: consent, start, then `POST {apiBaseUrl}/v1/second-bank/linked-
+  applications` with the start kept in memory (https only); 409 `second_bank_link_unknown` shows a retry state.
+  `/deposits` (feature `term_deposits`): products, book with review, detail, maturity change, early closure quote.
+  `/bills` (feature `bill_payments`): categories, billers, the biller's fields, inquiry, pay with review, history. Cards:
+  activate, limits, cancel with a reason; `client=web` on the widget token, and `card_details_app_only` shows
+  `app.cards.app_only`. `FEATURE_KEYS` adds `term_deposits`, `bill_payments`, `bank_cases` (without an answer on only in
+  a development build for AE). Every write carries an Idempotency-Key kept until it succeeds. Content keys are lower
+  case (core's `content_entries` key check). Tests `og022-t33.test.tsx`.

@@ -289,6 +289,16 @@ export const demoCards = (): Card[] => [
     state: 'FROZEN',
     createdAt: '2026-09-21T09:00:00Z',
   },
+  {
+    id: 'crd_demo_physical',
+    holderName: 'Layla Al Mansoori',
+    fundingAccountId: OPS,
+    form: 'PHYSICAL',
+    last4: '2048',
+    state: 'PENDING',
+    activationRequired: true,
+    createdAt: '2026-10-27T09:00:00Z',
+  },
 ];
 
 export const demoApplication = (): Application => ({

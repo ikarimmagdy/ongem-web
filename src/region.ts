@@ -258,3 +258,15 @@ export const REGION_CONFIG: RegionConfig = IS_AE ? AE : US;
 export function acceptedOwnerIds(ownerIdTypes: readonly string[]): OwnerIdType[] {
   return REGION_CONFIG.ownerIds.filter((k) => ownerIdTypes.includes(k.idType));
 }
+
+/**
+ * OG-022 T33: the identity documents the company record takes for an owner (ongem-core `ProfileRules.DOCUMENT_TYPES`
+ * without the US ones). Which of them the bank accepts is configuration in core; its party checks say what is missing.
+ */
+export const RECORD_DOCUMENTS: ReadonlyArray<{ type: string }> = [
+  { type: 'EMIRATES_ID' },
+  { type: 'PASSPORT' },
+  { type: 'RESIDENCE_PERMIT' },
+  { type: 'NATIONAL_ID' },
+  { type: 'DRIVERS_LICENCE' },
+];

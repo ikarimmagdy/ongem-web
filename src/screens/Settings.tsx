@@ -16,6 +16,7 @@ import { HeroBand, HeroStat, LineIcon, Load, Ring, SetRow, human, stateStatus } 
 import './settings.css';
 import { lastSignInText, signInDevice, signInLine } from '../lib/signins';
 import { planOffered, PLAN_PATH, usePlan } from '../plans/state';
+import { useSecondBankOn } from '../uae/SecondBank';
 
 /** FA-055: the sign-in before this session, beside the bank disclosure; nothing while it loads or when it fails. */
 export function LastSignIn({ testId, className }: { testId: string; className?: string }) {
@@ -277,6 +278,30 @@ function SecuritySection() {
 }
 import { NotificationChoices } from './NotificationChoices';
 
+/** OG-022 T33: the second bank's entry, only while ops turned it on for the company. */
+function SecondBankRow() {
+  const on = useSecondBankOn();
+  if (!on) return null;
+  return (
+    <SetRow
+      icon="bank"
+      tone="blue"
+      testId="settings-second-bank"
+      title={t('app.nav.second_bank')}
+      sub={t('app.second_bank.settings_sub')}
+      end={
+        <Link
+          className="og-btn og-btn--secondary og-btn--sm"
+          to="/second-bank"
+          data-testid="settings-second-bank-open"
+        >
+          {t('app.settings.open')}
+        </Link>
+      }
+    />
+  );
+}
+
 /** The prototype's security hero: what is done of two-step sign-in and the bank confirming who you are, as a ring. */
 function SecurityHero({ bankState }: { bankState: string | null }) {
   const { api } = useSession();
@@ -410,6 +435,7 @@ export function SettingsScreen({ section = 'general' }: { section?: SettingsSect
                 </Link>
               }
             />
+            <SecondBankRow />
           </div>
         </Panel>
       </div>

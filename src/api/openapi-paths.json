@@ -190,6 +190,25 @@
   "/v1/assistant/turns/{id}/feedback": [
     "post"
   ],
+  "/v1/bill-payments": [
+    "get",
+    "post"
+  ],
+  "/v1/bill-payments/bank-history": [
+    "get"
+  ],
+  "/v1/bill-payments/billers": [
+    "get"
+  ],
+  "/v1/bill-payments/categories": [
+    "get"
+  ],
+  "/v1/bill-payments/inquiries": [
+    "post"
+  ],
+  "/v1/bill-payments/{id}": [
+    "get"
+  ],
   "/v1/cards": [
     "get",
     "post"
@@ -200,8 +219,18 @@
   "/v1/cards/{id}": [
     "get"
   ],
+  "/v1/cards/{id}/activate": [
+    "post"
+  ],
+  "/v1/cards/{id}/cancel": [
+    "post"
+  ],
   "/v1/cards/{id}/freeze": [
     "post"
+  ],
+  "/v1/cards/{id}/limits": [
+    "get",
+    "put"
   ],
   "/v1/cards/{id}/unfreeze": [
     "post"
@@ -393,6 +422,18 @@
   "/v1/onboarding/applications/{id}/owners/{ownerId}/identity": [
     "put"
   ],
+  "/v1/onboarding/applications/{id}/record": [
+    "get"
+  ],
+  "/v1/onboarding/applications/{id}/record/company": [
+    "put"
+  ],
+  "/v1/onboarding/applications/{id}/record/licence": [
+    "put"
+  ],
+  "/v1/onboarding/applications/{id}/record/owners/{ownerId}": [
+    "put"
+  ],
   "/v1/onboarding/applications/{id}/submit": [
     "post"
   ],
@@ -468,6 +509,15 @@
   "/v1/ops/audit/verify": [
     "get"
   ],
+  "/v1/ops/bill-payments": [
+    "get"
+  ],
+  "/v1/ops/bill-payments/{id}": [
+    "get"
+  ],
+  "/v1/ops/bill-payments/{id}/resolve": [
+    "post"
+  ],
   "/v1/ops/brands": [
     "get"
   ],
@@ -513,10 +563,17 @@
   "/v1/ops/cards/{id}": [
     "get"
   ],
+  "/v1/ops/cards/{id}/cancel": [
+    "post"
+  ],
   "/v1/ops/cards/{id}/controls": [
     "post"
   ],
   "/v1/ops/cards/{id}/freeze": [
+    "post"
+  ],
+  "/v1/ops/cards/{id}/limits": [
+    "get",
     "post"
   ],
   "/v1/ops/cards/{id}/reissue": [
@@ -583,12 +640,34 @@
   "/v1/ops/companies/{companyId}/recipients/{id}/versions": [
     "get"
   ],
+  "/v1/ops/companies/{companyId}/second-bank": [
+    "get",
+    "put"
+  ],
+  "/v1/ops/companies/{companyId}/second-bank/history": [
+    "get"
+  ],
+  "/v1/ops/companies/{companyId}/second-bank/versions/{version}/approve": [
+    "post"
+  ],
+  "/v1/ops/companies/{companyId}/second-bank/versions/{version}/reject": [
+    "post"
+  ],
   "/v1/ops/companies/{companyId}/spend": [
     "get",
     "put"
   ],
   "/v1/ops/companies/{companyId}/subscription": [
     "get"
+  ],
+  "/v1/ops/companies/{companyId}/subscription/billing-hold": [
+    "get"
+  ],
+  "/v1/ops/companies/{companyId}/subscription/billing-hold-requests": [
+    "post"
+  ],
+  "/v1/ops/companies/{companyId}/subscription/billing-hold/release": [
+    "post"
   ],
   "/v1/ops/companies/{companyId}/subscription/plan": [
     "post"
@@ -978,6 +1057,9 @@
   "/v1/ops/payments/rails": [
     "get"
   ],
+  "/v1/ops/payments/records": [
+    "get"
+  ],
   "/v1/ops/payments/{id}": [
     "get"
   ],
@@ -1005,6 +1087,60 @@
   "/v1/ops/people/{personId}/ops-roles/{role}": [
     "delete",
     "put"
+  ],
+  "/v1/ops/programme": [
+    "get"
+  ],
+  "/v1/ops/programme/companies": [
+    "get"
+  ],
+  "/v1/ops/programme/companies/{companyId}/admit": [
+    "post"
+  ],
+  "/v1/ops/programme/companies/{companyId}/approve": [
+    "post"
+  ],
+  "/v1/ops/programme/companies/{companyId}/reject": [
+    "post"
+  ],
+  "/v1/ops/programme/companies/{companyId}/remove": [
+    "post"
+  ],
+  "/v1/ops/programme/exit": [
+    "get"
+  ],
+  "/v1/ops/programme/exit/approve": [
+    "post"
+  ],
+  "/v1/ops/programme/exit/prepare": [
+    "post"
+  ],
+  "/v1/ops/programme/reports/kri": [
+    "get"
+  ],
+  "/v1/ops/programme/reports/kri.csv": [
+    "get"
+  ],
+  "/v1/ops/programme/reports/pilot.csv": [
+    "get"
+  ],
+  "/v1/ops/programme/restrictions/{id}/lift": [
+    "post"
+  ],
+  "/v1/ops/programme/restrictions/{id}/lift/approve": [
+    "post"
+  ],
+  "/v1/ops/programme/review": [
+    "get"
+  ],
+  "/v1/ops/programme/review/items/{id}/explain": [
+    "post"
+  ],
+  "/v1/ops/programme/review/{date}/console-items": [
+    "post"
+  ],
+  "/v1/ops/programme/review/{date}/reviewed": [
+    "post"
   ],
   "/v1/ops/providers": [
     "get"
@@ -1085,6 +1221,9 @@
     "get",
     "post"
   ],
+  "/v1/ops/second-bank": [
+    "get"
+  ],
   "/v1/ops/spend/demo-seed": [
     "post"
   ],
@@ -1092,6 +1231,9 @@
     "get"
   ],
   "/v1/ops/subscriptions": [
+    "get"
+  ],
+  "/v1/ops/subscriptions/billing/dry-run": [
     "get"
   ],
   "/v1/ops/subscriptions/billing/run": [
@@ -1118,6 +1260,12 @@
   "/v1/ops/subscriptions/test/shift": [
     "post"
   ],
+  "/v1/ops/support/complaints": [
+    "get"
+  ],
+  "/v1/ops/support/complaints/export": [
+    "get"
+  ],
   "/v1/ops/support/incident-signals": [
     "get"
   ],
@@ -1133,6 +1281,9 @@
   "/v1/ops/support/tickets": [
     "get",
     "post"
+  ],
+  "/v1/ops/support/tickets/bank-cases": [
+    "get"
   ],
   "/v1/ops/support/tickets/{id}": [
     "get",
@@ -1150,6 +1301,21 @@
   "/v1/ops/support/tickets/{id}/awaiting-case": [
     "post"
   ],
+  "/v1/ops/support/tickets/{id}/bank-cases": [
+    "post"
+  ],
+  "/v1/ops/support/tickets/{id}/bank-cases/{linkId}/reopen": [
+    "post"
+  ],
+  "/v1/ops/support/tickets/{id}/complaint": [
+    "post"
+  ],
+  "/v1/ops/support/tickets/{id}/complaint/dismiss": [
+    "post"
+  ],
+  "/v1/ops/support/tickets/{id}/complaint/resolve": [
+    "post"
+  ],
   "/v1/ops/support/tickets/{id}/incident": [
     "post"
   ],
@@ -1163,6 +1329,15 @@
     "post"
   ],
   "/v1/ops/support/tickets/{id}/triage": [
+    "post"
+  ],
+  "/v1/ops/term-deposits": [
+    "get"
+  ],
+  "/v1/ops/term-deposits/{id}": [
+    "get"
+  ],
+  "/v1/ops/term-deposits/{id}/resolve": [
     "post"
   ],
   "/v1/ops/workflows": [
@@ -1270,6 +1445,18 @@
     "post"
   ],
   "/v1/recording/sessions/{id}/events": [
+    "post"
+  ],
+  "/v1/second-bank": [
+    "get"
+  ],
+  "/v1/second-bank/applications": [
+    "post"
+  ],
+  "/v1/second-bank/consent": [
+    "post"
+  ],
+  "/v1/second-bank/linked-applications": [
     "post"
   ],
   "/v1/spend/employees": [
@@ -1433,6 +1620,25 @@
   ],
   "/v1/support/tickets/{id}/messages": [
     "post"
+  ],
+  "/v1/term-deposits": [
+    "get",
+    "post"
+  ],
+  "/v1/term-deposits/products": [
+    "get"
+  ],
+  "/v1/term-deposits/{id}": [
+    "get"
+  ],
+  "/v1/term-deposits/{id}/close": [
+    "post"
+  ],
+  "/v1/term-deposits/{id}/early-closure-quote": [
+    "get"
+  ],
+  "/v1/term-deposits/{id}/maturity": [
+    "put"
   ],
   "/v1/top-ups": [
     "post"

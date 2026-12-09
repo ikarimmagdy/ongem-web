@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import { isProduction } from '../public/site';
 import { brandOverride } from './brand';
+import { IS_AE } from '../region';
 
 /**
  * Feature flags per brand (OG-101, ADR-0060): what ongem-core answers at `GET /v1/public/brand/features` for the brand
@@ -28,6 +29,9 @@ export const FEATURE_KEYS = [
   'support',
   'team_invitations',
   'partner_api',
+  'term_deposits',
+  'bill_payments',
+  'bank_cases',
 ] as const;
 export type FeatureKey = (typeof FEATURE_KEYS)[number];
 
@@ -37,9 +41,15 @@ const NONE: FeatureFlags = Object.freeze({});
 let current: FeatureFlags = NONE;
 const listeners = new Set<() => void>();
 
+/**
+ * OG-022 T33: the UAE bank's capabilities, off in ongem-core's catalogue unless a brand switches them on. Without an
+ * answer they are on only in a development build for the UAE, so a US build never shows them by default.
+ */
+const UAE_FEATURES: ReadonlySet<string> = new Set(['term_deposits', 'bill_payments', 'bank_cases']);
+
 /** Whether [key] is on: core's answer, else on in a development build and off in a production build (G-479). */
 export const featureOn = (key: FeatureKey, flags: FeatureFlags = current): boolean =>
-  flags[key] ?? !isProduction();
+  flags[key] ?? (!isProduction() && (!UAE_FEATURES.has(key) || IS_AE));
 
 export const features = (): FeatureFlags => current;
 
@@ -156,6 +166,8 @@ const PATH_FEATURES: [RegExp, FeatureKey][] = [
   [/^\/spend(\/|$)/, 'spend'],
   [/^\/support(\/|$)/, 'support'],
   [/^\/team(\/|$)/, 'team_invitations'],
+  [/^\/deposits(\/|$)/, 'term_deposits'],
+  [/^\/bills(\/|$)/, 'bill_payments'],
 ];
 
 export const featureOfPath = (pathname: string): FeatureKey | null =>
@@ -182,6 +194,8 @@ export const NAV_FEATURES: Readonly<Record<string, FeatureKey>> = {
   spend: 'spend',
   support: 'support',
   team: 'team_invitations',
+  deposits: 'term_deposits',
+  bills: 'bill_payments',
 };
 
 export const navOn = (id: string, flags: FeatureFlags = current): boolean => {

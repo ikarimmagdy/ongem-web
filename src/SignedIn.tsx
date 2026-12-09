@@ -34,6 +34,10 @@ import { AccountClosureScreen } from './screens/AccountClosure';
 import { CardsScreen } from './screens/Cards';
 import { HomeScreen } from './screens/Home';
 import { OnboardingScreen } from './screens/Onboarding';
+import { RecordScreen } from './uae/Record';
+import { DepositsScreen } from './uae/Deposits';
+import { BillsScreen } from './uae/Bills';
+import { SecondBankScreen } from './uae/SecondBank';
 import { PaymentsScreen } from './screens/Payments';
 import { LastSignIn, SettingsScreen } from './screens/Settings';
 import { SupportScreen } from './screens/Support';
@@ -115,6 +119,8 @@ const NAV_ICON: Record<string, string> = {
   payments: 'payments',
   get_paid: 'get_paid',
   cards: 'cards',
+  deposits: 'deposits',
+  bills: 'bills',
   exchange: 'exchange',
   spend: 'spend',
   team: 'team',
@@ -128,6 +134,8 @@ const NAV_ICON: Record<string, string> = {
 const APP_ICONS: Record<string, string> = {
   get_paid: 'M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8', // content-check: ignore (SVG path)
   spend: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3', // content-check: ignore (SVG path)
+  deposits: 'M4 9h16M5 9v9M19 9v9M9.5 9v9M14.5 9v9M3 20h18M12 3l9 4H3z', // content-check: ignore (SVG path)
+  bills: 'M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21zM10 8h4M10 12h4M10 16h2', // content-check: ignore (SVG path)
   plan: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z', // content-check: ignore (SVG path)
   move: 'M5 8h14l-3.5-3.5M19 16H5l3.5 3.5', // content-check: ignore (SVG path)
   receive: 'M17 7 7 17M15 17H7V9', // content-check: ignore (SVG path)
@@ -691,6 +699,14 @@ function CompanyScope() {
               <Route path="/more" element={<MoreScreen />} />
               <Route path="/onboarding" element={<OnboardingScreen />} />
               <Route path="/onboarding/documents" element={<OnboardingScreen />} />
+              <Route path="/onboarding/record" element={<RecordScreen />} />
+              <Route path="/deposits" element={<DepositsScreen />} />
+              <Route path="/deposits/new" element={<DepositsScreen mode="new" />} />
+              <Route path="/deposits/:id" element={<DepositsScreen />} />
+              <Route path="/bills" element={<BillsScreen />} />
+              <Route path="/bills/pay" element={<BillsScreen mode="pay" />} />
+              <Route path="/bills/:id" element={<BillsScreen />} />
+              <Route path="/second-bank" element={<SecondBankScreen />} />
               <Route path="/support" element={<SupportScreen />} />
               <Route path="/support/new" element={<SupportScreen />} />
               <Route path="/support/:id" element={<SupportScreen />} />

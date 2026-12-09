@@ -122,6 +122,10 @@ export const APP_SEGMENTS = [
   'invite',
   // OG-108: the founder handover link; the sign-in state is read before it renders.
   'start',
+  // OG-022 T33: the UAE bank's term deposits, bill payments and second bank.
+  'deposits',
+  'bills',
+  'second-bank',
   ...(ACCEPTANCE_ENABLED ? ['get-paid'] : []),
 ];
 const APP_PATHS = new RegExp(`^/(${APP_SEGMENTS.join('|')})(/|$)`);

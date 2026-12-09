@@ -420,6 +420,8 @@ export interface Card {
   form: string;
   last4: string;
   state: string;
+  /** OG-022 T23: a physical card the holder activates once received (POST /v1/cards/{id}/activate). */
+  activationRequired?: boolean;
   createdAt?: string | null;
   updatedAt?: string | null;
 }

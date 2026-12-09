@@ -14,6 +14,8 @@ import './more.css';
 /** Each More entry's line icon, the same family as the side menu (prototype menu drawer). */
 const ICON: Record<string, GlyphName> = {
   get_paid: 'in',
+  deposits: 'bank',
+  bills: 'doc',
   spend: 'card',
   support: 'help',
   team: 'team',

@@ -195,6 +195,14 @@ export class LiveOnGemApi implements OnGemApi {
     return new LiveOnGemApi({ ...this.opts, baseUrl: base, region, companyId: null });
   }
 
+  /**
+   * OG-022 T31: the same person on the API at [baseUrl] (the second bank's start names it): no company, its own device
+   * binding there.
+   */
+  forBase(baseUrl: string, region: string): LiveOnGemApi {
+    return new LiveOnGemApi({ ...this.opts, baseUrl, region, companyId: null });
+  }
+
   constructor(
     private readonly opts: LiveOptions,
     shared?: { device: Promise<string | null> | null },

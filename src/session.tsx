@@ -203,6 +203,7 @@ const SCENARIOS: DemoScenario[] = [
   'plan_fees',
   'closing',
   'pilot',
+  'second_bank_wait',
 ];
 
 /**

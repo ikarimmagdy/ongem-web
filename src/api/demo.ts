@@ -33,6 +33,7 @@ import { DemoAssistant } from '../assistant/demoAssistant';
 import { DemoFx } from './demoFx';
 import { DemoSpend } from '../spend/demo';
 import { DemoPlans } from '../plans/demo';
+import { DemoUae } from '../uae/demoData';
 import { DemoApiError } from './errors';
 import { DEFAULT_SUPPORT_OPTIONS } from './supportOptions';
 import { t } from '../i18n/store';
@@ -109,7 +110,14 @@ export interface StepUpDetail {
     | 'movement_cancel'
     | 'spend_card_issue'
     | 'spend_policy_approve'
-    | 'spend_policy_reject';
+    | 'spend_policy_reject'
+    | 'deposit_book'
+    | 'deposit_close'
+    | 'deposit_maturity'
+    | 'bill_pay'
+    | 'card_activate'
+    | 'card_limit'
+    | 'card_cancel';
   amount?: { amountMinor: number; currency: string };
   payee?: string;
   last4?: string;
@@ -153,7 +161,8 @@ export type DemoScenario =
   | 'plan_grace'
   | 'plan_fees'
   | 'closing'
-  | 'pilot';
+  | 'pilot'
+  | 'second_bank_wait';
 
 const COMPANY_SUFFIX = /_(cmp_[A-Za-z0-9_]+)$/;
 /** Web A-23: ongem-core's `ongem.identity.devices.hide-signed-out-after` default, 30 days. */
@@ -387,6 +396,25 @@ export class DemoOnGemApi implements OnGemApi {
     active: () => !IS_AE && (this.me_.companyId ?? null) === 'cmp_demo_northwind',
     review: () => this.opts.scenario === 'spend_review',
     enforcePlan: (allowance) => this.plans.enforce(allowance),
+  });
+
+  /**
+   * OG-022 T33: the UAE bank's capabilities for the AE company (record, second bank, term deposits, bill payments, card
+   * activation, limits and cancellation). `?state=second_bank_wait`: the link has not reached the other region yet.
+   */
+  readonly uae = new DemoUae({
+    log: (name, v) => this.log(name, v),
+    stepUp: (purpose, detail) => this.stepUp(purpose, detail),
+    now: () => this.now(),
+    accounts: () => this.accountsState,
+    cards: () => this.cardsState,
+    setCards: (c) => {
+      this.cardsState = c;
+    },
+    companyId: () => this.me_.companyId ?? '',
+    applicationState: () => this.applicationState.state,
+    active: () => IS_AE,
+    linkWaits: () => this.opts.scenario === 'second_bank_wait',
   });
 
   /**
@@ -1313,6 +1341,8 @@ export class DemoOnGemApi implements OnGemApi {
     const c = this.cardsState.find((x) => x.id === id) ?? this.notFound('card');
     const ok = kind === 'ACTIVATE' ? c.state === 'PENDING' : c.state === 'ACTIVE' || c.state === 'FROZEN';
     if (!ok) throw new DemoApiError(409, 'card_not_active', t('app.demo.error.card_details_unavailable'));
+    // OG-022 T23: the UAE bank's card processor shows details and the PIN in the app only; the web gets last four.
+    if (IS_AE && kind !== 'ACTIVATE') throw new DemoApiError(409, 'card_details_app_only');
     const until = this.opts.credentialWaitUntil;
     if (until && (kind === 'REVEAL' || kind === 'GET_PIN'))
       throw new DemoApiError(409, 'credential_change_wait', undefined, undefined, until);

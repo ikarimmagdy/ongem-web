@@ -17,10 +17,13 @@ const answer = (body: unknown, ok = true, status = 200) =>
 
 afterEach(() => setFeatures({}));
 
+/** OG-022 T33: the UAE bank's capabilities stay off in a US build without an answer. */
+const UAE_ONLY: readonly string[] = ['term_deposits', 'bill_payments', 'bank_cases'];
+
 describe('OG-101 R6: the flags and what they hide', () => {
   it('AC_R6_1 a missing key is on, only an explicit false is off', () => {
-    expect(FEATURE_KEYS).toHaveLength(15);
-    FEATURE_KEYS.forEach((k) => expect(featureOn(k)).toBe(true));
+    expect(FEATURE_KEYS).toHaveLength(18);
+    FEATURE_KEYS.forEach((k) => expect(featureOn(k)).toBe(!UAE_ONLY.includes(k)));
     setFeatures({ cards: false, support: true });
     expect(featureOn('cards')).toBe(false);
     expect(featureOn('support')).toBe(true);
@@ -91,7 +94,7 @@ describe('OG-101 R4: reading the flags, and an older core', () => {
     setFeatures({ cards: false });
     await loadFeatures('harbor', '/api', answer({ code: 'not_found' }, false, 404), null);
     expect(features()).toEqual({});
-    FEATURE_KEYS.forEach((k) => expect(featureOn(k)).toBe(true));
+    FEATURE_KEYS.forEach((k) => expect(featureOn(k)).toBe(!UAE_ONLY.includes(k)));
   });
 
   it('AC_R4_3 an answer that is not the contract, or no network, leaves every feature on', async () => {

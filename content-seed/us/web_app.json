@@ -31504,6 +31504,159 @@
       "ar": "لم يتم العثور على المطلوب."
     },
     {
+      "key": "app.errors.account_has_card",
+      "format": "text",
+      "description": "Error shown for the API problem code account_has_card (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This account already has a card.",
+      "ar": "يوجد لهذا الحساب بطاقة بالفعل."
+    },
+    {
+      "key": "app.errors.card_not_awaiting_activation",
+      "format": "text",
+      "description": "Error shown for the API problem code card_not_awaiting_activation (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This card does not need activating.",
+      "ar": "لا تحتاج هذه البطاقة إلى تفعيل."
+    },
+    {
+      "key": "app.errors.bank_cases_not_by_api",
+      "format": "text",
+      "description": "Error shown for the API problem code bank_cases_not_by_api (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This bank takes cases in its own console. Raise it there and link the case.",
+      "ar": "يستقبل هذا البنك الحالات من خلال لوحته الخاصة. افتح الحالة هناك ثم اربطها."
+    },
+    {
+      "key": "app.errors.account_has_cardholder",
+      "format": "text",
+      "description": "Error shown for the API problem code account_has_cardholder (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This account's card is held by another person.",
+      "ar": "بطاقة هذا الحساب مسجلة باسم شخص آخر."
+    },
+    {
+      "key": "app.errors.card_details_app_only",
+      "format": "text",
+      "description": "Error shown for the API problem code card_details_app_only (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Card details and the PIN are shown in the app only.",
+      "ar": "تظهر بيانات البطاقة والرقم السري في التطبيق فقط."
+    },
+    {
+      "key": "app.errors.widget_unavailable",
+      "format": "text",
+      "description": "Error shown for the API problem code widget_unavailable (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This is not available for this card.",
+      "ar": "هذه الخدمة غير متاحة لهذه البطاقة."
+    },
+    {
+      "key": "app.errors.limits_unavailable",
+      "format": "text",
+      "description": "Error shown for the API problem code limits_unavailable (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Card limits are not available for this card.",
+      "ar": "حدود البطاقة غير متاحة لهذه البطاقة."
+    },
+    {
+      "key": "app.errors.deposits_unavailable",
+      "format": "text",
+      "description": "Error shown for the API problem code deposits_unavailable (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Term deposits are not offered for this account.",
+      "ar": "الودائع لأجل غير متاحة لهذا الحساب."
+    },
+    {
+      "key": "app.errors.product_not_found",
+      "format": "text",
+      "description": "Error shown for the API problem code product_not_found (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "That deposit product was not found.",
+      "ar": "لم يتم العثور على منتج الوديعة هذا."
+    },
+    {
+      "key": "app.errors.deposit_not_found",
+      "format": "text",
+      "description": "Error shown for the API problem code deposit_not_found (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "That deposit was not found.",
+      "ar": "لم يتم العثور على هذه الوديعة."
+    },
+    {
+      "key": "app.errors.deposit_not_active",
+      "format": "text",
+      "description": "Error shown for the API problem code deposit_not_active (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Only an active deposit can be changed or closed.",
+      "ar": "يمكن تعديل أو إغلاق الوديعة النشطة فقط."
+    },
+    {
+      "key": "app.errors.bill_payments_unavailable",
+      "format": "text",
+      "description": "Error shown for the API problem code bill_payments_unavailable (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Bill payments are not offered for this account.",
+      "ar": "سداد الفواتير غير متاح لهذا الحساب."
+    },
+    {
+      "key": "app.errors.biller_not_found",
+      "format": "text",
+      "description": "Error shown for the API problem code biller_not_found (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "That biller was not found.",
+      "ar": "لم يتم العثور على جهة الفوترة هذه."
+    },
+    {
+      "key": "app.errors.inquiry_unavailable",
+      "format": "text",
+      "description": "Error shown for the API problem code inquiry_unavailable (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This biller does not show the amount due. Enter the amount to pay.",
+      "ar": "لا تعرض جهة الفوترة هذه المبلغ المستحق. أدخل المبلغ المراد دفعه."
+    },
+    {
+      "key": "app.errors.bill_not_found",
+      "format": "text",
+      "description": "Error shown for the API problem code bill_not_found (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The biller could not find this bill. Check the details.",
+      "ar": "لم تجد جهة الفوترة هذه الفاتورة. تحقق من البيانات."
+    },
+    {
+      "key": "app.errors.bill_payment_not_found",
+      "format": "text",
+      "description": "Error shown for the API problem code bill_payment_not_found (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "That bill payment was not found.",
+      "ar": "لم يتم العثور على عملية سداد الفاتورة هذه."
+    },
+    {
+      "key": "app.errors.no_bank_account",
+      "format": "text",
+      "description": "Error shown for the API problem code no_bank_account (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The company has no bank account yet.",
+      "ar": "لا يوجد لدى الشركة حساب بنكي بعد."
+    },
+    {
       "key": "app.errors.bad_request",
       "format": "text",
       "description": "Error shown for the API problem code bad_request (UX-A-11)",
@@ -31754,6 +31907,69 @@
       "meta": {},
       "en": "We do not serve the region where your company was formed yet.",
       "ar": "لا نخدم بعد المنطقة التي تأسست فيها شركتك."
+    },
+    {
+      "key": "app.errors.business_country_not_accepted",
+      "format": "text",
+      "description": "Error shown for the API problem code business_country_not_accepted (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This bank does not yet open accounts for companies formed in your company's country. Nothing was sent to the bank.",
+      "ar": "لا يفتح هذا البنك بعد حسابات للشركات المؤسسة في بلد شركتك. لم يُرسل أي شيء إلى البنك."
+    },
+    {
+      "key": "app.errors.currency_not_offered",
+      "format": "text",
+      "description": "Error shown for the API problem code currency_not_offered (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "We do not offer accounts in one of the currencies you chose.",
+      "ar": "لا نوفر حسابات بإحدى العملات التي اخترتها."
+    },
+    {
+      "key": "app.errors.party_checks_failed",
+      "format": "text",
+      "description": "Error shown for the API problem code party_checks_failed (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Some details of the owners or the licence need attention before you can confirm.",
+      "ar": "تحتاج بعض بيانات المالكين أو الرخصة إلى مراجعة قبل أن تتمكن من التأكيد."
+    },
+    {
+      "key": "app.errors.second_bank_not_enabled",
+      "format": "text",
+      "description": "Error shown for the API problem code second_bank_not_enabled (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "An account at the other bank is not available for your company.",
+      "ar": "الحساب لدى البنك الآخر غير متاح لشركتك."
+    },
+    {
+      "key": "app.errors.second_bank_consent_required",
+      "format": "text",
+      "description": "Error shown for the API problem code second_bank_consent_required (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Please agree to share your application with the other bank first.",
+      "ar": "يرجى الموافقة أولاً على مشاركة طلبك مع البنك الآخر."
+    },
+    {
+      "key": "app.errors.second_bank_link_unknown",
+      "format": "text",
+      "description": "Error shown for the API problem code second_bank_link_unknown (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your application is still on its way. Please try again in a few minutes.",
+      "ar": "طلبك لا يزال في الطريق. يرجى المحاولة مرة أخرى بعد بضع دقائق."
+    },
+    {
+      "key": "app.errors.second_bank_unavailable",
+      "format": "text",
+      "description": "Error shown for the API problem code second_bank_unavailable (UX-A-11)",
+      "placeholders": [],
+      "meta": {},
+      "en": "We cannot start an application at the other bank for your company right now.",
+      "ar": "لا يمكننا بدء طلب لدى البنك الآخر لشركتك في الوقت الحالي."
     },
     {
       "key": "app.errors.wrong_region",
@@ -36605,6 +36821,2436 @@
       "meta": {},
       "en": "Read the reason, then make a new payment if it is still needed.",
       "ar": "اقرأ السبب، ثم أنشئ دفعة جديدة إذا كانت لا تزال لازمة."
+    },
+    {
+      "key": "app.nav.deposits",
+      "format": "text",
+      "description": "Navigation entry: term deposits (OG-022 T24)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Term deposits",
+      "ar": "الودائع لأجل"
+    },
+    {
+      "key": "app.nav.bills",
+      "format": "text",
+      "description": "Navigation entry: bill payments (OG-022 T25)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Pay bills",
+      "ar": "دفع الفواتير"
+    },
+    {
+      "key": "app.nav.second_bank",
+      "format": "text",
+      "description": "Navigation entry: second bank (OG-022 T31)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Second bank",
+      "ar": "البنك الثاني"
+    },
+    {
+      "key": "app.uae.save",
+      "format": "text",
+      "description": "Button: save a part of a form",
+      "placeholders": [],
+      "meta": {},
+      "en": "Save",
+      "ar": "حفظ"
+    },
+    {
+      "key": "app.uae.saved",
+      "format": "text",
+      "description": "Confirmation after a part of a form was saved",
+      "placeholders": [],
+      "meta": {},
+      "en": "Saved.",
+      "ar": "تم الحفظ."
+    },
+    {
+      "key": "app.uae.saving",
+      "format": "text",
+      "description": "Button while saving",
+      "placeholders": [],
+      "meta": {},
+      "en": "Saving",
+      "ar": "جارٍ الحفظ"
+    },
+    {
+      "key": "app.uae.remove",
+      "format": "text",
+      "description": "Button: remove a row",
+      "placeholders": [],
+      "meta": {},
+      "en": "Remove",
+      "ar": "إزالة"
+    },
+    {
+      "key": "app.uae.edit",
+      "format": "text",
+      "description": "Button: edit a section",
+      "placeholders": [],
+      "meta": {},
+      "en": "Edit",
+      "ar": "تعديل"
+    },
+    {
+      "key": "app.uae.cancel",
+      "format": "text",
+      "description": "Button: close a dialog without doing anything",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancel",
+      "ar": "إلغاء"
+    },
+    {
+      "key": "app.uae.back",
+      "format": "text",
+      "description": "Button: go back one step",
+      "placeholders": [],
+      "meta": {},
+      "en": "Back",
+      "ar": "رجوع"
+    },
+    {
+      "key": "app.uae.continue",
+      "format": "text",
+      "description": "Button: go to the next step",
+      "placeholders": [],
+      "meta": {},
+      "en": "Continue",
+      "ar": "متابعة"
+    },
+    {
+      "key": "app.uae.review",
+      "format": "text",
+      "description": "Button: review before confirming",
+      "placeholders": [],
+      "meta": {},
+      "en": "Review",
+      "ar": "مراجعة"
+    },
+    {
+      "key": "app.uae.try_again",
+      "format": "text",
+      "description": "Button: try again after an error",
+      "placeholders": [],
+      "meta": {},
+      "en": "Try again",
+      "ar": "حاول مرة أخرى"
+    },
+    {
+      "key": "app.uae.loading",
+      "format": "text",
+      "description": "Loading state of a UAE banking screen",
+      "placeholders": [],
+      "meta": {},
+      "en": "Loading",
+      "ar": "جارٍ التحميل"
+    },
+    {
+      "key": "app.uae.load_failed",
+      "format": "text",
+      "description": "Error state when a screen could not load",
+      "placeholders": [],
+      "meta": {},
+      "en": "This could not be loaded. Try again.",
+      "ar": "تعذر التحميل. حاول مرة أخرى."
+    },
+    {
+      "key": "app.uae.yes",
+      "format": "text",
+      "description": "Answer: yes",
+      "placeholders": [],
+      "meta": {},
+      "en": "Yes",
+      "ar": "نعم"
+    },
+    {
+      "key": "app.uae.no",
+      "format": "text",
+      "description": "Answer: no",
+      "placeholders": [],
+      "meta": {},
+      "en": "No",
+      "ar": "لا"
+    },
+    {
+      "key": "app.uae.not_given",
+      "format": "text",
+      "description": "A value not filled in yet",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not given",
+      "ar": "غير مُدخل"
+    },
+    {
+      "key": "app.uae.from_account",
+      "format": "text",
+      "description": "Field: the account money is taken from",
+      "placeholders": [],
+      "meta": {},
+      "en": "From account",
+      "ar": "من الحساب"
+    },
+    {
+      "key": "app.uae.to_account",
+      "format": "text",
+      "description": "Field: the account money is paid to",
+      "placeholders": [],
+      "meta": {},
+      "en": "Pay to account",
+      "ar": "الدفع إلى الحساب"
+    },
+    {
+      "key": "app.uae.account_option",
+      "format": "text",
+      "description": "An account in a picker: its name and balance",
+      "placeholders": ["balance", "name"],
+      "meta": {},
+      "en": "{name}, {balance} available",
+      "ar": "{name}، المتاح {balance}"
+    },
+    {
+      "key": "app.uae.amount",
+      "format": "text",
+      "description": "Field: amount",
+      "placeholders": [],
+      "meta": {},
+      "en": "Amount",
+      "ar": "المبلغ"
+    },
+    {
+      "key": "app.uae.waiting_bank",
+      "format": "text",
+      "description": "State: the bank's answer is being found",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for the bank",
+      "ar": "بانتظار البنك"
+    },
+    {
+      "key": "app.uae.unknown_note",
+      "format": "text",
+      "description": "Note on an operation whose bank answer was lost",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank's answer did not reach us. We are asking the bank now. It is never sent twice.",
+      "ar": "لم يصلنا رد البنك. نحن نستعلم من البنك الآن، ولن تُرسل العملية مرتين."
+    },
+    {
+      "key": "app.uae.step_up_note",
+      "format": "text",
+      "description": "Note before a money action that asks for the second factor again",
+      "placeholders": [],
+      "meta": {},
+      "en": "You confirm this with your second factor.",
+      "ar": "ستؤكد هذا الإجراء بالعامل الثاني للتحقق."
+    },
+    {
+      "key": "app.uae.history",
+      "format": "text",
+      "description": "Section: what happened, in order",
+      "placeholders": [],
+      "meta": {},
+      "en": "History",
+      "ar": "السجل"
+    },
+    {
+      "key": "app.uae.country_hint",
+      "format": "text",
+      "description": "Hint under a country field",
+      "placeholders": [],
+      "meta": {},
+      "en": "Two-letter country code, for example AE",
+      "ar": "رمز الدولة من حرفين، مثل AE"
+    },
+    {
+      "key": "app.uae.countries_hint",
+      "format": "text",
+      "description": "Hint under a field that takes several countries",
+      "placeholders": [],
+      "meta": {},
+      "en": "Two-letter country codes, separated by commas",
+      "ar": "رموز الدول من حرفين، تفصل بينها فواصل"
+    },
+    {
+      "key": "app.uae.date_hint",
+      "format": "text",
+      "description": "Hint under a date field",
+      "placeholders": [],
+      "meta": {},
+      "en": "Day, month and year",
+      "ar": "اليوم والشهر والسنة"
+    },
+    {
+      "key": "app.record.title",
+      "format": "text",
+      "description": "Onboarding: title of the company and owner details screen",
+      "placeholders": [],
+      "meta": {},
+      "en": "Company and owner details",
+      "ar": "بيانات الشركة والمالكين"
+    },
+    {
+      "key": "app.record.intro",
+      "format": "text",
+      "description": "Onboarding: what the details screen is for",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank opens the account from these details. Save each part, then confirm your application.",
+      "ar": "يفتح البنك الحساب بناءً على هذه البيانات. احفظ كل جزء، ثم أكّد طلبك."
+    },
+    {
+      "key": "app.record.open",
+      "format": "text",
+      "description": "Onboarding: link to the details screen",
+      "placeholders": [],
+      "meta": {},
+      "en": "Company and owner details",
+      "ar": "بيانات الشركة والمالكين"
+    },
+    {
+      "key": "app.record.locked",
+      "format": "text",
+      "description": "Onboarding: the details can no longer be changed",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your application was confirmed, so these details can no longer be changed here.",
+      "ar": "تم تأكيد طلبك، لذا لم يعد بالإمكان تغيير هذه البيانات هنا."
+    },
+    {
+      "key": "app.record.section_company",
+      "format": "text",
+      "description": "Section: company profile",
+      "placeholders": [],
+      "meta": {},
+      "en": "Company profile",
+      "ar": "ملف الشركة"
+    },
+    {
+      "key": "app.record.section_licence",
+      "format": "text",
+      "description": "Section: trade licence",
+      "placeholders": [],
+      "meta": {},
+      "en": "Trade licence",
+      "ar": "الرخصة التجارية"
+    },
+    {
+      "key": "app.record.section_owners",
+      "format": "text",
+      "description": "Section: owners",
+      "placeholders": [],
+      "meta": {},
+      "en": "Owners",
+      "ar": "المالكون"
+    },
+    {
+      "key": "app.record.section_tax",
+      "format": "text",
+      "description": "Section: tax self-certification of an owner",
+      "placeholders": [],
+      "meta": {},
+      "en": "Tax self-certification",
+      "ar": "الإقرار الضريبي الذاتي"
+    },
+    {
+      "key": "app.record.legal_form",
+      "format": "text",
+      "description": "Field: legal form of the company",
+      "placeholders": [],
+      "meta": {},
+      "en": "Legal form",
+      "ar": "الشكل القانوني"
+    },
+    {
+      "key": "app.record.legal_form_hint",
+      "format": "text",
+      "description": "Hint: legal form",
+      "placeholders": [],
+      "meta": {},
+      "en": "As written on the trade licence",
+      "ar": "كما هو مكتوب في الرخصة التجارية"
+    },
+    {
+      "key": "app.record.industry",
+      "format": "text",
+      "description": "Field: industry",
+      "placeholders": [],
+      "meta": {},
+      "en": "Industry",
+      "ar": "القطاع"
+    },
+    {
+      "key": "app.record.sector",
+      "format": "text",
+      "description": "Field: sector",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sector",
+      "ar": "النشاط"
+    },
+    {
+      "key": "app.record.business_description",
+      "format": "text",
+      "description": "Field: what the company does",
+      "placeholders": [],
+      "meta": {},
+      "en": "What the company does",
+      "ar": "ما تقوم به الشركة"
+    },
+    {
+      "key": "app.record.ownership_structure",
+      "format": "text",
+      "description": "Field: ownership structure",
+      "placeholders": [],
+      "meta": {},
+      "en": "Ownership structure",
+      "ar": "هيكل الملكية"
+    },
+    {
+      "key": "app.record.vat_number",
+      "format": "text",
+      "description": "Field: VAT registration number",
+      "placeholders": [],
+      "meta": {},
+      "en": "VAT registration number",
+      "ar": "رقم التسجيل في ضريبة القيمة المضافة"
+    },
+    {
+      "key": "app.record.vat_missing_reason",
+      "format": "text",
+      "description": "Field: why the company has no VAT number",
+      "placeholders": [],
+      "meta": {},
+      "en": "If there is no VAT number, why",
+      "ar": "إن لم يكن هناك رقم ضريبي، اذكر السبب"
+    },
+    {
+      "key": "app.record.vat_one_of",
+      "format": "text",
+      "description": "Validation: VAT number or reason, not both",
+      "placeholders": [],
+      "meta": {},
+      "en": "Give the VAT number or the reason, not both.",
+      "ar": "أدخل الرقم الضريبي أو السبب، وليس كليهما."
+    },
+    {
+      "key": "app.record.volumes_title",
+      "format": "text",
+      "description": "Section: expected account activity",
+      "placeholders": [],
+      "meta": {},
+      "en": "Expected account activity",
+      "ar": "النشاط المتوقع للحساب"
+    },
+    {
+      "key": "app.record.monthly_incoming",
+      "format": "text",
+      "description": "Field: money in each month",
+      "placeholders": [],
+      "meta": {},
+      "en": "Money in each month",
+      "ar": "المبالغ الواردة شهريًا"
+    },
+    {
+      "key": "app.record.monthly_incoming_count",
+      "format": "text",
+      "description": "Field: number of payments in each month",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments in each month",
+      "ar": "عدد الدفعات الواردة شهريًا"
+    },
+    {
+      "key": "app.record.monthly_outgoing",
+      "format": "text",
+      "description": "Field: money out each month",
+      "placeholders": [],
+      "meta": {},
+      "en": "Money out each month",
+      "ar": "المبالغ الصادرة شهريًا"
+    },
+    {
+      "key": "app.record.monthly_outgoing_count",
+      "format": "text",
+      "description": "Field: number of payments out each month",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments out each month",
+      "ar": "عدد الدفعات الصادرة شهريًا"
+    },
+    {
+      "key": "app.record.annual_turnover",
+      "format": "text",
+      "description": "Field: yearly turnover",
+      "placeholders": [],
+      "meta": {},
+      "en": "Yearly turnover",
+      "ar": "حجم الأعمال السنوي"
+    },
+    {
+      "key": "app.record.average_transaction",
+      "format": "text",
+      "description": "Field: average payment",
+      "placeholders": [],
+      "meta": {},
+      "en": "Average payment",
+      "ar": "متوسط الدفعة"
+    },
+    {
+      "key": "app.record.shareholders_title",
+      "format": "text",
+      "description": "Section: companies that hold shares",
+      "placeholders": [],
+      "meta": {},
+      "en": "Companies that hold shares",
+      "ar": "الشركات المساهمة"
+    },
+    {
+      "key": "app.record.shareholders_none",
+      "format": "text",
+      "description": "Empty: no company shareholders",
+      "placeholders": [],
+      "meta": {},
+      "en": "No company holds shares.",
+      "ar": "لا توجد شركة مساهمة."
+    },
+    {
+      "key": "app.record.shareholder_name",
+      "format": "text",
+      "description": "Field: shareholder company's legal name",
+      "placeholders": [],
+      "meta": {},
+      "en": "Company name",
+      "ar": "اسم الشركة"
+    },
+    {
+      "key": "app.record.shareholder_country",
+      "format": "text",
+      "description": "Field: shareholder company's country",
+      "placeholders": [],
+      "meta": {},
+      "en": "Country",
+      "ar": "الدولة"
+    },
+    {
+      "key": "app.record.shareholder_reg",
+      "format": "text",
+      "description": "Field: shareholder company's registration number",
+      "placeholders": [],
+      "meta": {},
+      "en": "Registration number",
+      "ar": "رقم التسجيل"
+    },
+    {
+      "key": "app.record.shareholder_percent",
+      "format": "text",
+      "description": "Field: percentage of shares held",
+      "placeholders": [],
+      "meta": {},
+      "en": "Share held (%)",
+      "ar": "نسبة الملكية (%)"
+    },
+    {
+      "key": "app.record.shareholder_percent_range",
+      "format": "text",
+      "description": "Validation: percent 1 to 100",
+      "placeholders": [],
+      "meta": {},
+      "en": "Enter a share from 1 to 100.",
+      "ar": "أدخل نسبة من 1 إلى 100."
+    },
+    {
+      "key": "app.record.add_shareholder",
+      "format": "text",
+      "description": "Button: add a company shareholder",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add a company",
+      "ar": "إضافة شركة"
+    },
+    {
+      "key": "app.record.counterparties_title",
+      "format": "text",
+      "description": "Section: main suppliers and customers",
+      "placeholders": [],
+      "meta": {},
+      "en": "Main suppliers and customers",
+      "ar": "أهم الموردين والعملاء"
+    },
+    {
+      "key": "app.record.counterparty_name",
+      "format": "text",
+      "description": "Field: supplier or customer name",
+      "placeholders": [],
+      "meta": {},
+      "en": "Name",
+      "ar": "الاسم"
+    },
+    {
+      "key": "app.record.counterparty_kind",
+      "format": "text",
+      "description": "Field: supplier or customer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Supplier or customer",
+      "ar": "مورد أو عميل"
+    },
+    {
+      "key": "app.record.kind_supplier",
+      "format": "text",
+      "description": "Counterparty kind: supplier",
+      "placeholders": [],
+      "meta": {},
+      "en": "Supplier",
+      "ar": "مورد"
+    },
+    {
+      "key": "app.record.kind_customer",
+      "format": "text",
+      "description": "Counterparty kind: customer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Customer",
+      "ar": "عميل"
+    },
+    {
+      "key": "app.record.add_counterparty",
+      "format": "text",
+      "description": "Button: add a supplier or customer",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add a supplier or customer",
+      "ar": "إضافة مورد أو عميل"
+    },
+    {
+      "key": "app.record.no_counterparties_reason",
+      "format": "text",
+      "description": "Field: why there are no suppliers or customers to list",
+      "placeholders": [],
+      "meta": {},
+      "en": "If there are none yet, why",
+      "ar": "إن لم يوجد أي منهم بعد، اذكر السبب"
+    },
+    {
+      "key": "app.record.required",
+      "format": "text",
+      "description": "Validation: a required field",
+      "placeholders": [],
+      "meta": {},
+      "en": "Fill this in.",
+      "ar": "يرجى تعبئة هذا الحقل."
+    },
+    {
+      "key": "app.record.country_invalid",
+      "format": "text",
+      "description": "Validation: two-letter country code",
+      "placeholders": [],
+      "meta": {},
+      "en": "Enter a two-letter country code.",
+      "ar": "أدخل رمز دولة من حرفين."
+    },
+    {
+      "key": "app.record.amount_invalid",
+      "format": "text",
+      "description": "Validation: amount zero or more",
+      "placeholders": [],
+      "meta": {},
+      "en": "Enter an amount of zero or more.",
+      "ar": "أدخل مبلغًا يساوي صفرًا أو أكثر."
+    },
+    {
+      "key": "app.record.count_invalid",
+      "format": "text",
+      "description": "Validation: whole number zero or more",
+      "placeholders": [],
+      "meta": {},
+      "en": "Enter a whole number of zero or more.",
+      "ar": "أدخل عددًا صحيحًا يساوي صفرًا أو أكثر."
+    },
+    {
+      "key": "app.record.too_many",
+      "format": "text",
+      "description": "Validation: at most 20 rows",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add at most 20.",
+      "ar": "يمكنك إضافة 20 كحد أقصى."
+    },
+    {
+      "key": "app.record.licence_number",
+      "format": "text",
+      "description": "Field: trade licence number",
+      "placeholders": [],
+      "meta": {},
+      "en": "Licence number",
+      "ar": "رقم الرخصة"
+    },
+    {
+      "key": "app.record.licence_authority",
+      "format": "text",
+      "description": "Field: authority that issued the licence",
+      "placeholders": [],
+      "meta": {},
+      "en": "Issuing authority",
+      "ar": "جهة الإصدار"
+    },
+    {
+      "key": "app.record.licence_issued",
+      "format": "text",
+      "description": "Field: licence issue date",
+      "placeholders": [],
+      "meta": {},
+      "en": "Issued on",
+      "ar": "تاريخ الإصدار"
+    },
+    {
+      "key": "app.record.licence_expires",
+      "format": "text",
+      "description": "Field: licence expiry date",
+      "placeholders": [],
+      "meta": {},
+      "en": "Expires on",
+      "ar": "تاريخ الانتهاء"
+    },
+    {
+      "key": "app.record.licence_dates_order",
+      "format": "text",
+      "description": "Validation: expiry after issue",
+      "placeholders": [],
+      "meta": {},
+      "en": "The expiry date must be after the issue date.",
+      "ar": "يجب أن يكون تاريخ الانتهاء بعد تاريخ الإصدار."
+    },
+    {
+      "key": "app.record.licence_expired",
+      "format": "text",
+      "description": "Warning: the licence has expired",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "This licence expired on {date}. Add the renewed licence.",
+      "ar": "انتهت صلاحية هذه الرخصة في {date}. أضف الرخصة المجددة."
+    },
+    {
+      "key": "app.record.licence_expires_on",
+      "format": "text",
+      "description": "Information: when the licence expires",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "Valid until {date}",
+      "ar": "صالحة حتى {date}"
+    },
+    {
+      "key": "app.record.licence_renew",
+      "format": "text",
+      "description": "Button: record a renewed licence",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add the renewed licence",
+      "ar": "إضافة الرخصة المجددة"
+    },
+    {
+      "key": "app.record.licence_renew_note",
+      "format": "text",
+      "description": "Note: a renewed licence can be added at any time",
+      "placeholders": [],
+      "meta": {},
+      "en": "You can add a renewed licence at any time, also after you confirm.",
+      "ar": "يمكنك إضافة رخصة مجددة في أي وقت، حتى بعد التأكيد."
+    },
+    {
+      "key": "app.record.owner_title",
+      "format": "text",
+      "description": "Heading: one owner by name",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "{name}",
+      "ar": "{name}"
+    },
+    {
+      "key": "app.record.owner_signatory",
+      "format": "text",
+      "description": "Field: the owner signs for the company",
+      "placeholders": [],
+      "meta": {},
+      "en": "Authorised signatory",
+      "ar": "مفوض بالتوقيع"
+    },
+    {
+      "key": "app.record.nationality",
+      "format": "text",
+      "description": "Field: nationality",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nationality",
+      "ar": "الجنسية"
+    },
+    {
+      "key": "app.record.birth_country",
+      "format": "text",
+      "description": "Field: country of birth",
+      "placeholders": [],
+      "meta": {},
+      "en": "Country of birth",
+      "ar": "بلد الميلاد"
+    },
+    {
+      "key": "app.record.residency",
+      "format": "text",
+      "description": "Field: residency",
+      "placeholders": [],
+      "meta": {},
+      "en": "Residency",
+      "ar": "الإقامة"
+    },
+    {
+      "key": "app.record.residency_resident",
+      "format": "text",
+      "description": "Residency: resident of the company's country",
+      "placeholders": [],
+      "meta": {},
+      "en": "Resident in the company's country",
+      "ar": "مقيم في بلد الشركة"
+    },
+    {
+      "key": "app.record.residency_non_resident",
+      "format": "text",
+      "description": "Residency: not resident of the company's country",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not resident in the company's country",
+      "ar": "غير مقيم في بلد الشركة"
+    },
+    {
+      "key": "app.record.contacts",
+      "format": "text",
+      "description": "Field: verified contacts of the owner",
+      "placeholders": [],
+      "meta": {},
+      "en": "Contacts",
+      "ar": "وسائل التواصل"
+    },
+    {
+      "key": "app.record.email_verified",
+      "format": "text",
+      "description": "Owner contact state: email verified",
+      "placeholders": [],
+      "meta": {},
+      "en": "Email verified",
+      "ar": "البريد الإلكتروني موثّق"
+    },
+    {
+      "key": "app.record.email_not_verified",
+      "format": "text",
+      "description": "Owner contact state: email not verified",
+      "placeholders": [],
+      "meta": {},
+      "en": "Email not verified",
+      "ar": "البريد الإلكتروني غير موثّق"
+    },
+    {
+      "key": "app.record.mobile_verified",
+      "format": "text",
+      "description": "Owner contact state: mobile verified",
+      "placeholders": [],
+      "meta": {},
+      "en": "Mobile verified",
+      "ar": "رقم الجوال موثّق"
+    },
+    {
+      "key": "app.record.mobile_not_verified",
+      "format": "text",
+      "description": "Owner contact state: mobile not verified",
+      "placeholders": [],
+      "meta": {},
+      "en": "Mobile not verified",
+      "ar": "رقم الجوال غير موثّق"
+    },
+    {
+      "key": "app.record.documents_title",
+      "format": "text",
+      "description": "Section: identity documents of an owner",
+      "placeholders": [],
+      "meta": {},
+      "en": "Identity documents",
+      "ar": "وثائق الهوية"
+    },
+    {
+      "key": "app.record.documents_none",
+      "format": "text",
+      "description": "Empty: no identity documents",
+      "placeholders": [],
+      "meta": {},
+      "en": "No identity document yet.",
+      "ar": "لا توجد وثيقة هوية بعد."
+    },
+    {
+      "key": "app.record.add_document",
+      "format": "text",
+      "description": "Button: add an identity document",
+      "placeholders": [],
+      "meta": {},
+      "en": "Add a document",
+      "ar": "إضافة وثيقة"
+    },
+    {
+      "key": "app.record.doc_type",
+      "format": "text",
+      "description": "Field: identity document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "Document",
+      "ar": "الوثيقة"
+    },
+    {
+      "key": "app.record.doc_country",
+      "format": "text",
+      "description": "Field: issuing country of the document",
+      "placeholders": [],
+      "meta": {},
+      "en": "Issuing country",
+      "ar": "بلد الإصدار"
+    },
+    {
+      "key": "app.record.doc_number",
+      "format": "text",
+      "description": "Field: document number",
+      "placeholders": [],
+      "meta": {},
+      "en": "Number",
+      "ar": "الرقم"
+    },
+    {
+      "key": "app.record.doc_number_kept",
+      "format": "text",
+      "description": "Hint: a stored number shown by its last four",
+      "placeholders": ["last4"],
+      "meta": {},
+      "en": "Ending {last4}. Leave empty to keep it.",
+      "ar": "ينتهي بـ {last4}. اتركه فارغًا للإبقاء عليه."
+    },
+    {
+      "key": "app.record.doc_issued",
+      "format": "text",
+      "description": "Field: document issue date",
+      "placeholders": [],
+      "meta": {},
+      "en": "Issued on",
+      "ar": "تاريخ الإصدار"
+    },
+    {
+      "key": "app.record.doc_expires",
+      "format": "text",
+      "description": "Field: document expiry date",
+      "placeholders": [],
+      "meta": {},
+      "en": "Expires on",
+      "ar": "تاريخ الانتهاء"
+    },
+    {
+      "key": "app.record.doc_summary",
+      "format": "text",
+      "description": "A stored document in a list",
+      "placeholders": ["country", "last4", "type"],
+      "meta": {},
+      "en": "{type}, {country}, ending {last4}",
+      "ar": "{type}، {country}، ينتهي بـ {last4}"
+    },
+    {
+      "key": "app.record.doc_expiry",
+      "format": "text",
+      "description": "A stored document's expiry",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "Expires {date}",
+      "ar": "تنتهي في {date}"
+    },
+    {
+      "key": "app.record.doc_duplicate",
+      "format": "text",
+      "description": "Validation: same type and country twice",
+      "placeholders": [],
+      "meta": {},
+      "en": "This document type from this country is already listed.",
+      "ar": "هذا النوع من الوثائق من هذا البلد مدرج بالفعل."
+    },
+    {
+      "key": "app.record.doc.passport",
+      "format": "text",
+      "description": "Identity document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "Passport",
+      "ar": "جواز السفر"
+    },
+    {
+      "key": "app.record.doc.emirates_id",
+      "format": "text",
+      "description": "Identity document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "Emirates ID",
+      "ar": "الهوية الإماراتية"
+    },
+    {
+      "key": "app.record.doc.national_id",
+      "format": "text",
+      "description": "Identity document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "National ID card",
+      "ar": "بطاقة الهوية الوطنية"
+    },
+    {
+      "key": "app.record.doc.residence_permit",
+      "format": "text",
+      "description": "Identity document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "Residence permit",
+      "ar": "تصريح الإقامة"
+    },
+    {
+      "key": "app.record.doc.drivers_licence",
+      "format": "text",
+      "description": "Identity document type",
+      "placeholders": [],
+      "meta": {},
+      "en": "Driving licence",
+      "ar": "رخصة القيادة"
+    },
+    {
+      "key": "app.record.us_person",
+      "format": "text",
+      "description": "Field: is the owner a US person for tax",
+      "placeholders": [],
+      "meta": {},
+      "en": "US person for tax purposes",
+      "ar": "شخص أمريكي لأغراض الضريبة"
+    },
+    {
+      "key": "app.record.other_citizenships",
+      "format": "text",
+      "description": "Field: other citizenships",
+      "placeholders": [],
+      "meta": {},
+      "en": "Other citizenships",
+      "ar": "جنسيات أخرى"
+    },
+    {
+      "key": "app.record.tax_residencies",
+      "format": "text",
+      "description": "Field: countries of tax residence",
+      "placeholders": [],
+      "meta": {},
+      "en": "Countries of tax residence",
+      "ar": "دول الإقامة الضريبية"
+    },
+    {
+      "key": "app.record.tin",
+      "format": "text",
+      "description": "Field: tax identification number",
+      "placeholders": [],
+      "meta": {},
+      "en": "Tax identification number",
+      "ar": "رقم التعريف الضريبي"
+    },
+    {
+      "key": "app.record.tin_kept",
+      "format": "text",
+      "description": "Hint: a stored TIN shown by its last four",
+      "placeholders": ["last4"],
+      "meta": {},
+      "en": "Ending {last4}. Leave empty to keep it.",
+      "ar": "ينتهي بـ {last4}. اتركه فارغًا للإبقاء عليه."
+    },
+    {
+      "key": "app.record.tin_country",
+      "format": "text",
+      "description": "Field: country that issued the TIN",
+      "placeholders": [],
+      "meta": {},
+      "en": "Country that issued it",
+      "ar": "بلد الإصدار"
+    },
+    {
+      "key": "app.record.no_tin_reason",
+      "format": "text",
+      "description": "Field: why there is no TIN",
+      "placeholders": [],
+      "meta": {},
+      "en": "If there is no tax number, why",
+      "ar": "إن لم يكن هناك رقم ضريبي، اذكر السبب"
+    },
+    {
+      "key": "app.record.selfcert_confirm",
+      "format": "text",
+      "description": "Checkbox: the owner confirms the tax details",
+      "placeholders": [],
+      "meta": {},
+      "en": "I confirm these tax details are correct and complete.",
+      "ar": "أؤكد أن هذه البيانات الضريبية صحيحة وكاملة."
+    },
+    {
+      "key": "app.record.selfcert_done",
+      "format": "text",
+      "description": "State: when the tax details were confirmed",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "Confirmed on {date}.",
+      "ar": "تم التأكيد في {date}."
+    },
+    {
+      "key": "app.record.selfcert_needed",
+      "format": "text",
+      "description": "Validation: confirm the tax details",
+      "placeholders": [],
+      "meta": {},
+      "en": "Confirm the tax details to save them.",
+      "ar": "أكّد البيانات الضريبية لحفظها."
+    },
+    {
+      "key": "app.record.checks_title",
+      "format": "text",
+      "description": "Section: what to fix before confirming",
+      "placeholders": [],
+      "meta": {},
+      "en": "Before you confirm",
+      "ar": "قبل التأكيد"
+    },
+    {
+      "key": "app.record.checks_ok",
+      "format": "text",
+      "description": "No checks fail",
+      "placeholders": [],
+      "meta": {},
+      "en": "Everything needed is in place.",
+      "ar": "كل ما يلزم مكتمل."
+    },
+    {
+      "key": "app.record.check.party_under_age",
+      "format": "text",
+      "description": "Party check: under the minimum age",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "{name} is under the minimum age for this account.",
+      "ar": "{name} دون الحد الأدنى للعمر لهذا الحساب."
+    },
+    {
+      "key": "app.record.check.document_expired",
+      "format": "text",
+      "description": "Party check: an identity document expires too soon",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "{name}'s identity document has expired or expires too soon. Add a valid one.",
+      "ar": "وثيقة هوية {name} منتهية أو تنتهي قريبًا. أضف وثيقة سارية."
+    },
+    {
+      "key": "app.record.check.document_not_for_residency",
+      "format": "text",
+      "description": "Party check: document type does not fit the residency",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "{name} needs another identity document for their residency.",
+      "ar": "يحتاج {name} إلى وثيقة هوية أخرى تناسب إقامته."
+    },
+    {
+      "key": "app.record.check.contact_not_verified",
+      "format": "text",
+      "description": "Party check: contacts not verified",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "Verify {name}'s mobile number and email.",
+      "ar": "وثّق رقم جوال {name} وبريده الإلكتروني."
+    },
+    {
+      "key": "app.record.check.licence_expired",
+      "format": "text",
+      "description": "Party check: the trade licence expired",
+      "placeholders": [],
+      "meta": {},
+      "en": "The trade licence has expired. Add the renewed licence.",
+      "ar": "انتهت صلاحية الرخصة التجارية. أضف الرخصة المجددة."
+    },
+    {
+      "key": "app.record.check.other",
+      "format": "text",
+      "description": "Party check with a code the app does not know",
+      "placeholders": ["name"],
+      "meta": {},
+      "en": "{name}: a detail needs your attention.",
+      "ar": "{name}: هناك بيان يحتاج إلى انتباهك."
+    },
+    {
+      "key": "app.record.check.company",
+      "format": "text",
+      "description": "Party name used when a check is about the company",
+      "placeholders": [],
+      "meta": {},
+      "en": "The company",
+      "ar": "الشركة"
+    },
+    {
+      "key": "app.second_bank.title",
+      "format": "text",
+      "description": "Second bank screen title",
+      "placeholders": [],
+      "meta": {},
+      "en": "A second bank",
+      "ar": "بنك ثانٍ"
+    },
+    {
+      "key": "app.second_bank.intro",
+      "format": "text",
+      "description": "Second bank: what it is",
+      "placeholders": ["region"],
+      "meta": {},
+      "en": "Your company can also hold an account at a bank in {region}, with the same login.",
+      "ar": "يمكن لشركتك أيضًا فتح حساب لدى بنك في {region}، باستخدام تسجيل الدخول نفسه."
+    },
+    {
+      "key": "app.second_bank.region.us",
+      "format": "text",
+      "description": "Region name in a sentence",
+      "placeholders": [],
+      "meta": {},
+      "en": "the United States",
+      "ar": "الولايات المتحدة"
+    },
+    {
+      "key": "app.second_bank.region.ae",
+      "format": "text",
+      "description": "Region name in a sentence",
+      "placeholders": [],
+      "meta": {},
+      "en": "the UAE",
+      "ar": "الإمارات العربية المتحدة"
+    },
+    {
+      "key": "app.second_bank.shares",
+      "format": "text",
+      "description": "Second bank: what is shared",
+      "placeholders": [],
+      "meta": {},
+      "en": "We share your company's and owners' details with that bank, without identity or tax numbers.",
+      "ar": "نشارك بيانات شركتك والمالكين مع ذلك البنك، دون أرقام الهوية أو الأرقام الضريبية."
+    },
+    {
+      "key": "app.second_bank.category.company",
+      "format": "text",
+      "description": "What is shared: company details",
+      "placeholders": [],
+      "meta": {},
+      "en": "Company details",
+      "ar": "بيانات الشركة"
+    },
+    {
+      "key": "app.second_bank.category.owners",
+      "format": "text",
+      "description": "What is shared: owners' details",
+      "placeholders": [],
+      "meta": {},
+      "en": "Owners' details",
+      "ar": "بيانات المالكين"
+    },
+    {
+      "key": "app.second_bank.consent_title",
+      "format": "text",
+      "description": "Second bank: consent step title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your consent",
+      "ar": "موافقتك"
+    },
+    {
+      "key": "app.second_bank.consent_accept",
+      "format": "text",
+      "description": "Checkbox: agree to the consent text",
+      "placeholders": [],
+      "meta": {},
+      "en": "I agree to share these details.",
+      "ar": "أوافق على مشاركة هذه البيانات."
+    },
+    {
+      "key": "app.second_bank.consent_given",
+      "format": "text",
+      "description": "State: consent recorded",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "You agreed on {date}.",
+      "ar": "وافقت في {date}."
+    },
+    {
+      "key": "app.second_bank.consent_draft",
+      "format": "text",
+      "description": "State: consent recorded to a placeholder text",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "You agreed on {date} to a text that is not approved yet. It does not count as an agreement.",
+      "ar": "وافقت في {date} على نص لم يُعتمد بعد، ولا يُعد ذلك موافقة."
+    },
+    {
+      "key": "app.second_bank.start",
+      "format": "text",
+      "description": "Button: start the application at the other bank",
+      "placeholders": [],
+      "meta": {},
+      "en": "Start the application",
+      "ar": "بدء الطلب"
+    },
+    {
+      "key": "app.second_bank.starting",
+      "format": "text",
+      "description": "Button while starting",
+      "placeholders": [],
+      "meta": {},
+      "en": "Starting",
+      "ar": "جارٍ البدء"
+    },
+    {
+      "key": "app.second_bank.state.started",
+      "format": "text",
+      "description": "Link state: other region has not taken the application",
+      "placeholders": ["region"],
+      "meta": {},
+      "en": "Sent. Waiting for {region} to take the application.",
+      "ar": "تم الإرسال. بانتظار استلام الطلب في {region}."
+    },
+    {
+      "key": "app.second_bank.state.linked",
+      "format": "text",
+      "description": "Link state: application opened in the other region",
+      "placeholders": ["region"],
+      "meta": {},
+      "en": "Your application is open in {region}. Finish it there with the invitation we emailed you.",
+      "ar": "طلبك مفتوح في {region}. أكمله هناك من خلال الدعوة التي أرسلناها إلى بريدك."
+    },
+    {
+      "key": "app.second_bank.role.linked",
+      "format": "text",
+      "description": "This company was opened from a company in the other region",
+      "placeholders": ["region"],
+      "meta": {},
+      "en": "This company was opened from your company in {region}.",
+      "ar": "تم فتح هذه الشركة انطلاقًا من شركتك في {region}."
+    },
+    {
+      "key": "app.second_bank.retry_title",
+      "format": "text",
+      "description": "Retry state title: the link has not arrived",
+      "placeholders": [],
+      "meta": {},
+      "en": "Almost there",
+      "ar": "اقتربنا"
+    },
+    {
+      "key": "app.second_bank.retry_text",
+      "format": "text",
+      "description": "Retry state: the link takes minutes",
+      "placeholders": ["region"],
+      "meta": {},
+      "en": "The application takes a few minutes to reach {region}. Try again shortly.",
+      "ar": "يستغرق وصول الطلب إلى {region} بضع دقائق. حاول مرة أخرى بعد قليل."
+    },
+    {
+      "key": "app.second_bank.unavailable",
+      "format": "text",
+      "description": "Error: the other region cannot be reached",
+      "placeholders": [],
+      "meta": {},
+      "en": "The other bank cannot be reached right now. Try again later.",
+      "ar": "لا يمكن الوصول إلى البنك الآخر الآن. حاول مرة أخرى لاحقًا."
+    },
+    {
+      "key": "app.second_bank.done",
+      "format": "text",
+      "description": "Success: the linked application was opened",
+      "placeholders": ["region"],
+      "meta": {},
+      "en": "Done. Look for our email to continue in {region}.",
+      "ar": "تم. تابع بريدك الإلكتروني للمتابعة في {region}."
+    },
+    {
+      "key": "app.deposits.title",
+      "format": "text",
+      "description": "Term deposits screen title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Term deposits",
+      "ar": "الودائع لأجل"
+    },
+    {
+      "key": "app.deposits.subtitle",
+      "format": "text",
+      "description": "Term deposits screen subtitle",
+      "placeholders": [],
+      "meta": {},
+      "en": "Place money for a fixed term and earn an expected profit.",
+      "ar": "أودع أموالك لأجل محدد واحصل على ربح متوقع."
+    },
+    {
+      "key": "app.deposits.empty_title",
+      "format": "text",
+      "description": "Empty state title",
+      "placeholders": [],
+      "meta": {},
+      "en": "No term deposits yet",
+      "ar": "لا توجد ودائع لأجل بعد"
+    },
+    {
+      "key": "app.deposits.empty_text",
+      "format": "text",
+      "description": "Empty state text",
+      "placeholders": [],
+      "meta": {},
+      "en": "Choose a deposit to place money from an account for a fixed term.",
+      "ar": "اختر وديعة لإيداع مبلغ من حسابك لأجل محدد."
+    },
+    {
+      "key": "app.deposits.new",
+      "format": "text",
+      "description": "Button: new term deposit",
+      "placeholders": [],
+      "meta": {},
+      "en": "New term deposit",
+      "ar": "وديعة لأجل جديدة"
+    },
+    {
+      "key": "app.deposits.products_title",
+      "format": "text",
+      "description": "Step: choose a deposit product",
+      "placeholders": [],
+      "meta": {},
+      "en": "Choose a deposit",
+      "ar": "اختر الوديعة"
+    },
+    {
+      "key": "app.deposits.products_empty",
+      "format": "text",
+      "description": "No products offered",
+      "placeholders": [],
+      "meta": {},
+      "en": "No term deposits are offered for this account.",
+      "ar": "لا تتوفر ودائع لأجل لهذا الحساب."
+    },
+    {
+      "key": "app.deposits.basis.wakala",
+      "format": "text",
+      "description": "Deposit basis",
+      "placeholders": [],
+      "meta": {},
+      "en": "Wakala",
+      "ar": "وكالة"
+    },
+    {
+      "key": "app.deposits.basis.mudaraba",
+      "format": "text",
+      "description": "Deposit basis",
+      "placeholders": [],
+      "meta": {},
+      "en": "Mudaraba",
+      "ar": "مضاربة"
+    },
+    {
+      "key": "app.deposits.basis.other",
+      "format": "text",
+      "description": "Deposit basis",
+      "placeholders": [],
+      "meta": {},
+      "en": "Islamic deposit",
+      "ar": "وديعة إسلامية"
+    },
+    {
+      "key": "app.deposits.expected_rate",
+      "format": "text",
+      "description": "Expected profit rate",
+      "placeholders": ["rate"],
+      "meta": {},
+      "en": "Expected profit rate {rate}% a year",
+      "ar": "معدل الربح المتوقع {rate}% سنويًا"
+    },
+    {
+      "key": "app.deposits.not_guaranteed",
+      "format": "text",
+      "description": "Note: the expected profit is not guaranteed",
+      "placeholders": [],
+      "meta": {},
+      "en": "The expected profit is not guaranteed.",
+      "ar": "الربح المتوقع غير مضمون."
+    },
+    {
+      "key": "app.deposits.range",
+      "format": "text",
+      "description": "Product amount range",
+      "placeholders": ["max", "min"],
+      "meta": {},
+      "en": "From {min} to {max}",
+      "ar": "من {min} إلى {max}"
+    },
+    {
+      "key": "app.deposits.minimum",
+      "format": "text",
+      "description": "Product minimum amount",
+      "placeholders": ["min"],
+      "meta": {},
+      "en": "From {min}",
+      "ar": "ابتداءً من {min}"
+    },
+    {
+      "key": "app.deposits.term",
+      "format": "text",
+      "description": "Field: term",
+      "placeholders": [],
+      "meta": {},
+      "en": "Term",
+      "ar": "المدة"
+    },
+    {
+      "key": "app.deposits.term_d.one",
+      "format": "text",
+      "description": "A term in days",
+      "placeholders": ["count"],
+      "meta": {},
+      "en": "{count} day",
+      "ar": "{count} يوم"
+    },
+    {
+      "key": "app.deposits.term_d.other",
+      "format": "text",
+      "description": "A term in days",
+      "placeholders": ["count"],
+      "meta": {},
+      "en": "{count} days",
+      "ar": "{count} يوم"
+    },
+    {
+      "key": "app.deposits.term_m.one",
+      "format": "text",
+      "description": "A term in months",
+      "placeholders": ["count"],
+      "meta": {},
+      "en": "{count} month",
+      "ar": "{count} شهر"
+    },
+    {
+      "key": "app.deposits.term_m.other",
+      "format": "text",
+      "description": "A term in months",
+      "placeholders": ["count"],
+      "meta": {},
+      "en": "{count} months",
+      "ar": "{count} شهر"
+    },
+    {
+      "key": "app.deposits.amount_range",
+      "format": "text",
+      "description": "Validation: amount outside the product range",
+      "placeholders": ["max", "min"],
+      "meta": {},
+      "en": "Enter an amount from {min} to {max}.",
+      "ar": "أدخل مبلغًا من {min} إلى {max}."
+    },
+    {
+      "key": "app.deposits.maturity_title",
+      "format": "text",
+      "description": "Field: what happens at maturity",
+      "placeholders": [],
+      "meta": {},
+      "en": "At maturity",
+      "ar": "عند الاستحقاق"
+    },
+    {
+      "key": "app.deposits.maturity.renew_with_profit",
+      "format": "text",
+      "description": "Maturity choice",
+      "placeholders": [],
+      "meta": {},
+      "en": "Renew the deposit with its profit",
+      "ar": "تجديد الوديعة مع ربحها"
+    },
+    {
+      "key": "app.deposits.maturity.renew_principal",
+      "format": "text",
+      "description": "Maturity choice",
+      "placeholders": [],
+      "meta": {},
+      "en": "Renew the amount and pay the profit to an account",
+      "ar": "تجديد المبلغ ودفع الربح إلى حساب"
+    },
+    {
+      "key": "app.deposits.maturity.close",
+      "format": "text",
+      "description": "Maturity choice",
+      "placeholders": [],
+      "meta": {},
+      "en": "Close and pay everything to an account",
+      "ar": "الإغلاق ودفع كامل المبلغ إلى حساب"
+    },
+    {
+      "key": "app.deposits.review_title",
+      "format": "text",
+      "description": "Step: review the deposit",
+      "placeholders": [],
+      "meta": {},
+      "en": "Check your deposit",
+      "ar": "راجع وديعتك"
+    },
+    {
+      "key": "app.deposits.book",
+      "format": "text",
+      "description": "Button: place the deposit",
+      "placeholders": [],
+      "meta": {},
+      "en": "Place deposit",
+      "ar": "إيداع"
+    },
+    {
+      "key": "app.deposits.booked",
+      "format": "text",
+      "description": "Success: deposit placed",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your deposit was placed.",
+      "ar": "تم إيداع وديعتك."
+    },
+    {
+      "key": "app.deposits.principal",
+      "format": "text",
+      "description": "Field: amount placed",
+      "placeholders": [],
+      "meta": {},
+      "en": "Amount placed",
+      "ar": "المبلغ المودع"
+    },
+    {
+      "key": "app.deposits.expected_profit",
+      "format": "text",
+      "description": "Field: expected profit at maturity",
+      "placeholders": [],
+      "meta": {},
+      "en": "Expected profit at maturity",
+      "ar": "الربح المتوقع عند الاستحقاق"
+    },
+    {
+      "key": "app.deposits.start_date",
+      "format": "text",
+      "description": "Field: start date",
+      "placeholders": [],
+      "meta": {},
+      "en": "Start date",
+      "ar": "تاريخ البدء"
+    },
+    {
+      "key": "app.deposits.maturity_date",
+      "format": "text",
+      "description": "Field: maturity date",
+      "placeholders": [],
+      "meta": {},
+      "en": "Maturity date",
+      "ar": "تاريخ الاستحقاق"
+    },
+    {
+      "key": "app.deposits.matures_on",
+      "format": "text",
+      "description": "Row: when a deposit matures",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "Matures {date}",
+      "ar": "تستحق في {date}"
+    },
+    {
+      "key": "app.deposits.state.unknown",
+      "format": "text",
+      "description": "Deposit state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for the bank",
+      "ar": "بانتظار البنك"
+    },
+    {
+      "key": "app.deposits.state.pending",
+      "format": "text",
+      "description": "Deposit state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Pending",
+      "ar": "قيد المعالجة"
+    },
+    {
+      "key": "app.deposits.state.active",
+      "format": "text",
+      "description": "Deposit state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Active",
+      "ar": "نشطة"
+    },
+    {
+      "key": "app.deposits.state.matured",
+      "format": "text",
+      "description": "Deposit state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Matured",
+      "ar": "مستحقة"
+    },
+    {
+      "key": "app.deposits.state.closed",
+      "format": "text",
+      "description": "Deposit state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Closed",
+      "ar": "مغلقة"
+    },
+    {
+      "key": "app.deposits.state.rejected",
+      "format": "text",
+      "description": "Deposit state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Not placed",
+      "ar": "لم تُودع"
+    },
+    {
+      "key": "app.deposits.bank_not_answering",
+      "format": "text",
+      "description": "Detail read without the bank",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank did not answer just now. This is what we last knew.",
+      "ar": "لم يستجب البنك الآن. هذه آخر بيانات لدينا."
+    },
+    {
+      "key": "app.deposits.maturity_change",
+      "format": "text",
+      "description": "Button: change what happens at maturity",
+      "placeholders": [],
+      "meta": {},
+      "en": "Change",
+      "ar": "تغيير"
+    },
+    {
+      "key": "app.deposits.maturity_saved",
+      "format": "text",
+      "description": "Success: maturity instruction saved",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your maturity instruction was saved.",
+      "ar": "تم حفظ تعليمات الاستحقاق."
+    },
+    {
+      "key": "app.deposits.close_early",
+      "format": "text",
+      "description": "Button: close the deposit early",
+      "placeholders": [],
+      "meta": {},
+      "en": "Close early",
+      "ar": "إغلاق مبكر"
+    },
+    {
+      "key": "app.deposits.quote_title",
+      "format": "text",
+      "description": "Early closure dialog title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Close this deposit early?",
+      "ar": "هل تريد إغلاق هذه الوديعة مبكرًا؟"
+    },
+    {
+      "key": "app.deposits.quote_intro",
+      "format": "text",
+      "description": "Early closure: what the quote is",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "What closing today pays, as the bank calculates it on {date}.",
+      "ar": "ما يُدفع عند الإغلاق اليوم، وفق حساب البنك في {date}."
+    },
+    {
+      "key": "app.deposits.quote_profit",
+      "format": "text",
+      "description": "Early closure: profit",
+      "placeholders": [],
+      "meta": {},
+      "en": "Profit",
+      "ar": "الربح"
+    },
+    {
+      "key": "app.deposits.quote_charges",
+      "format": "text",
+      "description": "Early closure: charges",
+      "placeholders": [],
+      "meta": {},
+      "en": "Charges",
+      "ar": "الرسوم"
+    },
+    {
+      "key": "app.deposits.quote_payout",
+      "format": "text",
+      "description": "Early closure: amount paid out",
+      "placeholders": [],
+      "meta": {},
+      "en": "You receive",
+      "ar": "ستحصل على"
+    },
+    {
+      "key": "app.deposits.close_confirm",
+      "format": "text",
+      "description": "Button: confirm early closure",
+      "placeholders": [],
+      "meta": {},
+      "en": "Close deposit",
+      "ar": "إغلاق الوديعة"
+    },
+    {
+      "key": "app.deposits.closed",
+      "format": "text",
+      "description": "Success: deposit closed",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your deposit was closed.",
+      "ar": "تم إغلاق وديعتك."
+    },
+    {
+      "key": "app.bills.title",
+      "format": "text",
+      "description": "Bill payments screen title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Bill payments",
+      "ar": "دفع الفواتير"
+    },
+    {
+      "key": "app.bills.subtitle",
+      "format": "text",
+      "description": "Bill payments subtitle",
+      "placeholders": [],
+      "meta": {},
+      "en": "Pay utility, telecom and other bills from an account.",
+      "ar": "ادفع فواتير الخدمات والاتصالات وغيرها من حسابك."
+    },
+    {
+      "key": "app.bills.pay_new",
+      "format": "text",
+      "description": "Button: pay a bill",
+      "placeholders": [],
+      "meta": {},
+      "en": "Pay a bill",
+      "ar": "دفع فاتورة"
+    },
+    {
+      "key": "app.bills.categories_title",
+      "format": "text",
+      "description": "Step: choose a category",
+      "placeholders": [],
+      "meta": {},
+      "en": "Choose a category",
+      "ar": "اختر الفئة"
+    },
+    {
+      "key": "app.bills.billers_title",
+      "format": "text",
+      "description": "Step: choose a biller",
+      "placeholders": [],
+      "meta": {},
+      "en": "Choose a biller",
+      "ar": "اختر الجهة"
+    },
+    {
+      "key": "app.bills.billers_empty",
+      "format": "text",
+      "description": "No billers in the category",
+      "placeholders": [],
+      "meta": {},
+      "en": "No billers in this category.",
+      "ar": "لا توجد جهات في هذه الفئة."
+    },
+    {
+      "key": "app.bills.search",
+      "format": "text",
+      "description": "Field: search billers",
+      "placeholders": [],
+      "meta": {},
+      "en": "Search billers",
+      "ar": "ابحث عن جهة"
+    },
+    {
+      "key": "app.bills.details_title",
+      "format": "text",
+      "description": "Step: the bill's details",
+      "placeholders": [],
+      "meta": {},
+      "en": "Bill details",
+      "ar": "بيانات الفاتورة"
+    },
+    {
+      "key": "app.bills.field_invalid",
+      "format": "text",
+      "description": "Validation: a biller field does not match",
+      "placeholders": [],
+      "meta": {},
+      "en": "Check this value.",
+      "ar": "تحقق من هذه القيمة."
+    },
+    {
+      "key": "app.bills.check_due",
+      "format": "text",
+      "description": "Button: ask what is due",
+      "placeholders": [],
+      "meta": {},
+      "en": "Check the amount due",
+      "ar": "الاستعلام عن المبلغ المستحق"
+    },
+    {
+      "key": "app.bills.due_amount",
+      "format": "text",
+      "description": "Field: amount due",
+      "placeholders": [],
+      "meta": {},
+      "en": "Amount due",
+      "ar": "المبلغ المستحق"
+    },
+    {
+      "key": "app.bills.due_date",
+      "format": "text",
+      "description": "Field: due date",
+      "placeholders": ["date"],
+      "meta": {},
+      "en": "Due by {date}",
+      "ar": "مستحق بحلول {date}"
+    },
+    {
+      "key": "app.bills.nothing_due",
+      "format": "text",
+      "description": "Inquiry: nothing to pay",
+      "placeholders": [],
+      "meta": {},
+      "en": "Nothing is due on this bill.",
+      "ar": "لا يوجد مبلغ مستحق على هذه الفاتورة."
+    },
+    {
+      "key": "app.bills.partial_ok",
+      "format": "text",
+      "description": "Note: another amount is accepted",
+      "placeholders": [],
+      "meta": {},
+      "en": "You can pay a different amount.",
+      "ar": "يمكنك دفع مبلغ مختلف."
+    },
+    {
+      "key": "app.bills.amount_range",
+      "format": "text",
+      "description": "Validation: amount outside the biller's range",
+      "placeholders": ["max", "min"],
+      "meta": {},
+      "en": "Enter an amount from {min} to {max}.",
+      "ar": "أدخل مبلغًا من {min} إلى {max}."
+    },
+    {
+      "key": "app.bills.pay",
+      "format": "text",
+      "description": "Button: pay the bill",
+      "placeholders": ["amount"],
+      "meta": {},
+      "en": "Pay {amount}",
+      "ar": "ادفع {amount}"
+    },
+    {
+      "key": "app.bills.paid",
+      "format": "text",
+      "description": "Success: bill payment sent",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your payment was sent.",
+      "ar": "تم إرسال دفعتك."
+    },
+    {
+      "key": "app.bills.receipt",
+      "format": "text",
+      "description": "Bank receipt reference",
+      "placeholders": ["receipt"],
+      "meta": {},
+      "en": "Receipt {receipt}",
+      "ar": "الإيصال {receipt}"
+    },
+    {
+      "key": "app.bills.history_title",
+      "format": "text",
+      "description": "Section: bill payments made",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payments",
+      "ar": "الدفعات"
+    },
+    {
+      "key": "app.bills.empty_title",
+      "format": "text",
+      "description": "Empty state title",
+      "placeholders": [],
+      "meta": {},
+      "en": "No bill payments yet",
+      "ar": "لا توجد دفعات فواتير بعد"
+    },
+    {
+      "key": "app.bills.empty_text",
+      "format": "text",
+      "description": "Empty state text",
+      "placeholders": [],
+      "meta": {},
+      "en": "Pay a bill to see it here.",
+      "ar": "ادفع فاتورة لتظهر هنا."
+    },
+    {
+      "key": "app.bills.bank_history_title",
+      "format": "text",
+      "description": "Section: the bank's list of bill payments",
+      "placeholders": ["days"],
+      "meta": {},
+      "en": "The bank's list, last {days} days",
+      "ar": "قائمة البنك، آخر {days} يومًا"
+    },
+    {
+      "key": "app.bills.bank_history_empty",
+      "format": "text",
+      "description": "The bank lists none",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank lists no bill payments for this account.",
+      "ar": "لا يُظهر البنك أي دفعات فواتير لهذا الحساب."
+    },
+    {
+      "key": "app.bills.made_here",
+      "format": "text",
+      "description": "A bank row made through the app",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paid here",
+      "ar": "دُفعت من هنا"
+    },
+    {
+      "key": "app.bills.state.unknown",
+      "format": "text",
+      "description": "Bill payment state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Waiting for the bank",
+      "ar": "بانتظار البنك"
+    },
+    {
+      "key": "app.bills.state.pending",
+      "format": "text",
+      "description": "Bill payment state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Processing",
+      "ar": "قيد المعالجة"
+    },
+    {
+      "key": "app.bills.state.completed",
+      "format": "text",
+      "description": "Bill payment state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Paid",
+      "ar": "مدفوعة"
+    },
+    {
+      "key": "app.bills.state.failed",
+      "format": "text",
+      "description": "Bill payment state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Failed",
+      "ar": "فشلت"
+    },
+    {
+      "key": "app.bills.state.reversed",
+      "format": "text",
+      "description": "Bill payment state",
+      "placeholders": [],
+      "meta": {},
+      "en": "Reversed",
+      "ar": "مستردة"
+    },
+    {
+      "key": "app.cards.activate",
+      "format": "text",
+      "description": "Button: activate a physical card",
+      "placeholders": [],
+      "meta": {},
+      "en": "Activate card",
+      "ar": "تفعيل البطاقة"
+    },
+    {
+      "key": "app.cards.activate_text",
+      "format": "text",
+      "description": "Activation: when to activate",
+      "placeholders": [],
+      "meta": {},
+      "en": "Activate the card once it reaches you.",
+      "ar": "فعّل البطاقة عند استلامها."
+    },
+    {
+      "key": "app.cards.activated",
+      "format": "text",
+      "description": "Success: card activated",
+      "placeholders": [],
+      "meta": {},
+      "en": "Your card is active.",
+      "ar": "تم تفعيل بطاقتك."
+    },
+    {
+      "key": "app.cards.limits_title",
+      "format": "text",
+      "description": "Section: the bank's card limits",
+      "placeholders": [],
+      "meta": {},
+      "en": "Card limits",
+      "ar": "حدود البطاقة"
+    },
+    {
+      "key": "app.cards.limits_unavailable",
+      "format": "text",
+      "description": "The bank offers no limits",
+      "placeholders": [],
+      "meta": {},
+      "en": "The bank does not show limits for this card.",
+      "ar": "لا يعرض البنك حدودًا لهذه البطاقة."
+    },
+    {
+      "key": "app.cards.limit.daily",
+      "format": "text",
+      "description": "Limit period",
+      "placeholders": [],
+      "meta": {},
+      "en": "Daily",
+      "ar": "يومي"
+    },
+    {
+      "key": "app.cards.limit.monthly",
+      "format": "text",
+      "description": "Limit period",
+      "placeholders": [],
+      "meta": {},
+      "en": "Monthly",
+      "ar": "شهري"
+    },
+    {
+      "key": "app.cards.limit.transaction",
+      "format": "text",
+      "description": "Limit period",
+      "placeholders": [],
+      "meta": {},
+      "en": "Per payment",
+      "ar": "لكل عملية"
+    },
+    {
+      "key": "app.cards.limit_used",
+      "format": "text",
+      "description": "A limit with what is used",
+      "placeholders": ["max", "used"],
+      "meta": {},
+      "en": "{used} used of {max}",
+      "ar": "تم استخدام {used} من {max}"
+    },
+    {
+      "key": "app.cards.limit_max",
+      "format": "text",
+      "description": "A limit without usage",
+      "placeholders": ["max"],
+      "meta": {},
+      "en": "Up to {max}",
+      "ar": "حتى {max}"
+    },
+    {
+      "key": "app.cards.limit_change",
+      "format": "text",
+      "description": "Button: change a limit",
+      "placeholders": [],
+      "meta": {},
+      "en": "Change",
+      "ar": "تغيير"
+    },
+    {
+      "key": "app.cards.limit_new",
+      "format": "text",
+      "description": "Field: the new limit",
+      "placeholders": ["period"],
+      "meta": {},
+      "en": "New {period} limit",
+      "ar": "الحد {period} الجديد"
+    },
+    {
+      "key": "app.cards.limit_saved",
+      "format": "text",
+      "description": "Success: limit changed",
+      "placeholders": [],
+      "meta": {},
+      "en": "The limit was changed.",
+      "ar": "تم تغيير الحد."
+    },
+    {
+      "key": "app.cards.cancel",
+      "format": "text",
+      "description": "Button: cancel the card for good",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancel card",
+      "ar": "إلغاء البطاقة"
+    },
+    {
+      "key": "app.cards.cancel_title",
+      "format": "text",
+      "description": "Cancel dialog title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Cancel this card for good?",
+      "ar": "هل تريد إلغاء هذه البطاقة نهائيًا؟"
+    },
+    {
+      "key": "app.cards.cancel_text",
+      "format": "text",
+      "description": "Cancel dialog text",
+      "placeholders": [],
+      "meta": {},
+      "en": "A cancelled card cannot be used again. You can then issue a new card for the account.",
+      "ar": "لا يمكن استخدام البطاقة الملغاة مرة أخرى. يمكنك بعد ذلك إصدار بطاقة جديدة للحساب."
+    },
+    {
+      "key": "app.cards.cancel_reason",
+      "format": "text",
+      "description": "Field: why the card is cancelled",
+      "placeholders": [],
+      "meta": {},
+      "en": "Reason",
+      "ar": "السبب"
+    },
+    {
+      "key": "app.cards.reason.lost",
+      "format": "text",
+      "description": "Cancel reason",
+      "placeholders": [],
+      "meta": {},
+      "en": "Lost",
+      "ar": "مفقودة"
+    },
+    {
+      "key": "app.cards.reason.stolen",
+      "format": "text",
+      "description": "Cancel reason",
+      "placeholders": [],
+      "meta": {},
+      "en": "Stolen",
+      "ar": "مسروقة"
+    },
+    {
+      "key": "app.cards.reason.requested",
+      "format": "text",
+      "description": "Cancel reason",
+      "placeholders": [],
+      "meta": {},
+      "en": "No longer needed",
+      "ar": "لم تعد مطلوبة"
+    },
+    {
+      "key": "app.cards.cancel_keep",
+      "format": "text",
+      "description": "Button: keep the card",
+      "placeholders": [],
+      "meta": {},
+      "en": "Keep card",
+      "ar": "الإبقاء على البطاقة"
+    },
+    {
+      "key": "app.cards.cancelled",
+      "format": "text",
+      "description": "Success: card cancelled",
+      "placeholders": [],
+      "meta": {},
+      "en": "The card was cancelled.",
+      "ar": "تم إلغاء البطاقة."
+    },
+    {
+      "key": "app.cards.app_only",
+      "format": "text",
+      "description": "Web: card details only in the app",
+      "placeholders": ["brand"],
+      "meta": {},
+      "en": "Card details and the PIN are shown in the {brand} app only. Here you see the last four digits.",
+      "ar": "تظهر بيانات البطاقة والرقم السري في تطبيق {brand} فقط. هنا تظهر آخر أربعة أرقام فقط."
+    },
+    {
+      "key": "app.cards.sdk_view",
+      "format": "text",
+      "description": "App: card details open in the card processor's secure view",
+      "placeholders": [],
+      "meta": {},
+      "en": "Card details open in the card processor's secure view.",
+      "ar": "تُعرض بيانات البطاقة في العرض الآمن لمعالج البطاقات."
+    },
+    {
+      "key": "app.cards.sdk_unavailable",
+      "format": "text",
+      "description": "App: the processor view is not in this build",
+      "placeholders": [],
+      "meta": {},
+      "en": "The secure card view is not available in this version of the app.",
+      "ar": "العرض الآمن للبطاقة غير متاح في هذا الإصدار من التطبيق."
+    },
+    {
+      "key": "app.session.reverify.action.deposit_book",
+      "format": "text",
+      "description": "Step-up dialog title: place a term deposit",
+      "placeholders": ["amount"],
+      "meta": {},
+      "en": "Place {amount} in a term deposit",
+      "ar": "إيداع {amount} في وديعة لأجل"
+    },
+    {
+      "key": "app.session.reverify.action.deposit_close",
+      "format": "text",
+      "description": "Step-up dialog title: close a term deposit early",
+      "placeholders": ["amount"],
+      "meta": {},
+      "en": "Close the term deposit of {amount}",
+      "ar": "إغلاق الوديعة لأجل بمبلغ {amount}"
+    },
+    {
+      "key": "app.session.reverify.action.deposit_maturity",
+      "format": "text",
+      "description": "Step-up dialog title: change a maturity instruction",
+      "placeholders": ["amount"],
+      "meta": {},
+      "en": "Change what happens when the deposit of {amount} matures",
+      "ar": "تغيير ما يحدث عند استحقاق الوديعة بمبلغ {amount}"
+    },
+    {
+      "key": "app.session.reverify.action.bill_pay",
+      "format": "text",
+      "description": "Step-up dialog title: pay a bill",
+      "placeholders": ["amount", "payee"],
+      "meta": {},
+      "en": "Pay {amount} to {payee}",
+      "ar": "دفع {amount} إلى {payee}"
+    },
+    {
+      "key": "app.session.reverify.action.card_activate",
+      "format": "text",
+      "description": "Step-up dialog title: activate a card",
+      "placeholders": ["last4"],
+      "meta": {},
+      "en": "Activate the card ending {last4}",
+      "ar": "تفعيل البطاقة المنتهية بـ {last4}"
+    },
+    {
+      "key": "app.session.reverify.action.card_limit",
+      "format": "text",
+      "description": "Step-up dialog title: change a card limit",
+      "placeholders": ["last4"],
+      "meta": {},
+      "en": "Change a limit of the card ending {last4}",
+      "ar": "تغيير حد البطاقة المنتهية بـ {last4}"
+    },
+    {
+      "key": "app.session.reverify.action.card_cancel",
+      "format": "text",
+      "description": "Step-up dialog title: cancel a card",
+      "placeholders": ["last4"],
+      "meta": {},
+      "en": "Cancel the card ending {last4}",
+      "ar": "إلغاء البطاقة المنتهية بـ {last4}"
+    },
+    {
+      "key": "app.nav.title.deposits",
+      "format": "text",
+      "description": "Browser tab title: term deposits",
+      "placeholders": [],
+      "meta": {},
+      "en": "Term deposits",
+      "ar": "الودائع لأجل"
+    },
+    {
+      "key": "app.nav.title.bills",
+      "format": "text",
+      "description": "Browser tab title: bill payments",
+      "placeholders": [],
+      "meta": {},
+      "en": "Bill payments",
+      "ar": "دفع الفواتير"
+    },
+    {
+      "key": "app.nav.title.second_bank",
+      "format": "text",
+      "description": "Browser tab title: second bank",
+      "placeholders": [],
+      "meta": {},
+      "en": "Second bank",
+      "ar": "البنك الثاني"
+    },
+    {
+      "key": "app.second_bank.settings_sub",
+      "format": "text",
+      "description": "Settings row: what the second bank is",
+      "placeholders": [],
+      "meta": {},
+      "en": "Hold an account at a second bank with the same login",
+      "ar": "افتح حسابًا لدى بنك ثانٍ بتسجيل الدخول نفسه"
+    },
+    {
+      "key": "app.record.checks_open",
+      "format": "text",
+      "description": "Onboarding card: how many details need attention",
+      "placeholders": ["count"],
+      "meta": {},
+      "en": "{count} details need attention before you confirm.",
+      "ar": "{count} من البيانات تحتاج إلى انتباهك قبل التأكيد."
+    },
+    {
+      "key": "app.record.card_text",
+      "format": "text",
+      "description": "Onboarding card: what the details are",
+      "placeholders": [],
+      "meta": {},
+      "en": "Company profile, trade licence, owners' identity documents and tax details.",
+      "ar": "ملف الشركة والرخصة التجارية ووثائق هوية المالكين والبيانات الضريبية."
+    },
+    {
+      "key": "app.deposits.detail_title",
+      "format": "text",
+      "description": "Term deposit detail title",
+      "placeholders": [],
+      "meta": {},
+      "en": "Deposit details",
+      "ar": "تفاصيل الوديعة"
+    },
+    {
+      "key": "app.bills.biller_label",
+      "format": "text",
+      "description": "A biller with its category",
+      "placeholders": ["category", "name"],
+      "meta": {},
+      "en": "{name}, {category}",
+      "ar": "{name}، {category}"
+    },
+    {
+      "key": "app.mobile.uae.date",
+      "format": "text",
+      "description": "Founder app, bill payment detail: label for the date the payment was made (OG-022 T33)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Date",
+      "ar": "التاريخ"
+    },
+    {
+      "key": "app.mobile.uae.receipt",
+      "format": "text",
+      "description": "Founder app, bill payment detail: label for the biller's receipt reference (OG-022 T33)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Receipt",
+      "ar": "الإيصال"
     }
   ]
 }
