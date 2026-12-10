@@ -65,6 +65,24 @@ describe('OG-022 leftovers: a UAE recipient carries an address', () => {
     });
   });
 
+  it('add_sends_an_account_type_core_accepts_for_a_uae_recipient', async () => {
+    // ongem-core RecipientBankDetails.validate (AE) accepts CHECKING or SAVINGS only; CURRENT was refused with 422.
+    const api = new DemoOnGemApi({ stepUp: () => Promise.resolve(true) });
+    const sent: CreateRecipient[] = [];
+    const create = api.createRecipient;
+    api.createRecipient = (r) => {
+      sent.push(r);
+      return create(r);
+    };
+    renderApp('/recipients?add=1', { api });
+    await userEvent.type(await screen.findByTestId('recipient-name'), 'Oasis Catering LLC');
+    await userEvent.type(screen.getByTestId('recipient-iban'), IBAN);
+    await userEvent.type(screen.getByTestId('recipient-address-line1'), 'Office 12, Al Quoz 3');
+    await userEvent.click(screen.getByTestId('recipient-save'));
+    await waitFor(() => expect(api.calls).toContain('createRecipient'));
+    expect(['CHECKING', 'SAVINGS']).toContain(sent[0]?.accountType);
+  });
+
   it('detail_shows_the_address_and_edit_puts_it_with_a_reason', async () => {
     const api = new DemoOnGemApi({ stepUp: () => Promise.resolve(true) });
     renderApp('/payments/recipients', { api });

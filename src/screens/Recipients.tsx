@@ -159,7 +159,7 @@ export function AddRecipient({
               kind: 'BUSINESS',
               name: name.trim(),
               iban: normaliseIban(account),
-              accountType: 'CURRENT',
+              accountType: 'CHECKING',
               address: addressOf(line1, line2),
             }
           : {
