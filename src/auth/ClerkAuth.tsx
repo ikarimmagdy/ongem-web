@@ -67,6 +67,8 @@ export function taskReturnUrl(loc: Pick<Location, 'origin' | 'pathname' | 'searc
 }
 
 const DEFAULT_HINT: ReverificationHint = { level: 'second_factor', afterMinutes: 10 };
+/** D6: a session whose second factor was never verified is asked once; any verified age passes the API's check. */
+const SECOND_FACTOR_MINUTES = 10;
 
 /** Reverification as Clerk's hook expects it: the first call answers Clerk's hint, the retry after the dialog answers done. */
 async function askOnce(state: { asked: boolean; hint: ReverificationHint }) {
@@ -110,6 +112,30 @@ function Bridge({ children }: { children: ReactNode }) {
       throw e;
     }
   }, []);
+  // D6: one prompt for every call refused with mfa_required while this session's second factor is unverified (Clerk's
+  // forced setup leaves the session's second factor age at -1, so the API refuses it until the code is entered).
+  const confirming = useRef<Promise<boolean> | null>(null);
+  const sessionRef = useRef(clerk.session);
+  useEffect(() => {
+    sessionRef.current = clerk.session;
+  });
+  const userRef = useRef(user);
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
+  const confirmSecondFactor = useCallback(() => {
+    if (!userRef.current?.twoFactorEnabled) return Promise.resolve(false);
+    const age = sessionRef.current?.factorVerificationAge;
+    if (age && age[1] >= 0) return Promise.resolve(false);
+    if (!confirming.current) {
+      confirming.current = reverify({ level: 'second_factor', afterMinutes: SECOND_FACTOR_MINUTES })
+        .catch(() => false)
+        .finally(() => {
+          confirming.current = null;
+        });
+    }
+    return confirming.current;
+  }, [reverify]);
   // The account modal opens outside the theme tree, so it takes the theme last applied to the page.
   const themed = () => {
     const theme = activeTheme();
@@ -129,6 +155,7 @@ function Bridge({ children }: { children: ReactNode }) {
       pendingTask,
       Task: ThemedTask,
       reverify,
+      confirmSecondFactor,
       user: user
         ? {
             id: user.id,
@@ -144,7 +171,7 @@ function Bridge({ children }: { children: ReactNode }) {
       SignIn: ThemedSignIn,
       SignUp: ThemedSignUp,
     }),
-    [isLoaded, isSignedIn, pendingTask, user, token, out, account, twoStep, reverify],
+    [isLoaded, isSignedIn, pendingTask, user, token, out, account, twoStep, reverify, confirmSecondFactor],
   );
   return <AuthProvider value={value}>{children}</AuthProvider>;
 }

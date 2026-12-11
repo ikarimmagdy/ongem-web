@@ -36,10 +36,18 @@ export function legalPlaceholder(slug: 'terms' | 'privacy'): boolean {
   return [`legal.${slug}.body`, `legal.${slug}.title`].some((k) => String(metaOf(k).placeholder) === 'true');
 }
 
-/** The choice made on the sign-up screen, kept in this tab until the first signed-in call records it. */
+/** How long a choice made on the sign-up screen waits to be recorded (D5 of the 12 Dec walkthrough: a day). */
+const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The choice made on the sign-up screen, kept in this browser until the first signed-in call records it. Founder
+ * walkthrough 12 Dec 2026 (D5): kept in localStorage, not this tab's sessionStorage, because sign up can finish in
+ * another tab (the email link, the second factor setup, the browser reopened); it holds only the two versions and the
+ * recording choice, and is dropped after a day.
+ */
 export function savePendingConsent(choice: ConsentChoice) {
   try {
-    sessionStorage.setItem(PENDING_KEY, JSON.stringify(choice));
+    localStorage.setItem(PENDING_KEY, JSON.stringify({ ...choice, savedAt: Date.now() }));
   } catch {
     // Private mode without storage: the signed-in step asks again.
   }
@@ -47,9 +55,11 @@ export function savePendingConsent(choice: ConsentChoice) {
 
 export function pendingConsent(): ConsentChoice | null {
   try {
-    const raw = sessionStorage.getItem(PENDING_KEY);
-    const v = raw ? (JSON.parse(raw) as Partial<ConsentChoice>) : null;
+    const raw = localStorage.getItem(PENDING_KEY);
+    const v = raw ? (JSON.parse(raw) as Partial<ConsentChoice> & { savedAt?: unknown }) : null;
+    const fresh = typeof v?.savedAt === 'number' && Date.now() - v.savedAt < PENDING_TTL_MS;
     return v &&
+      fresh &&
       typeof v.termsVersion === 'string' &&
       typeof v.privacyVersion === 'string' &&
       v.termsVersion &&
@@ -67,6 +77,7 @@ export function pendingConsent(): ConsentChoice | null {
 
 export function clearPendingConsent() {
   try {
+    localStorage.removeItem(PENDING_KEY);
     sessionStorage.removeItem(PENDING_KEY);
   } catch {
     // Nothing kept.

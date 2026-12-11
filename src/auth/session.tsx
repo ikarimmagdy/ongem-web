@@ -21,6 +21,12 @@ export interface AuthSession {
   Task?: ComponentType<{ task: string }>;
   /** Asks the person to verify their second factor again (step-up); false when they cancel. */
   reverify?(hint?: ReverificationHint): Promise<boolean>;
+  /**
+   * D6 (founder walkthrough 12 Dec 2026): the account has a second factor that this session never verified (the forced
+   * setup enrols it without a check). Asks for the code once, shared by every call waiting on it; false when there is
+   * nothing to confirm or the person cancels.
+   */
+  confirmSecondFactor?(): Promise<boolean>;
   user?: AuthUser;
   /** A session token for the API, or null when signed out; `fresh` skips the cache after a 401. */
   getToken(opts?: { fresh?: boolean }): Promise<string | null>;

@@ -44,6 +44,12 @@ export interface LiveOptions {
   regionBases?: Partial<Record<string, string>>;
   /** OG-023 2: a picked company answered 403 company_not_member; the session falls back to the default company. */
   onCompanyNotMember?: () => void;
+  /**
+   * Founder walkthrough 12 Dec 2026 (D6): the account has a second factor but this session has not verified it (the
+   * identity provider's forced setup enrols the factor without verifying it). Asks the founder for their code once;
+   * true when they did, so the call is sent again with a fresh token. Absent or false: 401 mfa_required as before.
+   */
+  confirmSecondFactor?: () => Promise<boolean>;
 }
 
 /** The API base URL per region from the build's configuration; a region without one is not asked (OG-023 R12). */
@@ -164,7 +170,7 @@ type Body = { json: unknown } | { form: FormData } | undefined;
 
 /**
  * The live customer API (OG-030 R8): the session token as a bearer on every call, an Idempotency-Key on every write,
- * one token refresh on 401 (never for mfa_required), and 403 reverification_required answered by the reverification
+ * one token refresh on 401 (mfa_required only after the founder confirms their second factor, D6), and 403 reverification_required answered by the reverification
  * dialog and one retry with the same key. Nothing is stored in the browser.
  */
 export class LiveOnGemApi implements OnGemApi {
@@ -312,6 +318,15 @@ export class LiveOnGemApi implements OnGemApi {
     }
   }
 
+  private async secondFactorConfirmed(): Promise<boolean> {
+    if (!this.opts.confirmSecondFactor) return false;
+    try {
+      return await this.opts.confirmSecondFactor();
+    } catch {
+      return false;
+    }
+  }
+
   /** [idempotencyKey]: the caller's own key, so a retry of the same action (OG-055 confirm) reuses it. */
   async call<T>(
     method: string,
@@ -359,11 +374,18 @@ export class LiveOnGemApi implements OnGemApi {
       const p = await LiveOnGemApi.problem(res);
       if (p.code && DEVICE_PROOF.has(p.code)) throw new ApiError(401, p.code, p.detail);
       if (p.code === 'device_revoked') await this.forgetDevice();
-      if (p.code === 'mfa_required' || p.code === 'device_revoked' || p.code === 'device_required')
+      if (p.code === 'mfa_required' && !(await this.secondFactorConfirmed()))
+        throw new ApiError(401, p.code, p.detail);
+      if (p.code === 'device_revoked' || p.code === 'device_required')
         throw new ApiError(401, p.code, p.detail);
       token = await this.opts.getToken({ fresh: true });
       if (!token) throw new ApiError(401, 'not_signed_in');
       res = await send(token);
+      // Still refused after the founder confirmed (or after the refresh): answered as it is, never asked twice.
+      if (res.status === 401) {
+        const again = await LiveOnGemApi.problem(res);
+        if (again.code === 'mfa_required') throw new ApiError(401, again.code, again.detail);
+      }
     }
     if (res.status === 403) {
       const p = await LiveOnGemApi.problem(res);

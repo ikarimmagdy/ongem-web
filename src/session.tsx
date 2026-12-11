@@ -311,6 +311,10 @@ export function SessionProvider({
           const r = authRef.current.reverify;
           return r ? r(hint) : Promise.resolve(false);
         },
+        confirmSecondFactor: () => {
+          const c = authRef.current.confirmSecondFactor;
+          return c ? c() : Promise.resolve(false);
+        },
       }),
     // A new client only when the person, the signed-in state or the region's API base changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -330,6 +334,10 @@ export function SessionProvider({
         baseUrl,
         getToken: (o) => authRef.current.getToken(o),
         reverify: () => Promise.resolve(false),
+        confirmSecondFactor: () => {
+          const c = authRef.current.confirmSecondFactor;
+          return c ? c() : Promise.resolve(false);
+        },
       }).whereami();
     void findRegionBase(ask).then((found) => {
       if (gone) return;
