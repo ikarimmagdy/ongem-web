@@ -75,6 +75,8 @@ import type {
   MovementReceipt,
   PublicHandover,
   HandoverOpened,
+  CardCandidate,
+  IssueCard,
 } from './types';
 import type { Whereami } from './live';
 
@@ -195,6 +197,10 @@ export interface OnGemApi {
   cancelSchedule(id: string): Promise<PaymentSchedule>;
   cards(cursor?: string | null): Promise<CardPage>;
   card(id: string): Promise<Card>;
+  /** OG-013-R1: the owners a card can be issued for. */
+  cardCandidates(): Promise<CardCandidate[]>;
+  /** OG-013-R1: issues a virtual card at the bank (step-up first, once per Idempotency-Key). */
+  issueCard(r: IssueCard): Promise<Card>;
   setCardFrozen(id: string, frozen: boolean): Promise<Card>;
   /** Step-up: a five minute token for the bank's card widget; never stored. */
   cardWidget(id: string, kind: CardWidgetKind): Promise<CardWidgetSession>;
@@ -326,6 +332,8 @@ export const Permission = {
   PAYMENT_APPROVE: 'payment:approve',
   RECIPIENT_MANAGE: 'recipient:manage',
   CARD_MANAGE: 'card:manage',
+  /** OG-013-R1: issue a virtual card for one of the company's owners. */
+  CARD_ISSUE: 'card:issue',
   ONBOARDING_MANAGE: 'onboarding:manage',
   MEMBER_INVITE: 'member:invite',
   /** OG-024: export an account's activity; OWNER only (ongem-core seeds it for OWNER alone). */

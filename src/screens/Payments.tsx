@@ -239,6 +239,30 @@ export const RECEIPT_STATES = new Set([
   'RETURNED',
 ]);
 
+/** Walkthrough 12 Dec D1: the states in which the bank has not answered yet after sending. */
+const SENT_WAITING_STATES = new Set(['DRAFT', 'PRECHECKED']);
+const SENT_FAILED_STATES = new Set(['FAILED', 'REJECTED', 'CANCELLED', 'RETURNED']);
+/** How long the confirmation waits before reading the payment again, and how many times it does. */
+export const SENT_RECHECK_MS = 2000;
+const SENT_RECHECKS = 15;
+
+type SentOutcome = 'approval' | 'sending' | 'failed' | 'sent';
+
+/** What the confirmation after sending says: only a payment the bank took is confirmed as sent (D1). */
+export function sentOutcome(state: string): SentOutcome {
+  if (state === 'PENDING_APPROVAL') return 'approval';
+  if (SENT_FAILED_STATES.has(state)) return 'failed';
+  if (SENT_WAITING_STATES.has(state)) return 'sending';
+  return 'sent';
+}
+
+const SENT_TITLES: Record<SentOutcome, string> = {
+  approval: 'app.payments.sent.waiting_title',
+  sending: 'app.payments.sent.sending_title',
+  failed: 'app.payments.sent.failed_title',
+  sent: 'app.payments.sent.title',
+};
+
 /** FA-034: downloads the payment's PDF receipt and saves it under its own name; the bytes are never kept. */
 function ReceiptButton({ id }: { id: string }) {
   const { api } = useSession();
@@ -371,6 +395,22 @@ export function PaymentDetail({
   const navigate = useNavigate();
   const [n, setN] = useState(0);
   const payment = useAsync(() => api.payment(id), [api, id, n]);
+  // Walkthrough 12 Dec D1: right after sending, a payment the bank has not answered yet is read again until it has, so a
+  // refusal a second later shows here instead of a confirmation that it was sent.
+  const [rechecks, setRechecks] = useState(0);
+  const waiting =
+    justSent &&
+    payment.status === 'success' &&
+    SENT_WAITING_STATES.has(payment.data.state) &&
+    rechecks < SENT_RECHECKS;
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setTimeout(() => {
+      setRechecks((x) => x + 1);
+      setN((x) => x + 1);
+    }, SENT_RECHECK_MS);
+    return () => clearTimeout(timer);
+  }, [waiting, n]);
   const accounts = useAsync(() => api.accounts(), [api]);
   const recipients = useAsync(() => api.recipients().catch(() => []), [api]);
   const accs = accounts.status === 'success' ? accounts.data : [];
@@ -403,14 +443,27 @@ export function PaymentDetail({
             <>
               {justSent && (
                 // FA-034: a confirmation after sending: what left, to whom, from where and when it arrives.
-                <section className="fw-sent" data-testid="payment-sent" aria-labelledby="payment-sent-title">
+                <section
+                  className={`fw-sent fw-sent--${sentOutcome(p.state)}`}
+                  data-testid="payment-sent"
+                  data-state={sentOutcome(p.state)}
+                  aria-labelledby="payment-sent-title"
+                  aria-live="polite"
+                >
                   <span className="fw-sent__mark" aria-hidden="true">
-                    <Icon name="check" size="lg" />
+                    <Icon
+                      name={
+                        sentOutcome(p.state) === 'failed'
+                          ? 'close'
+                          : sentOutcome(p.state) === 'sent'
+                            ? 'check'
+                            : 'send'
+                      }
+                      size="lg"
+                    />
                   </span>
                   <h3 id="payment-sent-title" className="fw-sent__title">
-                    {p.state === 'PENDING_APPROVAL'
-                      ? t('app.payments.sent.waiting_title')
-                      : t('app.payments.sent.title')}
+                    {t(SENT_TITLES[sentOutcome(p.state)])}
                   </h3>
                   <p className="og-money fw-sent__amount" data-mask="">
                     {formatMinor(p.amount)}

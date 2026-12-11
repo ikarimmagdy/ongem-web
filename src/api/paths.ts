@@ -44,6 +44,8 @@ export const paths = {
   cards: (cursor?: string | null) => `/v1/cards${cursor ? `?cursor=${q(cursor)}` : ''}`,
   card: (id: string) => `/v1/cards/${q(id)}`,
   cardWidget: (id: string, kind: CardWidgetKind) => `/v1/cards/${q(id)}/widget-token?kind=${kind}&client=web`,
+  cardCandidates: '/v1/cards/candidates',
+  issueCard: '/v1/cards',
   cardFreeze: (id: string, frozen: boolean) => `/v1/cards/${q(id)}/${frozen ? 'freeze' : 'unfreeze'}`,
   applications: '/v1/onboarding/applications',
   ownerThreshold: '/v1/onboarding/owner-threshold',

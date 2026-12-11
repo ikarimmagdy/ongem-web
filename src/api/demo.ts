@@ -50,6 +50,8 @@ import type {
   RecordedEvent,
   Application,
   Card,
+  CardCandidate,
+  IssueCard,
   CardWidgetKind,
   CardWidgetSession,
   CreatePayment,
@@ -100,6 +102,7 @@ export interface StepUpDetail {
     | 'recipient'
     | 'funding_link'
     | 'funding_remove'
+    | 'card_issue'
     | 'card_freeze'
     | 'card_unfreeze'
     | 'card_details'
@@ -1339,6 +1342,33 @@ export class DemoOnGemApi implements OnGemApi {
   card = async (id: string) => {
     this.require(Permission.CARD_MANAGE);
     return this.log('card', this.cardsState.find((c) => c.id === id) ?? this.notFound('card'));
+  };
+
+  cardCandidates = async (): Promise<CardCandidate[]> => {
+    this.require(Permission.CARD_ISSUE);
+    const me = await this.me();
+    return this.log('cardCandidates', [
+      { ownerId: 'own_demo_me', name: `${me.legalFirstName ?? ''} ${me.legalLastName ?? ''}`.trim() },
+    ]);
+  };
+
+  issueCard = async (r: IssueCard) => {
+    this.require(Permission.CARD_ISSUE);
+    const owner =
+      (await this.cardCandidates()).find((o) => o.ownerId === r.ownerId) ?? this.notFound('owner');
+    await this.account(r.fundingAccountId);
+    await this.stepUp('card', { action: 'card_issue' });
+    const card: Card = {
+      id: this.next('crd'),
+      holderName: owner.name,
+      fundingAccountId: r.fundingAccountId,
+      form: 'VIRTUAL',
+      last4: String(1000 + this.cardsState.length * 37).slice(-4),
+      state: 'ACTIVE',
+      createdAt: this.now(),
+    };
+    this.cardsState = [...this.cardsState, card];
+    return this.log('issueCard', card);
   };
 
   setCardFrozen = async (id: string, frozen: boolean) => {

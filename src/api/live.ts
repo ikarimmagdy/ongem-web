@@ -528,6 +528,8 @@ export class LiveOnGemApi implements OnGemApi {
   cancelSchedule: OnGemApi['cancelSchedule'] = (id) => this.call('POST', paths.scheduleAction(id, 'cancel'));
   cards: OnGemApi['cards'] = (cursor?: string | null) => this.call('GET', paths.cards(cursor));
   card: OnGemApi['card'] = (id: string) => this.call('GET', paths.card(id));
+  cardCandidates: OnGemApi['cardCandidates'] = () => this.call('GET', paths.cardCandidates);
+  issueCard: OnGemApi['issueCard'] = (r) => this.call('POST', paths.issueCard, { json: r });
   setCardFrozen: OnGemApi['setCardFrozen'] = (id: string, frozen: boolean) =>
     this.call('POST', paths.cardFreeze(id, frozen));
   cardWidget: OnGemApi['cardWidget'] = (id: string, kind: CardWidgetKind) =>

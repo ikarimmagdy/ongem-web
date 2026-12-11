@@ -11728,6 +11728,24 @@
       "ar": "الدفعة بانتظار الموافقة"
     },
     {
+      "key": "app.payments.sent.sending_title",
+      "format": "text",
+      "description": "Confirmation after sending while the bank has not answered yet; it changes when the bank does (walkthrough 12 Dec D1)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Sending to the bank",
+      "ar": "جارٍ الإرسال إلى البنك"
+    },
+    {
+      "key": "app.payments.sent.failed_title",
+      "format": "text",
+      "description": "Confirmation after sending when the bank refused the payment or it failed (walkthrough 12 Dec D1)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Payment not sent",
+      "ar": "لم يتم إرسال الدفعة"
+    },
+    {
       "key": "app.payments.summary.not_chosen",
       "format": "text",
       "description": "Send summary: a value not chosen yet (FA-019)",
@@ -31748,6 +31766,60 @@
       "meta": {},
       "en": "Ask for a card",
       "ar": "اطلب بطاقة"
+    },
+    {
+      "key": "app.cards.issue",
+      "format": "text",
+      "description": "Cards: button that opens issuing a virtual card (OG-013-R1, walkthrough 12 Dec D2)",
+      "placeholders": [],
+      "meta": {},
+      "en": "Issue a card",
+      "ar": "إصدار بطاقة"
+    },
+    {
+      "key": "app.cards.issue_title",
+      "format": "text",
+      "description": "Cards: title of the dialog to issue a virtual card",
+      "placeholders": [],
+      "meta": {},
+      "en": "Issue a virtual card",
+      "ar": "إصدار بطاقة افتراضية"
+    },
+    {
+      "key": "app.cards.issue_text",
+      "format": "text",
+      "description": "Cards: what issuing a card does",
+      "placeholders": [],
+      "meta": {},
+      "en": "A virtual card for one of the company's owners, paid from the account you choose. You confirm it with your second factor.",
+      "ar": "بطاقة افتراضية لأحد مالكي الشركة، تُدفع من الحساب الذي تختاره. تؤكدها بالعامل الثاني."
+    },
+    {
+      "key": "app.cards.issue_choose_owner",
+      "format": "text",
+      "description": "Cards: placeholder of the cardholder choice",
+      "placeholders": [],
+      "meta": {},
+      "en": "Choose a cardholder",
+      "ar": "اختر حامل البطاقة"
+    },
+    {
+      "key": "app.cards.issue_choose_account",
+      "format": "text",
+      "description": "Cards: placeholder of the account the card is paid from",
+      "placeholders": [],
+      "meta": {},
+      "en": "Choose an account",
+      "ar": "اختر حساباً"
+    },
+    {
+      "key": "app.cards.issue_confirm",
+      "format": "text",
+      "description": "Cards: confirms issuing the card",
+      "placeholders": [],
+      "meta": {},
+      "en": "Issue card",
+      "ar": "إصدار البطاقة"
     },
     {
       "key": "app.plan.compare.not_included_mark",

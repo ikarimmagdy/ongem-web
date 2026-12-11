@@ -7,6 +7,7 @@ import {
   Button,
   CardFace,
   EmptyState,
+  Field,
   Notice,
   PageHeader,
   Panel,
@@ -17,6 +18,10 @@ import { t } from '../i18n';
 import { REGION_CONFIG } from '../region';
 import { useAsync } from '../lib/useAsync';
 import { featureOn } from '../lib/features';
+import { Modal } from '../lib/ui';
+import { Select } from '../lib/Select';
+import { Permission } from '../api/client';
+import { IS_AE } from '../region';
 import { useDrafts } from '../assistant/drafts';
 import { useSession } from '../session';
 import type { CardWidgetKind, CardWidgetSession } from '../api/types';
@@ -238,6 +243,102 @@ function CardDetail({ id, onListChanged }: { id: string; onListChanged?(): void 
   );
 }
 
+/**
+ * OG-013-R1 (walkthrough 12 Dec D2): a founder with card:issue issues a virtual card for one of the company's owners,
+ * paid from one of its accounts, confirmed with the second factor. The UAE bank's cards come through the team (its own
+ * flow), so this is offered where the bank issues virtual cards to the founder.
+ */
+function IssueCardButton({ onIssued }: { onIssued(card: CardModel): void }) {
+  const { api, can } = useSession();
+  const [open, setOpen] = useState(false);
+  const [ownerId, setOwnerId] = useState('');
+  const [accountId, setAccountId] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const owners = useAsync(() => (open ? api.cardCandidates() : Promise.resolve([])), [api, open]);
+  const accounts = useAsync(() => (open ? api.accounts() : Promise.resolve([])), [api, open]);
+  if (IS_AE || !featureOn('cards') || !can(Permission.CARD_ISSUE)) return null;
+  const ownerList = owners.status === 'success' ? owners.data : [];
+  const accountList = accounts.status === 'success' ? accounts.data : [];
+  const owner = ownerId || (ownerList.length === 1 ? (ownerList[0]?.ownerId ?? '') : '');
+  const close = () => {
+    setOpen(false);
+    setError(null);
+  };
+  const issue = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const card = await api.issueCard({ ownerId: owner, fundingAccountId: accountId });
+      close();
+      onIssued(card);
+    } catch (e) {
+      setError(errorText(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      <Button data-testid="card-issue" onClick={() => setOpen(true)}>
+        {t('app.cards.issue')}
+      </Button>
+      <Modal
+        open={open}
+        title={t('app.cards.issue_title')}
+        onClose={close}
+        footer={
+          <>
+            <Button variant="secondary" onClick={close} disabled={busy}>
+              {t('app.uae.cancel')}
+            </Button>
+            <Button
+              data-testid="card-issue-confirm"
+              disabled={!owner || !accountId || busy}
+              onClick={() => void issue()}
+            >
+              {t('app.cards.issue_confirm')}
+            </Button>
+          </>
+        }
+      >
+        <p>{t('app.cards.issue_text')}</p>
+        <Field label={t('app.cards.cardholder')}>
+          <Select
+            data-testid="card-issue-owner"
+            value={owner}
+            onChange={setOwnerId}
+            options={[
+              { value: '', label: t('app.cards.issue_choose_owner') },
+              ...ownerList.map((o) => ({ value: o.ownerId, label: o.name })),
+            ]}
+          />
+        </Field>
+        <Field label={t('app.cards.paid_from')}>
+          <Select
+            data-testid="card-issue-account"
+            data-mask=""
+            value={accountId}
+            onChange={setAccountId}
+            options={[
+              { value: '', label: t('app.cards.issue_choose_account') },
+              ...accountList.map((a) => ({
+                value: a.id,
+                label: t('app.payments.form.account_ending', { name: a.name, last4: a.last4 ?? '' }),
+              })),
+            ]}
+          />
+        </Field>
+        {error && (
+          <Notice status="failure">
+            <span data-testid="card-issue-error">{error}</span>
+          </Notice>
+        )}
+      </Modal>
+    </>
+  );
+}
+
 export function CardsScreen() {
   const { api } = useSession();
   const { id } = useParams();
@@ -257,7 +358,18 @@ export function CardsScreen() {
   const count = (state: string) => items.filter((c) => c.state === state).length;
   return (
     <div className="fw-cards">
-      <PageHeader title={t('app.cards.title')} subtitle={t('app.cards.subtitle')} />
+      <PageHeader
+        title={t('app.cards.title')}
+        subtitle={t('app.cards.subtitle')}
+        actions={
+          <IssueCardButton
+            onIssued={(c) => {
+              setVersion((x) => x + 1);
+              navigate(`/cards/${c.id}`);
+            }}
+          />
+        }
+      />
       <Load state={shown} label="cards">
         {(page) =>
           page.items.length ? (

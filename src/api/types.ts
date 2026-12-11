@@ -451,6 +451,18 @@ export interface Card {
   updatedAt?: string | null;
 }
 
+/** OG-013-R1: an owner a card can be issued for (`GET /v1/cards/candidates`). */
+export interface CardCandidate {
+  ownerId: string;
+  name: string;
+}
+
+/** OG-013-R1: the card to issue, for an owner and paid from one of the company's accounts. */
+export interface IssueCard {
+  ownerId: string;
+  fundingAccountId: string;
+}
+
 /** The bank's card widgets: number, CVV and expiry; the PIN; setting the PIN; activating a physical card. */
 export type CardWidgetKind = 'REVEAL' | 'GET_PIN' | 'SET_PIN' | 'ACTIVATE';
 

@@ -348,6 +348,16 @@
   box-shadow: 0 0 0 var(--space-sm) var(--color-status-success-bg);
   margin-block-end: var(--space-sm);
 }
+/* Walkthrough 12 Dec D1: still with the bank, or refused by it, the mark says so in the status colours. */
+.fw-sent.fw-sent--sending .fw-sent__mark,
+.fw-sent.fw-sent--approval .fw-sent__mark {
+  background: var(--color-status-pending);
+  box-shadow: 0 0 0 var(--space-sm) var(--color-status-pending-bg);
+}
+.fw-sent.fw-sent--failed .fw-sent__mark {
+  background: var(--color-status-failure);
+  box-shadow: 0 0 0 var(--space-sm) var(--color-status-failure-bg);
+}
 .fw-sent.fw-sent .fw-sent__actions {
   justify-content: flex-start;
 }

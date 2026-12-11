@@ -1,5 +1,14 @@
 import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Link,
+  NavLink,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+  useParams,
+} from 'react-router-dom';
 import { InviteScreen } from './screens/Invite';
 import {
   AppShell,
@@ -419,7 +428,9 @@ function Shell({ children, recording }: { children: ReactNode; recording: string
         nav={groups}
         icons={APP_ICONS}
         searchPlaceholder={t('app.search.open')}
-        onSearch={ready ? openSearch : undefined}
+        // Walkthrough 12 Dec D3: always the command search (it opens once the person is known), never the shell's
+        // screen-only jump, whose Enter cannot ask the assistant.
+        onSearch={openSearch}
         sidebarHeader={
           wide ? (
             <div className="fw-side__company" data-testid="side-company">
@@ -689,7 +700,11 @@ function CompanyScope() {
               <Route path="/payments/convert" element={<PaymentsScreen />} />
               <Route path="/payments/abroad" element={<PaymentsScreen />} />
               <Route path="/payments/movements/:movementId" element={<PaymentsScreen />} />
-              <Route path="/payments/:id" element={<PaymentsScreen />} />
+              {/* Walkthrough 12 Dec D4: the names people type for the payments pages open them. */}
+              <Route path="/payments/send" element={<ToPayments to="/payments/new" />} />
+              <Route path="/payments/scheduled" element={<ToPayments to="/payments/schedules" />} />
+              <Route path="/payments/add-money" element={<ToPayments to="/payments/top-up" />} />
+              <Route path="/payments/:id" element={<PaymentOrHub />} />
               <Route path="/recipients" element={<ToRecipients />} />
               <Route path="/cards" element={<CardsScreen />} />
               <Route path="/cards/:id" element={<CardsScreen />} />
@@ -782,6 +797,19 @@ function HomeOrSpend() {
 }
 
 /** OG-035 R6: Recipients moved into Payments; the old route keeps working, with its query (`?add=1`, `?name=`). */
+function ToPayments({ to }: { to: string }) {
+  const { search } = useLocation();
+  return <Navigate to={`${to}${search}`} replace />;
+}
+
+/** A payment's details by its id; any other name under /payments is not a payment and opens the hub (D4). */
+function PaymentOrHub() {
+  const { id } = useParams();
+  return id && PAYMENT_ID.test(id) ? <PaymentsScreen /> : <Navigate to="/payments" replace />;
+}
+
+const PAYMENT_ID = /^pay_[A-Za-z0-9_]+$/;
+
 function ToRecipients() {
   const { search } = useLocation();
   return <Navigate to={`/payments/recipients${search}`} replace />;

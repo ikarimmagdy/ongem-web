@@ -8,7 +8,7 @@ import { useAsync } from '../lib/useAsync';
 import { formatMinor, minorToDecimal } from '../lib/format';
 import { parseAmount } from '../lib/amount';
 import { t } from '../i18n';
-import { IS_AE, REGION_CONFIG } from '../region';
+import { REGION_CONFIG } from '../region';
 import { useSession } from '../session';
 import { PrefixedInput, amountError, amountHint, currencyPrefix } from '../screens/common';
 import { CANCEL_REASONS, CHANGEABLE_LIMITS, uaeOf, type CancelReason, type CardLimit } from './api';
@@ -162,8 +162,8 @@ export function CardLimitsPanel({ card }: { card: Card }) {
   if (limits.status === 'loading') return null;
   if (limits.status === 'error') {
     const e = limits.error;
-    // A bank that keeps no limits says so in the UAE; anything else (an older core, another bank) shows nothing.
-    return e instanceof ApiError && e.code === 'limits_unavailable' && IS_AE ? (
+    // A bank that keeps no limits says so (walkthrough 12 Dec D2: in the US too); anything else (an older core) shows nothing.
+    return e instanceof ApiError && e.code === 'limits_unavailable' ? (
       <Panel title={t('app.cards.limits_title')}>
         <p className="fw-uae-note" data-testid="card-limits-unavailable">
           {t('app.cards.limits_unavailable')}

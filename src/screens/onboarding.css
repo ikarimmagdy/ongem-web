@@ -48,7 +48,7 @@
   font-size: calc(var(--font-size-xs) + 0.5px);
   color: color-mix(in srgb, var(--color-action-primary-text) 80%, transparent);
 }
-.fw-ob-stat b {
+.fw-ob-stat > b {
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
   color: var(--color-action-primary-text);
