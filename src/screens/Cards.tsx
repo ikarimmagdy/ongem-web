@@ -14,6 +14,7 @@ import {
 } from '@ongem/design-system';
 import type { Card as CardModel, CardPage } from '../api/types';
 import { t } from '../i18n';
+import { REGION_CONFIG } from '../region';
 import { useAsync } from '../lib/useAsync';
 import { featureOn } from '../lib/features';
 import { useDrafts } from '../assistant/drafts';
@@ -145,7 +146,7 @@ function CardDetail({ id, onListChanged }: { id: string; onListChanged?(): void 
                     ? []
                     : c.state === 'ACTIVE' || c.state === 'FROZEN'
                       ? (['REVEAL', 'GET_PIN', 'SET_PIN'] as const)
-                      : c.state === 'PENDING' && !c.activationRequired
+                      : c.state === 'PENDING' && !c.activationRequired && REGION_CONFIG.cardWidgetActivation
                         ? (['ACTIVATE'] as const)
                         : []
                   ).map((k) => (

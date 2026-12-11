@@ -183,6 +183,11 @@ export function CardLimitsPanel({ card }: { card: Card }) {
           {t('app.cards.limit_saved')}
         </p>
       )}
+      {!limits.data.items.some((l) => l.active) && (
+        <p className="fw-uae-note fw-uae-pad" data-testid="card-limits-none">
+          {t('app.cards.limits_none')}
+        </p>
+      )}
       <ul className="fw-uae-rows">
         {limits.data.items
           .filter((l) => l.active)

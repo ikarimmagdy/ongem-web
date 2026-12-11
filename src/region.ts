@@ -22,8 +22,13 @@ export const US_MEDIA: boolean = !IS_AE;
 export const recordedMedia = (): boolean => US_MEDIA && isDefaultBrand();
 
 export interface RailOption {
-  /** The form's value and the API rail. */
+  /** The form's value. */
   rail: 'ACH' | 'AANI' | 'UAEFTS';
+  /**
+   * The rail ongem-core is asked for (walkthrough 12 Dec 2026, D8): its rail words are ACH and FEDWIRE in every region,
+   * and at the UAE bank ACH is Aani (the instant rail) and FEDWIRE is UAEFTS.
+   */
+  apiRail: 'ACH' | 'FEDWIRE';
   /** The option on the new payment form. */
   option: string;
   /** How it moves, on the review. */
@@ -79,6 +84,11 @@ export interface RegionConfig {
   ownerIds: OwnerIdType[];
   /** An account number's last four, as shown. */
   accountMask(last4: string): string;
+  /**
+   * Whether a PENDING card is activated with the bank's card widget (US). Elsewhere a card asks for activation only when
+   * core says so (`activationRequired`); a PENDING card there is one the bank has not made yet (walkthrough D10).
+   */
+  cardWidgetActivation: boolean;
 }
 
 // The words are content entries (OG-033 R1): one key per text, the US text in the US seed and the AE text in the AE
@@ -90,6 +100,7 @@ const US: RegionConfig = {
   rails: [
     {
       rail: 'ACH',
+      apiRail: 'ACH',
       get option() {
         return t('app.region.rail.ach.option');
       },
@@ -151,6 +162,7 @@ const US: RegionConfig = {
     },
   ],
   accountMask: (last4) => `•••• ${last4}`,
+  cardWidgetActivation: true,
 };
 
 const AE: RegionConfig = {
@@ -160,6 +172,7 @@ const AE: RegionConfig = {
   rails: [
     {
       rail: 'AANI',
+      apiRail: 'ACH',
       get option() {
         return t('app.region.rail.aani.option');
       },
@@ -169,6 +182,7 @@ const AE: RegionConfig = {
     },
     {
       rail: 'UAEFTS',
+      apiRail: 'FEDWIRE',
       get option() {
         return t('app.region.rail.uaefts.option');
       },
@@ -182,13 +196,19 @@ const AE: RegionConfig = {
     return {
       AANI: t('app.region.rail_name.aani'),
       UAEFTS: 'UAEFTS',
+      ACH: t('app.region.rail_name.aani'),
+      FEDWIRE: 'UAEFTS',
       BOOK: t('app.region.rail_name.book'),
       CARD: t('app.region.rail_name.card'),
     };
   },
   paymentRail: (rail) =>
-    ({ AANI: t('app.region.rail_name.aani'), UAEFTS: 'UAEFTS' })[rail] ??
-    t('app.region.rail_name.bank_transfer'),
+    ({
+      AANI: t('app.region.rail_name.aani'),
+      UAEFTS: 'UAEFTS',
+      ACH: t('app.region.rail_name.aani'),
+      FEDWIRE: 'UAEFTS',
+    })[rail] ?? t('app.region.rail_name.bank_transfer'),
   get amountLabel() {
     return t('app.region.amount_label');
   },
@@ -247,6 +267,7 @@ const AE: RegionConfig = {
     },
   ],
   accountMask: (last4) => `AE•• •••• ${last4}`,
+  cardWidgetActivation: false,
 };
 
 export const REGION_CONFIG: RegionConfig = IS_AE ? AE : US;

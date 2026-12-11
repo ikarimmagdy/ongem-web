@@ -6,6 +6,7 @@ import { formatMinor } from '../lib/format';
 import { rateLine, secondsLeft } from '../lib/fx';
 import { useAsync } from '../lib/useAsync';
 import { featureOn, useFeatures } from '../lib/features';
+import { planAllows, usePlan } from '../plans/state';
 import { t } from '../i18n';
 import { useSession } from '../session';
 import { PrefixedInput } from './common';
@@ -32,8 +33,11 @@ export function useFxFeatures(reload = 0, enabled = true) {
   const opener = can(Permission.ACCOUNT_OPEN);
   // OG-101: the brand's flags come first; a feature that is off is not asked for and never offered.
   const flags = useFeatures();
-  const international = featureOn('international_payments', flags);
-  const currencies = featureOn('currency_accounts', flags);
+  // D9: a feature the plan leaves out is not asked for either (the API answers 403 plan_upgrade_required).
+  const plan = usePlan();
+  const international =
+    featureOn('international_payments', flags) && planAllows('international_payments', plan);
+  const currencies = featureOn('currency_accounts', flags) && planAllows('currency_accounts', plan);
   return useAsync<FxFeatures>(async () => {
     if (!enabled)
       return { corridors: [], options: OFF, accounts: [], abroad: false, convert: false, open: false };

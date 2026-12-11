@@ -23,11 +23,16 @@ import {
  * nothing of plans shows and nothing is gated.
  */
 export function PlanLoader() {
-  const { api, can } = useSession();
+  const { api, can, permissions } = useSession();
   const asks = can(Permission.ACCOUNT_VIEW);
+  // Before the person's permissions are read there is no answer yet, so nothing is asked on a guess (D9).
+  const settled = permissions.size > 0;
   useEffect(() => {
     let alive = true;
-    if (asks)
+    // A person who cannot read the plan has nothing gated by it (D9: the screens wait for this answer).
+    if (!asks) {
+      if (settled) setSubscription(null);
+    } else
       plansOf(api)
         .subscription()
         .then(
@@ -38,7 +43,7 @@ export function PlanLoader() {
       alive = false;
       resetPlan();
     };
-  }, [api, asks]);
+  }, [api, asks, settled]);
   return null;
 }
 

@@ -36688,6 +36688,24 @@
       "meta": {},
       "en": "We are sending this payment to the bank.",
       "ar": "نرسل هذه الدفعة إلى البنك الآن."
+    },
+    {
+      "key": "app.payments.errors.rail_unavailable",
+      "format": "text",
+      "description": "New payment: ongem-core does not offer the chosen way to pay for this account (409 rail_unavailable, walkthrough D8)",
+      "placeholders": [],
+      "meta": {},
+      "en": "This way to pay is not offered for this account. Choose another way to pay.",
+      "ar": "طريقة الدفع هذه غير متاحة لهذا الحساب. اختر طريقة دفع أخرى."
+    },
+    {
+      "key": "app.cards.limits_none",
+      "format": "text",
+      "description": "Card limits panel: the bank has no limit switched on for this card yet (walkthrough D10)",
+      "placeholders": [],
+      "meta": {},
+      "en": "No limits are set on this card yet.",
+      "ar": "لم تُحدَّد أي حدود لهذه البطاقة بعد."
     }
   ]
 }

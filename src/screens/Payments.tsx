@@ -31,6 +31,7 @@ import { TopUp } from './TopUp';
 import { RecipientsScreen } from './Recipients';
 import { useFxFeatures } from './fxCommon';
 import { featureOn, movementsOn, useFeatures } from '../lib/features';
+import { planAllows, usePlan } from '../plans/state';
 import { InternationalRecipients } from './InternationalRecipients';
 import { MovementDetail, MovementsList, movementKind } from './Movements';
 import { ConvertScreen } from './Convert';
@@ -302,7 +303,10 @@ export function paymentMethod(p: Payment): string {
   if (p.fundingSourceId) return REGION_CONFIG.topUpRail;
   if (p.toCompanyId) return t('app.payments.detail.company_transfer');
   if (p.toAccountId) return t('app.payments.review.internal_now');
-  return REGION_CONFIG.rails.find((r) => r.rail === p.rail)?.how ?? REGION_CONFIG.paymentRail(p.rail);
+  return (
+    REGION_CONFIG.rails.find((r) => r.apiRail === p.rail || r.rail === p.rail)?.how ??
+    REGION_CONFIG.paymentRail(p.rail)
+  );
 }
 
 /** The timeline without repeats (FA-035): consecutive steps that read the same are one step, at its first time. */
@@ -1129,7 +1133,10 @@ function PaymentsHub({
 }) {
   const { api, can } = useSession();
   const recent = useAsync(() => api.payments(null, 100), [api, changed]);
-  const schedulesOn = featureOn('scheduled_payments') && can(Permission.PAYMENT_VIEW);
+  // D9: not asked for when the plan leaves scheduled payments out.
+  const plan = usePlan();
+  const schedulesOn =
+    featureOn('scheduled_payments') && planAllows('scheduled_payments', plan) && can(Permission.PAYMENT_VIEW);
   const schedules = useAsync(
     () => (schedulesOn ? api.schedules().catch(() => []) : Promise.resolve([])),
     [api, schedulesOn, changed],

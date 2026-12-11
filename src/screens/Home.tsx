@@ -32,6 +32,7 @@ import { ACCEPTANCE_ENABLED } from '../acceptance/api';
 import { currencyExponent, formatDate, formatMinor, minorToDecimal } from '../lib/format';
 import { useAsync } from '../lib/useAsync';
 import { featureOn, useFeatures } from '../lib/features';
+import { planAllows, usePlan } from '../plans/state';
 import { needsItems } from '../lib/needs';
 import { paymentLabel } from '../lib/states';
 import { institutionLabel } from '../lib/fx';
@@ -159,7 +160,12 @@ export function HomeScreen() {
     [api, cardsOn],
   );
   const notices = useAsync(() => api.notifications({ unread: true, limit: 3 }).catch(orNone(null)), [api]);
-  const schedulesOn = featureOn('scheduled_payments', flags) && can(Permission.PAYMENT_VIEW);
+  // D9: not asked for when the plan leaves scheduled payments out.
+  const plan = usePlan();
+  const schedulesOn =
+    featureOn('scheduled_payments', flags) &&
+    planAllows('scheduled_payments', plan) &&
+    can(Permission.PAYMENT_VIEW);
   const schedules = useAsync(
     () => (schedulesOn ? api.schedules().catch(orNone([])) : Promise.resolve([])),
     [api, schedulesOn],

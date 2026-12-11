@@ -431,7 +431,7 @@ export interface CreatePayment {
   fromAccountId: string;
   recipientId?: string | null;
   toAccountId?: string | null;
-  rail: 'ACH' | 'BOOK' | 'INTERNAL' | 'AANI' | 'UAEFTS';
+  rail: 'ACH' | 'BOOK' | 'INTERNAL' | 'AANI' | 'UAEFTS' | 'FEDWIRE';
   achTiming?: string | null;
   amountMinor: number;
   currency: string;

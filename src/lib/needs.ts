@@ -1,4 +1,5 @@
 import type { Amount, Card, NoticeView, Payment } from '../api/types';
+import { REGION_CONFIG } from '../region';
 
 /** The four application steps on Home (OG-035 R5); content keys `app.home.steps.<id>`. */
 export const APPLICATION_STEPS = ['sign_in', 'company', 'bank', 'open'] as const;
@@ -72,8 +73,13 @@ export function needsItems(input: {
         to: '/onboarding',
       });
   }
+  // D10: a PENDING card waits on the founder only where it is activated with the bank's widget, or when core says it
+  // needs activating; elsewhere the bank has not made it yet.
   for (const c of input.cards)
-    if (c.state === 'FROZEN' || c.state === 'PENDING')
+    if (
+      c.state === 'FROZEN' ||
+      (c.state === 'PENDING' && (REGION_CONFIG.cardWidgetActivation || c.activationRequired === true))
+    )
       out.push({ kind: 'card', id: c.id, state: c.state, last4: c.last4, to: `/cards/${c.id}` });
   // FA-026: a notice about something already listed here (the approval it announces) is not listed twice.
   const listed = new Set(out.map((x) => x.to));

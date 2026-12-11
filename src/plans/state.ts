@@ -9,14 +9,16 @@ import type { Subscription } from './api';
  * prompt waiting to be shown. No subscription means the brand sells no plans, or the answer is not in yet: then there
  * is no plan page, no menu entry and nothing is gated.
  */
-interface PlanState {
+export interface PlanState {
   subscription: Subscription | null;
+  /** The shell has its answer (a subscription, or none because plans are not offered or could not be read). */
+  known: boolean;
   prompt: PlanRefusal | null;
   /** Set while a prompt is open, so two refusals of one action show one dialog. */
   promptOpen: boolean;
 }
 
-let current: PlanState = { subscription: null, prompt: null, promptOpen: false };
+let current: PlanState = { subscription: null, known: false, prompt: null, promptOpen: false };
 const listeners = new Set<() => void>();
 
 function set(next: Partial<PlanState>) {
@@ -38,7 +40,7 @@ export const usePlan = (): PlanState => useSyncExternalStore(subscribe, read, re
 export const subscriptionNow = (): Subscription | null => current.subscription;
 
 export function setSubscription(subscription: Subscription | null) {
-  if (subscription !== current.subscription) set({ subscription });
+  if (subscription !== current.subscription || !current.known) set({ subscription, known: true });
 }
 
 /** Opens the upgrade prompt for [refusal]; an unreadable refusal still opens it, with the general wording. */
@@ -51,7 +53,7 @@ export function dismissUpgrade() {
 }
 
 export function resetPlan() {
-  current = { subscription: null, prompt: null, promptOpen: false };
+  current = { subscription: null, known: false, prompt: null, promptOpen: false };
   listeners.forEach((l) => l());
 }
 
@@ -66,6 +68,14 @@ export function notInPlan(
   subscription: Subscription | null = current.subscription,
 ): boolean {
   return subscription?.features.some((f) => f.key === feature && f.included === false) ?? false;
+}
+
+/**
+ * Walkthrough 12 Dec 2026, D9: whether a read of [feature] may be made. Not before the shell knows the plan, and never
+ * when the plan leaves the feature out, so a screen does not ask what the API refuses with 403 on every visit.
+ */
+export function planAllows(feature: string, state: PlanState = current): boolean {
+  return state.known && !notInPlan(feature, state.subscription);
 }
 
 const MOVEMENTS_PATH = /^\/payments\/(international|movements)(\/|$)/;

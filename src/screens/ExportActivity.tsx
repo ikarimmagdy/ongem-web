@@ -7,6 +7,8 @@ import { Select } from '../lib/Select';
 import { has, t } from '../i18n';
 import { formatBankDate, formatDate } from '../lib/format';
 import { useSession } from '../session';
+import { planAllows, usePlan } from '../plans/state';
+import { UpgradePanel } from '../plans/UpgradePrompt';
 import { DateInput, stateStatus } from './common';
 
 /** How often a run being prepared is read again; tests shorten it. */
@@ -108,7 +110,11 @@ function RunState({ run, onLink }: { run: ExportRun; onLink: () => void }) {
  */
 export function ExportActivity({ accountId, picker }: { accountId: string; picker?: ReactNode }) {
   const { api, can } = useSession();
+  // D9: a plan without accounting exports shows the upgrade panel and asks the API nothing.
+  const plan = usePlan();
+  const included = planAllows('exports', plan);
   const allowed = can(Permission.EXPORT_CREATE);
+  const asks = allowed && included;
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<'month' | 'range'>('month');
   const month = lastFullMonth();
@@ -123,12 +129,12 @@ export function ExportActivity({ accountId, picker }: { accountId: string; picke
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!allowed) return;
+    if (!asks) return;
     api.exports(accountId).then(setRecent, () => setRecent([]));
-  }, [api, accountId, allowed]);
+  }, [api, accountId, asks]);
   // OG-024: the formats this region offers (GET /v1/exports/formats); CSV alone if the API does not answer.
   useEffect(() => {
-    if (!allowed) return;
+    if (!asks) return;
     let live = true;
     api.exportFormats().then(
       (f) => live && f.length > 0 && setFormats(f),
@@ -137,7 +143,7 @@ export function ExportActivity({ accountId, picker }: { accountId: string; picke
     return () => {
       live = false;
     };
-  }, [api, allowed]);
+  }, [api, asks]);
 
   useEffect(
     () => () => {
@@ -156,6 +162,18 @@ export function ExportActivity({ accountId, picker }: { accountId: string; picke
       api.exports(accountId).then(setRecent, () => undefined);
     }
   };
+
+  if (plan.known && !included) {
+    return (
+      <div data-testid="export-upgrade">
+        {picker}
+        <UpgradePanel
+          title={t('app.exports.title')}
+          refusal={{ reason: 'feature', feature: 'exports', plan: plan.subscription?.plan.key ?? null }}
+        />
+      </div>
+    );
+  }
 
   if (!allowed) {
     return (

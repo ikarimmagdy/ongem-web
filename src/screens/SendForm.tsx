@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { errorText } from '../api/errors';
+import { ApiError, errorText } from '../api/errors';
 import type { Payment } from '../api/types';
 import { Avatar, Button, Field, Icon, Input, KeyValue, Notice, Panel } from '@ongem/design-system';
 import { Select } from '../lib/Select';
@@ -112,7 +112,7 @@ export function NewPayment() {
         created.current ??
         (await api.createPayment({
           fromAccountId: fromId,
-          rail: kind === 'internal' ? 'BOOK' : kind === 'company' ? 'INTERNAL' : rail.rail,
+          rail: kind === 'internal' ? 'BOOK' : kind === 'company' ? 'INTERNAL' : rail.apiRail,
           achTiming: kind === 'internal' || kind === 'company' ? null : (rail.achTiming ?? null),
           recipientId: kind === 'internal' || kind === 'company' ? null : recipientId,
           toAccountId: kind === 'internal' ? toId : kind === 'company' ? companyToId : null,
@@ -134,7 +134,12 @@ export function NewPayment() {
       });
       navigate(`/payments/${sent.id}?sent=1`);
     } catch (e) {
-      setError(errorText(e));
+      // Walkthrough D8: the general rail_unavailable sentence is about linking an account for a top-up.
+      setError(
+        e instanceof ApiError && e.code === 'rail_unavailable'
+          ? t('app.payments.errors.rail_unavailable')
+          : errorText(e),
+      );
     } finally {
       inFlight.current = false;
       setBusy(false);
