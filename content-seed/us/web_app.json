@@ -39406,6 +39406,15 @@
       "ar": "يحتاج البنك إلى عنوان المستفيد قبل الدفع له. لم يخرج أي مبلغ من حسابك. أضف العنوان إلى بيانات المستفيد ثم أرسل الدفعة مرة أخرى."
     },
     {
+      "key": "app.payments.failure.recipient_account_inactive",
+      "format": "text",
+      "description": "Payment failed because the bank closed its link to the recipient's account after an earlier payment came back (walkthrough 12 Dec D1)",
+      "placeholders": [],
+      "meta": {},
+      "en": "The recipient's bank sent an earlier payment back, so the bank no longer pays this account. Nothing left your account. Check the recipient's bank details and save them again, then send the payment again.",
+      "ar": "أعاد بنك المستفيد دفعة سابقة، لذلك لم يعد البنك يدفع إلى هذا الحساب. لم يخرج أي مبلغ من حسابك. تحقق من البيانات المصرفية للمستفيد واحفظها مرة أخرى، ثم أرسل الدفعة مرة أخرى."
+    },
+    {
       "key": "app.payments.failure.edit_recipient",
       "format": "text",
       "description": "Link on a failed payment: edit the recipient to add the address (OG-022)",

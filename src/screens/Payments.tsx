@@ -82,7 +82,7 @@ export function pendingLabel(p: Pick<Payment, 'state' | 'pendingReason'>): strin
 }
 
 /** OG-022: failure codes a founder reads a sentence and a next step for. */
-export const FAILURE_CODES = new Set(['payee_address_required']);
+export const FAILURE_CODES = new Set(['payee_address_required', 'recipient_account_inactive']);
 
 /**
  * Where the payment is, in words (SL1-15): sending, sent with the bank's reference, or settled. A payment waiting for

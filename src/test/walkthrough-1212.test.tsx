@@ -159,3 +159,20 @@ describe('Walkthrough 12 Dec D7: the application status chip in the hero keeps i
     expect(css).toMatch(/\.fw-ob-stat\s*>\s*b\s*\{/);
   });
 });
+
+describe('Walkthrough 12 Dec D1: a payee account the bank made inactive', () => {
+  it('wt1212_d1_recipient_account_inactive_says_why_and_offers_to_edit_the_recipient', async () => {
+    const api = new DemoOnGemApi();
+    const { id } = await paymentAs(api, [
+      {
+        state: 'FAILED',
+        failureCode: 'recipient_account_inactive',
+        recipientId: (await api.recipients())[0]!.id,
+      },
+    ]);
+    renderApp(`/payments/${id}`, { api });
+    const notice = await screen.findByTestId('payment-failure');
+    expect(notice).toHaveTextContent(t('app.payments.failure.recipient_account_inactive'));
+    expect(within(notice).getByTestId('payment-failure-edit-recipient')).toBeInTheDocument();
+  });
+});
